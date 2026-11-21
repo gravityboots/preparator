@@ -1,0 +1,371 @@
+TITLE: DSA Prep Book Units 3–4
+COURSE: Data Structures and Applications · PES University
+H1: Two more units, one guide:<br>trees, heaps, graphs, hashing, tries.
+INTRO: One-line takeaways that open into detail and a structure you can insert into, rotate or traverse, then a cheatsheet per unit with the course code in your naming — `node_t`, `p`, `temp`, `cur`, `init`/`deinit`, no trailing underscores. The quiz sheets for Units 3 and 4 don't exist yet, so the 95 MCQs here are written from the notes in the same patterns as the Unit 1 and 2 sheets: trace the code, run the algorithm by hand, pick the right property.
+SPLIT: Unit 3 | Trees, binary trees and traversals, BST with dynamic nodes, array representations, expression trees, threaded trees, heaps, AVL and splay trees. ;; Unit 4 | Graphs on matrices and lists, DFS, BFS, connected components, path finding, hashing and collision handling, tries, suffix tries and trees. ;; How to use it | Read the one-liners. Open a card when the line isn't enough. Then do the quiz: pick an option to check it and see why.
+FILTER: Filter — try inorder, heapify, rotation, BFS, probing, trie…
+JS: dsa.js
+FOOT: Built from the Unit 3 and Unit 4 combined notes. The MCQs are new, written to match the Unit 1 and 2 quiz patterns; every traced answer was checked by running the algorithm. Code in the cheatsheets is the course code in your naming and compiles clean with -Wall. Your answers are saved in this browser.
+=== u3 | Unit 3 — reference | Trees, heaps and balanced trees
+## u3-take | Key takeaways | from the session notes
+> One card per topic, in the order the notes teach them.
+@ Trees | Tree | A connected graph with no cycles: n nodes always have n − 1 edges.
+- Root, parent, child, sibling, leaf, internal node, ancestor, descendant, subtree.
+- Degree of a node = number of children. Depth = edges from the root. Height = longest path down to a leaf.
+- General-tree ADT: root, parent, children, is_leaf, is_root, size.
+@ Binary tree | Binary tree | Empty, or a root with a left and a right binary subtree; left and right are distinct.
+- The definition is recursive, so every function is too: handle NULL, then recurse on both sides.
+- A tree with only a left child differs from one with only a right child.
+@ Traversals | Binary tree | Preorder is root-left-right, inorder left-root-right, postorder left-right-root. | trav
+- Notes' tree A(B(D, E), C(–, F)): inorder D B E A C F, preorder A B D E C F, postorder D E B F C A.
+- Inorder of a BST is sorted.
+- Postorder suits freeing (children before the parent) and evaluating expressions.
+- Preorder suits copying a tree.
+@ BST with dynamic nodes | BST | Smaller keys go left and the rest right, so search, insert and delete each follow one root-to-leaf path. | bst
+- `tree_t` holds only `root`; `node_t` holds `key`, `left`, `right`.
+- Insert is recursive and returns the subtree root: `root = insert_recursive(root, temp)`. A new key always becomes a **leaf**. Keys **≥** go right.
+- Cost is proportional to the height: about log₂n when bushy, n when skewed (sorted input).
+- deinit frees in **postorder**; disp prints in **inorder**.
+@ Deleting from a BST | BST | Leaf: unlink. One child: the child moves up. Two children: copy the inorder successor, then delete that node.
+- Inorder successor = **leftmost node of the right subtree**; it has no left child, so deleting it is one of the easy cases.
+- The fourth case in the notes: the node is the root, so `root` itself must be updated.
+- Try it in the BST card above: delete 50 from 50, 30, 70, 20, 40, 60, 80 and the root becomes 60.
+@ Counting, comparing, copying | BST | Every one is the same recursion: answer for NULL, then combine left and right.
+- Count nodes: 1 + count(left) + count(right). Count leaves: 1 if both children are NULL.
+- are_same: both NULL → true; one NULL → false; keys equal and both subtrees the same.
+- copy: new node (preorder), then copy left and copy right.
+- search returns a **node pointer**, or NULL.
+@ One traversal is not enough | Reconstruction | Inorder plus preorder, or inorder plus postorder, fixes a binary tree; a single traversal does not. | rebuild
+- Inorder A B C alone fits **5** different 3-node trees.
+- Root = last of postorder (or first of preorder). Find it in inorder: everything left of it is the left subtree.
+- Preorder + postorder cannot separate left from right when a node has one child.
+@ Array representations | Binary tree | Level order in an array: children of i are at 2i + 1 and 2i + 2 (0-based) or 2i and 2i + 1 (1-based). | arrtree
+- No pointers, parent found by arithmetic. Ideal for **complete** trees; a skewed tree wastes most slots.
+- Second scheme in the notes: an array of nodes with **left and right indices**, −1 for none, plus `root` and `count` (MAXSIZE 200).
+@ Expression tree | Application of trees | Leaves are operands, internal nodes operators; build it from postfix with a stack of node pointers. | exptree
+- Operand: make a node, push its pointer.
+- Operator: pop → right child, pop → left child, push the new node.
+- Inorder gives infix (needs brackets), preorder gives prefix, postorder gives postfix.
+- eval_recursive: a leaf returns its value; otherwise apply the operator to eval(left) and eval(right).
+@ Threaded binary tree | Threaded BST | The n + 1 NULL links are reused as threads to the inorder predecessor and successor. | thread
+- `lthread` / `rthread` = 1 means the link is a **thread**, not a child.
+- Inorder with **no recursion and no stack**: go to the leftmost node; then follow a thread, or go right and leftmost again.
+- Insert must hand its thread on to the new leaf.
+@ Heap | Heap | A complete binary tree where every parent dominates its children; it lives in an array. | heap
+- **Max-heap**: parent ≥ children, so the maximum is at the root. Only parent–child order is fixed; siblings are unordered.
+- 1-based array: children 2i and 2i + 1, parent i / 2.
+- **Insert**: add at the end, sift **up**. **Delete max**: move the last element to the root, heapify **down** towards the larger child.
+- Each takes at most log₂n steps. peek is immediate.
+@ Building a heap and heapsort | Heap | Bottom-up: heapify every parent from index n/2 back to 1.
+- Leaves are already heaps, so half the nodes need no work; cheaper than n separate inserts.
+- A heap is the natural **priority queue**: build it by composition around the heap.
+- Heapsort: delete max repeatedly. Efficient, but jumps around the array (not cache friendly), so libraries prefer other sorts.
+@ AVL tree | Balanced BST | A BST where every node's balance factor, height(left) − height(right), stays in {−1, 0, 1}. | avl
+- After a BST insert, walk back up; the first node with factor ±2 is rotated.
+- **LL** → right rotation. **RR** → left rotation. **LR** → left then right. **RL** → right then left.
+- 30, 20, 10 is LL; 10, 20, 30 is RR; 30, 10, 20 is LR; 10, 30, 20 is RL. In each the middle key, 20, ends up as the root.
+- Rotations keep the **inorder** sequence. Height stays about log₂n.
+- Libraries mostly use red-black trees, which rotate less.
+@ Splay tree | Self-adjusting BST | Every accessed node is rotated to the root, so recently used keys are found fast. | splay
+- **Zig**: parent is the root → one rotation. **Zig-zig**: node and parent on the same side → rotate grandparent, then parent. **Zig-zag**: opposite sides → two rotations in opposite directions.
+- No heights or balance factors stored.
+- One operation can cost n, but any m operations cost about m·log n in total.
+- Uses: caches, routers, compression.
+## u3-sheet | Cheatsheet & code | in your naming
+### Cost of each operation
+| Structure | Search | Insert | Delete | Note
+| BST, bushy | ∝ log n | ∝ log n | ∝ log n | Height ≈ log₂n
+| BST, skewed | ∝ n | ∝ n | ∝ n | Sorted input
+| AVL | ∝ log n | ∝ log n + ≤ 2 rotations | ∝ log n | Always balanced
+| Splay | ∝ log n amortised | same | same | Single operation may be ∝ n
+| Max-heap | max: a few | ∝ log n | max: ∝ log n | Build: ∝ n
+### Rules that MCQs turn on
+| Fact | Value
+| Edges in a tree of n nodes | n − 1
+| NULL links in a binary tree of n nodes | n + 1
+| Max nodes at depth d / in a tree of height h (edges) | 2^(d) / 2^(h+1) − 1
+| Binary trees with a given 3-node inorder | 5
+| Array children, 0-based / 1-based | 2i + 1, 2i + 2 / 2i, 2i + 1
+| Last parent in a heap (1-based) | n / 2
+| Inorder successor (two-child delete) | Leftmost of the right subtree
+| Balance factor | height(left) − height(right)
+### AVL rotation chooser
+| Inserted into | Case | Fix | Example
+| Left subtree of left child | LL | Right rotation | 30, 20, 10
+| Right subtree of right child | RR | Left rotation | 10, 20, 30
+| Right subtree of left child | LR | Left at the child, then right | 30, 10, 20
+| Left subtree of right child | RL | Right at the child, then left | 10, 30, 20
+```bst.c — structures, insert, traversals
+typedef struct node { int key; struct node *left, *right; } node_t;
+typedef struct tree { node_t *root; } tree_t;
+
+void init(tree_t *p) { p->root = NULL; }
+
+node_t *insert_recursive(node_t *p, node_t *temp) {
+    if (p == NULL) return temp;                 // found the empty spot
+    if (temp->key < p->key) p->left = insert_recursive(p->left, temp);
+    else                    p->right = insert_recursive(p->right, temp);
+    return p;
+}
+void insert(tree_t *p, int key) {
+    node_t *temp = malloc(sizeof(node_t));
+    temp->key = key; temp->left = temp->right = NULL;
+    p->root = insert_recursive(p->root, temp);
+}
+void inorder(const node_t *p) {
+    if (p == NULL) return;
+    inorder(p->left); printf("%d ", p->key); inorder(p->right);
+}
+void free_postorder(node_t *p) {                // children first, then the node
+    if (p == NULL) return;
+    free_postorder(p->left); free_postorder(p->right); free(p);
+}
+void deinit(tree_t *p) { free_postorder(p->root); p->root = NULL; }
+```
+```bst.c — count, search, delete
+int count_nodes(const node_t *p) {
+    return p == NULL ? 0 : 1 + count_nodes(p->left) + count_nodes(p->right);
+}
+int count_leaves(const node_t *p) {
+    if (p == NULL) return 0;
+    if (p->left == NULL && p->right == NULL) return 1;
+    return count_leaves(p->left) + count_leaves(p->right);
+}
+node_t *search(node_t *p, int key) {
+    while (p != NULL && p->key != key)
+        p = key < p->key ? p->left : p->right;
+    return p;
+}
+node_t *delete_recursive(node_t *p, int key) {
+    if (p == NULL) return NULL;
+    if (key < p->key)      p->left = delete_recursive(p->left, key);
+    else if (key > p->key) p->right = delete_recursive(p->right, key);
+    else if (p->left == NULL || p->right == NULL) {   // leaf or one child
+        node_t *temp = p->left ? p->left : p->right;
+        free(p);
+        return temp;
+    } else {                                          // two children
+        node_t *cur = p->right;
+        while (cur->left != NULL) cur = cur->left;    // inorder successor
+        p->key = cur->key;
+        p->right = delete_recursive(p->right, cur->key);
+    }
+    return p;
+}
+```
+```heap.c — max-heap in a 1-based array
+typedef struct heap { int h[MAXSIZE + 1]; int n; } heap_t;
+
+void heapify(heap_t *p, int i) {              // sift the key at i down
+    int key = p->h[i];
+    while (2 * i <= p->n) {
+        int child = 2 * i;
+        if (child < p->n && p->h[child + 1] > p->h[child]) child++;   // larger child
+        if (key >= p->h[child]) break;
+        p->h[i] = p->h[child];                // child moves up into the hole
+        i = child;
+    }
+    p->h[i] = key;
+}
+void build_heap(heap_t *p) {
+    for (int i = p->n / 2; i >= 1; i--) heapify(p, i);
+}
+void insert(heap_t *p, int key) {             // sift up
+    int i = ++p->n;
+    while (i > 1 && p->h[i / 2] < key) { p->h[i] = p->h[i / 2]; i /= 2; }
+    p->h[i] = key;
+}
+int delete_max(heap_t *p) {
+    int max = p->h[1];
+    p->h[1] = p->h[p->n--];
+    heapify(p, 1);
+    return max;
+}
+```
+```avl.c — rotations
+typedef struct node { int key, height; struct node *left, *right; } node_t;
+
+int height(const node_t *p) { return p ? p->height : 0; }
+int max(int a, int b) { return a > b ? a : b; }
+int balance(const node_t *p) { return p ? height(p->left) - height(p->right) : 0; }
+
+node_t *rotate_right(node_t *y) {             // fixes LL
+    node_t *x = y->left;
+    y->left = x->right;
+    x->right = y;
+    y->height = 1 + max(height(y->left), height(y->right));
+    x->height = 1 + max(height(x->left), height(x->right));
+    return x;                                 // new subtree root
+}
+node_t *rotate_left(node_t *x) {              // fixes RR
+    node_t *y = x->right;
+    x->right = y->left;
+    y->left = x;
+    x->height = 1 + max(height(x->left), height(x->right));
+    y->height = 1 + max(height(y->left), height(y->right));
+    return y;
+}
+// LR: p->left = rotate_left(p->left);   return rotate_right(p);
+// RL: p->right = rotate_right(p->right); return rotate_left(p);
+```
+=== u4 | Unit 4 — reference | Graphs, hashing and tries
+## u4-take | Key takeaways | from the session notes
+> One card per topic, in the order the notes teach them.
+@ Graphs and the adjacency matrix | Graph | Vertices joined by edges; an n × n matrix holds 1 where an edge exists.
+- `graph_t`: `n_vertices`, `n_edges`, `adj_mat[MAXSIZE][MAXSIZE]`.
+- Undirected graph → **symmetric** matrix; row sum = degree.
+- Edge test is a few operations; space is n² even for a sparse graph; listing neighbours scans a whole row.
+@ Depth-first search | Traversal | Go as deep as possible along one neighbour before trying the next; recursion plus a visited array. | graph
+- Mark the vertex visited, then recurse into each unvisited neighbour.
+- Notes' graph from A: A, B, C, E, D, F, G, H. Pick DFS in the visual to replay it.
+- The call stack is the stack; backtracking happens when a call returns.
+@ Breadth-first search | Traversal | Visit level by level using a queue; mark a vertex when it is enqueued.
+- Dequeue a vertex, enqueue all its unvisited neighbours.
+- Notes' graph from A: A, B, C, D, E, F, G, H.
+- Marking on **enqueue** stops a vertex entering the queue twice.
+- BFS reaches every vertex by a path with the **fewest edges**.
+@ Adjacency list | Graph | An array of linked lists, one per vertex, each listing that vertex's neighbours.
+- Space ∝ n + |E|: far better than n² for sparse graphs.
+- Each list keeps head and tail so appending is a few operations.
+- Edge test walks one list; listing neighbours is immediate.
+@ Connected components | Application of DFS / BFS | Start a traversal from every still-unvisited vertex; the number of starts is the number of components.
+- Helper `to_visit` returns the first unvisited vertex, or −1 when none is left.
+- Notes' example: 12 vertices in 3 components {0–3}, {4–7}, {8–11}.
+- One start reaching every vertex means the graph is connected.
+@ Path finding | Application of DFS / BFS | DFS keeps the current path and backtracks; BFS records each vertex's parent and walks back from the destination.
+- DFS on the matrix: `path[len++] = v`; on a dead end `--len` removes it again.
+- BFS on the list: `parent[]` filled on enqueue; follow parents from the destination, then **reverse**.
+- BFS gives the path with the fewest edges; DFS gives some path.
+@ Hashing | Hashing | A hash function turns a key into a table index, so search doesn't depend on n. | hashfn
+- **Collision**: two keys map to the same index. **Overflow**: no room left for the key at its home slot.
+- Division: `key % TABLESIZE` with a **prime** size (19 in the notes): 40 % 19 = 2.
+- Mid-square: 44² = 1936 → 93. Folding: 12 + 34 + 56 = 102. Multiplication uses the fractional part of key × constant.
+- A good function is quick to compute and spreads keys evenly.
+@ Separate chaining | Open hashing | Each slot heads a linked list; colliding keys join the chain.
+- The table never fills; load factor can exceed 1.
+- Search = hash, then walk one chain. Delete is an ordinary list delete.
+- Extra memory for pointers; long chains when the function is poor.
+@ Open addressing | Closed hashing | All keys live in the table; on a collision, probe for another slot. | hash
+- **Linear**: (h + i) % TABLESIZE → primary clustering.
+- **Quadratic**: (h + i²) % TABLESIZE → secondary clustering only.
+- **Double hashing**: (h + i × h2) % TABLESIZE with h2 = 7 − key % 7, which is never 0.
+- Each slot has an `in_use` flag. The course search counts used slots instead of stopping at the first empty one, so delete can simply clear `in_use`; a search that stops at empty slots would need a "deleted" marker instead.
+- The notes pass the second hash as a callback.
+@ Trie | Prefix tree | One node per character; words sharing a prefix share a path, and a flag marks where a word ends. | trie
+- Node: 256 child pointers + `is_word_end`.
+- Insert and search walk L nodes for a word of length L, **independent of how many words** are stored.
+- A path can exist without being a word: check `is_word_end`.
+- Delete must not break shared prefixes: unmark, then free only nodes with no other children.
+- Uses: autocomplete, spell check, IP routing, dictionaries.
+@ Trie vs BST | Comparison | A trie costs ∝ word length and gives prefix search for free; a BST costs ∝ log n string comparisons and uses less memory.
+- Trie: no collisions, no hash function, keys come out sorted.
+- Cost: 256 pointers per node, mostly NULL.
+@ Suffix trie, Patricia, suffix tree | Text indexing | Insert every suffix of the text into a trie; compress single-child chains to get the suffix tree. | suffix
+- **Suffix trie**: all suffixes of T$; space grows like n².
+- **Patricia / compressed trie**: merge each chain of single-child nodes into one edge with a string label.
+- **Suffix tree**: compressed trie of the suffixes; one leaf per suffix, labelled with its start index; Ukkonen builds it in time ∝ n.
+- Pattern P occurs in T exactly when P is a path from the root: search ∝ length of P.
+## u4-sheet | Cheatsheet & code | in your naming
+### Graph representations
+| Operation | Adjacency matrix | Adjacency list
+| Space | n² | n + |E|
+| Is (u, v) an edge? | a few | ∝ degree(u)
+| List neighbours of u | ∝ n | ∝ degree(u)
+| DFS / BFS total | ∝ n² | ∝ n + |E|
+| Best for | Dense graphs | Sparse graphs
+### DFS vs BFS
+| Feature | DFS | BFS
+| Structure | Recursion (stack) | Queue
+| Mark visited | On entry | On enqueue
+| Order | Deep first | Level by level
+| Path found | Any path | Fewest edges
+| Uses | Components, path, cycle check | Components, shortest path in edges
+### Collision handling
+| Method | Probe sequence | Problem | Delete
+| Separate chaining | Walk the chain | Pointer memory | Easy
+| Linear probing | h, h+1, h+2… | Primary clustering | Lazy
+| Quadratic probing | h, h+1, h+4, h+9… | Secondary clustering; may miss slots | Lazy
+| Double hashing | h, h+h2, h+2·h2… | Second function to compute | Lazy
+```graph.c — matrix, DFS, BFS, components
+typedef struct graph { int n_vertices, n_edges; int adj_mat[MAXSIZE][MAXSIZE]; } graph_t;
+
+void dfs(const graph_t *p, int v, int *visited) {
+    visited[v] = 1;
+    printf("%d ", v);
+    for (int i = 0; i < p->n_vertices; i++)
+        if (p->adj_mat[v][i] && !visited[i]) dfs(p, i, visited);
+}
+void bfs(const graph_t *p, int v, int *visited) {
+    int q[MAXSIZE], front = 0, rear = 0;
+    q[rear++] = v; visited[v] = 1;            // mark when enqueued
+    while (front < rear) {
+        v = q[front++];
+        printf("%d ", v);
+        for (int i = 0; i < p->n_vertices; i++)
+            if (p->adj_mat[v][i] && !visited[i]) { visited[i] = 1; q[rear++] = i; }
+    }
+}
+int to_visit(const int *visited, int n) {     // first unvisited vertex, or -1
+    for (int i = 0; i < n; i++) if (!visited[i]) return i;
+    return -1;
+}
+int components(const graph_t *p) {
+    int visited[MAXSIZE] = {0}, count = 0, v;
+    while ((v = to_visit(visited, p->n_vertices)) != -1) { dfs(p, v, visited); count++; }
+    return count;
+}
+```
+```graph.c — DFS path with backtracking
+int find_path(const graph_t *p, int v, int dst, int *visited, int *path, int *len) {
+    visited[v] = 1;
+    path[(*len)++] = v;                       // tentatively on the path
+    if (v == dst) return 1;
+    for (int i = 0; i < p->n_vertices; i++)
+        if (p->adj_mat[v][i] && !visited[i] && find_path(p, i, dst, visited, path, len))
+            return 1;
+    --(*len);                                 // dead end: backtrack
+    return 0;
+}
+```
+```hash.c — open addressing with a probe callback
+typedef struct slot { int key; int in_use; } slot_t;
+typedef struct table { slot_t t[TABLESIZE]; int n; } table_t;
+
+int hash(int key) { return key % TABLESIZE; }
+int linear(int key, int i)    { (void)key; return i; }
+int quadratic(int key, int i) { (void)key; return i * i; }
+int second(int key, int i)    { return i * (7 - key % 7); }   // double hashing
+
+int insert(table_t *p, int key, int (*probe)(int, int)) {
+    for (int i = 0; i < TABLESIZE; i++) {
+        int idx = (hash(key) + probe(key, i)) % TABLESIZE;
+        if (!p->t[idx].in_use) {
+            p->t[idx].key = key; p->t[idx].in_use = 1; p->n++;
+            return idx;
+        }
+    }
+    return -1;                                // overflow
+}
+```
+```trie.c — insert and search
+typedef struct tnode { struct tnode *child[256]; int is_word_end; } tnode_t;
+
+tnode_t *make_node(void) { return calloc(1, sizeof(tnode_t)); }   // all NULL, flag 0
+
+void insert(tnode_t *p, const char *s) {
+    for (; *s; s++) {
+        unsigned char c = (unsigned char)*s;
+        if (p->child[c] == NULL) p->child[c] = make_node();
+        p = p->child[c];
+    }
+    p->is_word_end = 1;
+}
+int search(const tnode_t *p, const char *s) {
+    for (; *s && p; s++) p = p->child[(unsigned char)*s];
+    return p != NULL && p->is_word_end;       // a path alone is only a prefix
+}
+int starts_with(const tnode_t *p, const char *s) {
+    for (; *s && p; s++) p = p->child[(unsigned char)*s];
+    return p != NULL;
+}
+```

@@ -1,0 +1,15 @@
+# build output (Cloudflare Pages builds dist/ itself from source)
+/dist/
+/.build/
+__pycache__/
+
+# raw course material: kept locally, not published (see materials/README.md)
+/materials/*
+!/materials/README.md
+
+# old layout, in case a stale copy is lying around
+/out/
+/cwout/
+
+# temporary design references
+/temp/

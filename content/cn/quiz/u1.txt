@@ -1,0 +1,489 @@
+# CN Unit 1 quiz.
+
+## Numericals (worked)
+%import cn12 n-[!u]* {hp NUM}
+
+## Preparator MCQs
+? The transmission rate of a communication link is formally called its… {hp PREP}
+*a) bandwidth
+b) latency
+c) throughput
+d) propagation speed
+= The notes define a link's transmission rate as its bandwidth. Throughput is the end-to-end rate actually achieved.
+
+? Internet standards are published as… {hp PREP}
+*a) RFCs, by the IETF
+b) ISO standards, by the OSI committee
+c) IEEE 802 documents
+d) ICANN policy notes
+= Request for Comments documents from the Internet Engineering Task Force.
+
+? A protocol defines… {hp PREP}
+*a) the format and order of messages exchanged, and the actions taken on sending or receiving them
+b) only the physical medium used
+c) only the port number of a service
+d) the routing path of every packet
+= This is the textbook definition quoted in the notes.
+
+? In the service view, the Internet is best described as… {hp PREP}
+*a) infrastructure providing services and a programming interface to distributed apps
+b) a set of copper and fiber links
+c) a single global ISP
+d) a collection of web servers
+= Service view: services to apps plus 'hooks' (an API), like a postal service.
+
+? Which access technology gives each home a dedicated line to the central office? {hp PREP}
+*a) DSL
+b) Cable (HFC)
+c) WiFi
+d) Satellite
+= DSL runs over the home's own telephone line to the DSLAM. Cable is shared among homes to the headend.
+
+? In DSL, which frequency band carries the high-speed downstream channel? {hp PREP}
+*a) 50 kHz – 1 MHz
+b) 0 – 4 kHz
+c) 4 – 50 kHz
+d) 1 – 10 GHz
+= 0–4 kHz is the phone, 4–50 kHz upstream, 50 kHz–1 MHz downstream.
+
+? Cable (HFC) access separates TV and data channels using… {hp PREP}
+*a) frequency division multiplexing
+b) time division multiplexing
+c) store-and-forward switching
+d) code division multiplexing
+= Different channels in different frequency bands over the shared cable.
+
+? Which physical medium is immune to electromagnetic noise and needs repeaters only far apart? {hp PREP}
+*a) Optical fiber
+b) Unshielded twisted pair
+c) Coaxial cable
+d) Terrestrial microwave
+= Fiber carries light pulses: low error rate, EM-immune, 10s–100s Gbps.
+
+? Category 6 twisted pair supports… {hp PREP}
+*a) 10 Gbps Ethernet
+b) only 100 Mbps
+c) 45 Mbps channels
+d) 280 ms satellite links
+= Cat 5: 100 Mbps and 1 Gbps; Cat 6: 10 Gbps.
+
+? Wireless radio links are described in the notes as… {hp PREP}
+*a) broadcast and half-duplex
+b) point-to-point and full-duplex
+c) guided media
+d) immune to interference
+= Radio is unguided, broadcast, half-duplex, and affected by reflection, obstruction and interference.
+
+? A geosynchronous satellite link adds roughly how much end-to-end delay? {hp PREP}
+*a) 280 ms
+b) 28 ms
+c) 2.8 s
+d) 2.8 µs
+= The slides quote 280 msec end-to-end for satellite.
+
+? Two links of rate R in series (source → router → destination), one L-bit packet, zero propagation. End-to-end delay? {hp PREP}
+*a) 2L/R
+b) L/R
+c) L/2R
+d) 3L/R
+= Store-and-forward: the router must receive the whole packet (L/R) before sending it (another L/R).
+
+? Forwarding differs from routing because forwarding is… {hp PREP}
+*a) a local action that moves a packet from input to output link using the forwarding table
+b) a global computation of source-to-destination paths
+c) done only by end hosts
+d) performed at the transport layer
+= Routing is global (algorithms pick paths); forwarding is local (table lookup on a header value).
+
+? In TDM circuit switching, each call… {hp PREP}
+*a) gets periodic time slots and sends at the full band rate only during them
+b) gets its own narrow frequency band all the time
+c) shares slots on demand like packet switching
+d) needs no setup
+= FDM gives each call a band; TDM gives each call periodic slots.
+
+? Which pairing from the slides' comparison table is correct? {hp PREP}
+*a) Circuit switching – call-setup delay, bandwidth fixed
+b) Packet switching – connection-oriented, designed for voice
+c) Circuit switching – packets may arrive out of order
+d) Packet switching – works at the physical layer
+= Circuit: connection-oriented, voice, in-order, FDM/TDM, physical layer, fixed bandwidth, setup delay.
+
+? Connecting every access ISP directly to every other access ISP needs… {hp PREP}
+*a) O(N²) links
+b) O(N) links
+c) O(log N) links
+d) one global link
+= Full mesh of N ISPs: N(N−1)/2 connections.
+
+? Content provider networks such as Google's… {hp PREP}
+*a) connect their data centres to the Internet, often bypassing tier-1 and regional ISPs
+b) are tier-1 ISPs by definition
+c) only use IXPs
+d) are access ISPs
+= From the notes' Internet-structure section.
+
+? Propagation delay depends on… {hp PREP}
+*a) link length and propagation speed only
+b) packet length and link rate
+c) queue length
+d) router processing speed
+= d_prop = d/s. It has nothing to do with L or R.
+
+? Bob doubles his link bandwidth. What happens? {hp PREP}
+*a) Transmission delay halves; propagation delay is unchanged
+b) Propagation delay halves
+c) Both delays halve
+d) Queuing delay becomes zero
+= Bandwidth appears only in L/R.
+
+? Traffic intensity La/R > 1 means… {hp PREP}
+*a) more work arrives than can be served; average queuing delay grows without bound
+b) the queue is always empty
+c) delay is small but loss is high
+d) packets are transmitted faster than they arrive
+= Design the system so that La/R ≤ 1.
+
+? Which of the four delays varies the most from packet to packet? {hp PREP}
+*a) Queuing
+b) Propagation
+c) Transmission
+d) Processing
+= It depends on how many packets are ahead in the buffer.
+
+? traceroute measures delay to router i by… {hp PREP}
+*a) sending three packets with TTL = i and timing the replies
+b) pinging the destination three times
+c) asking each router for its routing table
+d) measuring link bandwidth
+= Router i discards the packet and replies; '*' means no response.
+
+? A packet that arrives at a full router buffer is… {hp PREP}
+*a) dropped (lost)
+b) queued in the next router
+c) sent back to the source automatically
+d) transmitted at a lower rate
+= It may later be retransmitted by the previous node, the source, or not at all.
+
+? The bandwidth-delay product R·d_prop gives… {hp PREP}
+*a) the maximum number of bits in the link at once
+b) the total transmission time
+c) the queuing delay
+d) the number of hops
+= It is the 'volume of the pipe'.
+
+? The unit of data at the network layer is the… {hp PREP}
+*a) datagram
+b) segment
+c) frame
+d) message
+= Message → segment → datagram → frame → bits.
+
+? Which two OSI layers are 'missing' from the Internet stack? {hp PREP}
+*a) Presentation and session
+b) Session and transport
+c) Presentation and data link
+d) Network and physical
+= If an app needs them, it implements them itself.
+
+? Encryption, compression and machine-specific data conventions belong to which OSI layer? {hp PREP}
+*a) Presentation
+b) Session
+c) Application
+d) Transport
+= Session handles synchronisation, checkpointing and recovery.
+
+? During encapsulation, the link layer… {hp PREP}
+*a) adds its header to the datagram to form a frame
+b) removes the transport header
+c) adds a header only at routers
+d) converts the frame into a segment
+= H_l + H_n + H_t + M.
+
+? Which device regenerates a weakening signal at the physical layer? {hp PREP}
+*a) Repeater
+b) Bridge
+c) Router
+d) Gateway
+= Repeaters fight attenuation; they don't look at addresses.
+
+? A hub differs from a switch because a hub… {hp PREP}
+*a) broadcasts to every port and forms one collision domain
+b) stores MAC addresses
+c) works at the network layer
+d) gives each port dedicated bandwidth
+= Switch: MAC table, unicast forwarding, a collision domain per port, full duplex.
+
+? Which device forwards by IP address, performs NAT and separates broadcast domains? {hp PREP}
+*a) Router
+b) Switch
+c) Hub
+d) Bridge
+= Routers work at the network layer.
+
+? A gateway is best described as… {hp PREP}
+*a) a protocol converter that can work at any OSI layer
+b) a physical-layer amplifier
+c) a 2-port MAC filter
+d) a wireless access point
+= It links networks with different configurations; unidirectional or bidirectional.
+
+? At which layers do the notes place a firewall? {hp PREP}
+*a) Transport or application
+b) Physical only
+c) Data link only
+d) Session only
+= It permits or blocks traffic by rules.
+
+? Why doesn't network application code run on routers? {hp PREP}
+*a) Core devices don't run user applications, so apps live only on end systems
+b) Routers lack an IP address
+c) Routers only run UDP
+d) Applications must run at the link layer
+= This separation enables rapid app development and deployment.
+
+? In the client-server paradigm, clients… {hp PREP}
+*a) do not communicate directly with each other
+b) have permanent IP addresses
+c) must be always on
+d) act as servers for other clients
+= Servers are always-on with permanent IPs; clients are intermittent and may have dynamic IPs.
+
+? What identifies a process to a remote sender? {hp PREP}
+*a) Host IP address plus port number
+b) IP address alone
+c) MAC address
+d) Process ID
+= Many processes can share a host, so the port picks the process.
+
+? The socket interface is controlled… {hp PREP}
+*a) by the app developer above it and by the OS below it
+b) entirely by the router
+c) entirely by the application
+d) by the ISP
+= The socket is the 'door' between process and transport.
+
+? Which application is loss-tolerant? {hp PREP}
+*a) Real-time video conferencing
+b) File transfer
+c) E-mail
+d) Web documents
+= Audio/video and games tolerate some loss; file transfer, e-mail and the Web need none.
+
+? Which service does TCP NOT provide? {hp PREP}
+*a) Minimum throughput guarantee
+b) Reliable delivery
+c) Flow control
+d) Congestion control
+= TCP gives no timing, minimum-throughput or security guarantee.
+
+? A web page has an HTML file and 5 JPEG images. How many objects? {hp PREP}
+*a) 6
+b) 5
+c) 1
+d) 10
+= Base HTML file plus five referenced objects.
+
+? HTTP is 'stateless', meaning… {hp PREP}
+*a) the server keeps no information about past client requests
+b) HTTP doesn't use TCP
+c) each request needs a new IP address
+d) the client can't store cookies
+= Stateful protocols are complex: state must be kept and reconciled after crashes.
+
+? Response time per object with non-persistent HTTP is… {hp PREP}
+*a) 2 RTT + file transmission time
+b) 1 RTT
+c) RTT + transmission time
+d) 3 RTT
+= One RTT to set up TCP, one RTT for the request and first bytes.
+
+? A base HTML file references 10 images. With non-persistent HTTP, how many TCP connections are opened? {hp PREP}
+*a) 11
+b) 10
+c) 1
+d) 2
+= One object per connection.
+
+? Persistent HTTP/1.1 with pipelining needs roughly how long for all the referenced objects? {hp PREP}
+*a) As little as one RTT
+b) Two RTT per object
+c) One RTT per object
+d) Zero RTT
+= The connection stays open and requests are sent as soon as references are found.
+
+? Which method carries user input in the URL after a '?' ? {hp PREP}
+*a) GET
+b) POST
+c) HEAD
+d) PUT
+= POST carries form input in the entity body.
+
+? The HEAD method… {hp PREP}
+*a) returns only the headers a GET would return
+b) uploads a file
+c) deletes the object
+d) returns only the entity body
+= Useful for checking metadata without the object.
+
+? Status code 301 means… {hp PREP}
+*a) Moved Permanently; the new URL is in the Location: header
+b) Not Modified
+c) Bad Request
+d) HTTP Version Not Supported
+= 304 is Not Modified, 400 Bad Request, 505 version not supported.
+
+? A conditional GET for an unchanged object gets which response? {hp PREP}
+*a) 304 Not Modified, with no object
+b) 200 OK with the object
+c) 404 Not Found
+d) 301 Moved Permanently
+= The cache sent If-modified-since: <date>.
+
+? Which is NOT one of the four cookie components? {hp PREP}
+*a) A cookie record stored in the local DNS server
+b) A set-cookie header in the HTTP response
+c) A cookie header in later requests
+d) A back-end database at the website
+= The fourth component is the cookie file kept by the user's browser.
+
+? Third-party persistent cookies are a privacy concern because they… {hp PREP}
+*a) let one identity be tracked across many websites
+b) encrypt traffic
+c) slow down HTTP
+d) replace the server database
+= Also called tracking cookies.
+
+? A web cache (proxy server) acts as… {hp PREP}
+*a) both a server (to clients) and a client (to origin servers)
+b) only a client
+c) only a DNS server
+d) a router
+= It is typically installed by the ISP.
+
+? HTTP/2 still stalls all objects when… {hp PREP}
+*a) a single TCP packet is lost, because everything shares one TCP connection
+b) the client sets priorities
+c) the server pushes an object
+d) frames are interleaved
+= HTTP/3 fixes this with QUIC's per-stream recovery.
+
+? HTTP/3 runs over… {hp PREP}
+*a) QUIC over UDP
+b) TCP with TLS 1.2
+c) SCTP
+d) raw IP
+= Security is built into QUIC, with per-stream error and congestion control.
+
+? HTTPS uses which port by default? {hp PREP}
+*a) 443
+b) 80
+c) 22
+d) 8080
+= HTTP is 80.
+
+? In an SSL/TLS session, the bulk of the data is encrypted with… {hp PREP}
+*a) a symmetric session key
+b) the server's private key
+c) the CA's public key
+d) no encryption after the handshake
+= Asymmetric keys authenticate and set up the key; symmetric crypto is faster for data.
+
+? TLS 1.3 cuts the full handshake to… {hp PREP}
+*a) 1 RTT (0-RTT for returning clients with a pre-shared key)
+b) 3 RTT
+c) 2 RTT always
+d) 0 RTT always
+= The ClientHello already carries Diffie-Hellman key shares. 0-RTT risks replay attacks.
+
+? Forward secrecy in TLS 1.3 comes from… {hp PREP}
+*a) mandatory ephemeral Diffie-Hellman key exchange
+b) RSA key transport
+c) MD5 hashing
+d) longer certificates
+= A later stolen private key can't decrypt old recordings.
+
+## Preparator MCQs: numericals
+? A 1 Gbps link; each user needs 100 Mbps when active. How many users can circuit switching support? {hp PREP}
+*a) 10
+b) 35
+c) 100
+d) 1
+= 1000 / 100 = 10. Packet switching can take about 35 because users are active only 10% of the time.
+
+? A 640,000-bit file over a circuit: links 1.536 Mbps with TDM 24 slots, 500 ms setup. Total time? {hp PREP}
+*a) 10.5 s
+b) 10 s
+c) 0.42 s
+d) 0.92 s
+= Circuit rate = 1.536 M / 24 = 64 kbps. 640,000 / 64,000 = 10 s, plus 0.5 s setup.
+
+? L = 4000 bits on a link of 10 MBps (megabytes per second). Transmission delay? {hp PREP}
+*a) 50 µs
+b) 400 µs
+c) 0.4 µs
+d) 5 µs
+= 10 MBps = 80 Mbps. 4000 / 80×10⁶ = 50 µs.
+
+? A 3 km link with s = 3×10⁸ m/s has propagation delay… {hp PREP}
+*a) 10 µs
+b) 1 µs
+c) 100 µs
+d) 10 ms
+= 3000 / 3×10⁸ = 10⁻⁵ s.
+
+? R = 1.8 Mbps, L = 7300 bits, a = 30 packets/s. Queuing delay by IL/(R(1−I))? {hp PREP}
+*a) 0.561 ms
+b) 1.806 ms
+c) 0.122 ms
+d) 4.06 ms
+= I = 0.1217; 0.1217 × 7300 / (1.8×10⁶ × 0.8783) = 0.561 ms. 1.806 ms is the a = 76 answer.
+
+? Four server–client pairs share a middle link R = 200 Mbps; Rs = 70, Rc = 90 Mbps. Per-pair throughput? {hp PREP}
+*a) 50 Mbps
+b) 70 Mbps
+c) 90 Mbps
+d) 200 Mbps
+= min(70, 90, 200/4) = 50 Mbps; the shared link is the bottleneck.
+
+? Same picture with R = 300 Mbps, Rs = 50, Rc = 90. Which link is the bottleneck? {hp PREP}
+*a) Rs
+b) R
+c) Rc
+d) None
+= R/4 = 75, so min(50, 90, 75) = 50 → the server links.
+
+? R = 5 Mbps, s = 2.5×10⁸ m/s. How long is one bit on the wire? {hp PREP}
+*a) 50 m
+b) 0.25 m
+c) 5 m
+d) 500 m
+= s/R = 2.5×10⁸ / 5×10⁶ = 50 m.
+
+? A 32 Mbit file; server link 2 Mbps, client link 1 Mbps. Transfer time? {hp PREP}
+*a) 32 s
+b) 16 s
+c) 10.7 s
+d) 64 s
+= Throughput = min(2, 1) = 1 Mbps.
+
+? Caravan: 10 cars, 12 s per car at the toll booth, next booth 100 km away at 100 km/h. When is the caravan lined up at booth 2? {hp PREP}
+*a) 62 minutes
+b) 60 minutes
+c) 2 minutes
+d) 72 minutes
+= 120 s to push all cars through + 1 h for the last car to drive.
+
+? 100 TB over a 1 Gbps link from Bengaluru to Chennai (350 km). Transmission time is about… {hp PREP}
+*a) 9.26 days
+b) 22.2 hours
+c) 1.75 ms
+d) 14 hours
+= 8×10¹⁴ / 10⁹ = 800,000 s. Propagation (1.75 ms) is negligible; driving 14 h wins.
+
+? Caching example: 1.5 Mbps of requests on a 1.54 Mbps access link, cache hit rate 0.4. New access-link utilisation? {hp PREP}
+*a) 0.58
+b) 0.97
+c) 0.40
+d) 0.0015
+= 0.6 × 1.50 = 0.9 Mbps; 0.9 / 1.54 ≈ 0.58. Average delay ≈ 1.2 s.

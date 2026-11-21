@@ -1,0 +1,489 @@
+# CN Unit 2 quiz.
+
+## Numericals (worked)
+%import cn12 n-u2 {hp NUM}
+
+## Preparator MCQs
+? DNS is implemented as… {hp PREP}
+*a) an application-layer protocol
+b) a network-layer protocol inside routers
+c) a link-layer broadcast
+d) part of TCP
+= A core Internet function implemented at the edge.
+
+? Which is NOT a DNS service? {hp PREP}
+*a) Routing packets between networks
+b) Hostname-to-IP translation
+c) Host and mail-server aliasing
+d) Load distribution across replicated servers
+= Routing is a network-layer job.
+
+? Which is NOT a reason the notes give for not centralising DNS? {hp PREP}
+*a) DNS messages are carried over UDP
+b) Single point of failure
+c) Traffic volume
+d) Maintenance and distance
+= The answer to 'why not centralise?' is 'it doesn't scale'.
+
+? The order in which a resolver walks the DNS hierarchy is… {hp PREP}
+*a) root → TLD → authoritative
+b) authoritative → TLD → root
+c) TLD → root → authoritative
+d) local → authoritative → root
+= Root points to the TLD; the TLD points to the authoritative server.
+
+? How many logical root name servers are there? {hp PREP}
+*a) 13
+b) 1
+c) 200
+d) 1024
+= Each is replicated many times worldwide.
+
+? Which organisation manages the root DNS domain? {hp PREP}
+*a) ICANN
+b) IETF
+c) Network Solutions
+d) Educause
+= Network Solutions runs .com/.net; Educause runs .edu.
+
+? The local DNS server… {hp PREP}
+*a) isn't strictly part of the hierarchy and acts as a caching proxy for hosts
+b) is a root server
+c) only answers for its own domain
+d) is the same as the TLD server
+= Also called the default name server.
+
+? In an iterated query, a server that doesn't know the answer… {hp PREP}
+*a) replies with the name of another server to ask
+b) resolves the name itself
+c) drops the query
+d) forwards it to the root automatically
+= 'I don't know this name, but ask this server.'
+
+? A recursive query puts the burden of resolution on… {hp PREP}
+*a) the contacted name server
+b) the requesting host
+c) the root server only
+d) the authoritative server only
+= This concentrates load at upper levels of the hierarchy.
+
+? Which DNS flag says a server is willing to resolve recursively? {hp PREP}
+*a) RA (Recursion Available)
+b) RD (Recursion Desired)
+c) AA (Authoritative Answer)
+d) TC (Truncated)
+= Root and TLD servers never set it.
+
+? Why are root servers rarely contacted? {hp PREP}
+*a) Local servers usually have TLD server addresses cached
+b) Root servers refuse queries
+c) Hosts query TLD servers directly
+d) DNSSEC blocks them
+= Caching with TTLs keeps traffic off the root.
+
+? A company changes a server's IP, yet some users reach the old IP for hours. Why? {hp PREP}
+*a) Resolvers keep serving cached records until their TTL expires
+b) DNSSEC blocks the new record
+c) Root servers have the old address
+d) The MX record was not updated
+= DNS is best-effort; you can't flush every cache at once.
+
+? A DNS resource record has the format… {hp PREP}
+*a) (name, value, type, ttl)
+b) (IP, port, protocol)
+c) (source, destination, length, checksum)
+d) (domain, zone, owner)
+= From the notes' RR section.
+
+? Which record maps an alias to its canonical hostname? {hp PREP}
+*a) CNAME
+b) A
+c) NS
+d) MX
+= e.g. ibm.com → servereast.backup2.ibm.com.
+
+? The value field of an NS record holds… {hp PREP}
+*a) the hostname of the domain's authoritative name server
+b) an IPv4 address
+c) a mail server name
+d) free text
+= (foo.com, dns.foo.com, NS).
+
+? How does an MX record differ from a CNAME? {hp PREP}
+*a) MX says where a domain's mail goes and supports priority/fallback servers
+b) MX maps a name to an IPv6 address
+c) MX stores SPF text
+d) MX points to the root server
+= CNAME simply points one hostname at another.
+
+? The DNS message header is… {hp PREP}
+*a) 12 bytes: ID, flags and four counts
+b) 8 bytes like UDP
+c) 20 bytes like TCP
+d) variable length
+= Six 2-byte fields.
+
+? When networkutopia.com is registered, the registrar inserts into the .com TLD server… {hp PREP}
+*a) an NS record and an A record
+b) only an MX record
+c) a CNAME record
+d) a TXT record
+= (networkutopia.com, dns1.networkutopia.com, NS) and (dns1.networkutopia.com, 212.212.212.1, A).
+
+? DNSSEC provides… {hp PREP}
+*a) authentication and integrity, but not confidentiality
+b) confidentiality of queries
+c) faster lookups
+d) automatic cache flushing
+= Signed RRSIG records chained root → TLD → authoritative.
+
+? A DNS zone, unlike a domain, is… {hp PREP}
+*a) an administrative boundary of who manages the records
+b) the whole naming subtree
+c) always one per country
+d) a type of resource record
+= One domain can be split into several zones to delegate control.
+
+? Which command walks root → TLD → authoritative in one shot? {hp PREP}
+*a) dig +trace name
+b) ipconfig /all
+c) nslookup -type=mx
+d) host -a
+= dig @server name emulates a single hop.
+
+? 'Self-scalability' in P2P means… {hp PREP}
+*a) new peers bring new service capacity as well as new demand
+b) the server upgrades automatically
+c) peers never leave
+d) the tracker scales the file
+= That's why P2P distribution time grows slowly with N.
+
+? The client-server lower bound on distributing a file to N peers is… {hp PREP}
+*a) max{NF/u_s, F/d_min}
+b) max{F/u_s, F/d_min, NF/(u_s + Σu_i)}
+c) F/u_s
+d) N·d_min
+= The second expression is the P2P bound.
+
+? In BitTorrent, the tracker… {hp PREP}
+*a) tracks the peers participating in a torrent
+b) stores all file chunks
+c) decides chunk order
+d) encrypts traffic
+= A new peer registers with it to get a list of peers.
+
+? BitTorrent peers request missing chunks… {hp PREP}
+*a) rarest first
+b) in file order
+c) largest first
+d) from the tracker only
+= Rarest-first spreads rare chunks quickly.
+
+? Under tit-for-tat, Alice re-evaluates her top four uploaders every ___ and optimistically unchokes a random peer every ___. {hp PREP}
+*a) 10 s; 30 s
+b) 30 s; 10 s
+c) 1 s; 60 s
+d) 60 s; 10 s
+= Other peers are choked.
+
+? A UDP socket in Python is created with… {hp PREP}
+*a) socket(AF_INET, SOCK_DGRAM)
+b) socket(AF_INET, SOCK_STREAM)
+c) socket(AF_UDP)
+d) DatagramSocket(AF_INET)
+= SOCK_STREAM is TCP.
+
+? In the TCP server, serverSocket.accept() returns… {hp PREP}
+*a) a new socket dedicated to that client, plus its address
+b) the client's message
+c) the welcoming socket itself
+d) nothing; it only listens
+= The welcoming socket stays open for new clients: the server has two sockets.
+
+? How does the UDP server learn where to send the reply? {hp PREP}
+*a) recvfrom() returns the client's IP and port with the data
+b) The connection remembers it
+c) It asks the DNS
+d) It uses the welcoming socket's address
+= UDP has no connection, so the address travels with each datagram.
+
+? FTP uses which ports? {hp PREP}
+*a) 20 for data and 21 for control
+b) 21 for data and 20 for control
+c) 22 and 23
+d) 25 only
+= Two separate TCP connections.
+
+? DHCP runs over UDP with… {hp PREP}
+*a) server port 67, client port 68, and Discover–Offer–Request–ACK
+b) server port 68, client port 67
+c) TCP port 53
+d) port 25 and a 3-way handshake
+= It also hands out the subnet mask, DNS server and default gateway.
+
+? Which remote-login protocol is encrypted, and on which port? {hp PREP}
+*a) SSH on TCP 22
+b) Telnet on TCP 23
+c) SSH on TCP 23
+d) Telnet on TCP 22
+= Telnet (23) is unencrypted.
+
+? In SNMP, the MIB is… {hp PREP}
+*a) the Management Information Base describing managed objects
+b) the manager's IP address
+c) a mail server
+d) a DNS record
+= Components: manager, managed devices, agents, MIB.
+
+? The transport layer provides logical communication between… {hp PREP}
+*a) processes
+b) hosts
+c) routers
+d) links
+= The network layer is host to host.
+
+? Which service does neither TCP nor UDP provide? {hp PREP}
+*a) Delay and bandwidth guarantees
+b) Error detection
+c) Multiplexing
+d) Connection setup
+= TCP does set up connections; neither guarantees delay or bandwidth.
+
+? Well-known (reserved) port numbers lie in the range… {hp PREP}
+*a) 0–1023
+b) 0–65535
+c) 1024–49151
+d) 80–443
+= Ports are 16 bits: 0–65535.
+
+? Two UDP datagrams from different source IPs reach the same destination port. They are delivered to… {hp PREP}
+*a) the same socket
+b) different sockets
+c) the first socket only
+d) no socket
+= UDP demultiplexes on the destination port only.
+
+? A TCP socket is identified by… {hp PREP}
+*a) the 4-tuple: source IP, source port, destination IP, destination port
+b) the destination port only
+c) the source IP only
+d) the MAC address
+= So a web server keeps a separate socket per client.
+
+? How many TCP connections can a server handle? {hp PREP}
+*a) Many more than 65535 — limited by memory, file descriptors and CPU
+b) At most 65535
+c) At most 1024
+d) One per port
+= Each connection is a distinct 4-tuple.
+
+? The UDP header is… {hp PREP}
+*a) 8 bytes: source port, destination port, length, checksum
+b) 20 bytes
+c) 12 bytes
+d) 4 bytes
+= Small header is one reason UDP exists.
+
+? The UDP Length field gives… {hp PREP}
+*a) the length in bytes of the whole segment, header included
+b) the payload length in bits
+c) the number of segments
+d) the header length in 32-bit words
+= 1000 data bytes → Length 1008.
+
+? Which is NOT a reason to use UDP? {hp PREP}
+*a) Guaranteed in-order delivery
+b) No connection-setup delay
+c) No connection state
+d) No congestion control
+= In-order reliable delivery is TCP's job.
+
+? Why is the Internet checksum 'weak protection'? {hp PREP}
+*a) Bit flips can cancel so the sum doesn't change
+b) It uses only 8 bits
+c) It covers only the header
+d) It can't detect any single-bit error
+= Equal checksums mean 'no error detected', not 'no error'.
+
+? The fatal flaw of rdt 2.0 is… {hp PREP}
+*a) it can't handle corrupted ACKs/NAKs
+b) it has no checksum
+c) it can't detect bit errors
+d) it pipelines too many packets
+= rdt 2.1 adds sequence numbers to fix it.
+
+? rdt 2.2 differs from rdt 2.1 by… {hp PREP}
+*a) being NAK-free: a duplicate ACK acts as a NAK
+b) adding timers
+c) adding pipelining
+d) removing sequence numbers
+= TCP uses the same NAK-free approach.
+
+? What does rdt 3.0 add, and why is it called the alternating-bit protocol? {hp PREP}
+*a) A countdown timer; sequence numbers alternate 0 and 1
+b) NAKs; ACKs alternate
+c) Pipelining; windows alternate
+d) A checksum; bits alternate
+= It handles lost packets and lost ACKs.
+
+? In rdt 3.0, a premature timeout leads to… {hp PREP}
+*a) a duplicate packet, which the receiver detects via its sequence number
+b) permanent loss
+c) a corrupted ACK
+d) deadlock
+= The sender ignores the later duplicate ACK.
+
+? Pipelining 3 packets instead of stop-and-wait increases utilisation by… {hp PREP}
+*a) a factor of 3
+b) a factor of 30
+c) nothing
+d) a factor of 1/3
+= U = 3(L/R)/(RTT + L/R).
+
+? On a timeout for packet n, a Go-Back-N sender… {hp PREP}
+*a) retransmits packet n and all higher-numbered packets in the window
+b) retransmits only packet n
+c) waits for a NAK
+d) closes the connection
+= GBN keeps one timer, for the oldest unACKed packet.
+
+? A Selective Repeat receiver… {hp PREP}
+*a) individually ACKs each correct packet and buffers out-of-order ones
+b) sends only cumulative ACKs
+c) discards out-of-order packets
+d) never buffers
+= The sender keeps a timer per unACKed packet.
+
+? To stop an SR receiver from accepting an old packet as new, the notes require… {hp PREP}
+*a) sequence-number space ≥ 2 × window size
+b) window size ≥ 2 × sequence space
+c) one timer per window
+d) a 32-bit checksum
+= With 3-bit sequence numbers the SR window can be at most 4.
+
+? TCP sequence numbers count… {hp PREP}
+*a) bytes in the byte stream
+b) segments
+c) packets per window
+d) ACKs
+= The seq # is the stream number of the segment's first byte.
+
+? A TCP ACK number is… {hp PREP}
+*a) the sequence number of the next byte expected (cumulative)
+b) the number of segments received
+c) the sender's window size
+d) the last byte received
+= TCP ACKs are cumulative.
+
+? Telnet echo: A sends Seq=42, ACK=79 carrying 'C'. B's echo segment carries… {hp PREP}
+*a) Seq=79, ACK=43
+b) Seq=43, ACK=79
+c) Seq=80, ACK=42
+d) Seq=79, ACK=42
+= B starts at its own seq 79 and ACKs A's byte 42 by asking for 43.
+
+? TCP's TimeoutInterval is… {hp PREP}
+*a) EstimatedRTT + 4·DevRTT
+b) 2·EstimatedRTT
+c) SampleRTT + DevRTT
+d) EstimatedRTT / 4
+= The 4·DevRTT is a safety margin.
+
+? Typical EWMA weights in TCP's RTT estimation are… {hp PREP}
+*a) α = 0.125 for EstimatedRTT, β = 0.25 for DevRTT
+b) α = 0.25, β = 0.125
+c) α = 0.5, β = 0.5
+d) α = 0.9, β = 0.1
+= Retransmitted segments are not sampled.
+
+? TCP fast retransmit is triggered by… {hp PREP}
+*a) three duplicate ACKs
+b) one NAK
+c) a timeout
+d) a SYN
+= Resend the smallest unACKed segment without waiting for the timer.
+
+? For an in-order segment with nothing pending, a TCP receiver… {hp PREP}
+*a) waits up to 500 ms for another segment before ACKing (delayed ACK)
+b) ACKs immediately every time
+c) sends a duplicate ACK
+d) sends a NAK
+= A gap triggers an immediate duplicate ACK.
+
+? TCP flow control protects… {hp PREP}
+*a) the receiver's buffer from being overrun
+b) the network from congestion
+c) the sender's CPU
+d) the checksum
+= Congestion control protects the network.
+
+? In the 3-way handshake, the server's SYNACK carries… {hp PREP}
+*a) SYN=1, seq = y, ACK = x + 1
+b) SYN=0, seq = x + 1
+c) FIN=1, ACK = y
+d) only ACK = x
+= The client then replies with ACK = y + 1 and may include data.
+
+? After sending the final ACK of a close, the client waits in TIMED_WAIT for… {hp PREP}
+*a) 2 × maximum segment lifetime
+b) one RTT
+c) 500 ms
+d) until the server reconnects
+= Client: FIN_WAIT_1 → FIN_WAIT_2 → TIMED_WAIT → CLOSED.
+
+? The server's states while closing are… {hp PREP}
+*a) CLOSE_WAIT → LAST_ACK → CLOSED
+b) FIN_WAIT_1 → FIN_WAIT_2 → CLOSED
+c) SYN_RCVD → ESTAB
+d) LISTEN → CLOSED
+= The client goes through the FIN_WAIT states.
+
+? If an app like HTTP/3 needs reliability but runs over UDP, reliability is added… {hp PREP}
+*a) at the application layer (with congestion control too)
+b) by the IP layer
+c) by the link layer
+d) it can't be added
+= QUIC implements it on top of UDP.
+
+## Preparator MCQs: numericals
+? F/u = 1 hour, u_s = 10u, downloads not limiting. Client-server distribution time for N = 30? {hp PREP}
+*a) 3 hours
+b) 0.75 hours
+c) 30 hours
+d) 0.1 hours
+= N·F/u_s = N/10 hours. P2P would be N/(10+N) = 0.75 h.
+
+? Checksum of 1110011001100110 and 1101010101010101? {hp PREP}
+*a) 0100010001000011
+b) 1011101110111100
+c) 1011101110111011
+d) 0100010001000100
+= Sum 1 1011101110111011 → wrap → 1011101110111100 → flip → 0100010001000011.
+
+? Stop-and-wait over 1 Gbps with RTT 30 ms and 8000-bit packets. Sender utilisation? {hp PREP}
+*a) 0.00027
+b) 0.027
+c) 0.27
+d) 0.008
+= 0.008 ms / (30 + 0.008) ms.
+
+? 10 packets, every 5th transmission lost. Total transmissions for GBN and SR? {hp PREP}
+*a) GBN 18, SR 12
+b) GBN 12, SR 18
+c) GBN 20, SR 12
+d) GBN 15, SR 10
+= SR resends just packets 5 and 10; GBN goes back and resends the tail twice.
+
+? EstimatedRTT = 100 ms, SampleRTT = 120 ms, α = 0.125. New EstimatedRTT? {hp PREP}
+*a) 102.5 ms
+b) 110 ms
+c) 117.5 ms
+d) 120 ms
+= 0.875 × 100 + 0.125 × 120.
+
+? RcvBuffer = 4096 B, LastByteRcvd = 3000, LastByteRead = 1000. Advertised rwnd? {hp PREP}
+*a) 2096 bytes
+b) 2000 bytes
+c) 1096 bytes
+d) 4096 bytes
+= 4096 − (3000 − 1000).

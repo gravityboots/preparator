@@ -1,0 +1,87 @@
+# CN Unit 3 quiz.
+
+## Preparator MCQs
+? A TCP sender has cwnd = 8 MSS and rwnd = 5 MSS. How much unacknowledged data may it have outstanding? {hp PREP}
+a) 8 MSS
+*b) 5 MSS
+c) 13 MSS
+d) 3 MSS
+= The limit is min(cwnd, rwnd).
+? A TCP Reno sender is in congestion avoidance with cwnd = 12 MSS when three duplicate ACKs arrive. The new ssthresh and cwnd are: {hp PREP}
+a) ssthresh 12, cwnd 1
+b) ssthresh 6, cwnd 1
+*c) ssthresh 6, cwnd 6
+d) ssthresh 12, cwnd 6
+= ssthresh = cwnd / 2. Reno enters fast recovery and continues from ssthresh; Tahoe would restart from 1.
+? Same situation, but a timeout occurs instead. Reno sets cwnd to: {hp PREP}
+*a) 1 MSS
+b) 6 MSS
+c) 12 MSS
+d) 9 MSS
+= A timeout is treated as severe congestion by both Tahoe and Reno: back to slow start.
+? TCP starts with cwnd = 1 MSS and ssthresh = 8 MSS and no loss occurs. cwnd in round 6 is: {hp PREP}
+a) 32
+b) 16
+*c) 10
+d) 9
+= Rounds 1–4: 1, 2, 4, 8 (slow start). Then +1 per round: 9, 10.
+? In ECN, which device sets the ECE flag? {hp PREP}
+a) The congested router
+*b) The receiver, in its TCP ACK
+c) The sender
+d) The DNS server
+= The router marks CE in the IP header; the receiver echoes with ECE; the sender responds with CWR.
+? Which statement about TCP CUBIC is correct? {hp PREP}
+a) It halves the window on loss
+b) Its growth depends on the RTT
+*c) Its window is a cubic function of the time since the last loss
+d) It ignores packet loss
+= It cuts to 0.7 × Wmax and its growth is time-based, so long-RTT flows aren't disadvantaged.
+? QUIC avoids head-of-line blocking between HTTP streams because: {hp PREP}
+a) It runs over TCP
+*b) Each stream is delivered independently, over UDP
+c) It never loses packets
+d) It uses larger buffers
+= A lost packet delays only the stream whose data it carried.
+? A router's table has 200.23.16.0/21 → 0, 200.23.24.0/24 → 1, 200.23.24.0/21 → 2. A packet for 200.23.24.170 leaves by interface: {hp PREP}
+a) 0
+*b) 1
+c) 2
+d) The default
+= It matches the /24 and the second /21; the longest prefix wins.
+? A 4000-byte datagram (20-byte header) crosses a link with MTU 1500. The offset field of the third fragment is: {hp PREP}
+a) 2960
+b) 185
+*c) 370
+d) 3
+= Each fragment carries 1480 data bytes; the third starts at byte 2960, and 2960 / 8 = 370.
+? How many usable host addresses does a /27 subnet have? {hp PREP}
+a) 32
+*b) 30
+c) 27
+d) 62
+= 2⁵ − 2: the network and broadcast addresses can't be assigned.
+? 172.25.171.182 with mask 255.255.224.0 belongs to the network: {hp PREP}
+a) 172.25.171.0
+b) 172.25.128.0
+*c) 172.25.160.0
+d) 172.25.168.0
+= 224 keeps the top 3 bits of the third byte: 171 = 101 01011 → 101 00000 = 160.
+? A NAT router rewrites which fields of an outgoing packet? {hp PREP}
+a) Destination IP and port
+*b) Source IP and source port
+c) Only the TTL
+d) Source MAC only
+= The private (IP, port) is replaced by the router's public IP and a new port, recorded in the NAT table.
+? In OpenFlow, a switch receives a packet that matches no flow entry. It sends the controller a: {hp PREP}
+a) flow-mod
+*b) packet-in
+c) port-status
+d) packet-out
+= flow-mod and packet-out travel the other way, from controller to switch.
+? A ToR switch has 40 servers at 25 Gbps and 4 uplinks at 100 Gbps. Its oversubscription ratio is: {hp PREP}
+a) 1 : 1
+*b) 2.5 : 1
+c) 4 : 1
+d) 10 : 1
+= 1000 Gbps of server capacity over 400 Gbps of uplink.

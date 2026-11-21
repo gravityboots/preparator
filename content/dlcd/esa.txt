@@ -1,0 +1,320 @@
+# DLCD ESA past papers, transcribed by tools/esax.py from materials/DLCD/PYQs (figures cropped into img/). Not solved.
+
+=== esa-2024-may-1-1 | May 2024 · set 1 | UE22CS251A · Digital Design and Computer Organization · 2022 batch papers
+@ 1.a | 8 | For the following Boolean expressions find all the prime implicants, and determine which are essential.
+! img/esa-2022-1-1a-1.png
+@ 1.b | 5 | For the below given logic circuit 1. Write the Boolean formula (no minimization required) 2. Write the truth table 3. Minimize the truth table obtained using the K–map method. 4. What is the number of required prime implicants?
+! img/esa-2022-1-1b-1.png
+@ 1.c | 7 | In detail, show the logic implementation of the below given Boolean function using a multiplexer.
++ F (A, B, C, D) = ∑(1, 3, 4, 11, 12, 13, 14, 15)
+@ 1.d | 5 | Write i–verilog module to design a 4:1 multiplexer circuit. Assume all 2– input gate modules are available.
+@ 2.a | 5 | Define the following terms:
++ 1. Critical path 2. Propagation delay Find the propagation delay of the circuit shown below, where AND gate has a delay of 100ps, NAND & XOR gates have 250 ps delay.
+! img/esa-2022-1-2a-1.png
+@ 2.b | 8 | List the drawbacks of SR–latch. How these problems are handled? Give the schematic, truth table and the symbol of D–latch.
+@ 2.c | 7 | A sequential circuit has three flip–flops A, B, and C; one input x_in and one output y_out. The state diagram is as shown. Design the circuit by treating un–used states as don’t–care conditions. Use D flip–flops.
+! img/esa-2022-1-2c-1.png
+@ 2.d | 5 | Write i–verilog module to design an adder–subtractor circuit. Assume all 2–input basic gate modules are available.
+@ 3.a | 5 | Compare the delays of a 32–bit ripple–carry adder and a 32–bit carry– lookahead adder with 4–bit blocks. Assume that each two–input gate delay is 100 ps and that of a full adder delay is 300 ps.
+@ 3.b | 8 | With the help of a diagram, explain the working principle of a 16–bit prefix adder.
+@ 3.c | 8 | Give IEEE formats for single–precision & double–precision floating–point number.
++ What is the decimal value of the following numbers represented in single– precision format?
+! img/esa-2022-1-3c-1.png
+@ 3.d | 4 | Given a 32–bit microprocessor instruction 0x02519804, which is shift left logical variable instruction, identify the various fields in it.
+@ 4.a | 7 | For MIPS architecture, give the ALU decoder truth table.
+@ 4.b | 8 | With the help of a neat–diagram explain how R–type instructions are executed on a multi–cycle micro–processor. (Clearly show all the control signals)
+@ 4.c | 5 | List the following control signals required in fetch phase, while executing an instruction on MIPS multi–cycle architecture:
++ IorD, AluSrcA, AluSrcB, ALUOp & PCSrc.
+@ 4.d | 5 | Discuss in brief the various addressing–modes available in MIPS 32–bit architecture.
+
+=== esa-2023-dec-1-2 | Dec 2023 · set 1 | UE22CS251A · Digital Design and Computer Organization · 2022 batch papers
+@ 1.a | 6 | A circuit has four inputs and two outputs. The inputs A, B, C & D represent a number from 0 to 15. Output P should be FALSE if the number is prime (0 and 1 are not prime, but 2, 3, 5, and so on, are prime). Output Q should be TRUE if the number is divisible by 2. Give the simplified Boolean equation using K–maps.
+@ 1.b | 5 | Find the complement of F = wx + yz; then show that FF' = 0 and F + F' = 1.
+@ 1.c | 6 | In detail, show the logic implementation of a full adder circuit using a decoder circuit.
+@ 1.d | 8 | (see figure)
+! img/esa-2022-2-1d-1.png
+@ 2.a | 4 | Explain SR–latch with the help of NOR–gates.
+@ 2.b | 7 | Design a synchronous sequential logic circuit for the below given state diagram, using D flip–flop.
+! img/esa-2022-2-2b-1.png
+@ 2.c | 8 | A sequential circuit has one flip–flop Q, two inputs x and y, and one output S. It consists of a full–adder circuit connected to the flip–flop, as shown in the figure. Derive the state table and state diagram of the sequential circuit.
+! img/esa-2022-2-2c-1.png
+@ 2.d | 6 | Write i–Verilog module to design an adder–subtractor circuit. Assume all 1 & 2–input basic gate modules are available.
+@ 3.a | 5 | Compute and compare the delays of a 32–bit carry–lookahead adder with 4–bit blocks and 32–bit prefix–adder. Assume that each two–input gate delay is 200 ps and that of a full adder delay is 350 ps.
+@ 3.b | 8 | Assuming 6–bit 2’s–complement number representation, multiply the multiplicand A = 110101 by the multiplier B = 011011 using both the normal Booth algorithm and the bit–pair recoding Booth algorithm.
+@ 3.c | 8 | Give the single–precision and double–precision floating–point formats. Express the following base 10 numbers in IEEE 754 single– precision floating–point format. Express your answers in hexadecimal. i. –30.5 ii. 16.25
+@ 3.d | 4 | Given a 16–bit microprocessor instruction 0x420A, identify the type of instruction & various fields in it.
+@ 4.a | 5 | Discuss in brief the various addressing–modes available in MIPS 32– bit architecture.
+@ 4.b | 8 | (see figure)
+! img/esa-2022-2-4b-1.png
+@ 4.c | 7 | With the help of a neat–diagram explain how load word instruction is executed on a multi–cycle micro–processor. (PC–incrementing is not needed)
+@ 4.d | 5 | List all the control signals required in execute phase, while executing a conditional branch instruction on multi–cycle architecture.
+
+=== esa-2023-dec-3-3 | Dec 2023 · set 3 | UE22CS251A · Digital Design and Computer Organization · 2022 batch papers
+@ 1.a | 8 | Draw the Truth table for full adder and reduce it using K-map. Implement it using Logic gates
+@ 1.b | 8 | What is a Multiplexer? Implement the following Boolean function using Multiplexer F (A, B, C, D) = Σm (0, 1, 3, 4, 8, 9, 15)
+@ 1.c | 4 | What is a flip Flop? Derive the JK Flip-Flop Characteristic Equation
+@ 1.d | 5 | What is a Decoder? Realize Full adder using 3:8 Decoder
+@ 2.a | 10 | Design an FSM for designing a Sequence Detector for detecting the pattern 1010
+@ 2.b | 10 | Design a Mod-8 counter using D Flip-Flop
+@ 2.c | 5 | Compare the Moore and Mealy state machine models.
+@ 3.a | 10 | What are fast adders? Design a 4-bit, carry look-ahead adder, showing the logical diagram.
+@ 3.b | 10 | Explain shift-and-add Multiplication concept with a neat diagram incorporating the algorithm
+@ 3.c | 5 | Explain the concept of Wallace multiplier.
+@ 4.a | 10 | What do you mean by addressing modes Explain any 4 addressing modes with examples
+@ 4.b | 10 | What is a data path? Explain the data path operations carried out in the execution of an instruction by considering one bus organization
+@ 4.c | 5 | Explain the Multi-Cycle Processor data path in short with its significance
+
+=== esa-2024-jul-1-4 | Jul 2024 · set 1 | UE22CS251A · Digital Design and Computer Organization · 2022 batch papers
+@ 1.a | 4 | write the Verilog design code for simulating the below circuit
+! img/esa-2022-4-1a-1.png
+@ 1.b | 4 | Minimize the following boolean function- F(A, B, C, D) = Σm(1, 3, 4, 6, 8, 9, 11, 13, 15) + Σd(0, 2, 14)
+@ 1.c | 6 | What is the delay for 64-bit Ripple carry adders? Given that a full adder delay is 450 ps.
++ Write the criteria for the overflow condition in 2’s complement binary addition. Explain how carry bits play an important role in identification of overflow condition
+@ 1.d | 6 | Implement Full adder functionality of finding sum and carry using Decoder.
+@ 1.e | 5 | Show that the characteristic equation for the complement output of a JK flip-flop is Q’(t + 1) = J’Q’ + KQ
+@ 2.a | 6 | Convert SR Flipflop to D flipflop. Find the equations of Inputs S and R in terms of D using excitation table and build the logic diagram for the same.
+@ 2.b | 8 | Alyssa P. Hacker has a snail that crawls down a paper tape with 1?s and 0?s on it. The snail smiles whenever the last two digits it has crawled over are 01. consider the below FSM:
++ build the next state table out table and draw the schematic representation of the FSM. consider binary state encodings ( 3 marks+ 3 marks+ 2 marks)
+! img/esa-2022-4-2b-1.png
+@ 2.c | 6 | List 2 differences between Ring and Johnson counter 3marks What is a ring counter? Design a 4 bit ring counter using D flipflop.
+@ 2.d | 5 | write one difference between mealey and moore FSM A memory array needs to store 512 words. How many bits would be required to specify its address input? Is the above memory array forms the cache of a CPU what memory type (bit cell type) would be used? 3 marks
+@ 3.a | 6 | Show the step wise content of accumulator and register Q for solving 14/3 using restoring division method.
+@ 3.b | 6 | Convert -58.25 in base 10 to single precision floating point number. (for fractional part which is 0.25 take 2 decimal places for decimal to binary conversion). Represent final answer in hexadecimal.
++ Convert the following IEEE single precision floating point representation of number 01000011011001000000000000000000 to decimal number
+@ 3.c | 4 | write the snippet of code to implement a 2: 1 MUX in iverilog
+@ 3.d | 6 | How many CSA levels are needed to reduce 32 summands to 2 using Carry save addition methods th Find the Product of 12(M) and 15(Q)at end of 4 cycle . Find the value of accumulator register Q and carry bit after each cycle for multiplication using shift add multiplication method( Sequential Circuit Multiplier). (4M) Give example of best and worst case multiplier in booth recoding technique (1M)
+@ 3.e | 3 | What is a Prefix Adder?
++ What are the advantages of Prefix Adders?
+@ 4.a | 8 | Convert the following MIPS assembly instructions into machine language. Name the type of instruction format used. With the help of a neat diagram list the fields and number of bits in each field. Specify the values in hexadecimal. Funct for sub=34=100010, Opcode for addi=8=001000, Register values $t0=8, $s7=23,$s1=17,$s3=19 1. sub $t0, $s7, $s3 2. addi $s7, $s1, -15
+@ 4.b | 6 | A.Translate the following high-level code into assembly language. Assume variables f–j are in $s3–$s7
+               f = (g + h) − (i + j);
++ B.Translate the following snippet of code to Assembly level Language. Assume : $s0 = f, $s1 = g, $s2 = h # $s3 = i, $s4 = j
+              if (i == j)
+               f = g + h;
+              f = f – i;
+@ 4.c | 6 | Draw and explain state elements of MIPS Processor
+@ 4.d | 5 | Given the instruction      0x015C     for a 16–bit microprocessor, identify the
++ source and destination registers and ALU op code
+
+=== esa-2024-jul-0-5 | Jul 2024 | UE22CS251A · Digital Design and Computer Organization · 2022 batch papers
+@ 1.a | 6 | A circuit has four inputs and two outputs. The inputs Α3:0 represent a number from 0 to 15. Output P should be TRUE if the number is prime (0 and 1 are not prime, but 2, 3, 5, and so on, are prime). Output D should be TRUE if the number is divisible by 3. Give simplified Boolean equation using K maps.
+@ 1.b | 2 | What is the delay for 64-bit Ripple carry adder? Given that a full adder delay is 450 ps.
++ Write the criteria for the overflow condition in 2’s complement binary addition. Explain how carry bits play an important role in identification of overflow condition
+@ 1.c | 6 | Explain 2X1 MUX using truth table, derive the equation for output . With a neat diagram explain 2:1 MUX implementation using two level logic.
++ A 4 X 1 MUX is used to implement 3 input Boolean function as shown below. The Boolean function F (A,B,C) implemented as In the above figure ,a 4 X1 MUX I0,I1,I2,I3 corresponds to input A, A `(A complement) 1 and 0. B and C are select lines.
++ Write the Boolean function implemented by MUX.
+! img/esa-2022-5-1c-1.png
+@ 1.d | 6 | What is Delay in critical path from select lines to output in the below circuit ?
++ Implement Full adder functionality of finding sum and carry using Decoder.
+! img/esa-2022-5-1d-1.png
+! img/esa-2022-5-1d-2.png
+@ 1.e | 5 | write the Verilog design code for simulating the below circuit in iverilog software
+! img/esa-2022-5-1e-1.png
+@ 2.a | 4 | Convert SR Flipflop to D flipflop. Find the equations of Inputs S and R in terms of D using excitation table and build the logic diagram for the same.
+@ 2.b | 8 | Describe in words what the state machine in Figure does. Using binary state encodings, complete a state transition table and output table for the FSM. Write Boolean equations for the next state and output and sketch a schematic of the FSM.
+! img/esa-2022-5-2b-1.png
+@ 2.c | 6 | what is the count sequence of mod 7 counter ? Explain with neat diagram how D flipflop with reset are used to design mod 7 counter. What is a ring counter? Design a 4 bit ring counter using D flipflop.
+@ 2.d | 4 | write one difference between mealey and moore FSM A memory array has 20 bits to represent address and size of each word is 16bits. What is total size of memory array
+@ 2.e | 3 | Is the circuit in Figure combinational logic or sequential logic? Explain in a simple fashion what the relationship is between the inputs and outputs. What would you call this circuit?
+! img/esa-2022-5-2e-1.png
+@ 3.a | 5 | A 4 bit CLA block is used to construct the 32 bit adder. How many 4 bit CLA blocks are required?
++ Calculate the time delay for carry look ahead adder for the following design consideration:
++ A 32-bit carry-lookahead adder with 4-bit blocks. Assume that each two- input gate delay is 200 ps and that a full adder delay is 250 ps . If same design consideration was used for prefix adder what is the delay?
+@ 3.b | 4 | Show the step wise content of accumulator and register Q for solving 14/3 using restoring division method.
+@ 3.c | 8 | Find the Product of 12(M) and 15(Q)at end of 4 cycle . Find the value th of accumulator, register Q and carry bit after each cycle for multiplication using shift add multiplication method( Sequential Circuit Multiplier). (6M) Give example of best and worst case multiplier in booth recoding technique (2M)
+@ 3.d | 6 | Convert -58.25 in base 10 to single precision floating point number. (for fractional part which is 0.25 take 2 decimal places for decimal to binary conversion).
++ Represent final answer in hexadecimal. 3marks Convert the following IEEE single precision floating point representation of number 01000011011001000000000000000000 to decimal number
+@ 3.e | 2 | How many CSA levels are needed to reduce 32 summands to 2 using Carry save addition methods
+@ 4.a | 4 | A. Translate the following high-level code into assembly language. Assume variables f–j are in $s3–$s7
+               f = (g + h) − (i + j);
++ B.Translate the following snippet of code to Assembly level Language. Assume : $s0 = f, $s1 = g, $s2 = h # $s3 = i, $s4 = j
+              if (i == j)
+               f = g + h;
+              f = f – i;
+@ 4.b | 5 | Explain I type R type and J type of instruction formats for MIPS architecture what is the Hexadecimal representation of the instruction addi $t0,$s3,-12?
+@ 4.c | 4 | Given the machine code 0X8C0A0020.
++ Find the equivalent Assembly Language statement. Identify the instruction format and addressing mode for the same.
+@ 4.d | 7 | In a single cycle Datapath explain how the memory address is calculated for Mnemonic lw with a neat diagram.
++ In a single cycle micro–architecture, give the control signal values for RegWrite, RegDest, ALUSrc, Branch, MemWrite, MemToReg for R–type and lw instructions.
+@ 4.e | 5 | write the snippet of code to implement a 2: 1 MUX in iverilog What is a program counter? Explain breifly the working of 16 bit program counter
+
+=== esa-2025-dec-1-6 | Dec 2025 · set 1 | UE22CS251A · Digital Design and Computer Organization · 2022 batch papers
+@ 1.a | 5 | Simplify the following Boolean function F , together with the don’t- care conditions d , F (A, B, C, D) = Σ(0, 6, 8, 13, 14) d(A, B, C, D) = Σ(2, 4, 10)
+@ 1.b | 7 | Explain the full adder cuircuit with basic diagram and also state the condition for overflow.
+@ 1.c | 6 | Explain how 4:1 mux logic circuit can be designed using 2:1 muxes and also mention the output expression.
+@ 1.d | 7 | Explain the working of 2:4 decoder with truth table
+@ 2.a | 5 | list any five key differences between latches and flip-flops
+@ 2.b | 7 | Explain 3 bit Jonhson Counter with circuit diagram also mention the truth table.
+@ 2.c | 6 | Explain how a bit is stored in Memory Array Bit Cells with diagram,
+@ 2.d | 7 | Differentiate between Mealy and Moore cuircut.
++ For the given circuit draw the transition table and transition output table
+! img/esa-2022-6-2d-1.png
+@ 3.a | 6 | Perform multiplicatin 13* - 6 using booths multiplier.
+@ 3.b | 9 | Perform division 8 /3 using restoring method.
+@ 3.c | 6 | For a 4 bit carry looka head adder derive the expression for C1,C2,C3,C4.
+@ 3.d | 4 | Explain Carry save Addition with example
+@ 4.a | 4 | Explain 4 design principles of Architecture Design Principles.
+@ 4.b | 6 | If 0x23456789 is stored in the memory, explain how in BIgEndian and Little Endian formate is stored in memory.
+@ 4.c | 6 | For a R type formate Write the machine code for id add opcode is 00000
+! img/esa-2022-6-4c-1.png
+! img/esa-2022-6-4c-2.png
+@ 4.d | 9 | Write an assembly code for the
+! img/esa-2022-6-4d-1.png
+
+=== esa-2024-jul-1-7 | Jul 2024 · set 1 | UE22CS251A · Digital Design and Computer Organization · 2022 batch papers
+@ 1.a | 8 | Draw the Truth table for full adder and reduce it using K-map. Implement it using Logic gates
+@ 1.b | 8 | What is a Multiplexer? Implement the following Boolean function using Multiplexer F (A, B, C, D) = Σm (0, 1, 3, 4, 8, 9, 15)
+@ 1.c | 4 | What is a flip Flop? Derive the JK Flip-Flop Characteristic Equation
+@ 1.d | 5 | What is a Decoder? Realize Full adder using 3:8 Decoder
+@ 2.a | 10 | Design an FSM for designing a Sequence Detector for detecting the pattern 1010
+@ 2.b | 10 | Design a Mod-8 counter using D Flip-Flop
+@ 2.c | 5 | Compare the Moore and Mealy state machine models.
+@ 3.a | 10 | What are fast adders? Design a 4-bit, carry look-ahead adder, showing the logical diagram.
+@ 3.b | 10 | Explain shift-and-add Multiplication concept with a neat diagram incorporating the algorithm
+@ 3.c | 5 | Explain the concept of Wallace multiplier.
+@ 4.a | 10 | What do you mean by addressing modes Explain any 4 addressing modes with examples
+@ 4.b | 10 | What is a data path? Explain the data path operations carried out in the execution of an instruction by considering one bus organization
+@ 4.c | 5 | Explain the Multi-Cycle Processor data path in short with its significance
+
+=== esa-2025-dec-1-8 | Dec 2025 · set 1 | UE23CS251A · Digital Design and Computer Organization · 2023 batch papers
+@ 1.a | 4 | Express the following function as a sum of minterms and as a product of maxterms:
++ (A, B, C, D) = B’D + A’D + BD
+@ 1.b | 5 | Simplify the following Boolean function, using four-variable maps: F(w,x,y,z) = ∑ (0,1,2,4,5,6,8,9,12,13,14)
+@ 1.c | 8 | Design a digital circuit that converts a 4-bit BCD input into its corresponding Excess-3 code. Include the truth table and K-map simplification steps.
+@ 1.d | 8 | Explain with circuit and truthtable how 3 x 8 decoder can be constructed with two 2 x 4 decoders.
+@ 2.a | 6 | A sequential circuit has one flip-flop Q, two inputs x and y, and one output S. It consists of a full-adder circuit connected to a D flip-flop, as shown in figure below . Derive the state table and state diagram of the sequential circuit.
+! img/esa-2023-8-2a-1.png
+@ 2.b | 8 | Convert an SR flip-flop into a JK flip-flop. Provide the conversion table, simplify the required expressions using K-maps, and draw the corresponding logic diagram.
+@ 2.c | 7 | Draw the circuit diagram of a 4-bit binary ripple counter using D flip- flops and explain its working.
+@ 2.d | 4 | List the differences between Mealy and Moore finite state machine models and illustrate them with diagrams.
+@ 3.a | 6 | With a neat diagram briefly explain connections between the processor and the memory.
+@ 3.b | 6 | Write an assembly level program to read a line of chars and to display it on the monitor.
+@ 3.c | 7 | Consider memory storage of a 32-bit word stored at memory word 15 in a byte-addressable memory (i) What is the byte address of memory word 15?
++ (ii) What are the bytes addresses that memory word 15 Spans? (iii) Draw the number 0xFF223344 stored at word 15 in both big-endian and little-endian machines. Clearly label the byte address corresponding to each data byte value.
+@ 3.d | 6 | Describe how the effective address is determined in the following addressing modes, and illustrate each with an example (i) Indirect addressing (ii) Indexed addressing (iii) Auto increment mode
+@ 4.a | 8 | Multiply the binary numbers 1101 and 1011 using the shift-and-add multiplication technique.
+@ 4.b | 6 | Perform a Restoring Integer Division where Q= 1000 & M= 00011
+@ 4.c | 7 | Write the sequence of control steps required for the single bus organization of the datapath inside a processor for the following instruction:
++ Add (R3), R1
+@ 4.d | 4 | Convert the following IEEE-754 32-bit hexadecimal values to their corresponding decimal floating-point numbers:
++ (i) 0x43640000 (ii) 0xBE200000
+
+=== esa-2025-may-1-9 | May 2025 · set 1 | UE23CS251A · Digital Design and Computer Organization · 2023 batch papers
+@ 1.a | 7 | Minimize the following boolean function- F(A, B, C, D) = Σm(0, 1, 2, 5, 7, 8, 9, 10, 13, 15)
+@ 1.b | 6 | Explain 2-to-4 Decoder with truth table and also draw the circuit diagram
+@ 1.c | 7 | Derive the expression for the full adder using truth table and also implement it using basic gates
+@ 1.d | 5 | Implement 4:1 Multiplexer using 2:1 mux
+@ 2.a | 6 | Write the characteristic equation for D,JK ff and T flip flop. With the block diagram explain the mealy and moore of FSM
+@ 2.b | 7 | For a given Sequence Detector draw the State Table and also draw the K Map using D ff.
+! img/esa-2023-9-2b-1.png
+@ 2.c | 6 | For a State diagram of a decimal BCD counter design a counter circuit using JK FF
+! img/esa-2023-9-2c-1.png
+@ 2.d | 6 | Construct a 4 bit Johnson counter.
+@ 3.a | 6 | Explain Big-Endian & Little-Endian Assignments
+@ 3.b | 8 | What is Addressing Mode .Explain any 4 four types with example.
+@ 3.c | 6 | Explain Interrupts .What are the significant differences with subroutine
+@ 3.d | 5 | Explain different Standard I/O Interfaces with block digram and explain any one neatly.
+@ 4.a | 7 | Perform multiplication using Booth’s -13 X6
+@ 4.b | 5 | Explain the steps in performing Non-Restoring Division
+@ 4.c | 6 | Convert to decimal the hexadecimal 0x43640000 using IEEE 754 formate
+@ 4.d | 7 | Explain the single bus architecture with a digram
+
+=== esa-2024-jul-1-10 | Jul 2024 · set 1 | UE23CS251A · Digital Design and Computer Organization · 2023 batch papers
+@ 1.a | 5 | 1.a) Convert the following Boolean function from a sum-of-products form to a simplified product-of-sums form.
++ F(x, y, z) = ∑(0,1,2, 5, 8, 10, 13).
++ Use only Karnaugh Maps for your calculations
+@ 1.b | 7 | A majority circuit is a combinational circuit whose output is equal to 1 if the input variables have more 1’s than 0’s. The output is 0 otherwise. Design a 3-input majority circuit by finding the circuit’s truth table, Boolean equation, and a logic diagram.
+@ 1.c | 7 | Implement the following Boolean function with a 4 x 1 multiplexer and external gates.
++ F(A, B, C, D) = ∑(1, 3, 4, 11, 12, 13, 14, 15)
+@ 1.d | 6 | With the help of       structural modeling         in Verilog design a 2-to-4 line
++ decoder with Enable input .Draw the relevant circuit to support the logic of the code you have written
+@ 2.a | 7 | A JK flip-flop receives a clock and two inputs, J and K. On the rising edge of the clock, it updates the output Q. If J and K are both 0, Q retains its old value. If only J is 1, Q becomes 1. If only K is 1, Q becomes 0. If both J and K are 1, Q becomes the opposite of its present state. Using a state table and some combinational logic construct a JK flip-flop using a D flip- flop and derive the input equations. Draw the corresponding sequential circuit using a block diagram.
+@ 2.b | 6 | What is a Shift register? With a neat diagram and state table, explain the working of Serial Adder
+@ 2.c | 8 | Using JK flip‐flops, Design a counter with the following repeated binary sequence: 0, 1, 2, 3, 4, 5, 6.
+@ 2.d | 4 | While implementing a         16-bit ALU     in Verilog, it's essential to
++ understand key Verilog syntax elements and how they are used to define the ALU operations.
++ a)What is the difference between reg and wire in Verilog?
++ b)How do you define two 16-bit inputs(A and B) in Verilog?
++ c) Write the Verilog Syntax in one line to show how $monitor command prints the values of the 16 bit input signals A and B,2 bit op and 16 bit ALUResult during simulation?
+@ 3.a | 6 | Represent the decimal values 5, -2, 14, -10, 26, -19, 51, and -43, as signed,7-bit numbers in the following formats:
++ i) Sign-and-magnitude ii) 1’s-complement iii) 2’s-complement
+@ 3.b | 8 | Discuss the following with a suitable example i) Three-address instruction ii) Two-address instruction iii) One-address instruction iv) zero-address instruction
+@ 3.c | 5 | Registers R1 and R2 of a computer contain the decimal values 1200 and 4600. What is the effective address of the memory operand in each of the following instructions?
++ (a) Load 20(R1), R5 (b) Move #3000, R5 (c) Store R5, 30(R1, R2) (d) Add –(R2), R5 (e) Sub (R1)+, R5
+@ 3.d | 6 | What steps are involved when the processor sends a command through the SCSI bus to read a block of data stored in non-contiguous disk sectors?
+@ 4.a | 8 | Given the     decimal dividend=8 and the divisor=3              , perform the
++ division step by step using the restoring division method. Demonstrate how the restore process works when the subtraction result is negative.
+@ 4.b | 6 | Interpret the steps involved in converting -58.25 to IEEE 754 single 10 precision representation. What are the values for the sign bit, exponent, and mantissa, and how are they computed?
+@ 4.c | 5 | Explain Multiple bus organization of the data path inside a processor with neat diagram.
+@ 4.d | 6 | Explain the internal structure of a Hardwired Control Unit. Illustrate advantages and disadvantages of using a Hardwired Control Unit in comparison to a Microprogrammed Control Unit?
+
+=== esa-2025-dec-0-11 | Dec 2025 | UE24CS251A · Digital Design and Computer Organization · 2024 batch papers
+@ 1.a | 8 | i)An elevator control system uses a 4-bit code (A,B,C,D) indicating floor requests.
++ Certain code patterns (2,4,10) are unused and treated as don’t-care values.
++ The elevator should stop (F = 1) only for valid floor request patterns: (0,6,8,13,14).
++ Use a 4-variable K-Map to minimize the stopping function F.
++ 5marks ii)Implement the final minimal expression using a NAND Gate commonly used in elevator logic modules. 3marks Hint: use 2 input or 3 input or 4 input NAND Gate
+@ 1.b | 8 | i)A microcontroller requires a 1-bit comparator with inputs A and B. It must generate Three outputs:
++ 1. G1 = 1 if A > B 2. EQ = 1 if A = B 3. G2 = 1 if A < B Write the truth table for all output conditions and derive equations for G1,EQ,G2 . 2marks Implement the circuit using AND, OR, NOT gates and draw the final diagram. 2marks ii)) Explain how a Carry Look-Ahead Adder (CLA) reduces carry propagation delay compared to a ripple carry adder.
++ Derive the expressions for the first two carries (C ₁ and C ₂ ) using the Generate (G ᵢ ) and Propagate (P ᵢ ) signals.
++ consider C0 as input carry. 4marks
+@ 1.c | 9 | i)Given the Boolean function F(x,y,z)=Σ(1,2,6,7) implement the function using a 4-to-1 multiplexer.
++ 1. Draw the truth table and Determine the input values connected to the MUX data inputs .
++ 2. Draw the final MUX-based implementation.
++ 4 marks ii)Design a 2-to-4 decoder using basic logic gates.
++ 1. Assign input variables X and Y and label the outputs F ₀ –F ₃ ,write the truth table to derive boolean expression for each output.
++ 2. Show the completed logic diagram using AND, NOT gates.
++ 4 marks iii)For the 4-input priority encoder with inputs D3 (highest) to D0(lowest), write the output xy when D2 = 1, D3 = 0, regardless of D1 and D0. 1marks
+@ 2.a | 8 | i)A timing circuit uses a T flip-flop.
++ 1. - Write the characteristic table of the T flip-flop. 1mark 2. - Derive the simplified next-state equation Q n+1 1 mark 3. - A designer wants to replace a T flip-flop with a JK flip-flop. Explain how a T flip-flop can be realized using a JK flip-flop, and derive the mapping between T, J, and K . Draw the circuit diagram. 3mark ii)Give one difference between 1. Latch and flip flop 2. Mealey Model and Moore Model 3. Johnson counter and Ring counter 3marks
+@ 2.b | 10 | i)A sequential circuit has one flip-flop Q, two inputs x and y, and one output S. It consists of a full-adder circuit connected to a D flip-flop, as shown in Fig. Write the equations of S and Q(t+1). Derive the state table and state diagram of the sequential circuit.
++ 6 marks ii)Design a 2-bit synchronous UP counter using JK flip-flops And draw the final gate-level implementation using JK flipflop. 4 marks Consider Excitation table of JK flipflop:
++ Q(n) Q(n+1)J K 0 0 0 X 0 1 1 X 1 0 X 1 1 1 X 0
+! img/esa-2024-11-2b-1.png
+@ 2.c | 7 | i)The State diagram shown below has two states, S ₀ and S ₁ . Using binary state encoding and a D flip-flop, design the sequential circuit. 1. identify the state diagram 2. Draw the state table, 3. derive the D flip-flop input equation, and Output equation 4. draw the final circuit diagram.
+! img/esa-2024-11-2c-1.png
+@ 3.a | 8 | (i) Convert the following pairs of decimal numbers into 5 bit signed 2’s complement binary numbers and perform the following operations. State whether overflow occurs or not in each of the case Add -10 and -15 Subtract 14 from 9 (ii) Match the following:
++ Column A Column B 1. Memory mapped a. Can connect I/O multiple storage and peripheral devices 2. SCSI b. It is an exception 3. Debugging c. CPU automatically jumps to a predefined service routine address 4. Vectored d. I/O devices and interrupts memory share the same address space
+@ 3.b | 9 | (i) Write an assembly language program to find the sum of first N odd numbers. Store the result in the memory location SUM.
++ (ii) When is the relative addressing mode used? Give one example.
+@ 3.c | 8 | (i) Write any four differences between SRAM and DRAM.
++ A 4K × 8 memory chip requires how many address lines?
++ (ii) Suppose three devices request the bus at the same time. (A) How does a centralized arbiter decide which device gets the bus? (B) How is the winner decided in distributed arbitration without a single central controller?
+@ 4.a | 9 | (i) Using the Booth multiplication algorithm with bit-pair recoding , multiply two signed numbers –11 (multiplicand M) and –12 (multiplier Q). Show all steps including recoding, partial products, and final result.
++ (ii) Using Carry Save Addition (CSA), generate the carry-summand representation for the multiplication of the two decimal numbers 13 and 15. Find the final product by computing the partial products and representing them using the CSA carry and sum.
+@ 4.b | 8 | (i) Perform the division of binary numbers 1111 by 0010 using restoring division method.
++ (ii)Represent - 24.25 in IEEE single precision floating point format. Represent final answer in hexadecimal.
+@ 4.c | 8 | (i) Write all the control signals in sequence which are used in execution of unconditional branch instruction ii) Explain the purpose of each functional unit of a hardwired control unit with a neat diagram
+
+=== esa-2025-dec-0-12 | Dec 2025 | UE24CS251A · Digital Design and Computer Organization · 2024 batch papers
+@ 1.a | 9 | Minimize the following Boolean function:
++ F(A, B, C, D) = Σm (1, 3, 4, 6, 8, 9, 11, 13, 15) + Σd(0, 2, 14 Implement the final minimal expression using NAND Gates List any two advantages of reducing a Boolean expression
+@ 1.b | 7 | Draw and explain the circuit diagram of four bit adder-subtractor. How does the circuit detect the overflow?
+@ 1.c | 9 | (i) A digital access system compares two 1-bit signal(code), A and B, to decide user priority.
++ It must generate three control outputs:
++ H = 1 if the user’s code A has higher priority than B S = 1 if both priority bits are the same L = 1 if the users code A has lower priority than B Construct the complete truth table showing all possible input and output combinations. Sketch the final logic diagram by implementing the comparator.
++ (ii) A microcontroller receives interrupt requests from four keys: K , K , K , 0 1 2 K . A 4-to-2 priority encoder is used so that only one interrupt reaches the 3 CPU. Explain how priority affects the system behavior with the help of a truth table. If K and K are pressed simultaneously, what will be the 2 0 encoded output?
+@ 2.a | 9 | (i) A security access controller uses a D flip-flop to store the access granted status of a user. The circuit needs to be implemented using a JK flip-flop instead of a D flip-flop due to functional requirements. Derive the relationship between the D input and the J, K inputs so that the JK flip-flop behaves exactly like a D flip-flop.
++ (ii) Draw a block diagram of serial transfer of data from register A (4 bit) to register B (4 bit). Demonstrate the serial transfer aassuming that the binary content of register A before the shift is 1011 and that of register B is 0010
+@ 2.b | 8 | Explain the working of a 4 bit Johnson counter with the help of a circuit diagram. Draw the state table showing all 8 valid states.
+@ 2.c | 8 | Refer the state diagram given below. Write input and output equations using D flipflop with Gray code encoding.
+! img/esa-2024-12-2c-1.png
+@ 3.a | 8 | i) Explain the condition for overflow in signed integer arithmetic using 2’s complement representation.
++ Find the result and Check if overflow occurs for the following operations using 5-bit signed 2’s complement numbers:
++ Addition of −10 and −13 Subtraction of −14 and 11 3marks ii) write the instruction sequence to implement in one address format: S=(A+B)−(C+D) 3marks iii)A 32-bit integer 0xFACE1234 is stored starting at address 500. Show the byte layout in Big-endian and little endian format 2 marks
+@ 3.b | 9 | i)The following data segment is stored in memory:
++ N DATAWORD 6 LIST DATAWORD 8, -4, 3, -1, 0, 7 POS DATAWORD 0 NEG DATAWORD 0 write an assembly language program to count how many numbers are positive and how many are negative.
++ Store the counts at memory locations POS and NEG.
++ Ignore zeros. 7marks ii)Explain the following assembler directives with example- EQU and ORIGIN 2marks
+@ 3.c | 8 | i)The routine WAITK is used to wait for a key press from the keyboard. write a program that uses WAITK to read characters from the keyboard until a Carriage Return (CR) is entered.
++ Hint : ASCII value of Carriage return is 0D in hexadecimal 3 marks ii) Distinguish between programmed I/O and interrupt-driven I/O. iii) Why does burst-mode DMA provide higher throughput than cycle- stealing DMA? .
++ iv)Why does memory hierarchy use SRAM for cache and DRAM for main memory?
+@ 4.a | 9 | i)Find the Product of 12(M) and 15(Q)at end of 4 cycle . Find the th value of accumulator, register Q and carry bit after each cycle for multiplication using shift add multiplication method( Sequential Multiplication algorithm). (4M) ii)Give example of best and worst case multiplier in booth recoding technique (2M) ii)Using bit-pair recoding, recode the multiplier Q = 01101110- 2mark iv)A multiplier produces 16 partial products that must be reduced using a Carry-Save Adder (CSA) tree. If each CSA level reduces three operands to two, determine how many CSA levels are required to reduce 16 operands to 2.
++ 1marks
+@ 4.b | 8 | i)Show the step wise content of accumulator and register Q for solving 11/5 using restoring division method. .
++ ii)Convert -43.75 in base 10 to single precision floating point number. Represent final answer in hexadecimal.
+@ 4.c | 8 | i)Explain the meaning of the control signals R2out = 1 and R5in = 1 in a bus-based register transfer operation.
++ What actions do these signals perform?
++ Write the sequence of micro-operations required to add the contents of registers R1 and R2 and store the result in register R3.
++ List the control signals activated in each step for single bus architecture. 4 marks ii) In a three-bus (multi-bus) CPU architecture, explain how having two read ports and one write port in the register file allows multiple micro- operations to occur in the same clock cycle. Give an example. 2marks iii) How does microinstruction encoding - horizontal and vertical affect the performance of a microprogrammed control unit?
++ Why is a microprogrammed control unit easier to modify than a hardwired control unit?2 marks

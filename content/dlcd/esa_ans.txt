@@ -1,0 +1,1777 @@
+# DLCD ESA solutions: '## <qkey> [<qkey> …]  # note', then '> para', '- bullet', 4-space pre, '= answer'
+
+## 0a75f872f3  # prime implicants and essential PIs of four functions
+> Group adjacent 1s on each 4-variable K-map in the largest possible powers of two. A prime implicant (PI) is a group that can't be enlarged; it is essential (EPI) if it alone covers some minterm.
+    i.   F(w,x,y,z) = Σ(0,2,4,5,6,7,8,10,13,15)
+         PIs: x'z' (0,2,8,10), xz (5,7,13,15), w'z' (0,2,4,6), w'x (4,5,6,7)
+         EPIs: x'z' (only cover of 8, 10), xz (only cover of 13, 15)
+         F = xz + x'z' + w'z'   (or w'x in place of w'z')
+    ii.  F(A,B,C,D) = Σ(0,2,3,5,7,8,10,11,14,15)
+         PIs: B'D' (0,2,8,10), B'C (2,3,10,11), CD (3,7,11,15), AC (10,11,14,15), A'BD (5,7)
+         EPIs: B'D' (0, 8), A'BD (5), AC (14)
+         F = B'D' + A'BD + AC + B'C   (or CD for 3)
+    iii. F(A,B,C,D) = Σ(1,3,4,5,10,11,12,13,14,15)
+         PIs: BC' (4,5,12,13), AC (10,11,14,15), AB (12–15), A'B'D (1,3), A'C'D (1,5), B'CD (3,11)
+         EPIs: BC' (4), AC (10)
+         F = BC' + AC + A'B'D
+    iv.  F(w,x,y,z) = Σ(1,3,6,7,8,9,12,13,14,15)
+         PIs: xy (6,7,14,15), wy' (8,9,12,13), wx (12–15), w'x'z (1,3), x'y'z (1,9), w'yz (3,7)
+         EPIs: xy (6), wy' (8)
+         F = xy + wy' + w'x'z
+
+## dce929ca28  # Boolean formula, truth table, K-map of the 4-AND circuit
+> Reading the bubbles on each AND gate's inputs (bubble = complemented input):
+    1. y = a'bc' + ab'd' + a'bc + ab'd
+    2. a b c d │ y          3. K-map: a'bc' + a'bc → a'b   (minterms 4–7)
+       0 0 x x │ 0                    ab'd' + ab'd → ab'   (minterms 8–11)
+       0 1 x x │ 1             y = a'b + ab' = a ⊕ b
+       1 0 x x │ 1
+       1 1 x x │ 0          4. Two prime implicants (a'b and ab'), both essential.
+= y = a'b + ab' = a ⊕ b; c and d don't affect the output; **2** prime implicants.
+
+## a479d53bfc  # F = Σ(1,3,4,11,12,13,14,15) with a multiplexer
+> Use an 8:1 MUX with A, B, C on the select lines and feed each data input with 0, 1, D or D' (compare the pair of minterms for D = 0 and D = 1).
+    ABC   minterms (D=0, D=1)   F           input
+    000   0, 1                  0, 1        I0 = D
+    001   2, 3                  0, 1        I1 = D
+    010   4, 5                  1, 0        I2 = D'
+    011   6, 7                  0, 0        I3 = 0
+    100   8, 9                  0, 0        I4 = 0
+    101   10, 11                0, 1        I5 = D
+    110   12, 13                1, 1        I6 = 1
+    111   14, 15                1, 1        I7 = 1
+         D ──────┬── I0, I1, I5
+         D ─▷o───── I2              8:1 MUX ── F
+         0 ───────── I3, I4         S2 S1 S0 = A B C
+         1 ───────── I6, I7
+- Check: the minimised form AB + A'B'D + BC'D' + B'CD gives the same 8 minterms. (A 16:1 MUX with A, B, C, D selects and 1s on inputs 1, 3, 4, 11–15 also works, but uses a bigger MUX.)
+
+## fabd733480  # Verilog 4:1 multiplexer from 2-input gate modules
+> Assumes the lab gate library: `invert(i, o)`, `and2(i0, i1, o)`, `or2(i0, i1, o)`. Build a 2:1 MUX from gates, then a 4:1 MUX from three of them.
+    module mux2 (input wire i0, i1, s, output wire y);
+      wire sn, a0, a1;
+      invert g0 (s, sn);
+      and2   g1 (i0, sn, a0);      // i0 when s = 0
+      and2   g2 (i1, s, a1);       // i1 when s = 1
+      or2    g3 (a0, a1, y);
+    endmodule
+    module mux4 (input wire [3:0] i, input wire [1:0] s, output wire y);
+      wire y0, y1;
+      mux2 m0 (i[0], i[1], s[0], y0);
+      mux2 m1 (i[2], i[3], s[0], y1);
+      mux2 m2 (y0, y1, s[1], y);   // y = i[s]
+    endmodule
+- y = s1's0'i0 + s1's0 i1 + s1 s0' i2 + s1 s0 i3.
+
+## 94e0190f49  # critical path and propagation delay of the AND-NAND-XOR circuit
+- **Propagation delay (t_pd)**: the maximum time from when an input changes until the output reaches its final value.
+- **Critical path**: the longest (slowest) path from an input to the output; it sets t_pd of the whole circuit.
+    Y = (AB · C)' ⊕ (D + E)
+    path A/B → AND → NAND → XOR = 100 + 250 + 250 = 600 ps   ← critical path
+    path C → NAND → XOR         = 250 + 250 = 500 ps
+    path D/E → OR → XOR         = t_OR + 250 ps (OR delay not given; ≤ 350 ps keeps it shorter)
+= t_pd = **600 ps**, along A (or B) → AND → NAND → XOR → Y.
+
+## 7ba01e6ae3  # SR latch drawbacks; D latch
+- **Drawbacks of the SR latch**: (1) S = R = 1 is **invalid**: both Q and Q' go to 0, which breaks Q' = complement of Q; (2) if S and R then fall together the next state depends on a **race** and is unpredictable; (3) it mixes *what* to store and *when* to store it: there is no clock/enable, so any glitch on S or R changes the state.
+- **Fix: the D latch**: one data input D and a clock (enable) CLK. S = D·CLK and R = D'·CLK, so S and R can never both be 1, and the latch changes only while CLK = 1.
+    D ──┬──────────┐                 CLK  D │ Q          symbol
+        │       ┌──AND── S ─┐        0    X │ Q (hold)    ┌────┐
+        └─▷o─┐  │           SR latch ─ Q    1    0 │ 0          D ──┤D  Q├── Q
+    CLK ─────┼──┤                    1    1 │ 1        CLK ──┤>   │  (level-sensitive)
+             └──AND── R ─┘   ─ Q'                          └────┘
+- Transparent when CLK = 1 (Q follows D), opaque (holds) when CLK = 0. Two D latches on opposite clock phases make an edge-triggered D flip-flop.
+
+## c9ea1474da  # sequential circuit from the 5-state diagram, D flip-flops
+> States ABC = 000, 001, 010, 011, 100; 101, 110, 111 are don't-cares. Each arrow is input/output (x_in / y_out).
+    present ABC  x │ next ABC │ DA DB DC │ y
+    000          0 │ 011      │ 0  1  1  │ 0
+    000          1 │ 100      │ 1  0  0  │ 1
+    001          0 │ 001      │ 0  0  1  │ 0
+    001          1 │ 100      │ 1  0  0  │ 1
+    010          0 │ 010      │ 0  1  0  │ 0
+    010          1 │ 000      │ 0  0  0  │ 1
+    011          0 │ 001      │ 0  0  1  │ 0
+    011          1 │ 010      │ 0  1  0  │ 1
+    100          0 │ 010      │ 0  1  0  │ 0
+    100          1 │ 011      │ 0  1  1  │ 0
+    101–111      x │ don't care
+> K-maps (variables A B C x, don't cares 10–15):
+    DA = A'B'x
+    DB = A + C'x' + BCx
+    DC = Cx' + A'B'x' + Ax
+    y  = A'x
+- Circuit: three D flip-flops (A, B, C) sharing the clock; the D inputs are the AND-OR networks above, and y_out = A'·x_in (Mealy output).
+
+## 38b685cdcc 98cf3286d6  # Verilog adder-subtractor from gate modules
+> 4-bit adder-subtractor: M = 0 adds, M = 1 subtracts (A − B = A + B' + 1). Each B bit is XORed with M and M is the carry-in. Assumes the lab gate library `xor2(i0, i1, o)`, `and2`, `or2`.
+    module fa (input wire a, b, cin, output wire s, cout);
+      wire t1, t2, t3;
+      xor2 g0 (a, b, t1);
+      xor2 g1 (t1, cin, s);        // s = a ^ b ^ cin
+      and2 g2 (a, b, t2);
+      and2 g3 (t1, cin, t3);
+      or2  g4 (t2, t3, cout);      // cout = ab + cin(a ^ b)
+    endmodule
+    module addsub4 (input wire [3:0] a, b, input wire m,
+                    output wire [3:0] s, output wire cout, v);
+      wire [3:0] bx;
+      wire [4:0] c;
+      assign c[0] = m;
+      xor2 x0 (b[0], m, bx[0]);
+      xor2 x1 (b[1], m, bx[1]);
+      xor2 x2 (b[2], m, bx[2]);
+      xor2 x3 (b[3], m, bx[3]);
+      fa f0 (a[0], bx[0], c[0], s[0], c[1]);
+      fa f1 (a[1], bx[1], c[1], s[1], c[2]);
+      fa f2 (a[2], bx[2], c[2], s[2], c[3]);
+      fa f3 (a[3], bx[3], c[3], s[3], c[4]);
+      assign cout = c[4];
+      xor2 ov (c[3], c[4], v);     // signed overflow
+    endmodule
+
+## 1efae041bd  # 32-bit ripple-carry vs carry-lookahead (4-bit blocks); gate 100 ps, FA 300 ps
+    ripple:  t = N · t_FA = 32 × 300 = 9600 ps = 9.6 ns
+    CLA:     t = t_pg + t_pg_block + (N/k − 1) t_AND_OR + k · t_FA
+             t_pg = 100 (one AND/OR)
+             t_pg_block = 6 × 100 = 600 (generate/propagate of a 4-bit block)
+             t_AND_OR = 2 × 100 = 200 per block carry
+             = 100 + 600 + 7 × 200 + 4 × 300 = 100 + 600 + 1400 + 1200 = 3300 ps
+= Ripple-carry **9.6 ns**, CLA **3.3 ns**: the CLA is about **2.9× faster**.
+
+## 7d7dfa4ebb  # 16-bit prefix adder
+> A prefix (Kogge–Stone/Sklansky-style) adder computes the carry into every bit in log₂N levels by combining generate/propagate signals of ever larger blocks, then forms each sum with one XOR.
+    1. pre-computation (each column, and the carry-in as column −1):
+       G_i = A_i B_i,  P_i = A_i + B_i          (G_−1 = Cin, P_−1 = 0)
+    2. prefix tree: combine adjacent blocks, block size doubling every level (1, 2, 4, 8):
+       G_i:j = G_i:k + P_i:k · G_k−1:j          P_i:j = P_i:k · P_k−1:j
+    3. sum: S_i = (A_i ⊕ B_i) ⊕ G_i−1:−1      (G_i−1:−1 is the carry into column i)
+    columns  15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0 −1
+    row 0    i:i signals (G, P)
+    row 1    ●●  pairs        → spans of 2  (14:13 … 0:−1)
+    row 2    ●●●● blocks of 4 → spans of 4
+    row 3    blocks of 8      → spans of 8
+    row 4    → all prefixes 15:−1 … 0:−1        (log₂16 = 4 levels of black cells)
+           ● black cell: (G_i:k, P_i:k) and (G_k−1:j, P_k−1:j) → (G_i:j, P_i:j)  (one AND-OR + one AND)
+- Delay: t_PA = t_pg + log₂N · t_pg_prefix + t_XOR, e.g. with 16 bits only **4** prefix levels instead of 16 ripple stages; cost: many more gates (N/2 · log₂N black cells) and wiring.
+
+## 5e1e3b680a  # IEEE 754 formats; decode two single-precision numbers
+    single (32 bits): sign 1 │ exponent 8 (bias 127)  │ fraction 23
+    double (64 bits): sign 1 │ exponent 11 (bias 1023) │ fraction 52
+    value = (−1)^sign × 1.fraction × 2^(exponent − bias)
+    i.  0 │ 1000 0110 │ 110 0100 0…0
+        exponent 10000110 = 134 → 134 − 127 = 7
+        1.1100100₂ × 2⁷ = 11100100₂ = 228
+    ii. 1 │ 0111 1100 │ 010 0…0
+        exponent 01111100 = 124 → 124 − 127 = −3
+        −1.01₂ × 2⁻³ = −1.25 / 8 = −0.15625
+= i. **228**, ii. **−0.15625**. (Special cases: exponent all 0s = zero/denormals, all 1s = ∞/NaN.)
+
+## 2a166fd1e0  # fields of 0x02519804 (sllv)
+    0x02519804 = 0000 0010 0101 0001 1001 1000 0000 0100
+    op      rs      rt      rd      shamt   funct
+    000000  10010   10001   10011   00000   000100
+    0       18      17      19      0       4
+            $s2     $s1     $s3             sllv
+= R-type: **sllv $s3, $s1, $s2** ($s3 = $s1 << $s2[4:0]); shamt is unused (the shift amount comes from rs).
+
+## b31bdb6a11  # MIPS ALU decoder truth table
+> The main decoder produces a 2-bit ALUOp; the ALU decoder combines it with the funct field to produce the 3-bit ALUControl.
+    ALUOp  funct          ALUControl  meaning
+    00     X              010         add (lw, sw, addi)
+    X1     X              110         subtract (beq)
+    1X     100000 (add)   010         add
+    1X     100010 (sub)   110         subtract
+    1X     100100 (and)   000         and
+    1X     100101 (or)    001         or
+    1X     101010 (slt)   111         set less than
+- ALUOp = 10 means "look at funct" (R-type). ALUControl bit 2 inverts B and sets the carry-in (subtract, slt).
+
+## f81172701d  # R-type on the multicycle processor
+> Four cycles: Fetch → Decode → Execute → ALU writeback. Datapath: PC → (IorD mux) → memory → instruction register; register file → A, B registers → ALU (SrcA mux, SrcB mux) → ALUOut → (MemtoReg mux) → register file write port selected by RegDst.
+    S0 Fetch:     IorD = 0, ALUSrcA = 0, ALUSrcB = 01, ALUOp = 00, PCSrc = 0,
+                  IRWrite = 1, PCWrite = 1          (IR ← Mem[PC], PC ← PC + 4)
+    S1 Decode:    read rs, rt into A and B          (ALUSrcA = 0, ALUSrcB = 11, ALUOp = 00:
+                                                     branch target computed early)
+    S6 Execute:   ALUSrcA = 1, ALUSrcB = 00, ALUOp = 10   (ALUOut ← A funct B)
+    S7 ALU write: RegDst = 1, MemtoReg = 0, RegWrite = 1  (rd ← ALUOut)
+- All other write enables (MemWrite, IRWrite, PCWrite, Branch) are 0 in S6 and S7. The FSM returns to S0 after S7: an R-type instruction takes **4 cycles**.
+
+## e6dbc8cbfe  # fetch-cycle control signals (multicycle MIPS)
+    IorD    = 0    address = PC
+    ALUSrcA = 0    SrcA = PC
+    ALUSrcB = 01   SrcB = 4
+    ALUOp   = 00   add (PC + 4)
+    PCSrc   = 0    (00) new PC = ALU result
+    (also IRWrite = 1, PCWrite = 1)
+
+## 8169469163  # MIPS addressing modes
+- **Register-only**: all operands in registers (R-type): `add $s0, $t2, $t3`.
+- **Immediate**: a 16-bit constant in the instruction is an operand: `addi $s4, $t5, -73`, `ori $t3, $t7, 0xFF`.
+- **Base addressing**: memory address = base register + sign-extended 16-bit offset: `lw $s4, 72($0)`, `sw $t2, -25($t1)`.
+- **PC-relative**: branch target = PC + 4 + (sign-extended imm × 4): `beq $t0, $0, else`.
+- **Pseudo-direct**: jump address = (PC + 4)[31:28] concatenated with 26-bit addr × 4: `j target`, `jal`.
+
+## 35066bfd64  # P (not prime) and Q (divisible by 2) for a 4-bit number
+> P is FALSE for primes {2, 3, 5, 7, 11, 13}, so P = 1 for 0, 1, 4, 6, 8, 9, 10, 12, 14, 15. Q = 1 for even numbers.
+    P K-map (AB rows, CD columns)
+            CD 00  01  11  10
+    AB 00       1   1   0   0
+       01       1   0   0   1
+       11       1   0   1   1
+       10       1   1   0   1
+    groups: B'C' (0,1,8,9), BD' (4,6,12,14), AD' (8,10,12,14), ABC (14,15)
+= **P = B'C' + BD' + AD' + ABC**; **Q = D'** (the LSB is 0 for even numbers). (If P were TRUE for primes: P = A'B'C + A'BD + B'CD + BC'D.)
+
+## 5ed361f0f3  # complement of F = wx + yz; FF' = 0 and F + F' = 1
+    F' = (wx + yz)' = (wx)'(yz)' = (w' + x')(y' + z')        (De Morgan)
+       = w'y' + w'z' + x'y' + x'z'
+    FF' = (wx + yz)(w' + x')(y' + z')
+        = wx(w' + x')(y' + z') + yz(w' + x')(y' + z')
+        = (ww' + wxx')(…) + (…)(yy'z + yzz') = 0 + 0 = 0
+    F + F' = wx + yz + (w' + x')(y' + z');  let a = wx, b = yz → (w' + x') = a', (y' + z') = b'
+           = a + b + a'b' = a + b + (a + b)' = 1
+
+## 4ba4bb21dd 6bb2f1fd56 e82c8fff9d  # full adder with a 3:8 decoder
+    A B Cin │ S Cout        S    = Σ(1, 2, 4, 7)
+    0 0 0   │ 0 0           Cout = Σ(3, 5, 6, 7)
+    0 0 1   │ 1 0
+    0 1 0   │ 1 0           A ──┐        ┌ D0
+    0 1 1   │ 0 1           B ──┤ 3:8    │ D1 ─┐
+    1 0 0   │ 1 0          Cin ─┤decoder │ D2 ─┼─ OR ── S       (D1, D2, D4, D7)
+    1 0 1   │ 0 1               │        │ D3 ─┐
+    1 1 0   │ 0 1               │        │ D4 ─┤
+    1 1 1   │ 1 1               │        │ D5 ─┼─ OR ── Cout    (D3, D5, D6, D7)
+                                └────────┘ D6 ─┤
+                                           D7 ─┘
+- Each decoder output is one minterm (D_i = 1 only for input combination i), so any function is the OR of its minterm outputs: two 4-input OR gates complete the full adder.
+
+## b0891b0d30  # SR latch with NOR gates
+    R ──┐                        S R │ Q        Q'
+        NOR ──┬── Q              0 0 │ Q_prev   Q'_prev   (hold)
+     ┌──┘     │                  0 1 │ 0        1         (reset)
+     │  ┌─────┘                  1 0 │ 1        0         (set)
+     └──┼─────┐                  1 1 │ 0        0         (invalid)
+        │    NOR ── Q'
+    S ──┴─────┘   (cross-coupled: each NOR output feeds the other's input)
+- A NOR outputs 0 whenever any input is 1. S = 1 forces Q' = 0, so Q = (R + Q')' = 1: **set**. R = 1 forces Q = 0, so Q' = 1: **reset**. S = R = 0: each gate just inverts the other's output, keeping the previous state (**memory**). S = R = 1 makes both outputs 0 (Q no longer the complement of Q') and the state after both return to 0 is unpredictable — avoided.
+
+## 2df48a32d6  # synchronous circuit from the 2-state diagram (inputs xy)
+> One state bit Q. The state toggles on xy = 01 or 10 and holds on 00 or 11.
+    Q x y │ Q+ = D
+    0 0 0 │ 0
+    0 0 1 │ 1
+    0 1 0 │ 1
+    0 1 1 │ 0
+    1 0 0 │ 1
+    1 0 1 │ 0
+    1 1 0 │ 0
+    1 1 1 │ 1
+= **D = Q ⊕ x ⊕ y**: one D flip-flop whose input is a 3-input XOR of x, y and its own output (an odd number of 1s → next state 1). It acts as a parity tracker.
+
+## dec383f8c3 a988134c3c  # full adder + D flip-flop (serial adder): state table and diagram
+> The flip-flop holds the carry: S = x ⊕ y ⊕ Q (output), D = C = xy + xQ + yQ (next state).
+    Q  x y │ Q+ │ S
+    0  0 0 │ 0  │ 0
+    0  0 1 │ 0  │ 1
+    0  1 0 │ 0  │ 1
+    0  1 1 │ 1  │ 0
+    1  0 0 │ 0  │ 1
+    1  0 1 │ 1  │ 0
+    1  1 0 │ 1  │ 0
+    1  1 1 │ 1  │ 1
+    state diagram (labels xy/S):
+         00/0, 01/1, 10/1             01/0, 10/0, 11/1
+           ┌──┐        11/0 →            ┌──┐
+           └─(0)──────────────────────(1)─┘
+               ←────────────────────
+                     00/1
+- A Mealy machine: the output depends on the state and inputs. Fed the operands bit by bit (LSB first) it adds them serially.
+
+## f5ab0033bd  # Booth and bit-pair multiplication of 110101 × 011011
+    A = 110101 = −11,  −A = 001011 = +11,  B = 011011 = +27,  expected product −297
+    normal Booth recoding (b_i−1 − b_i, with b_−1 = 0):
+    B      0  1  1  0  1  1 (0)
+    digit +1  0 −1 +1  0 −1        (32 − 8 + 4 − 1 = 27)
+    partial products (12-bit, sign-extended):
+    −A × 2⁰   000000001011    +11
+    +A × 2²   111111010100    −44
+    −A × 2³   000001011000    +88
+    +A × 2⁵   111010100000    −352
+    sum       111011010111    −297
+    bit-pair recoding (pairs b_i+1 b_i b_i−1):
+    (0,1,1) → +2 at 2⁴,  (1,0,1) → −1 at 2²,  (1,1,0) → −1 at 2⁰   (32 − 4 − 1 = 27)
+    −A × 2⁰   000000001011    +11
+    −A × 2²   000000101100    +44
+    +2A × 2⁴  111010100000    −352
+    sum       111011010111    −297
+= Product = **1110 1101 0111** = −297 in both methods; bit-pair needs only 3 partial products instead of 4 (at most N/2).
+
+## 6f4686bcff  # single/double formats; −30.5 and 16.25 in IEEE 754
+    single: sign 1 │ exponent 8 (bias 127) │ fraction 23;  double: 1 │ 11 (bias 1023) │ 52
+    −30.5 = −11110.1₂ = −1.11101 × 2⁴ → sign 1, exponent 4 + 127 = 131 = 10000011
+            1 10000011 11101000000000000000000 = 1100 0001 1111 0100 0…0
+    16.25 = 10000.01₂ = 1.000001 × 2⁴ → sign 0, exponent 131 = 10000011
+            0 10000011 00000100000000000000000 = 0100 0001 1000 0010 0…0
+= i. **0xC1F40000**, ii. **0x41820000**.
+
+## ca0ddfb998  # 16-bit instruction 0x420A
+> Assumption: the 16-bit MIPS-like format with a 4-bit opcode and eight 3-bit registers (R: op 4 │ rs 3 │ rt 3 │ rd 3 │ funct 3; I: op 4 │ rs 3 │ rt 3 │ imm 6). Opcode 0 is R-type; any other opcode is I-type.
+    0x420A = 0100 001 000 001010
+    op = 0100 (4) ≠ 0 → I-type
+    rs = 001 (R1), rt = 000 (R0), imm = 001010 = +10
+= **I-type** instruction, opcode 4, source register R1, target register R0, immediate 10 (e.g. R0 = R1 op 10, or a memory/branch offset depending on what opcode 4 means in that ISA).
+
+## 49ccaf56fd  # decode 0x2268FFF4 and 0x8C0A0020
+    i.  0x2268FFF4 = 001000 10011 01000 1111111111110100
+        op 8 (addi), rs 19 ($s3), rt 8 ($t0), imm 0xFFF4 = −12
+        → addi $t0, $s3, -12      I-type, immediate addressing
+    ii. 0x8C0A0020 = 100011 00000 01010 0000000000100000
+        op 35 (lw), rs 0 ($0), rt 10 ($t2), imm 32
+        → lw $t2, 32($0)          I-type, base addressing (address = $0 + 32)
+
+## 9bce98f4bd  # lw on the multicycle processor
+> Five cycles: Fetch, Decode, MemAdr, MemRead, Mem writeback.
+    S0 Fetch:    IorD = 0, ALUSrcA = 0, ALUSrcB = 01, ALUOp = 00, IRWrite = 1, PCWrite = 1
+    S1 Decode:   register file reads rs → A (and rt → B); immediate sign-extended
+    S2 MemAdr:   ALUSrcA = 1, ALUSrcB = 10, ALUOp = 00    ALUOut ← A + SignImm
+    S3 MemRead:  IorD = 1                                  Data ← Mem[ALUOut]
+    S4 MemWB:    RegDst = 0, MemtoReg = 1, RegWrite = 1    rt ← Data
+- Datapath path: PC → memory (instruction) → IR → register file (rs) → A → ALU (+ sign-extended immediate) → ALUOut → IorD mux → memory address → Data register → MemtoReg mux → register file write (rt, chosen by RegDst = 0). Instruction and data share one memory, which is why the address mux (IorD) is needed.
+
+## 661d45802f  # logical/arithmetic shifter, rotator; 4-bit arithmetic right shifter
+- **Logical shifter**: shifts left or right and fills the vacated bits with 0s. 11001 >> 2 = 00110; 11001 << 2 = 00100.
+- **Arithmetic shifter**: like a logical shifter, but a right shift fills the vacated bits with the old MSB (sign bit), so signed numbers stay signed: 11001 >>> 2 = 11110 (−7 → −2, i.e. ÷4 rounded down). Arithmetic left shift = logical left shift.
+- **Rotator**: rotates bits in a circle: bits shifted out of one end re-enter at the other. 11001 ROR 2 = 01110; ROL 2 = 00111.
+> 4-bit arithmetic right shifter: each output bit Y_i is a 4:1 MUX selected by the shift amount shamt[1:0]; input i + shamt, or the sign bit A3 where that runs past the MSB.
+    shamt   Y3 Y2 Y1 Y0
+    00      A3 A2 A1 A0
+    01      A3 A3 A2 A1
+    10      A3 A3 A3 A2
+    11      A3 A3 A3 A3
+    Y0 = MUX4(A0, A1, A2, A3; shamt)    Y1 = MUX4(A1, A2, A3, A3; shamt)
+    Y2 = MUX4(A2, A3, A3, A3; shamt)    Y3 = A3 (MUX with all inputs A3)
+- E.g. A = 1010 (−6), shamt = 01 → 1101 (−3). For a logical shifter the A3s feeding the high positions become 0s.
+
+## 7f8a3fdd7b  # 32-bit CLA (4-bit blocks) vs prefix adder; gate 200 ps, FA 350 ps
+    CLA:    t = t_pg + t_pg_block + (N/k − 1) t_AND_OR + k t_FA
+              = 200 + 6 × 200 + 7 × (2 × 200) + 4 × 350
+              = 200 + 1200 + 2800 + 1400 = 5600 ps
+    prefix: t = t_pg + log₂N · t_pg_prefix + t_XOR
+              = 200 + 5 × (2 × 200) + 200 = 200 + 2000 + 200 = 2400 ps
+    (ripple for reference: 32 × 350 = 11 200 ps)
+= CLA **5.6 ns**, prefix adder **2.4 ns**: the prefix adder is about **2.3× faster**, at the cost of more hardware.
+
+## 275824e2ce  # control signals in the branch (beq) execute phase
+    ALUSrcA = 1     SrcA = register A (rs)
+    ALUSrcB = 00    SrcB = register B (rt)
+    ALUOp   = 01    subtract (compare rs − rt)
+    PCSrc   = 1     next PC = ALUOut (branch target computed in Decode)
+    Branch  = 1     PCEn = Branch · Zero, so the PC is written only if rs == rt
+- IorD, MemtoReg, RegDst are don't-cares; IRWrite, MemWrite, RegWrite, PCWrite = 0. The branch target (PC + 4 + SignImm × 4) was put in ALUOut during Decode (ALUSrcA = 0, ALUSrcB = 11). beq takes 3 cycles.
+
+## ddb48cb8a6 19aa91eb63  # full adder: truth table, K-maps, gates
+    A B Cin │ S Cout
+    0 0 0   │ 0 0
+    0 0 1   │ 1 0
+    0 1 0   │ 1 0
+    0 1 1   │ 0 1
+    1 0 0   │ 1 0
+    1 0 1   │ 0 1
+    1 1 0   │ 0 1
+    1 1 1   │ 1 1
+    S K-map (A rows, B Cin cols)      Cout K-map
+         00 01 11 10                       00 01 11 10
+    A=0   0  1  0  1                  A=0   0  0  1  0
+    A=1   1  0  1  0                  A=1   0  1  1  1
+    checkerboard: no grouping         groups: AB, A·Cin, B·Cin
+    S    = A'B'Cin + A'BCin' + AB'Cin' + ABCin = A ⊕ B ⊕ Cin
+    Cout = AB + ACin + BCin
+- Gates: two XOR gates for S; three 2-input ANDs and one 3-input OR for Cout (or Cout = AB + Cin(A ⊕ B), reusing the first XOR).
+
+## d7b4f11fbe  # multiplexer; F = Σ(0,1,3,4,8,9,15) with an 8:1 MUX
+- A **multiplexer** selects one of 2ⁿ data inputs and routes it to the single output, chosen by n select lines: Y = Σ m_i · I_i (m_i = minterm of the selects).
+> Select lines A, B, C; the data inputs come from D:
+    ABC   minterms   F (D=0, D=1)   input
+    000   0, 1       1, 1           I0 = 1
+    001   2, 3       0, 1           I1 = D
+    010   4, 5       1, 0           I2 = D'
+    011   6, 7       0, 0           I3 = 0
+    100   8, 9       1, 1           I4 = 1
+    101   10, 11     0, 0           I5 = 0
+    110   12, 13     0, 0           I6 = 0
+    111   14, 15     0, 1           I7 = D
+- Check against the minimised form: F = B'C' + A'B'D + A'C'D' + ABCD.
+
+## f54885543f  # flip-flop; JK characteristic equation
+- A **flip-flop** is an edge-triggered 1-bit storage element: it samples its input(s) on the clock edge and holds the value until the next edge.
+    J K Q │ Q+                 K-map for Q+ (J K rows, Q cols)
+    0 0 0 │ 0   hold                  Q=0  Q=1
+    0 0 1 │ 1                  JK=00   0    1
+    0 1 0 │ 0   reset          JK=01   0    0
+    0 1 1 │ 0                  JK=11   1    0
+    1 0 0 │ 1   set            JK=10   1    1
+    1 0 1 │ 1
+    1 1 0 │ 1   toggle         groups: JQ' (JK=1x, Q=0), K'Q (K=0, Q=1)
+    1 1 1 │ 0
+= **Q(t+1) = JQ' + K'Q**.
+
+## f1d23a6c67  # FSM sequence detector for 1010 (overlapping, Mealy)
+> States record how much of 1010 has been seen: S0 (none), S1 ("1"), S2 ("10"), S3 ("101"). Output z = 1 on the 0 that completes 1010; after a detection the trailing "10" is reused (overlap).
+    state  x=0         x=1
+    S0     S0 / 0      S1 / 0
+    S1     S2 / 0      S1 / 0
+    S2     S0 / 0      S3 / 0
+    S3     S2 / 1      S1 / 0
+    encoding S0 = 00, S1 = 01, S2 = 10, S3 = 11 (Q1 Q0), D flip-flops:
+    Q1 Q0 x │ Q1+ Q0+ │ z
+    0  0  0 │ 0   0   │ 0
+    0  0  1 │ 0   1   │ 0
+    0  1  0 │ 1   0   │ 0
+    0  1  1 │ 0   1   │ 0
+    1  0  0 │ 0   0   │ 0
+    1  0  1 │ 1   1   │ 0
+    1  1  0 │ 1   0   │ 1
+    1  1  1 │ 0   1   │ 0
+    D1 = Q0x' + Q1Q0'x      D0 = x      z = Q1Q0x'
+- Example: x = 1 0 1 0 1 0 → z = 0 0 0 1 0 1. (A Moore version needs a fifth state S4 "1010" with output 1.)
+
+## 3b1775fa4c  # mod-8 counter with D flip-flops
+    present Q2Q1Q0 │ next │ D2 D1 D0
+    000            │ 001  │ 0 0 1
+    001            │ 010  │ 0 1 0
+    010            │ 011  │ 0 1 1
+    011            │ 100  │ 1 0 0
+    100            │ 101  │ 1 0 1
+    101            │ 110  │ 1 1 0
+    110            │ 111  │ 1 1 1
+    111            │ 000  │ 0 0 0
+    K-maps:  D0 = Q0'
+             D1 = Q1'Q0 + Q1Q0' = Q1 ⊕ Q0
+             D2 = Q2'Q1Q0 + Q2Q1' + Q2Q0' = Q2 ⊕ (Q1Q0)
+- Circuit: three D flip-flops on a common clock (synchronous); D0 from an inverter, D1 from an XOR of Q1 and Q0, D2 from an XOR of Q2 with AND(Q1, Q0). Counts 0 → 7 and wraps (an optional reset clears all three).
+
+## 543570170f  # Moore vs Mealy
+    Moore                                     Mealy
+    outputs depend only on the current state  outputs depend on state and current inputs
+    output written inside the state circle    output written on the transitions (x / z)
+    usually needs more states                 often fewer states
+    output changes only at clock edges        output can change as soon as the input does
+    (synchronous, glitch-free)                (faster reaction, but can glitch / be async)
+    output lags the input by one cycle        output responds in the same cycle
+
+## e3303e4efa 90f98e409f  # fast adders; 4-bit carry-lookahead adder
+- **Fast adders** reduce the carry propagation delay of ripple-carry adders (N × t_FA): carry-lookahead, carry-select, carry-skip and prefix adders compute carries in parallel.
+> CLA: each column generates a carry (G_i = A_iB_i) or propagates one (P_i = A_i + B_i, or A_i ⊕ B_i); every carry is written directly in terms of C0, so all carries appear after ~2 gate levels.
+    C1 = G0 + P0C0
+    C2 = G1 + P1G0 + P1P0C0
+    C3 = G2 + P2G1 + P2P1G0 + P2P1P0C0
+    C4 = G3 + P3G2 + P3P2G1 + P3P2P1G0 + P3P2P1P0C0
+    S_i = A_i ⊕ B_i ⊕ C_i
+    A3B3  A2B2  A1B1  A0B0
+     │     │     │     │
+    [G,P] [G,P] [G,P] [G,P]        level 1: AND / OR (or XOR) per bit
+       └─────┴──┬──┴─────┘
+         carry-lookahead logic       level 2-3: AND-OR network for C1..C4 (from C0)
+       ┌─────┬──┴──┬─────┐
+     [⊕]   [⊕]   [⊕]   [⊕]          sum: S_i = P_i ⊕ C_i
+      S3    S2    S1    S0    C4
+- Delay is constant (≈ 4 gate levels) instead of growing with N; for wide adders 4-bit CLA blocks are chained with block G/P signals.
+
+## 1d6d52f202  # shift-and-add multiplication
+> Mimics paper multiplication in binary: for each multiplier bit (LSB first), add the multiplicand if the bit is 1, then shift right.
+    registers: M (multiplicand, n bits), C (carry), A (accumulator, n bits, = 0), Q (multiplier, n bits)
+          ┌─────────────── M ───────────────┐
+          │                                  ▼
+          │            n-bit adder ◄── A  (add if q0 = 1)
+          │                 │
+          └─ C ─► [ A ] ─► [ Q ] ─► (shift C A Q right by 1)
+                               q0 → control (add / no add)
+    repeat n times:
+      if q0 = 1: C, A ← A + M
+      shift C, A, Q right by one (C → A_msb, A_lsb → Q_msb, q0 discarded)
+    product = A Q (2n bits)
+    example 1101 (13) × 1011 (11):
+    cycle  q0  C A    Q
+    1      1   0 1101 1011 → shift 0110 1101
+    2      1   1 0011 1101 → shift 1001 1110
+    3      0   no add      → shift 0100 1111
+    4      1   1 0001 1111 → shift 1000 1111   = 10001111 = 143
+
+## cda19e0de8  # Wallace multiplier
+- Multiplying two n-bit numbers creates n partial products (an n-row array of AND terms). A **Wallace tree** adds them quickly with **carry-save adders (CSA)**: each CSA is a row of full adders taking 3 summands and producing 2 (a sum vector and a carry vector shifted left), with no carry propagation.
+- Levels of 3:2 CSAs reduce the rows: n → ⌈2n/3⌉ … → 2 (e.g. 32 summands need 8 levels; 6 → 4 → 3 → 2 needs 3 levels).
+- The final two rows are added by one fast carry-propagate adder (e.g. CLA or prefix).
+- Delay ≈ O(log n) full-adder delays + one fast adder, instead of O(n) for an array multiplier; drawback: irregular wiring.
+
+## eec13dbb7b 44f5199660  # addressing modes (any 4)
+- **Immediate**: the operand is a constant in the instruction. `addi $s0, $s1, 5`; `Move #200, R0`.
+- **Register**: the operand is in a processor register. `add $s0, $s1, $s2`; `Move R1, R2`.
+- **Absolute (direct)**: the instruction holds the operand's memory address. `Move LOC, R1` (R1 ← [LOC]).
+- **Indirect**: the instruction names a register (or memory word) that holds the operand's address. `Add (R1), R0` (R0 ← R0 + [[R1]]).
+- **Index / base + offset**: effective address = register + constant. `lw $t0, 8($s0)`; `Add 20(R1), R2` — arrays and structures.
+- **PC-relative**: EA = PC + offset; used by branches (`beq $t0, $t1, label`).
+- **Autoincrement / autodecrement**: `(R1)+` uses [R1] then increments R1; `−(R1)` decrements first — stacks and arrays.
+
+## b96af43795 9668840670  # datapath; single-bus organisation
+- The **datapath** is the hardware that holds and moves data during execution: registers (PC, IR, MAR, MDR, general registers, temp Y and Z), the ALU, buses and multiplexers; the control unit drives its control signals (register in/out enables, ALU function, memory read/write).
+    single internal bus:  PC ─ MAR ─ MDR ─ IR ─ R0..Rn ─ Y ─ (ALU: A = MUX(Y, 4), B = bus) ─ Z
+    every transfer goes over the one bus: one register out, one or more registers in per step
+    Add R3, R1  (R1 ← R1 + R3):
+    1. PC_out, MAR_in, Read, Select4, Add, Z_in      (start fetch, PC + 4 into Z)
+    2. Z_out, PC_in, Y_in, WMFC                      (PC updated, wait for memory)
+    3. MDR_out, IR_in                                (instruction in IR)
+    4. R3_out, Y_in                                  (first operand into Y)
+    5. R1_out, SelectY, Add, Z_in                    (Z = Y + R1)
+    6. Z_out, R1_in, End                             (store the result)
+- The one bus makes the hardware simple and cheap but serialises transfers, so each instruction needs several steps (multi-bus organisations allow parallel transfers and fewer steps).
+
+## 026cec3ec3  # multicycle processor datapath and its significance
+- Splits each instruction into steps of one short clock cycle each (Fetch, Decode, Execute/MemAdr, Memory, Writeback); instructions take **3–5 cycles** (beq 3, R-type 4, sw 4, lw 5).
+- Hardware: **one memory** for instructions and data (IorD mux), **one ALU** reused for PC + 4, branch target and the operation; non-architectural registers (IR, Data, A, B, ALUOut) hold values between cycles; write enables (IRWrite, PCWrite, RegWrite, MemWrite) and an FSM control unit.
+- Significance: the cycle time is set by the slowest *step* instead of the slowest instruction (lw), simple instructions finish in fewer cycles, and hardware (memory, adders) is shared; drawbacks: sequencing overhead (register setup times) and a more complex FSM controller.
+
+## ce95792969 b6435b7581  # Verilog for x = AB + C', y = C'
+    module circuit (input wire A, B, C, output wire x, y);
+      wire e;
+      and g1 (e, A, B);      // e = AB
+      not g2 (y, C);         // y = C'
+      or  g3 (x, e, y);      // x = AB + C'
+    endmodule
+    module tb;
+      reg A, B, C;
+      wire x, y;
+      integer i;
+      circuit dut (A, B, C, x, y);
+      initial begin
+        $monitor("%b %b %b | x=%b y=%b", A, B, C, x, y);
+        for (i = 0; i < 8; i = i + 1) begin
+          {A, B, C} = i; #10;
+        end
+      end
+    endmodule
+
+## b68a58e5ff  # minimise Σm(1,3,4,6,8,9,11,13,15) + d(0,2,14)
+    K-map (AB rows, CD cols)       CD 00 01 11 10
+                              AB 00    X  1  1  X
+                                 01    1  0  0  1
+                                 11    0  1  1  X
+                                 10    1  1  1  0
+    EPIs: A'D' (0,2,4,6), AD (9,11,13,15), B'C' (0,1,8,9)
+    remaining minterm 3: A'B' (0,1,2,3) or B'D (1,3,9,11)
+= **F = A'D' + AD + B'C' + A'B'** (or B'D in place of A'B').
+
+## 95dee7a4ff 52185aac9f  # 64-bit ripple-carry delay; overflow
+    t = 64 × 450 ps = 28 800 ps = 28.8 ns
+- **Overflow** in 2's-complement addition happens only when both operands have the **same sign** and the result has the **opposite sign** (positive + positive gives negative, or negative + negative gives positive). Operands of different signs can never overflow.
+- Using carries: V = C_n ⊕ C_n−1 (carry out of the MSB XOR the carry into the MSB). If they differ, the MSB's sum is wrong. E.g. 4-bit 0111 + 0001 = 1000: carry into MSB = 1, carry out = 0 → V = 1 (7 + 1 ≠ −8). 1100 + 1100 = 1000: carries 1 and 1 → V = 0 (−4 + −4 = −8 correct). The final carry-out alone is ignored for signed numbers.
+
+## 8e9ef14895  # JK: Q'(t+1) = J'Q' + KQ
+    Q(t+1)  = JQ' + K'Q
+    Q'(t+1) = (JQ' + K'Q)' = (JQ')' (K'Q)'          De Morgan
+            = (J' + Q)(K + Q')
+            = J'K + J'Q' + QK + QQ'
+            = J'Q' + KQ + J'K                        (QQ' = 0)
+            = J'Q' + KQ                              (J'K is the consensus term of J'Q' and KQ)
+
+## 5e7ce60534  # SR flip-flop → D flip-flop
+    SR excitation table           conversion table (D, Q → S R)
+    Q  Q+ │ S R                   D  Q │ Q+ │ S R
+    0  0  │ 0 X                   0  0 │ 0  │ 0 X
+    0  1  │ 1 0                   0  1 │ 0  │ 0 1
+    1  0  │ 0 1                   1  0 │ 1  │ 1 0
+    1  1  │ X 0                   1  1 │ 1  │ X 0
+    K-maps: S = D,  R = D'
+    D ──┬────────── S ┌──────┐
+        └──▷o────── R │ SR FF├── Q
+                 CLK ─┤>     ├── Q'
+                      └──────┘
+- S and R are never both 1, so the forbidden SR state can't occur.
+
+## 8f0843b68e  # snail FSM (Moore, detects 01): tables and schematic
+> States: S0 (reset), S1 (last bit 0), S2 (last two bits 01, smile Y = 1). Binary encoding S0 = 00, S1 = 01, S2 = 10.
+    next-state table                 output table
+    S1 S0  A │ S1' S0'               S1 S0 │ Y
+    0  0   0 │ 0   1                 0  0  │ 0
+    0  0   1 │ 0   0                 0  1  │ 0
+    0  1   0 │ 0   1                 1  0  │ 1
+    0  1   1 │ 1   0
+    1  0   0 │ 0   1
+    1  0   1 │ 0   0
+    S1' = S0 · A        S0' = A'        Y = S1
+    schematic:
+    A ──┬─────── AND ── D[S1'] ─ FF1 ── S1 ──┬── Y
+        │   S0 ──┘                           │
+        └─▷o──────────── D[S0'] ─ FF0 ── S0 ─┘ (S0 fed back to the AND)
+    both flip-flops share CLK and Reset (reset to 00)
+
+## b708914ccc  # ring vs Johnson counter; 4-bit ring counter
+    Ring counter                               Johnson (twisted-ring) counter
+    last Q fed back to the first D             complement of last Q fed back (Q' → D)
+    n flip-flops give n states                 n flip-flops give 2n states
+    must be preset to one 1 (e.g. 1000)        starts from 0000 (cleared)
+    one-hot outputs, no decoding needed        2-input AND decodes each state
+- A **ring counter** is a circular shift register holding a single 1 that moves one position each clock.
+    ┌─────────────────────────────────────────────┐
+    └► D Q0 ──► D Q1 ──► D Q2 ──► D Q3 ──────────┘     (Q3 → D0), common CLK; preset Q0 = 1
+    clock   Q0 Q1 Q2 Q3
+    0       1  0  0  0
+    1       0  1  0  0
+    2       0  0  1  0
+    3       0  0  0  1
+    4       1  0  0  0   (repeats every 4 clocks)
+
+## 31a13f9a5f  # Mealy vs Moore; 512 words; cache bit-cell
+- Moore outputs depend only on the state; Mealy outputs depend on the state **and** the inputs (so Mealy reacts in the same cycle and often needs fewer states).
+    512 = 2⁹ → 9 address bits
+- A CPU cache uses **SRAM** (cross-coupled inverter bit cells, 6 transistors): fast and needs no refresh (DRAM is denser but slower).
+
+## 7dae18a62a  # restoring division 14 ÷ 3
+> 4-bit: Q = 1110 (14), M = 00011 (3), A = 00000 (5 bits). Each step: shift A,Q left; A ← A − M; if A < 0 then q0 = 0 and restore A ← A + M, else q0 = 1.
+    step  shift left A, Q    A − M             result
+    0     A = 00000  Q = 1110
+    1     A = 00001  Q = 110_   11110 (neg)    q0 = 0, restore A = 00001   Q = 1100
+    2     A = 00011  Q = 100_   00000 (pos)    q0 = 1, A = 00000           Q = 1001
+    3     A = 00001  Q = 001_   11110 (neg)    q0 = 0, restore A = 00001   Q = 0010
+    4     A = 00010  Q = 010_   11111 (neg)    q0 = 0, restore A = 00010   Q = 0100
+= Quotient Q = **0100 (4)**, remainder A = **00010 (2)**: 14 = 3 × 4 + 2.
+
+## c866af2c5e 673e99615f bf024170e8  # −58.25 to IEEE single; decode 0x43640000
+    −58.25: 58 = 111010, 0.25 = .01 → 111010.01 = 1.1101001 × 2⁵
+            sign 1, exponent 5 + 127 = 132 = 10000100, fraction 1101001 0…0
+            1 10000100 11010010000000000000000 = 1100 0010 0110 1001 0000 … = 0xC2690000
+    0 10000110 11001000000000000000000:
+            sign 0, exponent 134 − 127 = 7, 1.11001₂ × 2⁷ = 11100100₂ = 228
+= **0xC2690000**; the bit pattern is **228.0**.
+
+## cb19a944d8  # 2:1 MUX in iverilog
+    module mux2 (input wire i0, i1, s, output wire y);
+      assign y = s ? i1 : i0;          // or: assign y = (~s & i0) | (s & i1);
+    endmodule
+    module tb;
+      reg i0, i1, s;
+      wire y;
+      mux2 dut (i0, i1, s, y);
+      initial begin
+        $monitor("s=%b i0=%b i1=%b y=%b", s, i0, i1, y);
+        i0 = 0; i1 = 1; s = 0; #10;
+        s = 1; #10;
+        $finish;
+      end
+    endmodule
+
+## 1ec8148fca ca0a076854 0b7b47a9e3  # CSA levels for 32 summands; 12 × 15 shift-add; Booth best/worst
+    CSA (3 → 2 per adder): 32 → 22 → 15 → 10 → 7 → 5 → 4 → 3 → 2   = 8 levels
+    shift-add, M = 1100 (12), Q = 1111 (15), C = 0, A = 0000
+    cycle  action               C  A     Q
+    1      add M: A = 1100      0  1100  1111 → shift  0 0110 0111
+    2      add M: A = 1 0010    1  0010  0111 → shift  0 1001 0011
+    3      add M: A = 1 0101    1  0101  0011 → shift  0 1010 1001
+    4      add M: A = 1 0110    1  0110  1001 → shift  0 1011 0100
+    product = A Q = 1011 0100 = 180
+- Booth best case: a multiplier with long runs of 1s, e.g. 0111 1111 0000 → only two non-zero digits (+1 … −1). Worst case: alternating bits 0101 0101 → every digit ±1 (more additions than the plain method).
+
+## 029ef7e3b7  # prefix adder and its advantages
+- A **prefix adder** computes the carry into every bit as a "prefix" of generate/propagate signals: G_i:j = G_i:k + P_i:k G_k−1:j, P_i:j = P_i:k P_k−1:j, combining blocks of size 1, 2, 4, … in log₂N levels; then S_i = (A_i ⊕ B_i) ⊕ G_i−1:−1.
+- Advantages: delay grows **logarithmically** (t = t_pg + log₂N · t_pg_prefix + t_XOR), the fastest of the common adders for wide words (e.g. 32 bits in 5 prefix levels); regular structure that suits VLSI layout. (Cost: more gates and wires.)
+
+## b587f4ec24  # sub and addi to machine code
+    1. sub $t0, $s7, $s3        R-type
+       op      rs      rt      rd      shamt   funct
+       6       5       5       5       5       6      bits
+       000000  10111   10011   01000   00000   100010
+       0       23      19      8       0       34
+       = 0000 0010 1111 0011 0100 0000 0010 0010 = 0x02F34022
+    2. addi $s7, $s1, -15       I-type
+       op      rs      rt      imm
+       6       5       5       16     bits
+       001000  10001   10111   1111 1111 1111 0001   (−15 in 16-bit 2's complement = 0xFFF1)
+       8       17      23      −15
+       = 0010 0010 0011 0111 1111 1111 1111 0001 = 0x2237FFF1
+= **0x02F34022** (R-type) and **0x2237FFF1** (I-type). In R-type rd is the destination; in I-type rt is.
+
+## ed348a7db8  # high-level code to MIPS
+    A.  # f..j in $s3..$s7:  f = (g + h) − (i + j)
+        add $t0, $s4, $s5      # t0 = g + h
+        add $t1, $s6, $s7      # t1 = i + j
+        sub $s3, $t0, $t1      # f = (g + h) − (i + j)
+    B.  # $s0 = f, $s1 = g, $s2 = h, $s3 = i, $s4 = j
+        bne $s3, $s4, L1       # if i != j skip the add
+        add $s0, $s1, $s2      # f = g + h
+    L1: sub $s0, $s0, $s3      # f = f − i  (always executed)
+- The `if` is compiled by branching on the **opposite** condition (bne) around the then-part.
+
+## 459141fe81  # state elements of the MIPS processor
+    ┌────┐  PC   ┌─────────────┐ Instr  ┌──────────────────┐        ┌──────────────┐
+    │ PC ├──────►│ A  Instr.   ├───────►│ A1   Register  RD1├──────►│ A  Data   RD ├─►
+    └─▲──┘       │    memory RD│        │ A2   file      RD2├──────►│ WD memory    │
+      │ PC'      └─────────────┘        │ A3 (WE3)  WD3     │        │ (WE)         │
+      CLK                               └──────────────────┘        └──────────────┘
+- **Program counter (PC)**: 32-bit register holding the address of the current instruction; updated every clock (PC + 4, or branch/jump target).
+- **Instruction memory**: one read port: address A → instruction RD (read combinationally, read-only in this model).
+- **Register file**: 32 × 32-bit registers; two read ports (A1, A2 → RD1, RD2, combinational) and one write port (A3, WD3, written on the clock edge when WE3 = 1); $0 always reads 0.
+- **Data memory**: one read/write port: address A, write data WD, read data RD; writes on the clock edge when WE = 1.
+- These elements hold the **architectural state** (PC + 32 registers + memory); the rest of the datapath is combinational logic between them, all clocked by one clock.
+
+## 119b5d8006  # 16-bit instruction 0x015C: registers and ALU op
+> Assumption: the 16-bit MIPS-like R-type format op 4 │ rs 3 │ rt 3 │ rd 3 │ funct 3 (eight registers R0–R7; opcode 0 = ALU/R-type, funct selects the ALU operation).
+    0x015C = 0000 000 101 011 100
+    op = 0000 → R-type (ALU instruction)
+    rs = 000 → R0 (source 1), rt = 101 → R5 (source 2), rd = 011 → R3 (destination)
+    funct (ALU op code) = 100 = 4
+= Sources **R0 and R5**, destination **R3**, ALU op code **100**: R3 ← R0 (op 4) R5.
+
+## 63fc20ee94  # P = prime, D = divisible by 3 (A3:0)
+    P = 1 for 2, 3, 5, 7, 11, 13
+            A1A0 00 01 11 10
+    A3A2 00       0  0  1  1
+         01       0  1  1  0
+         11       0  1  0  0
+         10       0  0  1  0
+    P = A3'A2'A1 + A3'A2A0 + A2'A1A0 + A2A1'A0
+    D = 1 for 0, 3, 6, 9, 12, 15 (no two of these are adjacent on the K-map, so no grouping)
+    D = A3'A2'A1'A0' + A3'A2'A1A0 + A3'A2A1A0' + A3A2'A1'A0 + A3A2A1'A0' + A3A2A1A0
+- (If 0 is excluded from "divisible by 3", drop the first term of D.) D can also be written as (A3 ⊙ A1 … ) XNOR forms, but the SOP above is already minimal.
+
+## d2f93abebc  # 2:1 MUX; F(A, B, C) from the 4:1 MUX
+    S │ Y            Y = S'·D0 + S·D1
+    0 │ D0           two-level logic:  D0 ─┐
+    1 │ D1                         S' ────AND─┐
+                                    D1 ─┐       OR ── Y
+                                  S ────AND─┘
+- Truth table over (S, D1, D0) gives minterms where Y = 1: S'D1'D0, S'D1D0, SD1D0', SD1D0 → K-map → Y = S'D0 + SD1 (an AND-OR, i.e. two-level circuit with one inverter for S').
+> 4:1 MUX with selects B (MSB) and C: I0 = A, I1 = A', I2 = 1, I3 = 0.
+    F = B'C'·A + B'C·A' + BC'·1 + BC·0
+      = AB'C' + A'B'C + BC'          minterms Σ(1, 2, 4, 6)
+      = AC' + BC' + A'B'C
+= **F(A, B, C) = Σm(1, 2, 4, 6) = AC' + BC' + A'B'C**.
+
+## b004c525a3  # select-to-output delay of the 4:1 MUX; full adder with a decoder
+> Delays: NOT 30 ps, AND 80 ps, OR 90 ps. The longest path from a select line goes through its inverter:
+    S1/S0 → NOT → AND → OR → Y = 30 + 80 + 90 = 200 ps
+    (the uninverted select path S → AND → OR is 170 ps; data D → AND → OR also 170 ps)
+= Select-to-output critical path delay = **200 ps**.
+- Full adder with a 3:8 decoder (inputs A, B, Cin): S = OR(D1, D2, D4, D7), Cout = OR(D3, D5, D6, D7), since each decoder output is one minterm and S = Σ(1, 2, 4, 7), Cout = Σ(3, 5, 6, 7).
+
+## fe9af6efef  # FSM: Q = 1 after A then B
+- In words: the machine waits for A = 1; if in the next cycle B = 1 as well, it goes to S2 and outputs Q = 1 for one cycle, then returns to S0. Any break (A = 0 in S0, B = 0 in S1) returns to S0. Q is asserted when A was 1 in one cycle and B was 1 in the next.
+    encoding S0 = 00, S1 = 01, S2 = 10 (S1 S0 bits = s1 s0)
+    s1 s0  A B │ s1' s0'        s1 s0 │ Q
+    0  0   0 X │ 0   0          0  0  │ 0
+    0  0   1 X │ 0   1          0  1  │ 0
+    0  1   X 0 │ 0   0          1  0  │ 1
+    0  1   X 1 │ 1   0
+    1  0   X X │ 0   0
+    s1' = s0 · B
+    s0' = s1' · s0' · A        (in S0 and A = 1)
+    Q   = s1
+- Schematic: two D flip-flops (s1, s0) with common CLK and Reset; s1' from AND(s0, B); s0' from a 3-input AND of A with the inverted state bits; Q taken from s1 (Moore output).
+
+## 5fe2f5de6a  # mod-7 counter; ring counter
+- Count sequence: 000 → 001 → 010 → 011 → 100 → 101 → 110 → 000 … (0–6, seven states; 111 unused).
+    present Q2Q1Q0 │ next          K-maps (111 = don't care):
+    000            │ 001           D0 = Q0'(Q2' + Q1') = Q2'Q0' + Q1'Q0'
+    001            │ 010           D1 = Q1'Q0 + Q2'Q1Q0'
+    010            │ 011           D2 = Q2Q1' + Q1Q0
+    011            │ 100
+    100            │ 101
+    101            │ 110
+    110            │ 000
+- With resettable D flip-flops one can instead build a mod-8 counter (D0 = Q0', D1 = Q1 ⊕ Q0, D2 = Q2 ⊕ Q1Q0) and drive the flip-flops' reset when the count reaches 111 (AND of Q2, Q1, Q0 → reset), so 7 is never held and the count wraps 6 → 0. A synchronous reset avoids the short glitch state of an asynchronous one.
+- **Ring counter**: a circular shift register with a single 1. 4-bit: D0 ← Q3, D1 ← Q0, D2 ← Q1, D3 ← Q2, preset to 1000 → 1000, 0100, 0010, 0001, 1000 …
+
+## 87dd9eb157  # Mealy vs Moore; 2²⁰ × 16-bit memory
+- Moore: outputs depend only on the current state. Mealy: outputs depend on the current state and the inputs.
+    words = 2²⁰ = 1 048 576;  size = 2²⁰ × 16 bits = 16 Mbit = 2²⁴ bits = 2 MB (2²¹ bytes)
+
+## 7125b28f1a  # cross-coupled NAND circuit
+- **Sequential**: the outputs feed back to the inputs, so the circuit remembers its state.
+- With active-low inputs: S̄ = 0 sets Q = 1; R̄ = 0 resets Q = 0; S̄ = R̄ = 1 keeps the previous state; S̄ = R̄ = 0 is not allowed (both Q and Q̄ = 1).
+- It is an **S̄R̄ latch** (SR latch built from NAND gates, active-low set/reset).
+
+## d4fe40cdc9  # 32-bit CLA with 4-bit blocks; gate 200 ps, FA 250 ps
+    blocks = 32 / 4 = 8
+    CLA:    t_pg + t_pg_block + (N/k − 1) t_AND_OR + k t_FA
+            = 200 + 6 × 200 + 7 × 400 + 4 × 250 = 200 + 1200 + 2800 + 1000 = 5200 ps
+    prefix: t_pg + log₂N · t_pg_prefix + t_XOR = 200 + 5 × 400 + 200 = 2400 ps
+= **8** CLA blocks; CLA delay **5.2 ns**; prefix adder **2.4 ns**.
+
+## e8160732f8  # MIPS R, I, J formats; addi $t0, $s3, -12
+    R-type:  op 6 │ rs 5 │ rt 5 │ rd 5 │ shamt 5 │ funct 6    three registers (add, sub, and, sll …)
+    I-type:  op 6 │ rs 5 │ rt 5 │ imm 16                    two registers + 16-bit constant (addi, lw, sw, beq)
+    J-type:  op 6 │ addr 26                                 jumps (j, jal)
+- R-type: op = 0, funct chooses the operation, rd is the destination, shamt for shifts. I-type: rt is the destination (lw, addi) or the source (sw, beq); the immediate is sign-extended. J-type: target = (PC + 4)[31:28] ∥ addr ∥ 00.
+    addi $t0, $s3, -12: op 8 │ rs 19 ($s3) │ rt 8 ($t0) │ imm −12 = 0xFFF4
+    001000 10011 01000 1111111111110100 = 0x2268FFF4
+= **0x2268FFF4**.
+
+## d8ffedfcd1  # 0x8C0A0020 to assembly
+    1000 1100 0000 1010 0000 0000 0010 0000
+    op 100011 (35 = lw) │ rs 00000 ($0) │ rt 01010 ($t2) │ imm 0000000000100000 (32)
+= **lw $t2, 32($0)**: I-type format, **base addressing** (address = $0 + 32 = 32).
+
+## 9989a8508c  # lw address calculation (single cycle); control signals
+    Instr[25:21] (rs) ──► A1  Register file  RD1 ──────────────► SrcA ┐
+    Instr[15:0] (imm) ──► Sign extend ──► SignImm ──► ALUSrc mux (1) ─► SrcB ┤ ALU (+) ──► ALUResult = address ──► A  Data memory RD ──► (MemtoReg = 1) ──► WD3, A3 = rt
+- The base register rs is read on RD1 (SrcA); the 16-bit offset is sign-extended to 32 bits and chosen as SrcB by ALUSrc = 1; the ALU adds them (ALUControl = 010) to form the address; data memory returns the word, which is written into rt.
+    signal     R-type   lw
+    RegWrite   1        1
+    RegDst     1 (rd)   0 (rt)
+    ALUSrc     0        1
+    Branch     0        0
+    MemWrite   0        0
+    MemtoReg   0        1
+    (ALUOp     10       00)
+
+## 07ddc0a1da 46eb677390  # 2:1 MUX in iverilog; 16-bit program counter
+    module mux2 (input wire i0, i1, s, output wire y);
+      assign y = s ? i1 : i0;
+    endmodule
+- The **program counter** is a register that holds the address of the next instruction to fetch.
+- A 16-bit PC is 16 D flip-flops sharing the clock with reset (PC ← 0 at start). Each clock it loads the output of a MUX: normally PC + 1 (word addressed; + 2 if byte addressed) from an incrementer/adder, or a branch/jump target when the control unit selects it (load).
+    module pc16 (input wire clk, reset, load, input wire [15:0] target, output reg [15:0] pc);
+      always @(posedge clk)
+        if (reset) pc <= 16'h0000;
+        else if (load) pc <= target;      // jump / branch
+        else pc <= pc + 16'd1;            // next instruction
+    endmodule
+
+## 59e2b1b17e  # simplify Σ(0,6,8,13,14) + d(2,4,10)
+    K-map (AB rows, CD cols)    CD 00 01 11 10
+                          AB 00     1  0  0  X
+                             01     X  0  0  1
+                             11     0  1  0  1
+                             10     1  0  0  X
+    B'D' : 0, 2, 8, 10 (corners)
+    CD'  : 2, 6, 10, 14
+    ABC'D: 13 (isolated)
+= **F = B'D' + CD' + ABC'D**.
+
+## a1cbc9e98f  # full adder and overflow
+    A B Cin │ S Cout         S    = A ⊕ B ⊕ Cin
+    0 0 0   │ 0 0            Cout = AB + ACin + BCin = AB + Cin(A ⊕ B)
+    0 0 1   │ 1 0
+    0 1 0   │ 1 0            A ─┬─[XOR]─┬─[XOR]── S
+    0 1 1   │ 0 1            B ─┘       │  Cin ─┘
+    1 0 0   │ 1 0                       └─[AND]─┐ (with Cin)
+    1 0 1   │ 0 1            A,B ─[AND]─────────[OR]── Cout
+    1 1 0   │ 0 1
+    1 1 1   │ 1 1
+- Adds three bits (two operand bits and a carry-in); n of them chained form an n-bit ripple-carry adder.
+- **Overflow** (signed 2's complement): occurs when two numbers of the same sign give a result of the other sign; detected as V = C_n ⊕ C_n−1 (carry into the MSB differs from the carry out of it). E.g. 0110 + 0011 = 1001 (6 + 3 ≠ −7): C4 = 0, C3 = 1 → V = 1.
+
+## 49f9fe2aca d6eefd111a  # 4:1 MUX from 2:1 MUXes
+    D0 ─┐                          Y = S1'S0'D0 + S1'S0D1 + S1S0'D2 + S1S0D3
+        MUX(S0) ─ Y0 ─┐
+    D1 ─┘             │
+                      MUX(S1) ── Y
+    D2 ─┐             │
+        MUX(S0) ─ Y1 ─┘
+    D3 ─┘
+- Two first-level 2:1 MUXes controlled by S0 choose between D0/D1 (Y0 = S0'D0 + S0D1) and D2/D3 (Y1 = S0'D2 + S0D3); the second-level 2:1 MUX controlled by S1 picks Y = S1'Y0 + S1Y1, which expands to the expression above. Three 2:1 MUXes in total.
+
+## 29531e8304 e210aacd37  # 2:4 decoder
+    A1 A0 │ Y3 Y2 Y1 Y0            Y0 = A1'A0'
+    0  0  │ 0  0  0  1             Y1 = A1'A0
+    0  1  │ 0  0  1  0             Y2 = A1A0'
+    1  0  │ 0  1  0  0             Y3 = A1A0
+    1  1  │ 1  0  0  0
+- A decoder with N inputs has 2ᴺ outputs and asserts exactly one (**one-hot**): output Y_i is the minterm i of the inputs. Built from two inverters and four 2-input AND gates; an enable input (ANDed into every output) allows building larger decoders.
+- Uses: memory address decoding, selecting a register, and implementing logic functions (OR the minterm outputs).
+
+## ae0d8044c6  # latches vs flip-flops (five differences)
+    Latch                                   Flip-flop
+    level-sensitive (transparent while      edge-triggered (samples D only on the
+    CLK/enable = 1)                         rising/falling clock edge)
+    output can change any time CLK is high  output changes only right after an edge
+    simpler: one stage, fewer transistors   two latches (master–slave), more hardware
+    faster, but timing is harder (races     easier timing analysis; standard in
+    through transparent latches)            synchronous design
+    e.g. SR latch, D latch                  e.g. D, JK, T flip-flops
+
+## 5fdd6aa382  # 3-bit Johnson counter
+    ┌──────────────── Q2' ◄────────────────┐
+    └► D0 [FF0] Q0 ──► D1 [FF1] Q1 ──► D2 [FF2] Q2
+       common CLK, all cleared to 000 at start
+    clock  Q0 Q1 Q2
+    0      0  0  0
+    1      1  0  0
+    2      1  1  0
+    3      1  1  1
+    4      0  1  1
+    5      0  0  1
+    6      0  0  0   (repeats)
+- A shift register whose **inverted** last output feeds the first input (twisted ring): n flip-flops give **2n = 6** states. Each state is decoded with one 2-input AND (e.g. state 0 = Q0'Q2'). Unused states 010, 101 form a separate loop, so the counter must start from 000.
+
+## 1b4c6f7f28  # storing a bit in memory array bit cells
+- A memory is a 2D array of bit cells: each row has a **wordline** (from the address decoder) and each column a **bitline**. Asserting one wordline connects that row's cells to the bitlines for reading or writing.
+    DRAM cell (1T1C)                  SRAM cell (6T)
+    wordline ─┐                       wordline ──┬─────────────┬──
+              ┴ nMOS                             nMOS  ┌──▷──┐  nMOS
+    bitline ──┤                       bitline ──┘      └──◁──┘  └── bitline'
+              ═ capacitor                  (cross-coupled inverters)
+- **DRAM**: the bit is charge on a capacitor (charged = 1). Reading turns on the access transistor and shares the charge with the bitline (destructive, so the value is rewritten); leakage means it must be **refreshed** periodically. Dense and cheap.
+- **SRAM**: the bit is held by two cross-coupled inverters (stable, no refresh). Reading: precharged bitlines, the cell pulls one down; writing: strong drivers force bitline/bitline' to the new value. Faster, used for caches and register files.
+- ROM: presence or absence of a transistor at each cell stores 0/1 (non-volatile).
+
+## b206d15f8d  # Mealy vs Moore; transition and output table of the 3-state counter
+- Mealy outputs depend on state + inputs (on transitions); Moore outputs depend only on the state (inside the circles). This FSM has no inputs and a Moore output.
+    encoding S0 = 00, S1 = 01, S2 = 10 (S1 S0 bits)
+    transition table            output table
+    S1 S0 │ S1' S0'             S1 S0 │ Y
+    0  0  │ 0   1               0  0  │ 1
+    0  1  │ 1   0               0  1  │ 0
+    1  0  │ 0   0               1  0  │ 0
+    S1' = S0        S0' = S1'S0'        Y = S1'S0'
+- It is a divide-by-3 counter: Y is 1 every third clock cycle.
+
+## ec21036454  # Booth: 13 × (−6)
+    5-bit: M = 01101 (13), −M = 10011, Q = −6 = 11010, expected −78
+    recoding (b_i−1 − b_i, b_−1 = 0):
+    Q      1  1  0  1  0 (0)
+    digit  0 −1 +1 −1  0          (−8 + 4 − 2 = −6)
+    partial products (10-bit):
+    −M × 2¹    1111100110    −26
+    +M × 2²    0000110100    +52
+    −M × 2³    1110011000    −104
+    sum        1110110010    −78
+= 13 × (−6) = **1110110010** = −78 (10-bit 2's complement).
+
+## d9a48bbcdf c0ceacfcfd 1c7d90765c  # restoring division 8 ÷ 3
+> 4-bit: Q = 1000 (8), M = 00011 (3), A = 00000. Each step: shift A,Q left; A ← A − M; if A < 0 then q0 = 0 and restore, else q0 = 1.
+    step  shift left A, Q   A − M            result
+    0     A = 00000  Q = 1000
+    1     A = 00001  Q = 000_  11110 (neg)   q0 = 0, restore A = 00001   Q = 0000
+    2     A = 00010  Q = 000_  11111 (neg)   q0 = 0, restore A = 00010   Q = 0000
+    3     A = 00100  Q = 000_  00001 (pos)   q0 = 1, A = 00001           Q = 0001
+    4     A = 00010  Q = 001_  11111 (neg)   q0 = 0, restore A = 00010   Q = 0010
+= Quotient **0010 (2)**, remainder **00010 (2)**: 8 = 3 × 2 + 2.
+
+## 63830e9e7c  # carry-save addition
+- A **carry-save adder (CSA)** adds three numbers without propagating carries: a row of independent full adders produces a **sum vector** S (bitwise X ⊕ Y ⊕ Z) and a **carry vector** C (bitwise majority), and C is shifted one place left. Only the final S + 2C needs a normal (carry-propagate) adder.
+    X = 0101 (5), Y = 0110 (6), Z = 0111 (7)
+    bit         3  2  1  0
+    S = X⊕Y⊕Z   0  1  0  0     = 4
+    C = maj     0  1  1  1     = 7 → shifted left: 1110 = 14
+    S + 2C = 4 + 14 = 18 = 5 + 6 + 7 ✓
+- Each CSA level takes one full-adder delay regardless of the width; trees of CSAs (Wallace tree) reduce many partial products quickly in multipliers.
+
+## 8918059a4b  # four architecture design principles
+- **1. Simplicity favors regularity**: consistent instruction formats (all MIPS instructions are 32 bits; R/I/J share field positions), a fixed number of operands → simpler decoding hardware.
+- **2. Make the common case fast**: include only simple, frequently used instructions (RISC); keep them fast, and build complex operations from sequences of them; registers for the most used operands.
+- **3. Smaller is faster**: only 32 registers (a small register file is faster to access than a large one or memory).
+- **4. Good design demands good compromises**: several formats (R, I, J) rather than one, to fit 16-bit constants and 26-bit jump addresses while keeping 32-bit instructions.
+
+## 4f92fa41b1 925f60fc7d 6dd66ed3db  # big-endian vs little-endian (word 15, 0x23456789, 0xFF223344)
+- Byte-addressable memory: a 32-bit word occupies 4 consecutive byte addresses; word n starts at byte address 4n. **Big-endian** stores the most significant byte at the lowest address; **little-endian** stores the least significant byte at the lowest address. (MIPS can be either; x86 is little-endian.) The order only matters when bytes of a word are accessed individually (lb/sb, network data).
+    word 15 → byte address 15 × 4 = 60 (0x3C); it spans bytes 60, 61, 62, 63
+    0xFF223344 at word 15:
+    byte address      60    61    62    63
+    big-endian        FF    22    33    44
+    little-endian     44    33    22    FF
+    0x23456789 at address A:
+    byte address      A     A+1   A+2   A+3
+    big-endian        23    45    67    89
+    little-endian     89    67    45    23
+
+## d07a2e778d  # machine code of add and sub (R-type)
+    add $s0, $s1, $s2:  op 0 │ rs 17 ($s1) │ rt 18 ($s2) │ rd 16 ($s0) │ shamt 0 │ funct 32
+                        000000 10001 10010 10000 00000 100000 = 0x02328020
+    sub $t0, $t3, $t5:  op 0 │ rs 11 ($t3) │ rt 13 ($t5) │ rd 8 ($t0)  │ shamt 0 │ funct 34
+                        000000 01011 01101 01000 00000 100010 = 0x016D4022
+= add → **0x02328020**, sub → **0x016D4022**.
+
+## 303b2981f0  # MIPS for the while loop (pow = 1; x = 0; while pow != 128 …)
+    # pow = $s0, x = $s1
+          addi $s0, $0, 1        # pow = 1
+          addi $s1, $0, 0        # x = 0
+          addi $t0, $0, 128      # t0 = 128 for the comparison
+    while:
+          beq  $s0, $t0, done    # exit when pow == 128
+          sll  $s0, $s0, 1       # pow = pow * 2
+          addi $s1, $s1, 1       # x = x + 1
+          j    while
+    done:
+- The loop runs 7 times, leaving pow = 128 and x = 7. Multiplying by 2 is a left shift by 1.
+
+## d5782590df  # B'D + A'D + BD as minterms and maxterms
+    B'D + BD = D(B' + B) = D, and A'D ⊆ D, so F = D
+    F = Σm(1, 3, 5, 7, 9, 11, 13, 15)          (every odd number)
+    F = ΠM(0, 2, 4, 6, 8, 10, 12, 14)
+
+## ea49978c25  # F(w,x,y,z) = Σ(0,1,2,4,5,6,8,9,12,13,14)
+    K-map (wx rows, yz cols)   yz 00 01 11 10
+                          wx 00     1  1  0  1
+                             01     1  1  0  1
+                             11     1  1  0  1
+                             10     1  1  0  0
+    y'   : whole columns 00 and 01 (0,1,4,5,8,9,12,13)
+    w'z' : 0, 2, 4, 6
+    xz'  : 4, 6, 12, 14
+= **F = y' + w'z' + xz'**.
+
+## bca7bf6ddf  # BCD to Excess-3 converter
+    BCD A B C D │ Excess-3 w x y z
+    0   0 0 0 0 │ 0 0 1 1
+    1   0 0 0 1 │ 0 1 0 0
+    2   0 0 1 0 │ 0 1 0 1
+    3   0 0 1 1 │ 0 1 1 0
+    4   0 1 0 0 │ 0 1 1 1
+    5   0 1 0 1 │ 1 0 0 0
+    6   0 1 1 0 │ 1 0 0 1
+    7   0 1 1 1 │ 1 0 1 0
+    8   1 0 0 0 │ 1 0 1 1
+    9   1 0 0 1 │ 1 1 0 0
+    10–15       │ don't care
+    K-maps with don't cares 10–15:
+    w = A + BC + BD
+    x = B'C + B'D + BC'D'
+    y = CD + C'D'   (= C ⊙ D)
+    z = D'
+- Circuit: z is an inverter, y an XNOR of C and D, x and w two-level AND-OR networks from the equations above.
+
+## 54e54a3a50  # 3:8 decoder from two 2:4 decoders
+    A2 A1 A0 │ outputs                 A1, A0 ─► both 2:4 decoders
+    0  x  x  │ upper decoder active:    A2 ─▷o── EN of decoder 1 → D0–D3
+             │ D0–D3 = minterms 0–3     A2 ───── EN of decoder 2 → D4–D7
+    1  x  x  │ lower decoder active:
+             │ D4–D7 = minterms 4–7
+    A2 A1 A0 │ D0 D1 D2 D3 D4 D5 D6 D7
+    0  0  0  │ 1  0  0  0  0  0  0  0
+    0  0  1  │ 0  1  0  0  0  0  0  0
+    0  1  0  │ 0  0  1  0  0  0  0  0
+    0  1  1  │ 0  0  0  1  0  0  0  0
+    1  0  0  │ 0  0  0  0  1  0  0  0
+    1  0  1  │ 0  0  0  0  0  1  0  0
+    1  1  0  │ 0  0  0  0  0  0  1  0
+    1  1  1  │ 0  0  0  0  0  0  0  1
+- The two low bits drive both 2:4 decoders in parallel; the MSB A2 acts as the enable: A2 = 0 enables the first (outputs 0–3), A2 = 1 (through no inverter) enables the second (outputs 4–7). Exactly one output is 1.
+
+## 8b122046f6  # SR flip-flop → JK flip-flop
+    J K Q │ Q+ │ S R
+    0 0 0 │ 0  │ 0 X
+    0 0 1 │ 1  │ X 0
+    0 1 0 │ 0  │ 0 X
+    0 1 1 │ 0  │ 0 1
+    1 0 0 │ 1  │ 1 0
+    1 0 1 │ 1  │ X 0
+    1 1 0 │ 1  │ 1 0
+    1 1 1 │ 0  │ 0 1
+    K-map S (JK rows, Q cols)       K-map R
+          Q=0  Q=1                         Q=0  Q=1
+    00     0    X                     00    X    0
+    01     0    0                     01    X    1
+    11     1    0                     11    0    1
+    10     1    X                     10    0    0
+    S = JQ'                         R = KQ
+    J ──AND(J, Q')── S ┌──────┐
+    K ──AND(K, Q)─── R │ SR FF├── Q  (fed back to the R AND gate)
+               CLK ────┤>     ├── Q' (fed back to the S AND gate)
+- Feeding Q' and Q back means S and R are never both 1, and J = K = 1 toggles the output.
+
+## a34e42c244  # 4-bit ripple counter with D flip-flops
+    each stage: D = Q' (toggles every clock edge it receives)
+    CLK ─► FF0 ── Q0 ─┐
+           FF1 ◄── Q0' (clock)── Q1 ─┐
+           FF2 ◄── Q1' ── Q2 ─┐
+           FF3 ◄── Q2' ── Q3
+    clocks  Q3 Q2 Q1 Q0
+    0       0  0  0  0
+    1       0  0  0  1
+    2       0  0  1  0
+    3       0  0  1  1
+    …
+    15      1  1  1  1
+    16      0  0  0  0
+- Each D flip-flop has its Q' connected to its D, so it divides its clock by 2. Only FF0 is driven by the system clock; each next stage is clocked by the previous stage's Q' (for rising-edge flip-flops), so it toggles when the previous bit goes 1 → 0. The count goes 0 → 15 and wraps.
+- **Asynchronous**: the carry ripples through the stages, so the outputs settle one after another (delay up to 4 × t_pd) and temporary wrong counts (glitches) can appear — simple but slower than a synchronous counter.
+
+## cbdcb46100 40598d0575  # Mealy vs Moore (diagrams); characteristic equations
+    D:  Q(t+1) = D
+    JK: Q(t+1) = JQ' + K'Q
+    T:  Q(t+1) = T ⊕ Q = TQ' + T'Q
+    Moore:  inputs ─► [next-state logic] ─► [state register] ─► [output logic] ─► outputs
+                          ▲________________________│      (output logic sees the state only)
+    Mealy:  inputs ─┬► [next-state logic] ─► [state register] ─┬► [output logic] ─► outputs
+                    └────────────────────────────────────────────┘ (output logic sees state + inputs)
+    Moore                                     Mealy
+    output depends on state only              output depends on state and inputs
+    output written in the state (S1/0)        output written on the arc (1/0)
+    more states usually                       fewer states
+    output synchronised with clock            output reacts within the same cycle
+    no glitches from input changes            may glitch with input changes
+
+## 114c810d3b  # processor–memory connection
+    Processor                                        Memory
+    ┌──────────┐   k-bit address bus                ┌──────────────┐
+    │   MAR ───┼──────────────────────────────────► │ up to 2ᵏ     │
+    │   MDR ◄──┼──── n-bit data bus ─────────────►  │ addressable  │
+    │          │   control lines: R/W', MFC, size    │ locations,   │
+    │  control ┼◄──────────────────────────────────► │ word = n bits│
+    └──────────┘                                     └──────────────┘
+- **MAR** (memory address register) drives the k-bit address bus; **MDR** (memory data register) connects to the n-bit data bus, sending data on writes and receiving it on reads.
+- Control lines: **Read/Write**, **MFC** (memory function completed: memory signals that the transfer is done), byte/word size.
+- Read: address → MAR, assert Read, wait for MFC, data → MDR. Write: address → MAR, data → MDR, assert Write, wait for MFC.
+- Memory access time / cycle time measure speed; a cache sits between processor and main memory to reduce the effective access time.
+
+## aa637ed321  # read a line of characters and echo it (program-controlled I/O)
+> Assumes keyboard DATAIN with status flag SIN (bit 3 of INSTATUS) and display DATAOUT with flag SOUT (bit 3 of OUTSTATUS); R0 points to the buffer LOC; the line ends with a carriage return CR.
+    MoveInt #LOC, R0            ; R0 → start of the buffer
+    READ:  TestBit  #3, INSTATUS ; wait until a character is ready (SIN = 1)
+           Branch=0 READ
+           MoveByte DATAIN, (R0) ; store the character
+    ECHO:  TestBit  #3, OUTSTATUS; wait until the display is ready (SOUT = 1)
+           Branch=0 ECHO
+           MoveByte (R0), DATAOUT; send the character to the display
+           Compare  #CR, (R0)+   ; was it a carriage return? advance pointer
+           Branch≠0 READ         ; no → read the next character
+           Call     PROCESS      ; yes → line complete
+- The processor polls the status flags (busy-wait); reading DATAIN clears SIN, writing DATAOUT clears SOUT.
+
+## 815bdb39fb  # indirect, indexed, autoincrement addressing
+- **(i) Indirect**: the instruction names a register (or memory location) that holds the operand's address: EA = [Ri] (or [LOC]). `Add (R1), R0` → R0 ← R0 + Mem[R1]. Useful for pointers.
+- **(ii) Indexed**: EA = X + [Ri] (constant offset plus index register). `Add 20(R1), R2` → R2 ← R2 + Mem[R1 + 20]; MIPS `lw $t0, 8($s0)`. Used for arrays and record fields.
+- **(iii) Autoincrement**: EA = [Ri], then Ri is incremented by the operand size. `Add (R2)+, R0` → R0 ← R0 + Mem[R2]; R2 ← R2 + 4. Steps through lists/arrays (and pops a stack); autodecrement −(Ri) decrements first (push).
+
+## 2369ef4f5e  # shift-and-add: 1101 × 1011
+    M = 1101 (13), Q = 1011 (11), C = 0, A = 0000
+    cycle  q0  action                 C  A     Q
+    0                                 0  0000  1011
+    1      1   A = A + M = 1101       0  1101  1011
+               shift right            0  0110  1101
+    2      1   A = 0110 + 1101        1  0011  1101
+               shift right            0  1001  1110
+    3      0   no add, shift right    0  0100  1111
+    4      1   A = 0100 + 1101        1  0001  1111
+               shift right            0  1000  1111
+= Product A Q = **1000 1111** = 143 = 13 × 11.
+
+## 40d91f652c  # control steps for Add (R3), R1 (single bus)
+    1  PC_out, MAR_in, Read, Select4, Add, Z_in     ; fetch: MAR ← PC, Z ← PC + 4
+    2  Z_out, PC_in, Y_in, WMFC                      ; PC ← PC + 4, wait for memory
+    3  MDR_out, IR_in                                ; IR ← instruction
+    4  R3_out, MAR_in, Read                          ; operand address = [R3]
+    5  R1_out, Y_in, WMFC                            ; Y ← R1, wait for the operand
+    6  MDR_out, SelectY, Add, Z_in                   ; Z ← Y + Mem[R3]
+    7  Z_out, R1_in, End                             ; R1 ← result
+- Steps 1–3 fetch; 4–7 execute. Only one register drives the bus per step; WMFC waits for memory function completed.
+
+## f1e60a488d 3926b18fb6  # 0x43640000 and 0xBE200000 to decimal
+    0x43640000 = 0 10000110 11001000…0: exponent 134 − 127 = 7, 1.11001₂ × 2⁷ = 11100100₂ = 228
+    0xBE200000 = 1 01111100 01000000…0: exponent 124 − 127 = −3, −1.01₂ × 2⁻³ = −1.25 / 8 = −0.15625
+= (i) **228.0**, (ii) **−0.15625**.
+
+## 885b504fba  # minimise Σm(0,1,2,5,7,8,9,10,13,15)
+    K-map (AB rows, CD cols)   CD 00 01 11 10
+                          AB 00     1  1  0  1
+                             01     0  1  1  0
+                             11     0  1  1  0
+                             10     1  1  0  1
+    EPIs: B'D' (0, 2, 8, 10 corners), BD (5, 7, 13, 15)
+    1 and 9 left: C'D (1, 5, 9, 13) or B'C' (0, 1, 8, 9)
+= **F = BD + B'D' + C'D** (or B'C' instead of C'D).
+
+## 8ec00c0431  # sequence detector (three or more 1s): state table, D K-maps
+> Moore machine: S0 → S1 → S2 → S3 on consecutive 1s, any 0 returns to S0, S3 stays on 1 and outputs 1. Encoding S0 = 00, S1 = 01, S2 = 10, S3 = 11 (A B).
+    present AB  x │ next AB │ DA DB │ y
+    00          0 │ 00      │ 0  0  │ 0
+    00          1 │ 01      │ 0  1  │ 0
+    01          0 │ 00      │ 0  0  │ 0
+    01          1 │ 10      │ 1  0  │ 0
+    10          0 │ 00      │ 0  0  │ 0
+    10          1 │ 11      │ 1  1  │ 0
+    11          0 │ 00      │ 0  0  │ 1
+    11          1 │ 11      │ 1  1  │ 1
+    K-map DA (AB rows, x cols)     K-map DB
+           x=0  x=1                       x=0  x=1
+    00      0    0                  00     0    1
+    01      0    1                  01     0    0
+    11      0    1                  11     0    1
+    10      0    1                  10     0    1
+    DA = Ax + Bx                    DB = Ax + B'x          y = AB
+
+## 9934fb8964  # BCD (decade) counter with JK flip-flops
+> Flip-flops Q8 Q4 Q2 Q1 count 0000 → 1001 → 0000; states 1010–1111 are don't-cares. JK excitation: 0→0: 0X, 0→1: 1X, 1→0: X1, 1→1: X0.
+    present Q8Q4Q2Q1 │ next │ J8K8 J4K4 J2K2 J1K1
+    0000             │ 0001 │ 0X   0X   0X   1X
+    0001             │ 0010 │ 0X   0X   1X   X1
+    0010             │ 0011 │ 0X   0X   X0   1X
+    0011             │ 0100 │ 0X   1X   X1   X1
+    0100             │ 0101 │ 0X   X0   0X   1X
+    0101             │ 0110 │ 0X   X0   1X   X1
+    0110             │ 0111 │ 0X   X0   X0   1X
+    0111             │ 1000 │ 1X   X1   X1   X1
+    1000             │ 1001 │ X0   0X   0X   1X
+    1001             │ 0000 │ X1   0X   0X   X1
+    J1 = K1 = 1
+    J2 = Q8'Q1        K2 = Q1
+    J4 = K4 = Q2Q1
+    J8 = Q4Q2Q1       K8 = Q1
+- Four JK flip-flops on a common clock (synchronous) with these AND gates on their J/K inputs.
+
+## 1f4a3186de 2fcca3723b ca8d3579a1  # 4-bit Johnson counter
+    D0 ◄── Q3' ;  D1 ◄── Q0 ;  D2 ◄── Q1 ;  D3 ◄── Q2     (common clock, cleared to 0000)
+    clock  Q0 Q1 Q2 Q3      decode
+    0      0  0  0  0       Q0'Q3'
+    1      1  0  0  0       Q0Q1'
+    2      1  1  0  0       Q1Q2'
+    3      1  1  1  0       Q2Q3'
+    4      1  1  1  1       Q0Q3
+    5      0  1  1  1       Q0'Q1
+    6      0  0  1  1       Q1'Q2
+    7      0  0  0  1       Q2'Q3
+    8      0  0  0  0       (repeats)
+- A 4-bit shift register with the complement of the last output fed back: 2 × 4 = **8** states; each decoded with one 2-input AND gate.
+
+## c0196d4457  # interrupts vs subroutines
+- An **interrupt** is a hardware signal (interrupt-request line) from an I/O device asking the processor for service. The processor finishes the current instruction, saves the PC (and status), disables further interrupts, and jumps to the **interrupt-service routine (ISR)**; at the end, return-from-interrupt restores the PC and status. It avoids wasting time polling (busy-waiting).
+- Handling details: interrupt **enable/disable** (mask bits), **acknowledgement**, **priorities** for several devices, **vectored** interrupts (the device supplies the ISR address), and **exceptions** (errors, debugging traps, OS calls) use the same mechanism.
+    Interrupt service routine                   Subroutine
+    triggered by an external event at any       called deliberately by a Call instruction
+    time, unrelated to the running program      in the program
+    may have nothing to do with the program     performs a task for the calling program
+    processor must save status/registers        caller/callee save only what the
+    automatically (state must be invisible)     convention requires
+    needs acknowledgement, enable/disable,      no such hardware mechanism
+    priority handling
+    latency matters (response time)             no latency concern
+
+## 4d76333f3c  # standard I/O interfaces (PCI, SCSI, USB)
+    Processor ── processor bus ── bridge ── PCI bus ──┬── SCSI controller ── SCSI bus ── disks, CD-ROM
+                 main memory ─────┘                   ├── Ethernet interface
+                                                       ├── USB controller ── USB hub ── keyboard, camera…
+                                                       └── ISA interface (legacy)
+- **PCI** (Peripheral Component Interconnect): a processor-independent bus on the motherboard; synchronous, multiplexed address/data lines, burst transfers, plug-and-play configuration of devices at power-up.
+- **SCSI** (Small Computer System Interface): connects disks and other mass-storage devices to a controller; an initiator (controller) and targets; arbitration, selection, then data transfer of blocks; devices can disconnect while seeking.
+- **USB** (Universal Serial Bus): serial, tree of hubs; host-polled (devices only respond); plug-and-play and hot-pluggable; isochronous traffic for audio/video; supplies power.
+> Example in detail: **USB**: the host controller sits at the root of a tree of hubs; each device gets a 7-bit address when attached (enumeration); all transfers are initiated by the host in frames (1 ms), so devices never collide; packets carry token, data and handshake; speeds from low (1.5 Mb/s) to high (480 Mb/s) and beyond.
+
+## 0d121abd38  # Booth: −13 × 6
+    5-bit: M = −13 = 10011, −M = 01101 (13), Q = 6 = 00110, expected −78
+    recoding (b_i−1 − b_i, b_−1 = 0):
+    Q      0  0  1  1  0 (0)
+    digit  0 +1  0 −1  0          (+8 − 2 = 6)
+    −M × 2¹    0000011010    +26
+    +M × 2³    1110011000    −104
+    sum        1110110010    −78
+= −13 × 6 = **1110110010** (10-bit) = −78.
+
+## 0bc777b97c  # non-restoring division steps
+> Divide an n-bit Q by M; A (n + 1 bits) starts at 0. The restore step is avoided: a negative A is corrected by adding M in the next step instead.
+    Step 1 (repeat n times):
+      if A ≥ 0 (sign 0): shift A, Q left one bit, then A ← A − M
+      if A < 0 (sign 1): shift A, Q left one bit, then A ← A + M
+      set q0 = 1 if the new A ≥ 0, else q0 = 0
+    Step 2: if the final A is negative, A ← A + M (to get the correct remainder)
+    quotient = Q, remainder = A
+    example 8 ÷ 3 (Q = 1000, M = 00011):
+    1  A ≥ 0: shift → 00001 000_, A − M = 11110 (neg) → q0 = 0
+    2  A < 0: shift → 11100 000_, A + M = 11111 (neg) → q0 = 0
+    3  A < 0: shift → 11110 000_, A + M = 00001 (pos) → q0 = 1
+    4  A ≥ 0: shift → 00010 001_, A − M = 11111 (neg) → q0 = 0
+    final A negative → A + M = 00010;  Q = 0010 (2), remainder 2
+- One add or subtract per step (restoring needs a subtract plus a possible add-back).
+
+## b95e1b4185  # Σ(0,1,2,5,8,10,13) to simplified POS (4 variables w x y z)
+> The minterm list goes up to 13, so the function has four variables (written w, x, y, z). Group the 0s.
+    K-map (wx rows, yz cols)   yz 00 01 11 10
+                          wx 00     1  1  0  1
+                             01     0  1  0  0
+                             11     0  1  0  0
+                             10     1  0  0  1
+    0s grouped: yz (3, 7, 11, 15), xz' (4, 6, 12, 14), wx'z (9, 11)
+    F' = yz + xz' + wx'z
+= **F = (y' + z')(x' + z)(w' + x + z')** (De Morgan on F').
+
+## 337f5fd0a7  # 3-input majority circuit
+    A B C │ F
+    0 0 0 │ 0
+    0 0 1 │ 0
+    0 1 0 │ 0
+    0 1 1 │ 1
+    1 0 0 │ 0
+    1 0 1 │ 1
+    1 1 0 │ 1
+    1 1 1 │ 1
+    F = Σ(3, 5, 6, 7) → K-map groups AB, AC, BC
+    F = AB + AC + BC
+    A ─┬─AND(A,B)─┐
+    B ─┼─AND(A,C)─┼─ OR ── F
+    C ─┴─AND(B,C)─┘
+- This is also the carry-out of a full adder.
+
+## 59348cfc2f  # F = Σ(1,3,4,11,12,13,14,15) with a 4:1 MUX and gates
+> Selects A, B; each data input is a function of C, D.
+    AB   minterms      F for CD = 00 01 10 11   input
+    00   0, 1, 2, 3    0  1  0  1               I0 = D
+    01   4, 5, 6, 7    1  0  0  0               I1 = C'D' = (C + D)'   (NOR gate)
+    10   8, 9, 10, 11  0  0  0  1               I2 = CD               (AND gate)
+    11   12 … 15       1  1  1  1               I3 = 1
+    F = A'B'·D + A'B·C'D' + AB'·CD + AB·1
+
+## 45c3e46961  # structural Verilog 2-to-4 decoder with enable
+    module dec2to4 (input wire a1, a0, en, output wire [3:0] y);
+      wire n1, n0;
+      not g0 (n1, a1);
+      not g1 (n0, a0);
+      and g2 (y[0], en, n1, n0);   // en·a1'·a0'
+      and g3 (y[1], en, n1, a0);   // en·a1'·a0
+      and g4 (y[2], en, a1, n0);   // en·a1·a0'
+      and g5 (y[3], en, a1, a0);   // en·a1·a0
+    endmodule
+    en a1 a0 │ y3 y2 y1 y0
+    0  x  x  │ 0  0  0  0
+    1  0  0  │ 0  0  0  1
+    1  0  1  │ 0  0  1  0
+    1  1  0  │ 0  1  0  0
+    1  1  1  │ 1  0  0  0
+- Circuit: two inverters for a1', a0' and four 3-input AND gates, each ANDing en with one combination of the (possibly inverted) inputs.
+
+## 174c3dbca5  # JK flip-flop from a D flip-flop
+    J K Q │ Q+ = D
+    0 0 0 │ 0
+    0 0 1 │ 1      (hold)
+    0 1 0 │ 0
+    0 1 1 │ 0      (reset)
+    1 0 0 │ 1
+    1 0 1 │ 1      (set)
+    1 1 0 │ 1
+    1 1 1 │ 0      (toggle)
+    K-map (JK rows, Q cols) → groups JQ' and K'Q
+    D = JQ' + K'Q
+    J ─AND(J, Q')─┐
+                  OR ── D ┌────┐
+    K ─▷o─AND(K', Q)─┘    │ D  ├── Q ──┐ (fed back)
+                     CLK ─┤>   ├── Q' ─┘
+                          └────┘
+
+## 496d0af937  # shift register; serial adder
+- A **shift register** is a chain of flip-flops sharing a clock, each feeding the next, so the stored bits move one position per clock (serial-in/serial-out, serial-in/parallel-out, etc.).
+    shift reg A (augend) ── LSB out ──┐
+                                      ├── FA ── S ──► shift into A (or a result register)
+    shift reg B (addend) ── LSB out ──┤
+                    Q (carry FF) ─────┘   Cout ──► D of carry flip-flop
+- On each clock the LSBs of A and B and the stored carry Q are added by one full adder; the sum bit is shifted into the result register and the carry is stored for the next bit. n clocks add n-bit numbers using one full adder.
+    Q x y │ Q+ (carry) │ S
+    0 0 0 │ 0          │ 0
+    0 0 1 │ 0          │ 1
+    0 1 0 │ 0          │ 1
+    0 1 1 │ 1          │ 0
+    1 0 0 │ 0          │ 1
+    1 0 1 │ 1          │ 0
+    1 1 0 │ 1          │ 0
+    1 1 1 │ 1          │ 1
+    S = x ⊕ y ⊕ Q,  Q+ = xy + xQ + yQ
+
+## 9f41cd370b  # JK counter 0 → 6 (repeating)
+    present Q2Q1Q0 │ next │ J2K2 J1K1 J0K0
+    000            │ 001  │ 0X   0X   1X
+    001            │ 010  │ 0X   1X   X1
+    010            │ 011  │ 0X   X0   1X
+    011            │ 100  │ 1X   X1   X1
+    100            │ 101  │ X0   0X   1X
+    101            │ 110  │ X0   1X   X1
+    110            │ 000  │ X1   X1   0X
+    111 unused (don't care)
+    J2 = Q1Q0      K2 = Q1
+    J1 = Q0        K1 = Q2 + Q0
+    J0 = (Q2Q1)'   K0 = 1
+- Three JK flip-flops on a common clock; J0 is a NAND of Q2 and Q1; K1 an OR gate; J2 an AND gate.
+
+## 1009d95ac0  # reg vs wire; 16-bit inputs; $monitor
+- a) A **wire** is a connection driven continuously (by `assign` or a module/gate output); it holds no value of its own. A **reg** stores a value assigned inside `always`/`initial` blocks until it is assigned again (used for testbench stimuli and procedural outputs).
+    b) input wire [15:0] A, B;           // in a module port list (or: reg [15:0] A, B; in a testbench)
+    c) $monitor("A=%h B=%h op=%b ALUResult=%h", A, B, op, ALUResult);
+
+## 473e3305c6  # 7-bit sign-magnitude, 1's and 2's complement
+    value   sign-magnitude   1's complement   2's complement
+    5       0000101          0000101          0000101
+    −2      1000010          1111101          1111110
+    14      0001110          0001110          0001110
+    −10     1001010          1110101          1110110
+    26      0011010          0011010          0011010
+    −19     1010011          1101100          1101101
+    51      0110011          0110011          0110011
+    −43     1101011          1010100          1010101
+- Positive numbers look the same in all three; negatives: sign-magnitude sets the MSB, 1's complement inverts every bit, 2's complement inverts and adds 1.
+
+## dd5db5ccc0  # three-, two-, one- and zero-address instructions
+    evaluate X = (A + B) × C
+    three-address:  Add R1, A, B        ; R1 ← A + B     (op dest, src1, src2)
+                    Mul X, R1, C        ; X ← R1 × C
+    two-address:    Move R1, A          ; R1 ← A         (op dest/src1, src2)
+                    Add R1, B           ; R1 ← R1 + B
+                    Mul R1, C
+                    Move X, R1
+    one-address:    Load A              ; AC ← A         (accumulator implied)
+                    Add B               ; AC ← AC + B
+                    Mul C
+                    Store X
+    zero-address:   Push A ; Push B ; Add  ; Push C ; Mul ; Pop X   (stack machine)
+- Fewer addresses → shorter instructions but more instructions per task; three-address code is compact in instruction count (MIPS uses 3 registers), zero-address needs a stack.
+
+## b18e910de2  # effective addresses with R1 = 1200, R2 = 4600
+    (a) Load 20(R1), R5       index: EA = 20 + 1200 = 1220
+    (b) Move #3000, R5        immediate: no memory operand (the operand 3000 is in the instruction)
+    (c) Store R5, 30(R1, R2)  base + index + offset: EA = 30 + 1200 + 4600 = 5830
+    (d) Add −(R2), R5         autodecrement: R2 ← 4600 − 4 = 4596, EA = 4596
+    (e) Sub (R1)+, R5         autoincrement: EA = 1200, then R1 ← 1204
+- (Assuming 4-byte word operands for the auto-increment/decrement step.)
+
+## cf6bb8ef7f  # SCSI read of non-contiguous sectors
+- 1. The SCSI controller (initiator) **arbitrates** for the bus and, after winning, **selects** the target (disk controller), handing control of the bus to it.
+- 2. The target requests the **command** from the initiator; the initiator sends the read command naming the sectors.
+- 3. The target realises it must first seek, so it **disconnects** from the bus (releasing it for others).
+- 4. The target seeks and reads the first sector(s) into its buffer, then **reselects** (arbitrates again) the initiator, and transfers the data; then it tells the initiator it is suspending again (**disconnect**) while it moves to the next non-contiguous sector.
+- 5. Step 4 repeats for every remaining sector group (seek, reselect, transfer, disconnect).
+- 6. When all data is transferred, the target sends a **status/command complete** message and releases the bus; the initiator raises an interrupt to tell the processor the block is in memory (DMA).
+
+## 9e9155d108  # multiple-bus organisation (three-bus)
+    bus A ──┬─────────┬──────────┬────────── (operand 1 to ALU input A)
+    bus B ──┼────┬────┼──────────┼────────── (operand 2 to ALU input B)
+            │    │    │          │
+          register file (2 read ports A, B; 1 write port C)   PC, IR, MDR, MAR, incrementer
+            │                    │
+    bus C ──┴─────── ALU output ─┘ (result written back in the same cycle)
+- With **three buses**, two operands can be read from the register file and the result written back in a single clock (`Add R4, R5, R6` → one step: R5_out(A), R6_out(B), Add, R4_in(C)); no temporary Y and Z registers are needed. An **incrementer** updates the PC without using the ALU.
+- Compared with a single bus: fewer control steps per instruction (faster), at the cost of more wiring and a multi-ported register file.
+    Add R4, R5, R6 (three-bus):
+    1 PC_out, R=B, MAR_in, Read, IncPC
+    2 WMFC
+    3 MDR_outB, R=B, IR_in
+    4 R4_outA, R5_outB, SelectA, Add, R6_in, End
+
+## 9cfb0a2e88  # hardwired control unit
+    IR ─► instruction decoder ─► INS1 … INSm ─┐
+    CLK ─► control step counter ─► step decoder ─► T1 … Tn ─┼─► encoder (AND-OR logic) ─► control signals
+    condition codes, external inputs (MFC, interrupts) ─────┘          (PC_out, MAR_in, Add, End …)
+- The step counter (reset by **End**) advances once per clock; the step decoder gives one-hot T1…Tn; the instruction decoder gives one line per instruction; the encoder is fixed combinational logic: e.g. Z_in = T1 + T6·ADD + T4·BR + …; End = T7·ADD + T5·BR + …; WMFC stalls the counter.
+    Hardwired                                   Microprogrammed
+    + fastest (signals from gates directly)     − slower (control-store read per step)
+    + fewer components for simple ISAs           + regular structure, easy to design
+    − hard to design, debug and modify           + easy to change/extend (edit the microcode)
+      (rewire for every change)
+    − complex for large instruction sets         + suits complex instruction sets (CISC)
+    used in RISC processors                      used in older/CISC processors
+
+## 2eaa107bc1  # elevator F = Σ(0,6,8,13,14) + d(2,4,10), NAND implementation
+    K-map (AB rows, CD cols)    CD 00 01 11 10
+                          AB 00     1  0  0  X
+                             01     X  0  0  1
+                             11     0  1  0  1
+                             10     1  0  0  X
+    B'D' (0, 2, 8, 10)   CD' (2, 6, 10, 14)   ABC'D (13)
+    F = B'D' + CD' + ABC'D
+- NAND–NAND form (two-level): F = ((B'D')' · (CD')' · (ABC'D)')'
+    B' , C', D' from NAND gates with tied inputs (NAND(x, x) = x')
+    N1 = NAND(B', D')          2-input
+    N2 = NAND(C, D')           2-input
+    N3 = NAND(A, B, C', D)     4-input
+    F  = NAND(N1, N2, N3)      3-input
+
+## 1acd740b60 8e2f7669aa  # 1-bit comparator; CLA C1 and C2
+    A B │ G1 (A>B)  EQ  G2 (A<B)
+    0 0 │ 0         1   0
+    0 1 │ 0         0   1
+    1 0 │ 1         0   0
+    1 1 │ 0         1   0
+    G1 = AB'      EQ = A'B' + AB = (A ⊕ B)'      G2 = A'B
+    A ──┬───────────── AND(A, B') ── G1
+        └─▷o─ A' ─┐
+    B ──┬───────────── AND(A', B) ── G2
+        └─▷o─ B'      EQ = NOR(G1, G2) (or OR of A'B', AB)
+- **CLA**: in a ripple-carry adder each carry waits for the previous one (delay ∝ N). A CLA computes every carry directly from G_i = A_iB_i (column generates a carry) and P_i = A_i + B_i (column propagates an incoming carry) and C0, in two gate levels, so all carries are ready at the same time.
+    C1 = G0 + P0C0
+    C2 = G1 + P1C1 = G1 + P1G0 + P1P0C0
+
+## eb53e44b47  # F = Σ(1,2,6,7) with a 4:1 MUX; 2:4 decoder; priority encoder
+    x y z │ F       selects x, y:
+    0 0 0 │ 0       xy = 00 → F = z    (I0 = z)
+    0 0 1 │ 1       xy = 01 → F = z'   (I1 = z')
+    0 1 0 │ 1       xy = 10 → F = 0    (I2 = 0)
+    0 1 1 │ 0       xy = 11 → F = 1    (I3 = 1)
+    1 0 0 │ 0
+    1 0 1 │ 0
+    1 1 0 │ 1
+    1 1 1 │ 1
+    2:4 decoder: X Y │ F0 F1 F2 F3        F0 = X'Y',  F1 = X'Y,  F2 = XY',  F3 = XY
+                 0 0 │ 1  0  0  0        (two NOT gates + four 2-input AND gates)
+                 0 1 │ 0  1  0  0
+                 1 0 │ 0  0  1  0
+                 1 1 │ 0  0  0  1
+- iii. Priority encoder: D3 = 0, D2 = 1 → the highest active input is D2 → **xy = 10**.
+
+## 3b905960b3 0199f34347  # T flip-flop; T from JK; three differences
+    T Q │ Q+          Q(n+1) = T ⊕ Q = TQ' + T'Q
+    0 0 │ 0  hold
+    0 1 │ 1
+    1 0 │ 1  toggle
+    1 1 │ 0
+- T from JK: JK with J = K = 1 toggles and J = K = 0 holds, exactly the T behaviour, so **J = K = T** (tie J and K together and drive them with T). Check: Q+ = JQ' + K'Q = TQ' + T'Q ✓.
+    T ──┬── J ┌────┐
+        └── K │ JK ├── Q
+         CLK ─┤>   ├── Q'
+              └────┘
+- ii. 1. A latch is level-sensitive, a flip-flop edge-triggered. 2. Mealy outputs depend on state and inputs, Moore outputs on the state only. 3. A Johnson counter feeds back Q' of the last stage (2n states), a ring counter feeds back Q (n states).
+
+## f5dc5d3f33 af71347875  # full adder + D flip-flop; 2-bit synchronous up counter with JK
+    S = x ⊕ y ⊕ Q          Q(t+1) = D = C = xy + xQ + yQ
+    Q x y │ Q+ │ S
+    0 0 0 │ 0  │ 0
+    0 0 1 │ 0  │ 1
+    0 1 0 │ 0  │ 1
+    0 1 1 │ 1  │ 0
+    1 0 0 │ 0  │ 1
+    1 0 1 │ 1  │ 0
+    1 1 0 │ 1  │ 0
+    1 1 1 │ 1  │ 1
+    state diagram (xy/S):  state 0: 00/0, 01/1, 10/1 stay;  11/0 → state 1
+                           state 1: 01/0, 10/0, 11/1 stay;  00/1 → state 0
+> ii. 2-bit up counter 00 → 01 → 10 → 11 → 00:
+    Q1 Q0 │ next │ J1 K1 J0 K0
+    0  0  │ 0 1  │ 0  X  1  X
+    0  1  │ 1 0  │ 1  X  X  1
+    1  0  │ 1 1  │ X  0  1  X
+    1  1  │ 0 0  │ X  1  X  1
+    J0 = K0 = 1        J1 = K1 = Q0
+- Gate level: FF0 has J and K tied to logic 1 (toggles every clock); FF1 has J and K tied to Q0 (toggles when Q0 = 1); both share the clock.
+
+## 8a063aa223  # 2-state Mealy machine with D flip-flop
+- 1. A **Mealy** machine (outputs on the arcs). It outputs 1 when a 1 arrives right after a 0: it detects the sequence **01**.
+    encoding S0 = 0, S1 = 1 (state Q), input x, output y
+    Q x │ Q+ │ y
+    0 0 │ 1  │ 0
+    0 1 │ 0  │ 0
+    1 0 │ 1  │ 0
+    1 1 │ 0  │ 1
+    D = Q+ = x'          y = Qx
+- Circuit: one D flip-flop whose D input is x through an inverter; output y = AND(Q, x).
+
+## c0540bdde1 f9accb73b3  # 5-bit 2's complement add/subtract; matching
+    −10 = 10110, −15 = 10001
+      10110 + 10001 = 1 00111 → 5-bit result 00111 = +7
+      two negatives gave a positive → OVERFLOW (−25 is outside −16 … +15)
+    9 − 14 = 9 + (−14): 9 = 01001, −14 = 10010
+      01001 + 10010 = 11011 = −5 → correct, no overflow (operands of different signs)
+- (ii) 1 → d (memory-mapped I/O: devices and memory share one address space); 2 → a (SCSI connects multiple storage and peripheral devices); 3 → b (debugging uses exceptions: trace/breakpoint); 4 → c (vectored interrupts jump to a predefined service-routine address).
+
+## bcbe1dbd6e  # sum of the first N odd numbers; relative addressing
+    ; R1 = counter, R2 = current odd number, R0 = running sum
+            Move    N, R1          ; R1 ← N
+            Move    #1, R2         ; first odd number
+            Clear   R0             ; sum = 0
+    LOOP:   Add     R2, R0         ; sum ← sum + odd
+            Add     #2, R2         ; next odd number
+            Decrement R1
+            Branch>0 LOOP          ; repeat N times
+            Move    R0, SUM        ; store the result (= N²)
+- **Relative addressing**: EA = [PC] + X, the operand/target is given as an offset from the program counter. Used for **branch targets** (and position-independent code), since the target is usually near the branch: `Branch>0 LOOP` is encoded as X(PC) with X = LOOP − (address after the branch).
+
+## f7e0d5fca0  # SRAM vs DRAM; 4K × 8 address lines; bus arbitration
+    SRAM                                   DRAM
+    bit stored in cross-coupled inverters  bit stored as charge on a capacitor
+    (6 transistors)                        (1 transistor + 1 capacitor)
+    no refresh needed                      must be refreshed periodically
+    faster                                 slower (and destructive read)
+    less dense, more expensive per bit     dense, cheap per bit
+    used for caches, register files        used for main memory
+    4K × 8 = 2¹² words → 12 address lines (and 8 data lines)
+- (A) **Centralised arbitration**: a single bus arbiter (often in the processor) receives the bus-request lines. With a **daisy chain**, the grant signal BG passes from device to device in a fixed order; the first requesting device in the chain keeps the grant and the others never see it, so priority is set by position (or the arbiter uses a priority encoder / rotating priority).
+- (B) **Distributed arbitration**: each device has a unique ID (e.g. 4 bits) and drives it onto shared open-collector arbitration lines. Comparing bit by bit from the MSB, a device that sees a 1 on a line where its own bit is 0 stops driving all lower bits. After settling, the lines show the **highest ID**, and that device wins. Example: IDs 5 (0101) and 6 (0110) → 6 wins.
+
+## 907b6fb997 a56a239e1a  # bit-pair Booth −11 × −12; CSA for 13 × 15
+    6-bit: M = −11 = 110101, Q = −12 = 110100, expected +132
+    bit-pair recoding of Q (pairs b_i+1 b_i | b_i−1 from the right):
+    (b1 b0 | b−1) = 0 0 | 0 → 0
+    (b3 b2 | b1)  = 0 1 | 0 → +1
+    (b5 b4 | b3)  = 1 1 | 0 → −1         Q = −1·16 + 1·4 + 0 = −12
+    partial products (12-bit):
+    0 × M × 2⁰     000000000000      0
+    +1 × M × 2²    111111010100    −44
+    −1 × M × 2⁴    000010110000   +176
+    sum            000010000100   +132
+= (i) **000010000100** = 132.
+> (ii) 13 × 15: the multiplier 1111 gives four partial products of 13 shifted:
+    P0 = 0000 1101 (13)    P1 = 0001 1010 (26)    P2 = 0011 0100 (52)    P3 = 0110 1000 (104)
+    level 1 (P0, P1, P2): S = P0 ⊕ P1 ⊕ P2       = 0010 0011 (35)
+                           C = majority, shifted  = 0011 1000 (56)
+    level 2 (S, C, P3):   S = 0 0111 0011 (115)
+                           C = 0 0101 0000 (80)
+    final add: 115 + 80 = 195 = 1100 0011
+= 13 × 15 = **195**.
+
+## ed2abc28d5  # 1111 ÷ 0010 (restoring); −24.25 in IEEE single
+    Q = 1111 (15), M = 00010 (2), A = 00000
+    step  shift A, Q          A − M            result
+    1     A = 00001 Q = 111_  11111 (neg)      q0 = 0, restore A = 00001   Q = 1110
+    2     A = 00011 Q = 110_  00001 (pos)      q0 = 1, A = 00001           Q = 1101
+    3     A = 00011 Q = 101_  00001 (pos)      q0 = 1, A = 00001           Q = 1011
+    4     A = 00011 Q = 011_  00001 (pos)      q0 = 1, A = 00001           Q = 0111
+    quotient 0111 (7), remainder 00001 (1)
+    −24.25 = −11000.01₂ = −1.100001 × 2⁴ → sign 1, exponent 131 = 10000011
+    1 10000011 10000100000000000000000 = 1100 0001 1100 0010 0000 … = 0xC1C20000
+= (i) quotient **7**, remainder **1**; (ii) **0xC1C20000**.
+
+## 6e18569362 189ae598e3  # unconditional branch control steps; hardwired control unit
+    1  PC_out, MAR_in, Read, Select4, Add, Z_in      ; fetch, Z ← PC + 4
+    2  Z_out, PC_in, Y_in, WMFC                       ; PC ← PC + 4, Y ← PC
+    3  MDR_out, IR_in                                 ; IR ← branch instruction
+    4  Offset-field-of-IR_out, Add, Z_in              ; Z ← Y + offset (branch target)
+    5  Z_out, PC_in, End                              ; PC ← target
+- ii. Hardwired control unit units: **instruction register + decoder** (one output line INS_i per instruction); **control step counter** (advances each clock, reset by End) with a **step decoder** producing T1…Tn; **encoder** (AND-OR logic) that combines INS_i, T_j, condition codes (N, Z, …) and external inputs (MFC, interrupt requests) into each control signal, e.g. Z_in = T1 + T6·ADD + T4·BR; **Run/End** logic stops or restarts the counter (WMFC holds it until memory responds).
+    IR → decoder → INS1..INSm ─┐
+    clock → step counter → decoder → T1..Tn ─┼→ encoder → control signals (PC_out, Add, End …)
+    flags, MFC, interrupts ────┘
+
+## ca87f38dec  # minimise Σm(1,3,4,6,8,9,11,13,15) + d(0,2,14), NAND form
+    EPIs: A'D' (0,2,4,6), AD (9,11,13,15), B'C' (0,1,8,9); minterm 3 by A'B' (or B'D)
+    F = A'D' + AD + B'C' + A'B'
+    NAND–NAND: F = ( (A'D')' · (AD)' · (B'C')' · (A'B')' )'
+      N1 = NAND(A', D')   N2 = NAND(A, D)   N3 = NAND(B', C')   N4 = NAND(A', B')
+      F  = NAND(N1, N2, N3, N4)    (complements from NANDs with tied inputs)
+- Advantages of minimising: fewer gates and inputs (lower cost and chip area), less delay and power, and simpler wiring/testing.
+
+## 8842e1185a 56d6849645  # 4-bit adder-subtractor; overflow detection
+    B3 ⊕ M   B2 ⊕ M   B1 ⊕ M   B0 ⊕ M        (XOR gates, M = mode)
+      │        │        │        │
+    A3 FA3 ◄─ A2 FA2 ◄─ A1 FA1 ◄─ A0 FA0 ◄── C0 = M
+      │C4      │        │        │
+      S3       S2       S1       S0
+    V = C4 ⊕ C3 (overflow)
+- M = 0: XORs pass B and C0 = 0 → S = A + B. M = 1: XORs invert B and C0 = 1 → S = A + B' + 1 = A − B (2's complement).
+- **Overflow** (signed): the result doesn't fit in 4 bits when the carry into the MSB (C3) differs from the carry out (C4): V = C3 ⊕ C4. Equivalently, two operands of the same sign give a result of the opposite sign. For unsigned numbers C4 = 1 indicates a carry (add) or no borrow (subtract).
+
+## 76ec86e99c  # 1-bit priority comparator; 4-to-2 priority encoder
+    A B │ H (A>B)  S (A=B)  L (A<B)        H = AB'
+    0 0 │ 0        1        0              S = A'B' + AB = (A ⊕ B)'
+    0 1 │ 0        0        1              L = A'B
+    1 0 │ 1        0        0
+    1 1 │ 0        1        0
+    diagram: two inverters (A', B'), AND(A, B') → H, AND(A', B) → L, XNOR(A, B) (or NOR(H, L)) → S
+> (ii) 4-to-2 priority encoder, K3 highest priority: when several keys are pressed only the highest one is encoded, so the CPU always services the most important request first; V (valid) = 1 when any key is pressed.
+    K3 K2 K1 K0 │ x y │ V
+    0  0  0  0  │ X X │ 0
+    0  0  0  1  │ 0 0 │ 1
+    0  0  1  X  │ 0 1 │ 1
+    0  1  X  X  │ 1 0 │ 1
+    1  X  X  X  │ 1 1 │ 1
+    x = K3 + K2       y = K3 + K2'K1       V = K3 + K2 + K1 + K0
+= K2 and K0 pressed together → output **xy = 10** (K2 wins).
+
+## e7e6dc730c  # D behaviour from a JK flip-flop; serial transfer A → B
+    D Q │ Q+ │ J K
+    0 0 │ 0  │ 0 X
+    0 1 │ 0  │ X 1
+    1 0 │ 1  │ 1 X
+    1 1 │ 1  │ X 0
+    → J = D, K = D' (one inverter between J and K)
+- Check: Q+ = JQ' + K'Q = DQ' + DQ = D ✓.
+> (ii) Serial transfer: A's serial output (its LSB) feeds B's serial input, and also A's own serial input (so A keeps its value by rotating); a shift control lets 4 clock pulses through to both registers.
+    register A (4-bit) ─ SO ─┬──► SI register B (4-bit) ─ SO
+            ▲ SI ────────────┘
+    shift control ─AND─ CLK → both registers
+    pulse   A      B
+    initial 1011   0010
+    T1      1101   1001
+    T2      1110   1100
+    T3      0111   0110
+    T4      1011   1011
+- After 4 shifts B = 1011 (A's contents) and A is unchanged.
+
+## 2655858845  # FSM with Gray encoding, D flip-flops
+> S0 (y = 0): 0 → S0, 1 → S1; S1 (y = 0): 1 → S1, 0 → S2; S2 (y = 1): 0 or 1 → S0. (A Moore detector for "10".) Gray code: S0 = 00, S1 = 01, S2 = 11; 10 unused.
+    Q1 Q0 x │ Q1+ Q0+ │ y
+    0  0  0 │ 0   0   │ 0
+    0  0  1 │ 0   1   │ 0
+    0  1  0 │ 1   1   │ 0
+    0  1  1 │ 0   1   │ 0
+    1  1  0 │ 0   0   │ 1
+    1  1  1 │ 0   0   │ 1
+    1  0  x │ X   X   │ X
+    D1 = Q1'Q0x'
+    D0 = Q1'Q0 + Q0'x
+    y  = Q1
+
+## ea2de2f94f  # overflow; one-address code; 0xFACE1234 byte layout
+- Overflow in 2's complement occurs only when adding two numbers of the **same sign** gives a result of the **opposite sign** (equivalently, carry into MSB ≠ carry out of MSB).
+    −10 + (−13): 10110 + 10011 = 1 01001 → 01001 = +9 → OVERFLOW (−23 < −16)
+    −14 − 11 = −14 + (−11): 10010 + 10101 = 1 00111 → 00111 = +7 → OVERFLOW (−25 < −16)
+    S = (A + B) − (C + D), one-address (accumulator):
+    Load  C
+    Add   D
+    Store T          ; T = C + D
+    Load  A
+    Add   B          ; AC = A + B
+    Sub   T          ; AC = (A + B) − (C + D)
+    Store S
+    0xFACE1234 at address 500:
+    address         500   501   502   503
+    big-endian      FA    CE    12    34
+    little-endian   34    12    CE    FA
+
+## 73adf330e2 cbd44d1a97  # count positive and negative numbers; EQU and ORIGIN
+    ; R1 = count, R2 → list, R3 = positives, R4 = negatives
+            Move     N, R1
+            Move     #LIST, R2
+            Clear    R3
+            Clear    R4
+    LOOP:   Move     (R2)+, R0       ; next number
+            Compare  #0, R0          ; sets flags from R0 − 0
+            Branch>0 POSI
+            Branch<0 NEGI
+            Branch   NEXT            ; zero: ignore
+    POSI:   Increment R3
+            Branch   NEXT
+    NEGI:   Increment R4
+    NEXT:   Decrement R1
+            Branch>0 LOOP
+            Move     R3, POS
+            Move     R4, NEG
+- For LIST 8, −4, 3, −1, 0, 7: **POS = 3**, **NEG = 2**.
+- **EQU** gives a symbol a constant value (no memory reserved): `SUM EQU 200` makes SUM stand for 200. **ORIGIN** tells the assembler where to place the following instructions/data in memory: `ORIGIN 204` → the next item is assembled at address 204.
+
+## ee4f3efed9  # WAITK loop; programmed vs interrupt I/O; burst DMA; SRAM vs DRAM
+> Assume WAITK waits for a key press and returns the character in R5.
+            Move     #LOC, R0        ; buffer pointer
+    READ:   Call     WAITK           ; R5 ← next key
+            MoveByte R5, (R0)+       ; store it
+            Compare  #0x0D, R5       ; carriage return?
+            Branch≠0 READ            ; no → read the next key
+- ii. **Programmed I/O**: the processor polls the device status in a loop and moves every item itself; wastes processor time while waiting. **Interrupt-driven I/O**: the device raises an interrupt when ready; the processor runs other work and executes the ISR only then; better utilisation, but each interrupt has save/restore overhead.
+- iii. **Burst mode** DMA keeps the bus for a whole block and transfers it in one go without re-arbitrating, so it reaches the memory's full bandwidth; **cycle stealing** takes one bus cycle at a time and re-arbitrates for every word, adding overhead and interleaving with processor accesses.
+- iv. Caches must be **fast** and are small, so the faster but bulkier and costlier **SRAM** fits; main memory must be **large and cheap**, so the dense **DRAM** (despite refresh and slower access) is used.
+
+## 879f541f6a  # 12 × 15 shift-add; Booth best/worst; bit-pair of 01101110; CSA levels for 16
+    M = 1100 (12), Q = 1111 (15), C = 0, A = 0000
+    cycle  action                C  A     Q
+    1      add: A = 1100         0  1100  1111 → shift  0 0110 0111
+    2      add: A = 1 0010       1  0010  0111 → shift  0 1001 0011
+    3      add: A = 1 0101       1  0101  0011 → shift  0 1010 1001
+    4      add: A = 1 0110       1  0110  1001 → shift  0 1011 0100
+    product = 1011 0100 = 180
+- Booth best case: long runs of 1s, e.g. 0111 1111 0000 (two non-zero digits); worst case: alternating 0101 0101 (every digit ±1).
+    bit-pair recoding of Q = 01101110 (pairs b_i+1 b_i | b_i−1 from the right):
+    (1 0 | 0) → −2,  (1 1 | 1) → 0,  (1 0 | 1) → −1,  (0 1 | 1) → +2
+    recoded (MSB → LSB): +2  −1  0  −2      check: 2·64 − 16 + 0 − 2 = 110 = 01101110 ✓
+    CSA levels for 16 operands: 16 → 11 → 8 → 6 → 4 → 3 → 2   = 6 levels
+
+## e956f2ec6a b948ce13e2  # 11 ÷ 5 restoring; −43.75 in IEEE single
+    Q = 1011 (11), M = 00101 (5), A = 00000
+    step  shift A, Q          A − M           result
+    1     A = 00001 Q = 011_  11100 (neg)     q0 = 0, restore A = 00001   Q = 0110
+    2     A = 00010 Q = 110_  11101 (neg)     q0 = 0, restore A = 00010   Q = 1100
+    3     A = 00101 Q = 100_  00000 (pos)     q0 = 1, A = 00000           Q = 1001
+    4     A = 00001 Q = 001_  11100 (neg)     q0 = 0, restore A = 00001   Q = 0010
+    quotient 0010 (2), remainder 00001 (1)
+    −43.75 = −101011.11₂ = −1.0101111 × 2⁵ → sign 1, exponent 132 = 10000100
+    1 10000100 01011110000000000000000 = 1100 0010 0010 1111 0000 … = 0xC22F0000
+= (i) quotient **2**, remainder **1**; (ii) **0xC22F0000**.
+
+## ea0c3f0099  # R2out / R5in; R3 ← R1 + R2; three-bus; horizontal vs vertical microcode
+- **R2out = 1** opens R2's tri-state gate so R2 drives its contents onto the bus; **R5in = 1** loads the value on the bus into R5 at the clock edge. Together: R5 ← R2 (a register transfer in one step).
+    R3 ← R1 + R2 (single bus):
+    1  R1_out, Y_in                     ; Y ← R1
+    2  R2_out, SelectY, Add, Z_in       ; Z ← Y + R2
+    3  Z_out, R3_in                     ; R3 ← Z
+- ii. Three-bus: the two read ports put two registers on buses A and B at once, and the write port takes the ALU result from bus C in the same clock: `R1_outA, R2_outB, Add, R3_in` does R3 ← R1 + R2 in **one** step (no Y and Z).
+- iii. **Horizontal** microinstructions have one bit per control signal: many signals active in parallel → fewer microinstructions, faster, but wide control words. **Vertical** microinstructions encode signals in fields that must be decoded: narrow words but less parallelism and extra decoding delay → slower. A microprogrammed unit is easier to modify because the control logic is stored as microcode in a control memory: changing or adding instructions means rewriting microinstructions rather than redesigning gate-level circuits.

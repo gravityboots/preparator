@@ -1,0 +1,3688 @@
+# DSA ESA worked solutions. Keys from tools/esa_todo.py; format in pipeline/esa.py. Code uses p / temp / cur / prev / key naming.
+
+## 57af648f70  # length of a doubly linked list
+    int length(struct Node *head)
+    {
+        int count = 0;
+        struct Node *cur = head;      /* empty list: head == NULL → 0 */
+        while (cur != NULL) {
+            count++;
+            cur = cur->next;
+        }
+        return count;
+    }
+    /* in main: printf("%d\n", length(head)); */
+- Boundary cases: an empty list (head NULL) prints 0; a single node prints 1; only `next` is needed, `prev` is ignored.
+= For 1 ⇄ 3 ⇄ 2 ⇄ 8 ⇄ 7 ⇄ 6 the function returns 6.
+
+## 9b301325db 402f8e6b8d  # infix to prefix in C
+> Method: reverse the infix string, swap `(` and `)`, convert to postfix (popping only operators of **strictly higher** precedence, so equal-precedence operators keep right-to-left order), then reverse the result.
+    #include <string.h>
+    #include <ctype.h>
+    int prec(char c) { return c == '^' ? 3 : (c == '*' || c == '/') ? 2 : (c == '+' || c == '-') ? 1 : 0; }
+    void infix_to_prefix(char infix[], char prefix[])
+    {
+        char rev[100], st[100];
+        int n = strlen(infix), top = -1, k = 0;
+        for (int i = 0; i < n; i++) {                 /* reverse and swap brackets */
+            char c = infix[n - 1 - i];
+            rev[i] = c == '(' ? ')' : c == ')' ? '(' : c;
+        }
+        rev[n] = '\0';
+        for (int i = 0; i < n; i++) {
+            char c = rev[i];
+            if (isalnum(c)) prefix[k++] = c;
+            else if (c == '(') st[++top] = c;
+            else if (c == ')') {
+                while (st[top] != '(') prefix[k++] = st[top--];
+                top--;                                /* discard '(' */
+            } else {
+                while (top != -1 && st[top] != '(' &&
+                       (prec(st[top]) > prec(c) || (prec(st[top]) == prec(c) && c == '^')))
+                    prefix[k++] = st[top--];
+                st[++top] = c;
+            }
+        }
+        while (top != -1) prefix[k++] = st[top--];
+        prefix[k] = '\0';
+        for (int i = 0, j = k - 1; i < j; i++, j--) {  /* reverse the result */
+            char temp = prefix[i]; prefix[i] = prefix[j]; prefix[j] = temp;
+        }
+    }
+= e.g. (A+B)*C → reversed C*(B+A) → postfix CBA+* → reversed: *+ABC.
+
+## e2943ae531  # insert at the front of a circular list
+> `*p` points to the **last** node (tail), so the front is `(*p)->next`.
+    void front_insert(struct node **p, int x)
+    {
+        struct node *temp = malloc(sizeof(struct node));
+        temp->data = x;
+        if (*p == NULL) {             /* empty list: node points to itself */
+            temp->next = temp;
+            *p = temp;
+        } else {
+            temp->next = (*p)->next;  /* new node points to the old first node */
+            (*p)->next = temp;        /* last node points to the new first node */
+        }
+    }
+- O(1): no traversal is needed because the tail pointer gives access to both ends. (If `*p` is the head instead, walk to the last node, link it to `temp`, then set `*p = temp`.)
+
+## b8a13a3375  # A-B/(C*D^E) to postfix and prefix
+    symbol  stack     postfix
+    A                 A
+    -       -         A
+    B       -         AB
+    /       - /       AB
+    (       - / (     AB
+    C       - / (     ABC
+    *       - / ( *   ABC
+    D       - / ( *   ABCD
+    ^       - / ( * ^ ABCD
+    E       - / ( * ^ ABCDE
+    )       - /       ABCDE^*
+    end               ABCDE^*/-
+> Prefix: innermost first: D^E → ^DE; C*(…) → *C^DE; B/(…) → /B*C^DE; A − (…) → -A/B*C^DE.
+= Postfix: **ABCDE^*/-**; prefix: **-A/B*C^DE**.
+
+## 17e4ac79f9 b6a256adb4 55ed7c0367  # circular queue functions
+    /* empty: front == -1; capacity slots used circularly */
+    int Isfull(Queue *PQ)
+    {
+        return (PQ->rear + 1) % PQ->capacity == PQ->front;
+    }
+    int sempty(Queue *PQ)
+    {
+        return PQ->front == -1;
+    }
+    int Insert(Queue *PQ, int ele)
+    {
+        if (Isfull(PQ)) return 0;
+        if (sempty(PQ)) PQ->front = 0;
+        PQ->rear = (PQ->rear + 1) % PQ->capacity;
+        PQ->array[PQ->rear] = ele;
+        return 1;
+    }
+    int Delete(Queue *PQ)
+    {
+        if (sempty(PQ)) return -1;
+        int ele = PQ->array[PQ->front];
+        if (PQ->front == PQ->rear)            /* last element removed */
+            PQ->front = PQ->rear = -1;
+        else
+            PQ->front = (PQ->front + 1) % PQ->capacity;
+        return ele;
+    }
+- Initialise with `front = rear = -1` and `array = malloc(capacity * sizeof(int))`.
+
+## 00396dd591  # BST 16,17,12,19,13,15,21,14,8,11,22
+         ______16_
+        /         \
+     __12_       17_
+    /     \         \
+    8_   13___     19_
+      \       \       \
+     11      15      21_
+            /           \
+           14          22
+- Inorder: 8, 11, 12, 13, 14, 15, 16, 17, 19, 21, 22 (sorted).
+- Postorder: 11, 8, 14, 15, 13, 12, 22, 21, 19, 17, 16.
+
+## 85fac2ba90 6417541a94  # program: expression tree from postfix
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <ctype.h>
+    typedef struct node { char info; struct node *left, *right; } TREE;
+    TREE *create_exptree(char exp[])
+    {
+        TREE *st[50]; int top = -1;
+        for (int i = 0; exp[i] != '\0'; i++) {
+            TREE *temp = malloc(sizeof(TREE));
+            temp->info = exp[i];
+            temp->left = temp->right = NULL;
+            if (!isalnum(exp[i])) {          /* operator: pop right, then left */
+                temp->right = st[top--];
+                temp->left  = st[top--];
+            }
+            st[++top] = temp;
+        }
+        return st[top];                      /* root */
+    }
+    void inorder(TREE *p)
+    {
+        if (p == NULL) return;
+        if (p->left) printf("(");
+        inorder(p->left); printf("%c", p->info); inorder(p->right);
+        if (p->left) printf(")");
+    }
+    int main()
+    {
+        char exp[50];
+        printf("postfix: "); scanf("%s", exp);
+        TREE *root = create_exptree(exp);
+        inorder(root); printf("\n");          /* ab+c* → ((a+b)*c) */
+        return 0;
+    }
+- Operands become leaves; each operator pops two subtrees (right first) and becomes their parent; the last node on the stack is the root.
+
+## b8d6a543fe  # AVL tree traversal
+- An AVL tree is a height-balanced BST, so it is traversed exactly like a binary tree; balancing only changes the shape, not how traversals work.
+- **Inorder** (left, root, right): visits keys in **sorted** order.
+- **Preorder** (root, left, right) and **postorder** (left, right, root): recursive depth-first traversals (or iterative with a stack).
+- **Level order**: breadth-first with a queue.
+- Because the height is O(log n), recursion depth stays logarithmic.
+
+## fa4e6db5e7  # B-tree of order 4: 23,45,78,67,45,22,18
+> Order 4: at most 3 keys and 4 children per node; an overflowing node (4 keys) splits and its median (the 3rd key) moves up. The duplicate 45 is ignored (keys are unique).
+    insert 23: [23]
+    insert 45: [23 45]
+    insert 78: [23 45 78]
+    insert 67: [23 45 67 78] overflow → 67 moves up
+                 [67]
+                /    \
+          [23 45]    [78]
+    insert 45: already present, ignored
+    insert 22: [22 23 45] [78] under [67]
+    insert 18: [18 22 23 45] overflow → 23 moves up
+                [23 67]
+               /   |   \
+         [18 22] [45] [78]
+= Final B-tree: root [23 67] with children [18 22], [45], [78].
+
+## 9705e3dc30  # max heap top-down 1,5,4,2,3,7,9,8
+> Insert each key at the next leaf position and **sift up** while it is larger than its parent.
+    insert 1: [1]
+    insert 5: [1 5]       5 > 1, swap  → [5 1]
+    insert 4: [5 1 4]
+    insert 2: [5 1 4 2]   2 > 1, swap  → [5 2 4 1]
+    insert 3: [5 2 4 1 3] 3 > 2, swap  → [5 3 4 1 2]
+    insert 7: [5 3 4 1 2 7] 7 > 4 swap, 7 > 5 swap → [7 3 5 1 2 4]
+    insert 9: 9 > 5 swap, 9 > 7 swap → [9 3 7 1 2 4 5]
+    insert 8: 8 > 1 swap, 8 > 3 swap, 8 < 9 stop → [9 8 7 3 2 4 5 1]
+       _9_
+      /   \
+      8   7
+     / \ / \
+     3 2 4 5
+    /
+    1
+= Max heap: [9, 8, 7, 3, 2, 4, 5, 1].
+
+## 5a40883dc0  # DFS of a digraph using adjacency lists
+    #include <stdio.h>
+    #include <stdlib.h>
+    #define MAX 20
+    typedef struct node { int v; struct node *next; } NODE;
+    NODE *adj[MAX];
+    int visited[MAX];
+    void add_edge(int u, int v)                 /* directed edge u → v */
+    {
+        NODE *temp = malloc(sizeof(NODE));
+        temp->v = v; temp->next = adj[u]; adj[u] = temp;
+    }
+    void dfs(int u)
+    {
+        visited[u] = 1;
+        printf("%d ", u);
+        for (NODE *cur = adj[u]; cur != NULL; cur = cur->next)
+            if (!visited[cur->v]) dfs(cur->v);
+    }
+    int main()
+    {
+        int n, e, u, v;
+        scanf("%d %d", &n, &e);
+        for (int i = 0; i < e; i++) { scanf("%d %d", &u, &v); add_edge(u, v); }
+        for (int i = 0; i < n; i++)              /* cover every component */
+            if (!visited[i]) dfs(i);
+        return 0;
+    }
+- Each vertex and edge is processed once: O(V + E). Edges only point one way, so the outer loop is needed to reach vertices without incoming paths.
+
+## 5465fab5c9  # graph representations + BFS
+> i) Graph 0–1, 0–2, 1–2, 2–3:
+    adjacency matrix        adjacency list
+       0 1 2 3              0: 1 → 2
+    0  0 1 1 0              1: 0 → 2
+    1  1 0 1 0              2: 0 → 1 → 3
+    2  1 1 0 1              3: 2
+    3  0 0 1 0
+- Matrix: O(V²) space, O(1) edge test; list: O(V + E) space, good for sparse graphs.
+> ii) **BFS** visits vertices level by level using a **queue**: mark and enqueue the start; repeatedly dequeue u, and enqueue every unvisited neighbour (marking it visited).
+    start 0: queue [0] → visit 0, enqueue 1, 2 → visit 1 (2 already visited) → visit 2, enqueue 3 → visit 3
+    BFS order: 0 1 2 3
+- O(V + E) with lists; gives shortest paths (in edges) from the start vertex.
+
+## 644c10cc14  # trie for 12 words + applications
+    root
+    ├─ a ─┬─ b ─ s o l u t e●                 (absolute)
+    │     ├─ g ─┬─ i n g●                     (aging)
+    │     │     └─ g r e s s i v e●           (aggressive)
+    │     └─ p ─ a r e n t l y●               (aparently)
+    ├─ h ─ o r r o r●                         (horror)
+    ├─ i ─ m p l i c i t y●                   (implicity)
+    ├─ m ─ a ─ n ─┬─ a g e●                   (manage)
+    │             └─ n e r●                   (manner)
+    ├─ p ─ r e s e n t●                       (present)
+    └─ s ─┬─ a m p l e●                       (sample)
+          ├─ i m p l e●                       (simple)
+          └─ y s t e m●                       (system)
+- ● marks end-of-word; shared prefixes (a, ag, man, s) are stored once.
+> Applications: autocomplete / search suggestions, spell checkers, longest-prefix matching (IP routing tables), dictionary and word-game lookups, T9 predictive text, string sorting.
+
+## ce69263e57  # insert into a hash table (separate chaining)
+    #define SIZE 10
+    typedef struct node { int key; struct node *next; } NODE;
+    NODE *table[SIZE];                 /* all NULL initially */
+    int hash(int key) { return key % SIZE; }
+    void insert(int key)
+    {
+        int i = hash(key);
+        NODE *temp = malloc(sizeof(NODE));
+        temp->key = key;
+        temp->next = table[i];         /* insert at the front of chain i */
+        table[i] = temp;
+    }
+- With open addressing (linear probing) instead: `i = key % SIZE; while (occupied[i]) i = (i + 1) % SIZE; a[i] = key;` (stop if the table is full).
+
+## 4bb41c68f4  # separate chaining, h(k) = k mod 6
+    19 % 6 = 1   26 % 6 = 2   13 % 6 = 1   68 % 6 = 2   18 % 6 = 0
+    0: 18
+    1: 19 → 13
+    2: 26 → 68
+    3: —
+    4: —
+    5: —
+= Collisions (19, 13) and (26, 68) are kept in linked chains at slots 1 and 2.
+
+## a42de1bd60  # ((A+B)-C*(D/E))+F postfix, prefix, evaluate
+> Postfix: AB+ CDE/* - F+ → **AB+CDE/*-F+**. Prefix: **+-+AB*C/DEF**.
+    A = 8, B = 3, C = 4, D = 18, E = 6, F = 7
+    postfix evaluation (stack):
+    8 3 + → 11; 4 18 6 / → 3; 4 3 * → 12; 11 12 - → -1; -1 7 + → 6
+    prefix evaluation (right to left): same operations → 6
+= Both expressions evaluate to **6**.
+
+## c78130e5b1  # ordered insert (ascending or descending)
+    struct node { int data; struct node *next; };
+    struct node *head = NULL;
+    int asc = 1;                    /* 1 = ascending, 0 = descending (user choice) */
+    void ordered_ins(int x)
+    {
+        struct node *temp = malloc(sizeof(struct node));
+        temp->data = x; temp->next = NULL;
+        struct node *prev = NULL, *cur = head;
+        /* advance while cur should come before x */
+        while (cur != NULL && (asc ? cur->data < x : cur->data > x)) {
+            prev = cur;
+            cur = cur->next;
+        }
+        temp->next = cur;
+        if (prev == NULL) head = temp;   /* new first node (also covers empty list) */
+        else prev->next = temp;
+    }
+- The user sets `asc` once (e.g. read from input) before inserting.
+
+## 1247897c70  # what isWHATTT does
+- `end` walks to the last node; then `start` moves forward from the head and `end` backward from the tail, comparing characters.
+- If any pair differs it returns 0; the loop stops when the pointers meet (odd length) or cross (`start->prev == end`, even length), and it returns 1.
+= It checks whether the doubly linked list of characters is a **palindrome** (e.g. r⇄a⇄d⇄a⇄r → 1). It assumes a non-empty list (head == NULL would crash at `end->next`).
+
+## fa18ccebe0  # push and pop on an array stack
+    #define MAX 10
+    void push(int s[], int *t, int x)
+    {
+        if (*t == MAX - 1) { printf("Stack overflow\n"); return; }
+        s[++(*t)] = x;
+    }
+    int pop(int s[], int *t)
+    {
+        if (*t == -1) { printf("Stack underflow\n"); return -1; }
+        return s[(*t)--];
+    }
+- The top index starts at −1 (empty); `push` checks for overflow, `pop` for underflow.
+
+## 675d3b8dd0  # dynamic memory allocation; stack applications
+- **Dynamic memory allocation**: memory is obtained from the heap at run time with `malloc`, `calloc`, `realloc` and returned with `free`; the size need not be known at compile time.
+    int *p = malloc(n * sizeof(int));   /* n read at run time */
+    if (p == NULL) { /* out of memory */ }
+    … free(p);
+- **Applications of stacks**: expression conversion (infix → postfix/prefix) and postfix evaluation, e.g. 23*4+ → 10; balanced-bracket checking `{[()]}`; function calls and recursion (call stack); undo in editors and browser back button; backtracking (maze, DFS).
+
+## 8f8025fc03  # circular queue concept + program
+> A **circular queue** treats the array as a ring: after the last index, rear wraps to index 0. In a linear queue, once rear reaches the end no more insertions are possible even if elements were deleted from the front (wasted space); wrapping with `% SIZE` reuses those freed slots.
+    #include <stdio.h>
+    #define SIZE 5
+    int q[SIZE], front = -1, rear = -1;
+    int enqueue(int x)
+    {
+        if ((rear + 1) % SIZE == front) { printf("Queue full\n"); return 0; }
+        if (front == -1) front = 0;
+        rear = (rear + 1) % SIZE;
+        q[rear] = x;
+        return 1;
+    }
+    int dequeue(void)
+    {
+        if (front == -1) { printf("Queue empty\n"); return -1; }
+        int x = q[front];
+        if (front == rear) front = rear = -1;
+        else front = (front + 1) % SIZE;
+        return x;
+    }
+    void display(void)
+    {
+        if (front == -1) { printf("empty\n"); return; }
+        for (int i = front; ; i = (i + 1) % SIZE) {
+            printf("%d ", q[i]);
+            if (i == rear) break;
+        }
+        printf("\n");
+    }
+    int main()
+    {
+        for (int i = 1; i <= 5; i++) enqueue(i * 10);   /* enqueue in a loop */
+        display();                                     /* 10 20 30 40 50 */
+        while (front != -1) {                          /* dequeue until empty */
+            printf("deleted %d, now: ", dequeue());
+            display();
+        }
+        return 0;
+    }
+
+## 0f0efcbc17  # BST 8,3,10,1,6,14,4,7,13
+      ___8_
+     /     \
+     3_   10___
+    /  \       \
+    1  6      14
+      / \    /
+      4 7   13
+- Preorder: 8, 3, 1, 6, 4, 7, 10, 14, 13.
+- Postorder: 1, 4, 7, 6, 3, 13, 14, 10, 8.
+
+## 493093e25a  # forest to binary tree
+> Rule (left-child, right-sibling): each node's **first child** becomes its left child, its **next sibling** becomes its right child; the roots of the trees (B, C) are siblings.
+     ____B___
+    /        \
+    D__     _C
+       \   /
+      _E   G
+     /  \ / \
+     I  F K H
+      \
+      J
+- B's children D, E, F → D left of B, E right of D, F right of E; E's children I, J → I left of E, J right of I; C (next tree) right of B; G left of C, H right of G, K left of G.
+
+## 4d59f34248  # recursive count and search in a BST
+    int no_of_nodes(TREE *root)                   /* returns the count */
+    {
+        if (root == NULL) return 0;
+        return 1 + no_of_nodes(root->left) + no_of_nodes(root->right);
+    }
+    TREE *bstsearch(TREE *root, int key)
+    {
+        if (root == NULL || root->info == key) return root;   /* NULL = not found */
+        if (key < root->info) return bstsearch(root->left, key);
+        return bstsearch(root->right, key);
+    }
+- With the given `void` signatures, print instead of returning: e.g. keep a global `count` incremented in each call, and print "found"/"not found" in `bstsearch`.
+
+## d24ca281eb  # complete create_exptree from postfix
+    TREE* create_exptree(TREE *root, char exp[])
+    {   TREE *temp, *new;
+        TREE *st[50]; int top = -1;          /* stack of subtree pointers */
+        char ch;
+        int i = 0;
+        while (exp[i] != '\0')
+        {
+            ch = exp[i];
+            new = (TREE *)(malloc(sizeof(TREE)));
+            new->info = ch;
+            new->left = NULL;
+            new->right = NULL;
+            if (ch == '+' || ch == '-' || ch == '*' || ch == '/') {
+                new->right = st[top--];      /* second operand */
+                new->left  = st[top--];      /* first operand */
+            }
+            st[++top] = new;                 /* push operand or new subtree */
+            i++;
+        }
+        return st[top];                      /* root of the expression tree */
+    }
+- e.g. "ab+c*" builds * with left subtree (a + b) and right child c.
+
+## c296ca18d4  # graph representation; priority queue with heaps
+> **1. Graph representation** (graph 0–1, 0–2, 1–3):
+    adjacency matrix                 adjacency list
+       0 1 2 3                       0: 1 → 2
+    0  0 1 1 0                       1: 0 → 3
+    1  1 0 0 1                       2: 0
+    2  1 0 0 0                       3: 1
+    3  0 1 0 0
+- Matrix: O(V²) space, O(1) edge lookup, good for dense graphs. List: O(V + E) space, good for sparse graphs.
+> **2. Priority queue using a heap**: a max-heap keeps the highest priority at the root.
+- Insert: add at the end, sift up, O(log n). Delete-max: take the root, move the last element to the root, sift down, O(log n). Peek: O(1).
+    insert 30, 10, 50, 20: [30] → [30 10] → [50 10 30] → [50 20 30 10]
+    delete-max: returns 50, heap becomes [30 20 10]
+
+## 308427789d  # AVL from 10,5,15,2,7,12,20 then 9,30,45 then 18,16
+- 10, 5, 15, 2, 7, 12, 20 form a perfectly balanced tree (no rotations). Inserting 9 (right of 7) and 30 (right of 20) keeps every balance factor within ±1.
+- Insert 45: node 20 gets right subtree 30 → 45 (balance −2, **RR case**) → left rotation at 20: 30 becomes the parent of 20 and 45.
+- Insert 18: path 10 → 15 → 30 → 20 → right of 20; node 15 now has balance −2 with the new key in the left subtree of its right child (**RL case**) → right rotation at 30, then left rotation at 15: 20 becomes the subtree root with children 15 (12, 18) and 30 (45).
+- Insert 16: left of 18; all balance factors stay within ±1.
+      __10_________
+     /             \
+     5        ____20_
+    / \      /       \
+    2 7     15___   30_
+       \   /     \     \
+       9  12    18    45
+               /
+              16
+= Final AVL tree: root 10; left subtree 5 (2, 7 → 9); right subtree 20 with 15 (12, 18 → 16) and 30 (→ 45).
+
+## 01722a8480  # DFS and BFS from vertex 4
+> Edges: 1–2, 1–3, 1–4, 2–4, 2–5, 3–4, 3–5, 4–5. Neighbours visited in increasing order.
+    DFS (stack / recursion): 4 → 1 → 2 → 5 → 3
+    BFS (queue): visit 4; enqueue 1, 2, 3, 5 → 4, 1, 2, 3, 5
+= DFS: 4 1 2 5 3 (uses a **stack**); BFS: 4 1 2 3 5 (uses a **queue**).
+
+## da90bf4aa8  # B-tree of order 3: build, insert, delete 90
+> Order 3: at most 2 keys per node; a node with 3 keys splits and the middle key moves up. Minimum 1 key in a non-root node.
+    78, 52                → [52 78]
+    81                    → [52 78 81] split → root [78], children [52] [81]
+    40                    → [40 52] [81]
+    33                    → [33 40 52] split, 40 up → [40 78]  /  [33] [52] [81]
+    90                    → [81 90]
+    85                    → [81 85 90] split, 85 up → [40 78 85] split, 78 up
+                            → [78]  /  [40] [85]  /  [33] [52] [81] [90]
+    20                    → [20 33]
+    38                    → [20 33 38] split, 33 up → [33 40]
+                            → [78]  /  [33 40] [85]  /  [20] [38] [52] [81] [90]
+    100                   → [90 100]
+    120                   → [90 100 120] split, 100 up → [85 100]
+    140                   → [120 140]
+    after ii: [78]  /  [33 40] [85 100]  /  [20] [38] [52] [81] [90] [120 140]
+> iii) Delete 90: leaf [90] becomes empty (underflow); its right sibling [120 140] has a spare key, so **borrow**: 100 moves down into the leaf, 120 moves up into the parent.
+                 [78]
+             /          \
+        [33 40]        [85 120]
+       /   |   \      /    |    \
+    [20] [38] [52]  [81] [100] [140]
+= Final B-tree of order 3: root [78]; [33 40] and [85 120]; leaves [20] [38] [52] [81] [100] [140].
+
+## 6cf5fbc180  # max heap 12,35,87,26,9,28,7 then delete max repeatedly
+> Built by inserting one at a time and sifting up:
+    12 → [12]; 35 → [35 12]; 87 → [87 12 35]; 26 → [87 26 35 12]; 9 → [87 26 35 12 9];
+    28 → [87 26 35 12 9 28]; 7 → [87 26 35 12 9 28 7]
+        _87___
+       /      \
+      26     35
+     /  \   /  \
+    12  9  28  7
+> Delete max: remove the root, move the last element to the root and sift down.
+    delete 87 → [35 26 28 12 9 7]
+    delete 35 → [28 26 7 12 9]
+    delete 28 → [26 12 7 9]
+    delete 26 → [12 9 7]
+    delete 12 → [9 7]
+    delete 9  → [7]
+    delete 7  → []
+= Deleted in order 87, 35, 28, 26, 12, 9, 7 (descending, i.e. heap sort).
+
+## cc13afdc62  # trie: That, There, This, Does, Did
+    root
+    ├─ T ─ h ─┬─ a ─ t●            (That)
+    │         ├─ e ─ r ─ e●        (There)
+    │         └─ i ─ s●            (This)
+    └─ D ─┬─ o ─ e ─ s●            (Does)
+          └─ i ─ d●                (Did)
+- ● = end-of-word flag; "Th" and "D" are shared prefixes (case kept as given; a lowercase trie would start t/d).
+
+## ce7144b004  # h(i) = 2i mod 11, chaining and linear probing
+    h: 12→2  44→0  13→4  88→0  23→2  94→1  11→0  39→1  20→7  16→10  5→10
+    (i) separate chaining              (ii) linear probing
+    0: 44 → 88 → 11                    0: 44
+    1: 94 → 39                         1: 88   (0 taken)
+    2: 12 → 23                         2: 12
+    3: —                               3: 23   (2 taken)
+    4: 13                              4: 13
+    5: —                               5: 94   (1,2,3,4 taken)
+    6: —                               6: 11   (0..5 taken)
+    7: 20                              7: 39   (1..6 taken)
+    8: —                               8: 20   (7 taken)
+    9: —                               9: 5    (10, 0..8 taken; wraps around)
+    10: 16 → 5                         10: 16
+= Linear probing fills all 11 slots: [44, 88, 12, 23, 13, 94, 11, 39, 20, 5, 16].
+
+## a0efb76f51  # sparse matrix multilist node + drawing
+    typedef struct node {
+        int row, col, val;
+        struct node *right;   /* next non-zero in the same row */
+        struct node *down;    /* next non-zero in the same column */
+    } NODE;
+    /* plus row-head and column-head pointer arrays (or header nodes) */
+> Matrix (4 × 5): row0: 2 0 0 0 4 · row1: 0 0 3 0 0 · row2: 0 0 8 0 0 · row3: 1 0 0 6 0. Non-zeros: (0,0,2) (0,4,4) (1,2,3) (2,2,8) (3,0,1) (3,3,6).
+    col heads:   C0           C2           C3          C4
+    R0 ──► [0,0,2] ────────────────────────────────► [0,4,4]
+             │
+    R1 ──────┼──────────► [1,2,3]
+             │               │
+    R2 ──────┼──────────► [2,2,8]
+             ▼
+    R3 ──► [3,0,1] ──────────────────► [3,3,6]
+- Each node is on two lists at once: its row list (`right` links) and its column list (`down` links: C0: (0,0) → (3,0); C2: (1,2) → (2,2); C3: (3,3); C4: (0,4)).
+
+## 552050b03d  # digits separated by hyphens using a stack
+    void digit_seperate(int decimal)
+    {
+        if (decimal == 0) { printf("0\n"); return; }
+        while (decimal > 0) {             /* last digit first onto the stack */
+            push(decimal % 10);
+            decimal /= 10;
+        }
+        while (!isEmpty()) {
+            printf("%d", top());
+            pop();
+            if (!isEmpty()) printf("-");
+        }
+        printf("\n");
+    }
+= 17852: pushes 2, 5, 8, 7, 1; pops 1, 7, 8, 5, 2 → prints **1-7-8-5-2**.
+
+## dd4f471a55  # postfix evaluation
+    1) 2 3 * 2 1 - + 5 3 * +
+       2 3 *  → 6          stack: 6
+       2 1 -  → 1          stack: 6 1
+       +      → 7          stack: 7
+       5 3 *  → 15         stack: 7 15
+       +      → 22         stack: 22
+    2) 6 4 + 2 5 - + 3 2 * -
+       6 4 +  → 10         stack: 10
+       2 5 -  → -3         stack: 10 -3
+       +      → 7          stack: 7
+       3 2 *  → 6          stack: 7 6
+       -      → 1          stack: 1
+= 1) **22**; 2) **1**.
+
+## 6bd249d7e0  # insert second list at alternate positions
+> Assumptions: both lists are given by head pointers (`struct Node`, `next` link); the first list's head never changes; leftover nodes of the second list stay in it.
+    void merge_alternate(struct Node *p, struct Node **q)
+    {
+        struct Node *cur = p, *temp;
+        while (cur != NULL && *q != NULL) {
+            temp = *q;                 /* take the first node of list 2 */
+            *q = temp->next;
+            temp->next = cur->next;    /* link it after cur */
+            cur->next = temp;
+            cur = temp->next;          /* move to the next node of list 1 */
+        }
+    }
+= 5→7→17→13→11 with 12→10→2→4→6 gives 5→12→7→10→17→2→13→4→11→6 and an empty second list; 1→2→3 with 4…8 gives 1→4→2→5→3→6 and 7→8 left.
+
+## 7d7d27c4fa  # recursively reverse a queue
+    void reverse(Queue *ptrq)
+    {
+        if (isempty(ptrq)) return;     /* base case */
+        int x = dequeue(ptrq);         /* hold the front element on the call stack */
+        reverse(ptrq);                 /* reverse the rest */
+        enqueue(ptrq, x);              /* put it at the rear */
+    }
+- No other queue or data structure is used; the recursion (call stack) holds the elements. e.g. 1 2 3 → 3 2 1.
+
+## 74ad41fa5c 72a3f0d637  # circular queue enqueue/dequeue with f = r = -1 (+ definition, applications)
+    void enqueue(int Q[], int N, int *f, int *r, int x)
+    {
+        if ((*r + 1) % N == *f) { printf("Queue full\n"); return; }
+        if (*f == -1) *f = 0;            /* first element */
+        *r = (*r + 1) % N;
+        Q[*r] = x;
+    }
+    int dequeue(int Q[], int N, int *f, int *r)
+    {
+        if (*f == -1) { printf("Queue empty\n"); return -1; }
+        int x = Q[*f];
+        if (*f == *r) *f = *r = -1;      /* queue becomes empty */
+        else *f = (*f + 1) % N;
+        return x;
+    }
+- A **circular queue** is an array queue whose indices wrap around (`% N`), so slots freed at the front are reused; full when (r + 1) % N == f.
+- Applications: CPU round-robin scheduling, keyboard/printer/network buffers, traffic-light and producer–consumer ring buffers, streaming (audio/video) buffers.
+
+## 2269c2a902  # BST 67,90,34,89,23,66,99,12,63,10,85,30; delete 34
+              ____67_____
+             /           \
+          __34___       90_
+         /       \     /   \
+        23_     66    89  99
+       /   \   /     /
+      12  30  63    85
+     /
+    10
+- Preorder: 67, 34, 23, 12, 10, 30, 66, 63, 90, 89, 85, 99.
+- Postorder: 10, 12, 30, 23, 63, 66, 34, 85, 89, 99, 90, 67.
+> Delete 34 (two children): replace it with its **inorder successor** 63 (smallest key in the right subtree) and delete 63 from its old place.
+              __67_____
+             /         \
+          __63_       90_
+         /     \     /   \
+        23_   66    89  99
+       /   \       /
+      12  30      85
+     /
+    10
+
+## 393eded109  # priority-queue dequeue + min heap top-down
+> i) Ascending priority queue, list kept **sorted by priority** (smallest first), so dequeue removes the front node:
+    int dequeue(QUEUE *pq)
+    {
+        if (pq->front == NULL) { printf("Queue empty\n"); return -1; }
+        NODE *temp = pq->front;
+        int x = temp->info;
+        pq->front = temp->next;
+        free(temp);
+        return x;
+    }
+- (If the list is unordered, walk it keeping `prev`/`cur` of the minimum-priority node and unlink that node instead.)
+> ii) Min heap, inserting one by one and sifting up:
+    45 → [45]
+    78 → [45 78]
+    24 → 24 < 45 swap → [24 78 45]
+    90 → [24 78 45 90]
+    65 → 65 < 78 swap → [24 65 45 90 78]
+    72 → [24 65 45 90 78 72]
+    34 → 34 < 45 swap → [24 65 34 90 78 72 45]
+    12 → swap with 90, 65, 24 → [12 24 34 65 78 72 45 90]
+    67 → [12 24 34 65 78 72 45 90 67]
+    40 → 40 < 78 swap, 40 > 24 stop → [12 24 34 65 40 72 45 90 67 78]
+            ____12___
+           /         \
+        __24___     34_
+       /       \   /   \
+      65_     40  72  45
+     /   \   /
+    90  67  78
+
+## 0c92d41924  # what() functions on a BST
+- a. Returns 0 for an empty tree, 1 for a leaf, otherwise the sum for both subtrees: it **counts the leaf nodes**.
+- b. Follows left pointers to the leftmost node and returns its data: the **minimum key** in the BST (assumes a non-empty tree).
+
+## 9225fc1f1d  # AVL 78,90,88,65,23,17,15 then splay 23
+    insert 78, 90
+    insert 88: 78 has balance −2, 88 in the left subtree of 90 → RL: right at 90, left at 78 → 88 (78, 90)
+    insert 65: left of 78
+    insert 23: 78 → 65 → 23 chain, 78 balance +2 → LL: right rotation at 78 → 65 (23, 78)
+    insert 17: 88 balance +2 (left subtree 65 → 23 → 17) → LL at 88: right rotation → 65 becomes root (23, 88 (78, 90))
+    insert 15: 23 balance +2 → LL at 23: right rotation → 17 (15, 23)
+        __65___
+       /       \
+      17_     88_
+     /   \   /   \
+    15  23  78  90
+> Splay 23: 23 is the right child of 17, which is the left child of 65 → **zig-zag**: rotate left at 17, then right at 65; 23 becomes the root.
+        23_
+       /   \
+      17  65___
+     /         \
+    15        88_
+             /   \
+            78  90
+
+## 3479e1da13 1e289ddc11 bfeedff936  # connected components with DFS (adjacency matrix)
+    #include <stdio.h>
+    #define MAX 20
+    int a[MAX][MAX], visited[MAX], n;
+    void dfs(int v)
+    {
+        visited[v] = 1;
+        for (int w = 0; w < n; w++)
+            if (a[v][w] && !visited[w]) dfs(w);
+    }
+    int main()
+    {
+        scanf("%d", &n);
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++) scanf("%d", &a[i][j]);
+        int count = 0;
+        for (int v = 0; v < n; v++)
+            if (!visited[v]) { dfs(v); count++; }   /* each new DFS = a new component */
+        printf("Number of connected components = %d\n", count);
+        return 0;
+    }
+- O(V²) with an adjacency matrix.
+
+## c6f804e4cb  # B-tree of order 3: 10..1
+> Order 3: max 2 keys per node; a node with 3 keys splits and its middle key moves up.
+    10, 9        → [9 10]
+    8            → [8 9 10] split → [9] / [8] [10]
+    7            → [7 8]
+    6            → [6 7 8] split, 7 up → [7 9] / [6] [8] [10]
+    5            → [5 6]
+    4            → [4 5 6] split, 5 up → [5 7 9] split, 7 up → [7] / [5] [9] / [4] [6] [8] [10]
+    3            → [3 4]
+    2            → [2 3 4] split, 3 up → [3 5]
+    1            → [1 2]
+                   [7]
+              /          \
+          [3 5]          [9]
+         /  |  \        /   \
+     [1 2] [4] [6]    [8]   [10]
+
+## 0e65059884  # search a word in a trie
+    int search(struct trienode *root, char *word)
+    {
+        struct trienode *cur = root;
+        for (int i = 0; word[i] != '\0'; i++) {
+            int key = word[i] - 'a';
+            if (cur->child[key] == NULL) return 0;    /* path breaks: not present */
+            cur = cur->child[key];
+        }
+        return cur->endofword;                         /* 1 only if a word ends here */
+    }
+- O(length of the word); a prefix of a stored word returns 0 unless it is itself a word.
+
+## 5f7e5aa78a  # suffix trie for REVERSIBLE + compressed
+> Suffixes: REVERSIBLE$, EVERSIBLE$, VERSIBLE$, ERSIBLE$, RSIBLE$, SIBLE$, IBLE$, BLE$, LE$, E$.
+    suffix trie (one character per edge; branching points shown)
+    root ─┬─ R ─┬─ E ─ V ─ E ─ R ─ S ─ I ─ B ─ L ─ E ─ $
+          │     └─ S ─ I ─ B ─ L ─ E ─ $
+          ├─ E ─┬─ V ─ E ─ R ─ S ─ I ─ B ─ L ─ E ─ $
+          │     ├─ R ─ S ─ I ─ B ─ L ─ E ─ $
+          │     └─ $
+          ├─ V ─ E ─ R ─ S ─ I ─ B ─ L ─ E ─ $
+          ├─ S ─ I ─ B ─ L ─ E ─ $
+          ├─ I ─ B ─ L ─ E ─ $
+          ├─ B ─ L ─ E ─ $
+          └─ L ─ E ─ $
+    compressed suffix tree (chains of single children merged)
+    root ─┬─ R ─┬─ EVERSIBLE$
+          │     └─ SIBLE$
+          ├─ E ─┬─ VERSIBLE$
+          │     ├─ RSIBLE$
+          │     └─ $
+          ├─ VERSIBLE$
+          ├─ SIBLE$
+          ├─ IBLE$
+          ├─ BLE$
+          └─ LE$
+- Only the shared prefixes "R" and "E" branch; every other path is a single chain.
+
+## 2da2893076 559c85a165  # h(i) = (2i + 5) mod 11, chaining and linear probing
+    h: 12→7  44→5  13→9  88→5  23→7  94→6  11→5  39→6  20→1  16→4  5→4
+    (i) chaining                 (ii) linear probing
+    0: —                         0: 11   (5..10 taken, wraps)
+    1: 20                        1: 39   (6..0 taken)
+    2: —                         2: 20   (1 taken)
+    3: —                         3: 5    (4..2 taken)
+    4: 16 → 5                    4: 16
+    5: 44 → 88 → 11              5: 44
+    6: 94 → 39                   6: 88   (5 taken)
+    7: 12 → 23                   7: 12
+    8: —                         8: 23   (7 taken)
+    9: 13                        9: 13
+    10: —                        10: 94  (6..9 taken)
+= Linear-probing table: [11, 39, 20, 5, 16, 44, 88, 12, 23, 13, 94].
+
+## 244ad40675  # hash table with quadratic probing
+    #include <stdio.h>
+    #define EMPTY -1
+    int main()
+    {
+        int n, m, key;
+        printf("table size: "); scanf("%d", &n);
+        int table[n];
+        for (int i = 0; i < n; i++) table[i] = EMPTY;
+        printf("number of keys: "); scanf("%d", &m);
+        for (int k = 0; k < m; k++) {
+            scanf("%d", &key);
+            int h = key % n, placed = 0;
+            for (int i = 0; i < n; i++) {               /* probe h, h+1², h+2², … */
+                int pos = (h + i * i) % n;
+                if (table[pos] == EMPTY) { table[pos] = key; placed = 1; break; }
+            }
+            if (!placed) printf("%d could not be inserted\n", key);
+        }
+        for (int i = 0; i < n; i++) printf("%d: %d\n", i, table[i]);
+        return 0;
+    }
+- Quadratic probing spreads colliding keys (less primary clustering than linear probing); with a prime table size and load factor ≤ 0.5 an empty slot is always found.
+
+## 267cfd2c9b  # circular list node + ordered insertion
+    typedef struct node {
+        int data;
+        struct node *next;
+    } NODE;
+    /* p points to the LAST node (tail); tail->next is the first node */
+    void ordered_insert(NODE **p, int x)
+    {
+        NODE *temp = malloc(sizeof(NODE));
+        temp->data = x;
+        if (*p == NULL) { temp->next = temp; *p = temp; return; }    /* empty list */
+        NODE *prev = *p, *cur = (*p)->next;                           /* prev = tail, cur = head */
+        while (cur != *p && cur->data < x) { prev = cur; cur = cur->next; }
+        if (cur == *p && cur->data < x) {                             /* larger than all: new tail */
+            temp->next = cur->next; cur->next = temp; *p = temp;
+        } else {                                                      /* insert before cur */
+            temp->next = cur; prev->next = temp;
+        }
+    }
+- Ascending order is maintained; inserting before the head works because `prev` starts at the tail.
+
+## 686305f222  # polynomial node + addition
+    typedef struct node {
+        int coeff, exp;
+        struct node *next;
+    } NODE;
+    NODE *attach(NODE *tail, int c, int e)        /* append a term, return new tail */
+    {
+        NODE *temp = malloc(sizeof(NODE));
+        temp->coeff = c; temp->exp = e; temp->next = NULL;
+        tail->next = temp;
+        return temp;
+    }
+    NODE *add_poly(NODE *PolyA, NODE *PolyB)
+    {
+        NODE head = { 0, 0, NULL }, *tail = &head;  /* dummy node simplifies appends */
+        NODE *p = PolyA, *q = PolyB;
+        while (p && q) {
+            if (p->exp > q->exp) { tail = attach(tail, p->coeff, p->exp); p = p->next; }
+            else if (p->exp < q->exp) { tail = attach(tail, q->coeff, q->exp); q = q->next; }
+            else {
+                int c = p->coeff + q->coeff;
+                if (c != 0) tail = attach(tail, c, p->exp);
+                p = p->next; q = q->next;
+            }
+        }
+        for (; p; p = p->next) tail = attach(tail, p->coeff, p->exp);
+        for (; q; q = q->next) tail = attach(tail, q->coeff, q->exp);
+        return head.next;                            /* resPoly */
+    }
+- Merge-like traversal: O(m + n) terms; terms with equal exponents are added and dropped if the sum is 0.
+
+## a459f699d0  # node + iterative postorder
+    typedef struct tnode {
+        int info;
+        struct tnode *left, *right;
+    } TNODE;
+    void postorder(TNODE *root)          /* two stacks: s1 for processing, s2 for output order */
+    {
+        if (root == NULL) return;
+        push1(root);
+        while (!isempty1()) {
+            TNODE *cur = pop1();
+            push2(cur);
+            if (cur->left)  push1(cur->left);
+            if (cur->right) push1(cur->right);
+        }
+        while (!isempty2())               /* s2 holds root-right-left; popping gives left-right-root */
+            printf("%d ", pop2()->info);
+    }
+
+## ac7b692d87  # findmin + sorted list from BST
+    bstnode *findmin(bstnode *root)
+    {
+        if (root == NULL) return NULL;
+        while (root->left != NULL) root = root->left;
+        return root;
+    }
+    /* reverse inorder (right, root, left) inserting at the front gives an ascending list */
+    void build(bstnode *p, sllnode **head)
+    {
+        if (p == NULL) return;
+        build(p->right, head);
+        sllnode *temp = malloc(sizeof(sllnode));
+        temp->data = p->data;
+        temp->next = *head;
+        *head = temp;
+        build(p->left, head);
+    }
+    sllnode *create_ssll_from_BST(bstnode *root)
+    {
+        sllnode *head = NULL;
+        build(root, &head);
+        return head;
+    }
+- An inorder traversal of a BST visits keys in ascending order; doing it in reverse while inserting at the front builds the sorted list in O(n) without a tail pointer.
+
+## ab526194a5 5ff23c942e d047e41a00  # inorder traversal of a threaded binary tree
+    /* rthread = 1 means right is a thread to the inorder successor (similarly lthread) */
+    void inorder(TNODE *root)
+    {
+        TNODE *cur = root;
+        if (cur == NULL) return;
+        while (cur->left != NULL && !cur->lthread) cur = cur->left;  /* leftmost node */
+        while (cur != NULL) {
+            printf("%d ", cur->info);
+            if (cur->rthread)
+                cur = cur->right;                      /* follow the thread to the successor */
+            else {
+                cur = cur->right;                      /* go right, then all the way left */
+                while (cur != NULL && !cur->lthread && cur->left != NULL) cur = cur->left;
+            }
+        }
+    }
+- No stack or recursion is needed: threads lead straight to each successor.
+= For a threaded **binary search** tree the inorder traversal lists the keys in **ascending sorted order**.
+
+## fccea8bc35 899de9ec9d  # AVL 12,8,9,20,10,15,3,11,5 + an LL-causing key
+- Rotations used in AVL trees: **LL** (single right rotation), **RR** (single left rotation), **LR** (left then right), **RL** (right then left).
+    12, 8            → 12 (8)
+    9                → 12 bf +2, 9 in right subtree of 8 → LR: left at 8, right at 12 → 9 (8, 12)
+    20, 10           → 9 (8, 12 (10, 20))
+    15               → 9 bf −2, 15 under 12's right subtree → RR: left rotation at 9 → 12 (9 (8, 10), 20 (15))
+    3                → left of 8
+    11               → right of 10
+    5                → 8 bf +2, 5 in right subtree of 3 → LR: left at 3, right at 8 → 5 (3, 8)
+        ____12___
+       /         \
+      _9_       20
+     /   \     /
+     5  10_   15
+    / \    \
+    3 8   11
+= Final AVL tree as drawn. Inserting **1** (left of 3) makes the root 12 unbalanced (+2) with the new key in the left subtree of its left child 9: a **Left-Left** violation (4, 6, 7 or 2 work too).
+
+## beaac828cb  # bottom-up min heap function + 9,3,7,4,5,6,1,2
+    void min_heapify(int a[], int n, int i)
+    {
+        while (1) {
+            int l = 2 * i + 1, r = 2 * i + 2, small = i;
+            if (l < n && a[l] < a[small]) small = l;
+            if (r < n && a[r] < a[small]) small = r;
+            if (small == i) return;
+            int temp = a[i]; a[i] = a[small]; a[small] = temp;
+            i = small;                     /* keep sifting down */
+        }
+    }
+    void build_min_heap(int a[], int n)
+    {
+        for (int i = n / 2 - 1; i >= 0; i--)   /* last internal node up to the root */
+            min_heapify(a, n, i);
+    }
+    start            [9 3 7 4 5 6 1 2]
+    i = 3 (4)  → swap with 2       [9 3 7 2 5 6 1 4]
+    i = 2 (7)  → swap with 1       [9 3 1 2 5 6 7 4]
+    i = 1 (3)  → swap with 2, then 3 vs 4 ok   [9 2 1 3 5 6 7 4]
+    i = 0 (9)  → swap with 1, then with 6      [1 2 6 3 5 9 7 4]
+       _1_
+      /   \
+      2   6
+     / \ / \
+     3 5 9 7
+    /
+    4
+= Min heap: [1, 2, 6, 3, 5, 9, 7, 4] (O(n) construction).
+
+## 1cb31b549e  # double hashing, size 12
+> H1(k) = k mod 12, H2(k) = 7 − (k mod 7); probe i: (H1 + i·H2) mod 12. (Reading the garbled second hash as 7 − (k mod 7).)
+    33: H1 = 9                         → slot 9
+    10: H1 = 10                        → slot 10
+    9 : H1 = 9 taken; H2 = 7 − 2 = 5   → (9 + 5) mod 12 = 2
+    13: H1 = 1                         → slot 1
+    12: H1 = 0                         → slot 0
+    45: H1 = 9 taken; H2 = 7 − 3 = 4   → 13 mod 12 = 1 taken → 17 mod 12 = 5
+    26: H1 = 2 taken; H2 = 7 − 5 = 2   → slot 4
+    index: 0   1   2  3  4   5   6  7  8  9   10  11
+    key  : 12  13  9  —  26  45  —  —  —  33  10  —
+- Advantage over linear probing: colliding keys follow **different, key-dependent probe sequences**, so there is no primary clustering (runs of occupied slots) and fewer probes on average.
+
+## 2b4e194b6f 124220c15f  # trie node + print words of a given length
+    #define ALPHA 26
+    typedef struct trienode {
+        struct trienode *child[ALPHA];
+        int endofword;
+    } TRIENODE;
+    void print_len(TRIENODE *p, char word[], int depth, int len)
+    {
+        if (p == NULL || depth > len) return;
+        if (depth == len) {
+            if (p->endofword) { word[depth] = '\0'; printf("%s\n", word); }
+            return;                                  /* deeper words are too long */
+        }
+        for (int i = 0; i < ALPHA; i++)
+            if (p->child[i]) {
+                word[depth] = 'a' + i;
+                print_len(p->child[i], word, depth + 1, len);
+            }
+    }
+    /* call: char word[50]; print_len(root, word, 0, k); */
+
+## 2a5548c9b8  # matrix + list for graph 0–1, 0–2, 0–3, 2–3; BFS reachability
+       0 1 2 3            0: 1 → 2 → 3
+    0  0 1 1 1            1: 0
+    1  1 0 0 0            2: 0 → 3
+    2  1 0 0 1            3: 0 → 2
+    3  1 0 1 0
+    void bfs_reach(NODE *adj[], int n, int src)
+    {
+        int visited[MAX] = { 0 };
+        enqueue(src); visited[src] = 1;
+        while (!isempty()) {
+            int u = dequeue();
+            printf("%d ", u);                      /* u is reachable */
+            for (NODE *cur = adj[u]; cur != NULL; cur = cur->next)
+                if (!visited[cur->v]) { visited[cur->v] = 1; enqueue(cur->v); }
+        }
+    }
+= From source 0, BFS reaches 0, 1, 2, 3 (all vertices).
+
+## f977a086d1  # add two numbers stored as digit lists
+> Digits are stored most significant first (5→6→3 = 563), so reverse both lists, add digit by digit with a carry (building the result at the front), then restore the inputs.
+    Node *reverse(Node *p)
+    {
+        Node *prev = NULL, *cur = p, *temp;
+        while (cur) { temp = cur->next; cur->next = prev; prev = cur; cur = temp; }
+        return prev;
+    }
+    Node *addTwoLists(Node *first, Node *second)
+    {
+        Node *p = reverse(first), *q = reverse(second), *res = NULL;
+        Node *a = p, *b = q;
+        int carry = 0;
+        while (a || b || carry) {
+            int sum = carry + (a ? a->data : 0) + (b ? b->data : 0);
+            carry = sum / 10;
+            Node *temp = malloc(sizeof(Node));
+            temp->data = sum % 10;
+            temp->next = res;          /* insert at front → most significant first */
+            res = temp;
+            if (a) a = a->next;
+            if (b) b = b->next;
+        }
+        reverse(p); reverse(q);        /* restore the input lists */
+        return res;
+    }
+= 563 + 842: 3+2 = 5, 6+4 = 10 (0, carry 1), 5+8+1 = 14 (4, carry 1), carry 1 → **1→4→0→5** (1405).
+
+## c4f778c62e  # DLL node; insert at end of circular DLL; is the DLL circular?
+    typedef struct dnode {
+        int data;
+        struct dnode *prev, *next;
+    } DNODE;
+    void insert_end(DNODE **head, int x)        /* circular doubly linked list */
+    {
+        DNODE *temp = malloc(sizeof(DNODE));
+        temp->data = x;
+        if (*head == NULL) { temp->next = temp->prev = temp; *head = temp; return; }
+        DNODE *last = (*head)->prev;            /* O(1): the head's prev is the last node */
+        temp->next = *head; temp->prev = last;
+        last->next = temp; (*head)->prev = temp;
+    }
+    int is_circular(DNODE *head)
+    {
+        if (head == NULL) return 0;             /* treat an empty list as not circular */
+        DNODE *cur = head->next;
+        while (cur != NULL && cur != head) cur = cur->next;
+        return cur == head;                     /* reached head again → circular; NULL → linear */
+    }
+
+## 06cd99fe95 69bfe40769  # infix to postfix function + trace ((a+b)*c-(d-e)/(f+g))
+    int prec(char c) { return c == '^' ? 3 : (c == '*' || c == '/') ? 2 : (c == '+' || c == '-') ? 1 : 0; }
+    void infix_to_postfix(char infix[], char postfix[])
+    {
+        int k = 0;
+        for (int i = 0; infix[i] != '\0'; i++) {
+            char c = infix[i];
+            if (isalnum(c)) postfix[k++] = c;
+            else if (c == '(') push(c);
+            else if (c == ')') {
+                while (peek() != '(') postfix[k++] = pop();
+                pop();                                         /* discard '(' */
+            } else {
+                while (!isempty() && peek() != '(' && prec(peek()) >= prec(c))
+                    postfix[k++] = pop();
+                push(c);
+            }
+        }
+        while (!isempty()) postfix[k++] = pop();
+        postfix[k] = '\0';
+    }
+    symbol  stack     postfix
+    (       (
+    (       ((
+    a       ((        a
+    +       ((+       a
+    b       ((+       ab
+    )       (         ab+
+    *       (*        ab+
+    c       (*        ab+c
+    -       (-        ab+c*
+    (       (-(       ab+c*
+    d       (-(       ab+c*d
+    -       (-(-      ab+c*d
+    e       (-(-      ab+c*de
+    )       (-        ab+c*de-
+    /       (-/       ab+c*de-
+    (       (-/(      ab+c*de-
+    f       (-/(      ab+c*de-f
+    +       (-/(+     ab+c*de-f
+    g       (-/(+     ab+c*de-fg
+    )       (-/       ab+c*de-fg+
+    )                 ab+c*de-fg+/-
+= Postfix: **ab+c*de-fg+/-**.
+
+## 6f2d22b48d  # binary tree; depth, height, inorder for A(B, C(-, D))
+> A **binary tree** is a finite set of nodes that is empty or a root with two disjoint binary trees (left and right subtrees).
+- **Depth of a node**: number of edges from the root to the node. **Height of a node**: number of edges on the longest path from the node down to a leaf. **Inorder**: traverse left subtree, visit node, traverse right subtree.
+          A
+         / \
+        B   C
+             \
+              D
+    node  depth  height
+    A     0      2
+    B     1      0
+    C     1      1
+    D     2      0
+= Inorder: **B, A, C, D**.
+
+## 1d8a65324a e355aca26d  # BST 20,30,10,18,25,40,15,12,14,13,5; delete 10
+       __________20___
+      /               \
+     10_________     30_
+    /           \   /   \
+    5          18  25  40
+              /
+         ____15
+        /
+       12___
+            \
+           14
+          /
+         13
+> Delete 10 (two children): replace with its inorder successor **12** (leftmost of the right subtree 18 → 15 → 12); 12's right child 14 takes 12's old place under 15.
+       ________20___
+      /             \
+     12_______     30_
+    /         \   /   \
+    5        18  25  40
+            /
+           15
+          /
+         14
+        /
+       13
+
+## 242dcf5b29  # label connected components with DFS (adjacency matrix)
+    #define MAX 20
+    int label[MAX];                       /* 0 = not yet visited */
+    void dfs(int g[][MAX], int n, int v, int id)
+    {
+        label[v] = id;
+        for (int w = 0; w < n; w++)
+            if (g[v][w] && label[w] == 0) dfs(g, n, w, id);
+    }
+    int components(int g[][MAX], int n)
+    {
+        int id = 0;
+        for (int v = 0; v < n; v++) label[v] = 0;
+        for (int v = 0; v < n; v++)
+            if (label[v] == 0) dfs(g, n, v, ++id);   /* new component */
+        for (int v = 0; v < n; v++) printf("vertex %d → component %d\n", v, label[v]);
+        return id;
+    }
+= For the example (edges 0–1, 0–3, 1–2, 2–3, 4–5, 4–6, 5–6, 7–8): {0,1,2,3} → 1, {4,5,6} → 2, {7,8} → 3; returns **3**.
+
+## 31a6b3f040  # AVL 73,11,56,97,88,45,55,61; delete 88
+> An **AVL tree** is a binary search tree in which, for every node, the heights of the left and right subtrees differ by at most 1 (balance factor −1, 0, +1); rotations restore balance after insertions/deletions, keeping height O(log n).
+    73, 11      → 73 (11)
+    56          → 73 bf +2, 56 right of 11 → LR → 56 (11, 73)
+    97          → right of 73
+    88          → 73 bf −2, 88 left of 97 → RL → 88 (73, 97); tree 56 (11, 88 (73, 97))
+    45          → right of 11
+    55          → 11 bf −2 (45 → 55) → RR: left rotation at 11 → 45 (11, 55)
+    61          → left of 73
+        __56_____
+       /         \
+      45_       88_
+     /   \     /   \
+    11  55    73  97
+             /
+            61
+> Delete 88 (two children): replace with its inorder successor 97; node 97 now has left subtree 73 (61) and no right child → bf +2 → right rotation at 97.
+        __56___
+       /       \
+      45_     73_
+     /   \   /   \
+    11  55  61  97
+
+## 38b74ce972  # collision handling; quadratic probing function
+- Collision-handling techniques: **separate chaining** (linked list per slot); **open addressing**: linear probing, quadratic probing, double hashing; also rehashing (growing the table) and bucketing.
+    #define SIZE 11
+    #define EMPTY -1
+    int table[SIZE];                     /* initialised to EMPTY */
+    int insert(int key)
+    {
+        int h = key % SIZE;
+        for (int i = 0; i < SIZE; i++) {
+            int pos = (h + i * i) % SIZE;    /* h, h+1, h+4, h+9, … */
+            if (table[pos] == EMPTY) { table[pos] = key; return pos; }
+        }
+        return -1;                       /* no free slot found */
+    }
+    int search(int key)
+    {
+        int h = key % SIZE;
+        for (int i = 0; i < SIZE; i++) {
+            int pos = (h + i * i) % SIZE;
+            if (table[pos] == EMPTY) return -1;
+            if (table[pos] == key) return pos;
+        }
+        return -1;
+    }
+
+## 11ebd247f4  # prefix trie; print all words
+> A **prefix trie** is a tree for storing strings where each edge is a character, words sharing a prefix share the path from the root, and a flag marks nodes where a word ends; search/insert take O(word length).
+    void print_words(struct trienode *p, char word[], int depth)
+    {
+        if (p->endofword) {
+            word[depth] = '\0';
+            printf("%s\n", word);
+        }
+        for (int i = 0; i < 26; i++)
+            if (p->child[i] != NULL) {
+                word[depth] = 'a' + i;
+                print_words(p->child[i], word, depth + 1);
+            }
+    }
+    /* call: char word[100]; print_words(root, word, 0); prints in alphabetical order */
+
+## 54d86615a4  # key mod 7: linear and quadratic probing
+    h: 50→1  700→0  76→6  85→1  92→1  73→3  101→3
+    linear probing                         quadratic probing (h + i²)
+    50 → 1                                 50 → 1
+    700 → 0                                700 → 0
+    76 → 6                                 76 → 6
+    85 → 1 taken → 2                       85 → 1 taken → 1+1 = 2
+    92 → 1,2 taken → 3                     92 → 1, 2 taken → 1+4 = 5
+    73 → 3 taken → 4                       73 → 3
+    101 → 3,4 taken → 5                    101 → 3 taken → 3+1 = 4
+    slot: 0    1   2   3   4   5    6      slot: 0    1   2   3   4    5   6
+    lin : 700  50  85  92  73  101  76     quad: 700  50  85  73  101  92  76
+
+## 620e8094c2  # malloc vs calloc
+    void *malloc(size_t size);               /* one block of size bytes, contents uninitialised */
+    void *calloc(size_t n, size_t size);     /* n elements of size bytes each, all bytes set to 0 */
+    int *a = malloc(5 * sizeof(int));        /* a[0..4] hold garbage */
+    int *b = calloc(5, sizeof(int));         /* b[0..4] are 0 */
+    if (a == NULL || b == NULL) { /* allocation failed */ }
+    free(a); free(b);
+    malloc                                 calloc
+    one argument: total bytes              two arguments: count and element size
+    memory not initialised (garbage)       memory zero-initialised
+    slightly faster                        slower (zeroing), but safe defaults
+                                           checks n × size overflow
+- Both return `void *` to heap memory (NULL on failure) that must be released with `free()`.
+
+## c936907730  # count nodes in a circular doubly linked list
+    int count_nodes(struct dnode *head)
+    {
+        if (head == NULL) return 0;
+        int count = 1;
+        struct dnode *cur = head->next;
+        while (cur != head) {         /* stop when we come back to the head */
+            count++;
+            cur = cur->next;
+        }
+        return count;
+    }
+= 3 ⇄ 6 ⇄ 9 ⇄ 12 ⇄ (back to 3) → **4**.
+
+## 0ec7ee8c9d  # sparse matrix; why multilist
+> A **sparse matrix** is a matrix in which most elements are zero (e.g. a 1000 × 1000 matrix with 3000 non-zeros).
+- A 2-D array stores every element: O(rows × cols) memory, mostly wasted on zeros, and operations scan all those zeros.
+- A **multilist** stores only the non-zero elements as nodes (row, col, value) linked along their row and their column: memory O(number of non-zeros); row-wise and column-wise traversal are both direct (useful for matrix multiplication/transpose); easy insertion/deletion of elements and no fixed size.
+
+## 3bad14affb  # stack, operations, LIFO
+> A **stack** is a linear list in which insertions and deletions happen only at one end, the **top**.
+- Operations: `push(x)` (add on top; overflow if full), `pop()` (remove the top; underflow if empty), `peek()/top()`, `isEmpty()`, `isFull()`, `size()`; all O(1).
+- **LIFO**: the last element pushed is the first popped.
+    push 10, push 20, push 30 → [10 20 30]  (top = 30)
+    pop → 30, pop → 20 → [10]
+- Like a stack of plates: you always take the plate placed last.
+
+## 715675a241  # deque insertFront / insertRear
+    void insertFront(DNode **front, DNode **rear, int value)
+    {
+        DNode *temp = malloc(sizeof(DNode));
+        temp->data = value; temp->prev = NULL; temp->next = *front;
+        if (*front == NULL) *rear = temp;      /* empty deque */
+        else (*front)->prev = temp;
+        *front = temp;
+    }
+    void insertRear(DNode **front, DNode **rear, int value)
+    {
+        DNode *temp = malloc(sizeof(DNode));
+        temp->data = value; temp->next = NULL; temp->prev = *rear;
+        if (*rear == NULL) *front = temp;      /* empty deque */
+        else (*rear)->next = temp;
+        *rear = temp;
+    }
+
+## 921006cec6  # priority queue
+> A **priority queue** is a collection in which each element has a priority and the element with the highest (or lowest) priority is removed first, regardless of arrival order; equal priorities are usually served FIFO.
+- Key operations: `insert(x, priority)` / enqueue, `deleteMax()` (or `deleteMin()`) / dequeue, `peek()`, `isEmpty()`; sometimes `changePriority()`.
+- Ordering is ensured by the implementation: an **ordered list/array** keeps elements sorted on insertion (O(n) insert, O(1) delete); an **unordered** one appends and searches for the highest on deletion (O(1) insert, O(n) delete); a **heap** keeps the max/min at the root and restores the heap property by sift-up/sift-down (O(log n) both).
+- Uses: CPU scheduling, Dijkstra/Prim, event simulation, Huffman coding.
+
+## 4a07d4918f  # three standard traversals
+- **In-order** (LNR): traverse the left subtree, visit the node, traverse the right subtree. For a BST this gives keys in ascending order.
+- **Pre-order** (NLR): visit the node, then left subtree, then right subtree; used to copy a tree or get prefix expressions.
+- **Post-order** (LRN): left subtree, right subtree, then the node; used to delete/free a tree or get postfix expressions.
+    tree:      1          in-order  : 4 2 5 1 3
+              / \         pre-order : 1 2 4 5 3
+             2   3        post-order: 4 5 2 3 1
+            / \
+           4   5
+
+## 68d75b5ec4  # mystery functions
+- 1. Tree stored as **first-child / next-sibling** (n-ary tree). A node without children counts 1 and continues with its siblings; otherwise it counts in its children and siblings. It returns the **number of leaf nodes** of the general tree (forest).
+- 2. Checks that every node lies within (min, max), shrinking the range to [min, data−1] on the left and [data+1, max] on the right: it returns 1 if the tree is a **valid binary search tree** (with distinct keys), else 0. Call as `mystery(root, INT_MIN, INT_MAX)`.
+
+## f7ab34392d  # AVL insertion algorithm + 10, 20, 30
+> Algorithm:
+- Insert the key as in a BST (recursive descent, new leaf).
+- On the way back up, update each node's height and compute balance = height(left) − height(right).
+- If balance > 1 and key < left child's key → **LL**: single right rotation. If balance < −1 and key > right child's key → **RR**: single left rotation.
+- If balance > 1 and key > left child's key → **LR**: left rotation on the left child, then right rotation. If balance < −1 and key < right child's key → **RL**: right rotation on the right child, then left rotation.
+    NODE *insert(NODE *p, int key)
+    {
+        if (p == NULL) return newnode(key);
+        if (key < p->key) p->left = insert(p->left, key);
+        else              p->right = insert(p->right, key);
+        p->height = 1 + max(height(p->left), height(p->right));
+        int bal = height(p->left) - height(p->right);
+        if (bal > 1 && key < p->left->key)  return rotate_right(p);
+        if (bal < -1 && key > p->right->key) return rotate_left(p);
+        if (bal > 1)  { p->left = rotate_left(p->left);   return rotate_right(p); }
+        if (bal < -1) { p->right = rotate_right(p->right); return rotate_left(p); }
+        return p;
+    }
+    insert 10:  10
+    insert 20:  10
+                  \
+                   20
+    insert 30:  10 (bf −2)              after left rotation at 10:
+                  \                          20
+                   20          →            /  \
+                     \                    10    30
+                      30
+- 30 went into the right subtree of 10's right child: **RR case**, fixed by one left rotation.
+
+## e87cd9c03e  # expression tree for a b + c d e + * *
+    a, b pushed; + pops b, a → (a + b)
+    c, d, e pushed; + pops e, d → (d + e); * pops (d+e), c → c * (d + e)
+    * pops c*(d+e) and (a+b) → (a + b) * (c * (d + e))
+            *
+          /   \
+         +     *
+        / \   / \
+       a   b c   +
+                / \
+               d   e
+= Infix: (a + b) * (c * (d + e)).
+
+## 3843a6bbf3  # min-heap vs max-heap
+    aspect      min-heap                               max-heap
+    structure   complete binary tree; every parent ≤   complete binary tree; every parent ≥
+                its children; minimum at the root      its children; maximum at the root
+    insertion   add at the next leaf, sift up while    add at the next leaf, sift up while
+                smaller than the parent, O(log n)      larger than the parent, O(log n)
+    deletion    remove root (min), move last to root,  remove root (max), move last to root,
+                sift down with the smaller child       sift down with the larger child
+    use cases   ascending priority queues, Dijkstra,   descending priority queues, heap sort
+                Prim, event scheduling, k largest      (ascending output), scheduling by
+                (keep a min-heap of size k)            highest priority, k smallest
+
+## a3242bdfff  # is there a path between two vertices (DFS)
+    int visited[MAX];
+    int dfs_path(int g[][MAX], int n, int u, int dest)
+    {
+        if (u == dest) return 1;
+        visited[u] = 1;
+        for (int w = 0; w < n; w++)
+            if (g[u][w] && !visited[w] && dfs_path(g, n, w, dest)) return 1;
+        return 0;
+    }
+    int path_exists(int g[][MAX], int n, int src, int dest)
+    {
+        for (int i = 0; i < n; i++) visited[i] = 0;
+        return dfs_path(g, n, src, dest);    /* 1 = path exists, 0 = no path */
+    }
+- O(V²) with an adjacency matrix (O(V + E) with lists); BFS works equally well.
+
+## 2eed8489ce  # B-tree definition + insertion rules
+> A **B-tree of order m** is a balanced m-way search tree: every node has at most m children and m − 1 keys (sorted); every internal node except the root has at least ⌈m/2⌉ children; the root has at least 2 children (unless it is a leaf); all leaves are on the same level.
+- Insertion: search down to the correct **leaf** and insert the key in sorted order.
+- If the leaf now has m keys (overflow), **split** it: the median key moves up into the parent, keys left of it form one node and keys right of it another.
+- If the parent overflows, split it too; splitting the root creates a new root (the tree grows in height only at the root).
+    Example, order 3 (max 2 keys): insert 10, 20, 30
+    [10 20] → [10 20 30] overflow → 20 moves up →    [20]
+                                                     /    \
+                                                  [10]    [30]
+    insert 40, 50: [30 40 50] splits, 40 up → [20 40] / [10] [30] [50]
+
+## 4b127eb8e4  # trie for the, there, their, a, any, answer, an
+    root
+    ├─ a● ─ n● ─┬─ s ─ w ─ e ─ r●      (a, an, answer)
+    │           └─ y●                  (any)
+    └─ t ─ h ─ e● ─┬─ r ─ e●           (the, there)
+                   └─ i ─ r●           (their)
+- ● marks end-of-word: "a", "an" and "the" end at internal nodes, so the flag (not leaf-ness) marks a word.
+
+## 74b4d45a01  # h(i) = i mod 10, linear probing
+    89 → 9
+    18 → 8
+    49 → 9 taken → 0
+    58 → 8, 9, 0 taken → 1
+    69 → 9, 0, 1 taken → 2
+    79 → 9, 0, 1, 2 taken → 3
+    90 → 0, 1, 2, 3 taken → 4
+    slot: 0   1   2   3   4   5  6  7  8   9
+    key : 49  58  69  79  90  —  —  —  18  89
+- Shows primary clustering: one long run of occupied slots grows around 8–4.
+
+## baa16f768e  # linear, quadratic probing, double hashing
+- **Linear probing**: on a collision at h(k), try h(k) + 1, h(k) + 2, … (mod m). Simple and cache-friendly but causes **primary clustering** (long runs of filled slots).
+- **Quadratic probing**: try h(k) + 1², + 2², + 3², … (mod m). Avoids primary clustering but keys with the same home slot follow the same sequence (**secondary clustering**); may not reach every slot unless m is prime and the load ≤ 0.5.
+- **Double hashing**: try h1(k) + i·h2(k) (mod m) with a second hash such as h2(k) = R − (k mod R). Different keys get different step sizes, so clustering is almost eliminated; h2 must never be 0 and should be coprime with m.
+
+## 5f69132427  # Book array with calloc
+    #include <stdio.h>
+    #include <stdlib.h>
+    typedef struct {
+        int id;
+        char title[50];
+        float price;
+    } Book;
+    int main()
+    {
+        Book *p = calloc(5, sizeof(Book));      /* 5 books, every field zeroed */
+        if (p == NULL) { printf("allocation failed\n"); return 1; }
+        for (int i = 0; i < 5; i++) {
+            printf("id title price: ");
+            scanf("%d %49s %f", &p[i].id, p[i].title, &p[i].price);
+        }
+        for (int i = 0; i < 5; i++)
+            printf("%d  %-20s  %.2f\n", p[i].id, p[i].title, p[i].price);
+        free(p);
+        return 0;
+    }
+- `calloc(5, sizeof(Book))` states the element count and size directly (with an overflow check) and **zero-initialises** every field, so ids are 0, prices 0.0 and titles empty strings until filled: no garbage if a field is printed before input. `malloc` would leave garbage in the array.
+
+## 004026e40c  # multilist sparse matrix: create + print row-wise
+    typedef struct node {
+        int row, col, value;
+        struct node *right, *down;
+    } NODE;
+    NODE *rowhead[MAX], *colhead[MAX];          /* NULL initially */
+    void insert(int r, int c, int v)            /* keep rows sorted by col, cols sorted by row */
+    {
+        NODE *temp = malloc(sizeof(NODE));
+        temp->row = r; temp->col = c; temp->value = v;
+        NODE **pp = &rowhead[r];
+        while (*pp && (*pp)->col < c) pp = &(*pp)->right;
+        temp->right = *pp; *pp = temp;
+        pp = &colhead[c];
+        while (*pp && (*pp)->row < r) pp = &(*pp)->down;
+        temp->down = *pp; *pp = temp;
+    }
+    void create(int a[][MAX], int m, int n)
+    {
+        for (int i = 0; i < m; i++)
+            for (int j = 0; j < n; j++)
+                if (a[i][j] != 0) insert(i, j, a[i][j]);
+    }
+    void print_rowwise(int m)
+    {
+        for (int i = 0; i < m; i++)
+            for (NODE *cur = rowhead[i]; cur != NULL; cur = cur->right)
+                printf("(%d, %d) = %d\n", cur->row, cur->col, cur->value);
+    }
+
+## 11c9b57071  # infix→postfix with array stack + A+B*(C^D-E)^(F+G*H)-I
+    char st[100]; int top = -1;
+    int prec(char c) { return c == '^' ? 3 : (c == '*' || c == '/') ? 2 : (c == '+' || c == '-') ? 1 : 0; }
+    void to_postfix(char in[], char out[])
+    {
+        int k = 0;
+        for (int i = 0; in[i]; i++) {
+            char c = in[i];
+            if (c == ' ') continue;
+            if (isalpha(c)) out[k++] = c;
+            else if (c == '(') st[++top] = c;
+            else if (c == ')') { while (st[top] != '(') out[k++] = st[top--]; top--; }
+            else {
+                /* pop higher precedence, or equal precedence for left-associative operators (^ is right-assoc.) */
+                while (top != -1 && st[top] != '(' &&
+                       (prec(st[top]) > prec(c) || (prec(st[top]) == prec(c) && c != '^')))
+                    out[k++] = st[top--];
+                st[++top] = c;
+            }
+        }
+        while (top != -1) out[k++] = st[top--];
+        out[k] = '\0';
+    }
+    symbol  stack     output
+    A                 A
+    +       +         A
+    B       +         AB
+    *       + *       AB
+    (       + * (     AB
+    C       + * (     ABC
+    ^       + * ( ^   ABC
+    D       + * ( ^   ABCD
+    -       + * ( -   ABCD^
+    E       + * ( -   ABCD^E
+    )       + *       ABCD^E-
+    ^       + * ^     ABCD^E-
+    (       + * ^ (   ABCD^E-
+    F       + * ^ (   ABCD^E-F
+    +       + * ^ ( + ABCD^E-F
+    G       … ( +     ABCD^E-FG
+    *       … ( + *   ABCD^E-FG
+    H       … ( + *   ABCD^E-FGH
+    )       + * ^     ABCD^E-FGH*+
+    -       -         ABCD^E-FGH*+^*+
+    I       -         ABCD^E-FGH*+^*+I
+    end               ABCD^E-FGH*+^*+I-
+= Postfix: **ABCD^E-FGH*+^*+I-**.
+
+## 0da08c7f01  # Tower of Hanoi
+> Move n disks from peg A to peg C using B, one disk at a time, never placing a larger disk on a smaller one. Recursively: move n−1 disks A → B, move the largest A → C, move n−1 disks B → C. Moves = 2^n − 1.
+    void hanoi(int n, char from, char to, char via)
+    {
+        if (n == 0) return;
+        hanoi(n - 1, from, via, to);
+        printf("Move disk %d from %c to %c\n", n, from, to);
+        hanoi(n - 1, via, to, from);
+    }
+    hanoi(3,A,C,B)
+    ├─ hanoi(2,A,B,C)
+    │  ├─ hanoi(1,A,C,B) → 1. disk 1 A→C
+    │  ├─ 2. disk 2 A→B
+    │  └─ hanoi(1,C,B,A) → 3. disk 1 C→B
+    ├─ 4. disk 3 A→C
+    └─ hanoi(2,B,C,A)
+       ├─ hanoi(1,B,A,C) → 5. disk 1 B→A
+       ├─ 6. disk 2 B→C
+       └─ hanoi(1,A,C,B) → 7. disk 1 A→C
+- Each call pushes a frame (n, from, to, via, return address) on the call stack; the deepest frames (n = 0) return immediately, and frames pop in the order shown, so moves come out in sequence. Maximum stack depth = n + 1.
+= 7 moves for n = 3.
+
+## c48124447c  # array priority queue (lower number = higher priority)
+    #define MAX 20
+    typedef struct { int data, priority; } ITEM;
+    ITEM pq[MAX]; int n = 0;                    /* kept sorted by priority */
+    void insert(int data, int priority)
+    {
+        if (n == MAX) { printf("Queue full\n"); return; }
+        int i = n - 1;
+        while (i >= 0 && pq[i].priority > priority) {   /* shift lower-priority items right */
+            pq[i + 1] = pq[i];
+            i--;
+        }
+        pq[i + 1].data = data; pq[i + 1].priority = priority;   /* equal priorities stay FIFO */
+        n++;
+    }
+    int delete_high(void)
+    {
+        if (n == 0) { printf("Queue empty\n"); return -1; }
+        int x = pq[0].data;                     /* front = highest priority */
+        for (int i = 1; i < n; i++) pq[i - 1] = pq[i];
+        n--;
+        return x;
+    }
+    void display(void)
+    {
+        for (int i = 0; i < n; i++) printf("(%d, p%d) ", pq[i].data, pq[i].priority);
+        printf("\n");
+    }
+
+## 8a54fc37d5 e7f42efe32 e7a1631584  # Josephus n = 11, k = 5 with a circular list
+> **Josephus problem**: n people stand in a circle; counting from a start person, every k-th person is eliminated and counting continues from the next person, until one survivor remains. Pseudo code: build a circular list of 1..n; set `cur` to the first node; repeat n−1 times: move k−1 steps, unlink and free the node at `cur`, continue from its successor; the remaining node is the safe position.
+    typedef struct node { int key; struct node *next; } NODE;
+    int josephus(int n, int k)
+    {
+        NODE *tail = NULL, *temp;
+        for (int i = 1; i <= n; i++) {            /* build circle 1..n, tail points to last */
+            temp = malloc(sizeof(NODE)); temp->key = i;
+            if (tail == NULL) temp->next = temp;
+            else { temp->next = tail->next; tail->next = temp; }
+            tail = temp;
+        }
+        NODE *prev = tail, *cur = tail->next;
+        while (cur->next != cur) {
+            for (int i = 1; i < k; i++) { prev = cur; cur = cur->next; }   /* move k−1 steps */
+            printf("eliminated %d\n", cur->key);
+            prev->next = cur->next;
+            free(cur);
+            cur = prev->next;
+        }
+        int safe = cur->key;
+        free(cur);
+        return safe;
+    }
+    elimination order: 5, 10, 4, 11, 7, 3, 2, 6, 9, 1
+= Safe position for n = 11, k = 5: **8**.
+
+## 9e860a6ed5  # N-ary to binary (left-child right-sibling)
+> N-ary tree: A has children B, C, D; B has children E, F; D has child G.
+            A
+           /
+          B
+         / \
+        E   C
+         \   \
+          F   D
+             /
+            G
+- Left pointer = first child, right pointer = next sibling: B is A's left; C is B's right, D is C's right; E is B's left, F is E's right; G is D's left.
+- Advantage: every node needs exactly **two pointers** regardless of how many children it has, so general trees can use binary-tree code (traversals, storage) without variable-size child arrays or wasted null pointers.
+
+## af9483ae81  # BST 25,15,50,10,22,35,70: traversals, delete 15
+            25
+          /    \
+        15      50
+       /  \    /  \
+      10  22  35  70
+- Preorder: 25, 15, 10, 22, 50, 35, 70. Inorder: 10, 15, 22, 25, 35, 50, 70. Postorder: 10, 22, 15, 35, 70, 50, 25.
+> Delete 15: it has **two children**, so it is replaced by its **inorder successor** 22 (the smallest key in its right subtree, which itself has no left child) and 22 is removed from its old position. This keeps the BST ordering.
+            25
+          /    \
+        22      50
+       /       /  \
+      10      35  70
+
+## a9643bb1e5  # expression tree for A B + C D E + * *; TBST advantage
+            *
+          /   \
+         +     *
+        / \   / \
+       A   B C   +
+                / \
+               D   E
+- (A + B) * (C * (D + E)).
+- **Threaded BST advantage**: the NULL pointers are replaced by threads to the inorder predecessor/successor, so inorder traversal (and finding a node's successor) is done iteratively **without a stack or recursion**, using the otherwise wasted null links.
+
+## 41c003b948  # min heap 45,20,15,30,10; applications
+    45 → [45]
+    20 → 20 < 45 swap → [20 45]
+    15 → 15 < 20 swap → [15 45 20]
+    30 → 30 < 45 swap → [15 30 20 45]
+    10 → 10 < 30 swap, 10 < 15 swap → [10 15 20 45 30]
+- (i) Final array: **[10, 15, 20, 45, 30]**. (ii) The root, **10**, is deleted first.
+- (iii) Binary heap in an OS: the **priority-based ready queue** of a scheduler (or timer/event queues), to fetch the highest-priority process in O(log n). Tree in compilers: the **abstract syntax tree / expression tree** built by the parser, used for semantic checks and code generation (also symbol tables as balanced trees).
+
+## 2f3b85adad  # AVL 6,7,9,3,2,5,8 with rotations
+    6            → 6
+    7            → 6 (−1) → 7
+    9            → 6 has bf −2, 9 in right-right → RR: left rotation at 6 → 7 (6, 9)
+    3            → 6 gets left child 3; bf: 6 +1, 7 +1
+    2            → 6 has bf +2, 2 in left-left → LL: right rotation at 6 → 3 (2, 6); tree 7 (3 (2, 6), 9)
+    5            → 7 has bf +2, 5 in the left child's right subtree → LR: left at 3, right at 7
+                   → 6 (3 (2, 5), 7 (−, 9))
+    8            → 7 has bf −2, 8 in the right child's left subtree → RL: right at 9, left at 7
+                   → 8 (7, 9)
+        _6_
+       /   \
+       3   8
+      / \ / \
+      2 5 7 9
+    node  height  balance
+    6     2       0
+    3, 8  1       0
+    2,5,7,9  0    0
+- Each rotation was needed because a node's balance factor reached ±2 after the insertion; the case (LL/RR single, LR/RL double) depends on whether the new key went into the outer or inner subtree of the heavy child.
+
+## 9c589936ad  # graph 1–2, 1–4, 2–3, 3–4, 4–5: representations, BFS code, DFS/BFS
+       1 2 3 4 5           1: 2 → 4
+    1  0 1 0 1 0           2: 1 → 3
+    2  1 0 1 0 0           3: 2 → 4
+    3  0 1 0 1 0           4: 1 → 3 → 5
+    4  1 0 1 0 1           5: 4
+    5  0 0 0 1 0
+    void bfs(NODE *adj[], int n, int s)
+    {
+        int visited[MAX] = { 0 }, q[MAX], f = 0, r = 0;
+        q[r++] = s; visited[s] = 1;
+        while (f < r) {
+            int u = q[f++];
+            printf("%d ", u);
+            for (NODE *cur = adj[u]; cur != NULL; cur = cur->next)
+                if (!visited[cur->v]) { visited[cur->v] = 1; q[r++] = cur->v; }
+        }
+    }
+= From vertex 1: DFS **1 2 3 4 5**; BFS **1 2 4 3 5**.
+
+## 57a3d5a02e  # B-trees in DB indexing; order 4 with 15,5,25,35,10,20,30
+- (i) Database indexes are stored on disk in **blocks**; a B-tree node is sized to one block, so each node holds many keys and the tree is very shallow (3–4 levels for millions of rows). Search, insert and delete cost O(log n) disk reads, the tree stays balanced automatically, and B+-trees keep all records in linked leaves for fast range scans.
+> (ii) Order 4: max 3 keys per node; a node with 4 keys splits and its 3rd key moves up.
+    15, 5, 25   → [5 15 25]
+    35          → [5 15 25 35] split, 25 up → [25] / [5 15] [35]
+    10          → [5 10 15] [35]
+    20          → [5 10 15 20] split, 15 up → [15 25] / [5 10] [20] [35]
+    30          → [30 35]
+              [15 25]
+            /    |    \
+       [5 10]  [20]  [30 35]
+
+## 8915d70197  # trie car, cat, dog, dart; search, insert, delete
+    root
+    ├─ c ─ a ─┬─ r●              (car)
+    │         └─ t●              (cat)
+    └─ d ─┬─ o ─ g●              (dog)
+          └─ a ─ r ─ t●          (dart)
+- **Search "cat"**: c → a → t all exist and t is marked end-of-word → found.
+- **Insert "care"**: follow c → a → r (exists), create a new child e under r and mark it; r stays marked for "car".
+- **Delete "car"**: r is a terminal node but now also the prefix of "care", so only its end-of-word flag is cleared; no nodes are removed (they would be freed bottom-up only if they had no children and were not ends of other words).
+
+## 8fed96976f  # double hashing, size 11
+    h1 = k % 11, h2 = 7 − (k % 7), probe i: (h1 + i·h2) % 11
+    21: h1 = 10                              → 10
+    33: h1 = 0                               → 0
+    12: h1 = 1                               → 1
+    44: h1 = 0 taken; h2 = 7 − 2 = 5         → 5
+    23: h1 = 1 taken; h2 = 7 − 2 = 5         → 6
+    9 : h1 = 9                               → 9
+    slot: 0   1   2  3  4  5   6   7  8  9  10
+    key : 33  12  —  —  —  44  23  —  —  9  21
+- (ii) Linear probing sends every colliding key along the same +1 path, so runs of filled slots grow (**primary clustering**); keys with the same home slot also share a path (**secondary clustering**). Double hashing gives each key its own step size h2(k), so keys that collide at one slot spread to different places, removing both kinds of clustering.
+
+## fe234b7808  # trie go, gone, good, god, goal; prediction
+    root ─ g ─ o● ─┬─ n ─ e●           (go, gone)
+                   ├─ o ─ d●           (good)
+                   ├─ d●               (god)
+                   └─ a ─ l●           (goal)
+- (ii) Prediction for "go": walk g → o, then DFS the subtree collecting every terminal node: **go, goal, god, gone, good** (alphabetical).
+- (iii) As the user types, the app walks one node per character and lists completions below that node, in time proportional to the prefix length (not the dictionary size); with stored frequencies at nodes, the most popular completions are suggested first.
+
+## 0bf5c44d88  # array vs list; insert at a position
+- Prefer an **array**: O(1) random access by index; less memory (no pointers) and better cache locality; simpler for fixed-size data and binary search.
+- Prefer a **linked list**: size grows and shrinks dynamically; O(1) insertion/deletion once the position is known (no shifting); no need for one large contiguous block of memory.
+    /* insert x at position pos (1 = front); returns the (possibly new) head */
+    struct node *insert_pos(struct node *head, int x, int pos)
+    {
+        if (pos < 1) { printf("Invalid position\n"); return head; }
+        struct node *temp = malloc(sizeof(struct node));
+        temp->data = x;
+        if (pos == 1) { temp->next = head; return temp; }        /* also empty list */
+        struct node *cur = head;
+        for (int i = 1; i < pos - 1 && cur != NULL; i++) cur = cur->next;
+        if (cur == NULL) { printf("Position out of range\n"); free(temp); return head; }
+        temp->next = cur->next;                                   /* works for the end too */
+        cur->next = temp;
+        return head;
+    }
+
+## aa87c1be55  # sort a singly linked list
+    void sort(struct node **h)
+    {
+        struct node *sorted = NULL, *cur = *h;
+        while (cur != NULL) {                     /* insertion sort by relinking nodes */
+            struct node *next = cur->next;
+            if (sorted == NULL || cur->data < sorted->data) {
+                cur->next = sorted; sorted = cur;
+            } else {
+                struct node *p = sorted;
+                while (p->next != NULL && p->next->data <= cur->data) p = p->next;
+                cur->next = p->next; p->next = cur;
+            }
+            cur = next;
+        }
+        *h = sorted;
+    }
+= 4 → 2 → 1 → 5 becomes 1 → 2 → 4 → 5 (O(n²), stable, no data copied).
+
+## 9a13cf6e6e  # print alternately from both ends
+    void AlternatePrint(DNODE *Head, DNODE *Tail)
+    {
+        if (Head == NULL) return;                 /* empty list */
+        DNODE *left = Head, *right = Tail;
+        while (1) {
+            printf("%d", left->data);
+            if (left == right) break;             /* odd length: middle printed once */
+            printf("%d", right->data);
+            if (left->next == right) break;       /* even length: pointers met */
+            left = left->next;
+            right = right->prev;
+        }
+        printf("\n");
+    }
+= 1..5 → 15243; 1..6 → 162534; a single node prints once.
+
+## 377955846f  # A*(B+D)/E-F*(G+H/K): postfix, prefix, tree
+    postfix steps: B+D → BD+;  A*(…) → ABD+*;  /E → ABD+*E/;  H/K → HK/;  G+… → GHK/+;
+                   F*(…) → FGHK/+*;  difference → ABD+*E/FGHK/+*-
+    prefix  steps: +BD; *A+BD; /*A+BDE; /HK; +G/HK; *F+G/HK; -/*A+BDE*F+G/HK
+                    -
+                  /   \
+                 /     *
+                / \   / \
+               *   E F   +
+              / \       / \
+             A   +     G   /
+                / \       / \
+               B   D     H   K
+= Postfix **ABD+*E/FGHK/+*-**; prefix **-/*A+BDE*F+G/HK**.
+
+## 806403342a 95b440d05d 6534b818ef  # applications of stacks and queues
+- Stacks: (1) expression conversion and evaluation (infix → postfix, postfix evaluation); (2) function calls and recursion (call stack), also undo/back navigation and bracket matching.
+- Queues: (1) CPU / printer job scheduling (FIFO, round robin); (2) BFS traversal of graphs; also buffering of keyboard input and network packets.
+
+## f0ce10038c  # BST 44,17,88,32,28,65,54,29,82,76,97
+    44, 17, 88          →   44 (17, 88)
+    32, 28, 29          →   17 → right 32 → left 28 → right 29
+    65, 54, 82, 76      →   88 → left 65 (54, 82 → left 76)
+    97                  →   88 → right 97
+      ______44_________
+     /                 \
+    17_____       ____88_
+           \     /       \
+        __32    65___   97
+       /       /     \
+      28_     54    82
+         \         /
+        29        76
+- Preorder: 44, 17, 32, 28, 29, 88, 65, 54, 82, 76, 97.
+- Inorder: 17, 28, 29, 32, 44, 54, 65, 76, 82, 88, 97.
+- Postorder: 29, 28, 32, 17, 54, 76, 82, 65, 97, 88, 44.
+
+## a5dcd72e73  # insert into a (max) heap
+    void heap_insert(int h[], int *n, int key)
+    {
+        int i = (*n)++;                         /* new leaf position */
+        h[i] = key;
+        while (i > 0 && h[(i - 1) / 2] < h[i]) {   /* sift up while larger than parent */
+            int temp = h[i]; h[i] = h[(i - 1) / 2]; h[(i - 1) / 2] = temp;
+            i = (i - 1) / 2;
+        }
+    }
+- O(log n); for a min heap use `>` in the comparison.
+
+## 3addce4219  # AVL rotations + 10,11,13,8,7,9,12
+- **LL** (right rotation): inserted into the left subtree of the left child; e.g. 30, 20, 10 → 20 (10, 30).
+- **RR** (left rotation): right subtree of the right child; e.g. 10, 20, 30 → 20 (10, 30).
+- **LR** (left then right): right subtree of the left child; e.g. 30, 10, 20 → 20 (10, 30).
+- **RL** (right then left): left subtree of the right child; e.g. 10, 30, 20 → 20 (10, 30).
+    10, 11, 13 → RR at 10 → 11 (10, 13)
+    8, 7       → LL at 10 → 8 (7, 10); tree 11 (8 (7, 10), 13)
+    9          → 11 has bf +2, 9 in left child's right subtree → LR: left at 8, right at 11 → 10 (8 (7, 9), 11 (−, 13))
+    12         → 11 has bf −2, 12 in right child's left subtree → RL: right at 13, left at 11 → 12 (11, 13)
+      _10___
+     /      \
+     8     12_
+    / \   /   \
+    7 9  11  13
+
+## 634a914910  # BFS and DFS from 1 (lexicographic)
+> Edges: 1–2, 1–5, 2–3, 2–4, 2–5, 3–4, 4–5.
+    BFS: visit 1 → enqueue 2, 5 → visit 2 → enqueue 3, 4 → visit 5 → visit 3 → visit 4
+    DFS: 1 → 2 → 3 → 4 → 5 (each time the smallest unvisited neighbour)
+= BFS: **1 2 5 3 4**; DFS: **1 2 3 4 5**.
+
+## 9a47e9965c  # cycle and path
+- **Path**: a sequence of vertices v1, v2, …, vk in which each consecutive pair is joined by an edge; a simple path repeats no vertex. Example in a graph with edges A–B, B–C, C–D: A → B → C → D is a path of length 3.
+- **Cycle**: a path of length ≥ 1 (≥ 3 in simple undirected graphs) that starts and ends at the same vertex with no other vertex repeated. Example with edges A–B, B–C, C–A: A → B → C → A. A graph with no cycles is acyclic (a tree, if also connected).
+
+## 6c9d32b4b4 557a826819  # separate chaining (closed addressing)
+    #define SIZE 10
+    typedef struct node { int key; struct node *next; } NODE;
+    NODE *table[SIZE];                                /* all NULL */
+    void insert(int key)
+    {
+        int i = key % SIZE;
+        NODE *temp = malloc(sizeof(NODE));
+        temp->key = key; temp->next = table[i]; table[i] = temp;
+    }
+    int search(int key)
+    {
+        for (NODE *cur = table[key % SIZE]; cur != NULL; cur = cur->next)
+            if (cur->key == key) return 1;
+        return 0;
+    }
+    void delete(int key)
+    {
+        NODE *prev = NULL, *cur = table[key % SIZE];
+        while (cur != NULL && cur->key != key) { prev = cur; cur = cur->next; }
+        if (cur == NULL) return;                      /* not found */
+        if (prev == NULL) table[key % SIZE] = cur->next;
+        else prev->next = cur->next;
+        free(cur);
+    }
+
+## beacbf1165  # size 11, linear and quadratic probing
+    h: 10→10  35→2  54→10  67→1  70→4  82→5  3→3  29→7  24→2  20→9
+    54: 10 taken → (10+1)%11 = 0 in both schemes
+    24: 2 taken → linear: 3, 4, 5 taken → 6;  quadratic: 2+1 = 3 taken, 2+4 = 6 free → 6
+    slot: 0   1   2   3  4   5   6   7   8  9   10
+    key : 54  67  35  3  70  82  24  29  —  20  10
+= Both linear and quadratic probing give the same final table here; quadratic reaches 6 in 2 probes instead of 4.
+
+## 3e982d3bee  # trie note, applications, construct
+> A **trie** (prefix tree) stores strings character by character along paths from the root; common prefixes are shared and an end-of-word flag marks complete words. Search/insert are O(length of the word), independent of how many words are stored.
+- Applications: autocomplete, spell checking, IP routing (longest prefix match), dictionary lookup, word games.
+    root
+    ├─ a ─┬─ n ─ t●                           (ant)
+    │     └─ p ─ p ─┬─ l ─┬─ e●               (apple)
+    │               │     └─ i c a t i o n●   (application)
+    │               └─ s●                     (apps)
+    ├─ b ─┬─ a ─ t●                           (bat)
+    │     └─ o ─ y●                           (boy)
+    ├─ m ─ o ─ n ─┬─ e ─ y●                   (money)
+    │             └─ k ─ e ─ y●               (monkey)
+    └─ s ─ y ─ m ─ b ─ o ─ l●                 (symbol)
+
+## 51bed70909  # suffix trie and compressed tree for banana
+> Suffixes: banana$, anana$, nana$, ana$, na$, a$.
+    suffix trie
+    root ─┬─ b ─ a ─ n ─ a ─ n ─ a ─ $
+          ├─ a ─┬─ $
+          │     └─ n ─ a ─┬─ $
+          │               └─ n ─ a ─ $
+          └─ n ─ a ─┬─ $
+                    └─ n ─ a ─ $
+    compressed suffix tree
+    root ─┬─ banana$
+          ├─ a ─┬─ $
+          │     └─ na ─┬─ $
+          │            └─ na$
+          └─ na ─┬─ $
+                 └─ na$
+- 6 leaves, one per suffix; internal nodes only where paths branch ("a", "ana", "na").
+
+## 6515223232  # singly linked list; advantages over arrays
+- a) A **singly linked list** is a linear collection of nodes where each node holds data and a pointer to the next node; the list is accessed through a head pointer and the last node's next is NULL.
+- b) Advantages over arrays: (1) **dynamic size**: it grows and shrinks at run time without reallocating or declaring a maximum; (2) **insertion and deletion** need only pointer changes once the position is known, with no shifting of elements (also no need for contiguous memory).
+
+## a625f69d15  # insert at end; recursive count
+    struct node { int data; struct node *next; };
+    void insert_end(struct node **head, int x)
+    {
+        struct node *temp = malloc(sizeof(struct node));
+        temp->data = x; temp->next = NULL;
+        if (*head == NULL) { *head = temp; return; }
+        struct node *cur = *head;
+        while (cur->next != NULL) cur = cur->next;
+        cur->next = temp;
+    }
+    int count(struct node *p)
+    {
+        if (p == NULL) return 0;
+        return 1 + count(p->next);
+    }
+
+## 995f38c2ef  # stack definition; array push/pop/display
+> A **stack** is a linear data structure where insertion (push) and deletion (pop) happen at one end (the top), so the last element inserted is the first removed (LIFO).
+    #define MAX 10
+    int s[MAX], top = -1;
+    void push(int x)
+    {
+        if (top == MAX - 1) { printf("Stack overflow\n"); return; }
+        s[++top] = x;
+    }
+    int pop(void)
+    {
+        if (top == -1) { printf("Stack underflow\n"); return -1; }
+        return s[top--];
+    }
+    void display(void)
+    {
+        if (top == -1) { printf("Stack empty\n"); return; }
+        for (int i = top; i >= 0; i--) printf("%d\n", s[i]);   /* top first */
+    }
+
+## ba9149a135 391c600d0e  # (A+B)*(C-D)/E
+    (A+B) → AB+ ; (C−D) → CD− ; * → AB+CD−* ; /E → AB+CD−*E/
+    prefix: +AB, −CD, *+AB−CD, /*+AB−CDE
+- **Algorithm (infix → postfix)**: scan left to right; operands go straight to the output; push `(`; on `)` pop to the output until `(`; for an operator, first pop operators of higher or equal precedence (except right-associative `^`), then push it; at the end pop everything.
+= Postfix **AB+CD-*E/**; prefix **/*+AB-CDE**.
+
+## b4906eb01f  # queue definition
+- A **queue** is a linear data structure in which elements are inserted at one end (the **rear**) and deleted from the other end (the **front**), so the first element inserted is the first removed (**FIFO**). Operations: enqueue, dequeue, peek/front, isEmpty, isFull. Example: people waiting in line, print jobs.
+
+## abbf739f90  # circular queue insert/delete/display
+    #define SIZE 5
+    int cq[SIZE], f = -1, r = -1;
+    void insert(int x)
+    {
+        if ((r + 1) % SIZE == f) { printf("Queue full\n"); return; }
+        if (f == -1) f = 0;
+        r = (r + 1) % SIZE;
+        cq[r] = x;
+    }
+    int delete(void)
+    {
+        if (f == -1) { printf("Queue empty\n"); return -1; }
+        int x = cq[f];
+        if (f == r) f = r = -1;
+        else f = (f + 1) % SIZE;
+        return x;
+    }
+    void display(void)
+    {
+        if (f == -1) { printf("Queue empty\n"); return; }
+        for (int i = f; ; i = (i + 1) % SIZE) {
+            printf("%d ", cq[i]);
+            if (i == r) break;
+        }
+        printf("\n");
+    }
+
+## 9c4d12f8a5  # binary tree; BST 10,8,11,2,1,6,14,13,16,4,3,5
+> A **binary tree** is a tree in which every node has at most two children (left and right); it is either empty or a root with a left and right binary subtree.
+           10_
+          /   \
+      ____8  11___
+     /            \
+     2___        14_
+    /    \      /   \
+    1   _6     13  16
+       /
+       4
+      / \
+      3 5
+
+## cf85bed0ee  # preorder and height functions
+    typedef struct tnode { int data; struct tnode *left, *right; } TNODE;
+    void preorder(TNODE *p)
+    {
+        if (p == NULL) return;
+        printf("%d ", p->data);
+        preorder(p->left);
+        preorder(p->right);
+    }
+    int height(TNODE *p)                 /* edges on the longest root-to-leaf path; −1 for empty */
+    {
+        if (p == NULL) return -1;
+        int lh = height(p->left), rh = height(p->right);
+        return 1 + (lh > rh ? lh : rh);
+    }
+- (Return 0 for NULL instead if height is counted in nodes.)
+
+## f53ae9403a  # AVL tree and rotations
+> An **AVL tree** is a self-balancing BST: for every node the heights of its left and right subtrees differ by at most 1 (balance factor = h(left) − h(right) ∈ {−1, 0, +1}). After an insertion or deletion, the first unbalanced node on the path is fixed by rotation:
+- **LL** (new node in the left subtree of the left child): single **right** rotation.
+        30                20
+       /                 /  \
+      20       →        10   30
+     /
+    10
+- **RR** (right subtree of the right child): single **left** rotation (mirror: 10, 20, 30 → 20 (10, 30)).
+- **LR** (right subtree of the left child): **left** rotation on the left child, then **right** rotation on the node.
+        30          30           20
+       /           /            /  \
+      10    →     20     →     10   30
+        \        /
+        20      10
+- **RL** (left subtree of the right child): **right** rotation on the right child, then **left** rotation (10, 30, 20 → 20 (10, 30)).
+- Rotations preserve the BST order and restore height O(log n).
+
+## df090ec7d3  # AVL 5,6,8,3,2,4,7
+    5, 6, 8 → RR at 5 → 6 (5, 8)
+    3, 2    → LL at 5 → 3 (2, 5); tree 6 (3 (2, 5), 8)
+    4       → 6 has bf +2, 4 in left child's right subtree → LR: left at 3, right at 6 → 5 (3 (2, 4), 6 (−, 8))
+    7       → 6 has bf −2, 7 in right child's left subtree → RL: right at 8, left at 6 → 7 (6, 8)
+      _5_
+     /   \
+     3   7
+    / \ / \
+    2 4 6 8
+
+## 3e9f1e173b  # two graph representations
+> Example graph: 0–1, 0–2, 1–2, 2–3.
+- **Adjacency matrix**: a V × V matrix with a[i][j] = 1 (or the weight) if there is an edge i–j; symmetric for undirected graphs. O(V²) space, O(1) edge test, good for dense graphs.
+       0 1 2 3
+    0  0 1 1 0
+    1  1 0 1 0
+    2  1 1 0 1
+    3  0 0 1 0
+- **Adjacency list**: an array of V linked lists; list i holds the neighbours of i. O(V + E) space, iterating neighbours is fast, good for sparse graphs; edge test O(degree).
+    0: 1 → 2
+    1: 0 → 2
+    2: 0 → 1 → 3
+    3: 2
+
+## 190c4b748e  # DFS on adjacency matrix
+    int visited[MAX];
+    void dfs(int a[][MAX], int n, int v)
+    {
+        visited[v] = 1;
+        printf("%d ", v);
+        for (int w = 0; w < n; w++)
+            if (a[v][w] && !visited[w]) dfs(a, n, w);
+    }
+
+## 231a6ee7ec  # B-tree order 3: 1,5,4,2,3,7,9,8; delete 4
+    1, 5      → [1 5]
+    4         → [1 4 5] split → [4] / [1] [5]
+    2         → [1 2] [5]
+    3         → [1 2 3] split, 2 up → [2 4] / [1] [3] [5]
+    7         → [5 7]
+    9         → [5 7 9] split, 7 up → [2 4 7] split, 4 up → [4] / [2] [7] / [1] [3] [5] [9]
+    8         → [8 9]
+                 [4]
+              /       \
+           [2]         [7]
+          /   \       /   \
+        [1]   [3]   [5]   [8 9]
+> Delete 4 (internal): replace with its inorder successor 5; leaf [5] becomes empty, its sibling [8 9] has a spare key, so **borrow**: 7 moves down, 8 moves up.
+                 [5]
+              /       \
+           [2]         [8]
+          /   \       /   \
+        [1]   [3]   [7]   [9]
+
+## e39188e47f 602ef19d42  # strongly / weakly connected; check with DFS
+- A directed graph is **strongly connected** if there is a directed path from every vertex to every other vertex. It is **weakly connected** if replacing every directed edge by an undirected edge gives a connected graph (it is connected ignoring directions).
+- Check: run DFS from vertex 0 on the graph; every vertex must be reached. Then DFS from 0 on the **transpose** (all edges reversed); again every vertex must be reached. Both true ⇔ strongly connected.
+    int visited[MAX];
+    void dfs(int g[][MAX], int n, int v, int rev)
+    {
+        visited[v] = 1;
+        for (int w = 0; w < n; w++) {
+            int edge = rev ? g[w][v] : g[v][w];      /* rev = 1: use the transpose */
+            if (edge && !visited[w]) dfs(g, n, w, rev);
+        }
+    }
+    int strongly_connected(int g[][MAX], int n)
+    {
+        for (int rev = 0; rev <= 1; rev++) {
+            for (int i = 0; i < n; i++) visited[i] = 0;
+            dfs(g, n, 0, rev);
+            for (int i = 0; i < n; i++) if (!visited[i]) return 0;
+        }
+        return 1;
+    }
+
+## a24664c824 949a8cb60c 709d7568bc 897cdcf7f7  # insert a key into a trie
+    struct trienode *newnode(void)
+    {
+        struct trienode *temp = calloc(1, sizeof(struct trienode));   /* children NULL, endofword 0 */
+        return temp;
+    }
+    void insert(struct trienode *root, char *key)
+    {
+        struct trienode *cur = root;
+        for (int i = 0; key[i] != '\0'; i++) {
+            int index = (unsigned char)key[i];         /* use key[i] - 'a' for a 26-child trie */
+            if (cur->child[index] == NULL)
+                cur->child[index] = newnode();
+            cur = cur->child[index];
+        }
+        cur->endofword = 1;                            /* mark the end of the word */
+    }
+
+## 2120437e77  # quadratic probing, double hashing
+- **Quadratic probing**: after a collision at h(k), probe h(k) + 1², h(k) + 2², h(k) + 3², … (mod m). It spreads colliding keys and avoids primary clustering, but keys with the same home address follow the same sequence (secondary clustering); with m prime and the table at most half full a free slot is always found.
+- **Double hashing**: probe (h1(k) + i·h2(k)) mod m with a second hash h2 (e.g. R − k mod R, never 0). Each key has its own step size, so clustering is minimal; it costs an extra hash computation.
+
+## 8432769e23  # count common keys in two sorted lists
+    int to_check(list_t *l1, list_t *l2)       /* returns the number of common keys */
+    {
+        node_t *p = l1->head, *q = l2->head;
+        int count = 0;
+        while (p != NULL && q != NULL) {
+            if (p->key == q->key) { count++; p = p->link; q = q->link; }
+            else if (p->key < q->key) p = p->link;   /* advance the smaller one */
+            else q = q->link;
+        }
+        return count;
+    }
+- One merge-like pass: O(m + n). (If the intended result is "equal or not", return `count == len1 && count == len2`.)
+
+## ec857c1934  # delete first occurrence in a doubly linked list
+    void delete_node(dlist_t *l, int key)
+    {
+        node_t *cur = l->head;
+        while (cur != NULL && cur->key != key) cur = cur->next;
+        if (cur == NULL) { printf("%d not found\n", key); return; }
+        if (cur->prev != NULL) cur->prev->next = cur->next;
+        else l->head = cur->next;                  /* deleting the first node */
+        if (cur->next != NULL) cur->next->prev = cur->prev;
+        free(cur);
+    }
+
+## 0d24d53ef6  # stack with S[0] as top index
+    #define STACKSIZE 10
+    /* initialise: S[0] = 0 (empty); elements live in S[1] .. S[STACKSIZE-1] */
+    void push(int *S, int key)
+    {
+        if (S[0] == STACKSIZE - 1) { printf("Stack overflow\n"); return; }
+        S[++S[0]] = key;
+    }
+    int pop(int *S)
+    {
+        if (S[0] == 0) { printf("Stack underflow\n"); return -1; }
+        return S[S[0]--];
+    }
+
+## def3835976  # A+(((B-C)*(D-E)+F)/G)$(H-J)
+> $ (exponent) has the highest precedence and is right-associative.
+    ((B−C)*(D−E)+F) → BC−DE−*F+
+    /G             → BC−DE−*F+G/
+    $(H−J)         → BC−DE−*F+G/HJ−$
+    A + …          → ABC−DE−*F+G/HJ−$+
+    prefix: A + ( $ ( / (+ (* (−BC)(−DE)) F) G ) (−HJ) )
+= Postfix **ABC-DE-*F+G/HJ-$+**; prefix **+A$/+*-BC-DEFG-HJ**.
+
+## c09a96cafe  # recursive BST search
+    tnode_t *rsearch(tnode_t *root, int key)
+    {
+        if (root == NULL || root->data == key) return root;   /* NULL = not found */
+        if (key < root->data) return rsearch(root->left, key);
+        return rsearch(root->right, key);
+    }
+    /* call: rsearch(t->root, key) with tree_t *t */
+
+## 3bc9be6b8c  # inorder and postorder of the given tree
+    8 (5 (9, 7 (1, 12 (2, —))), 4 (—, 11 (3, —)))
+= Inorder: **9, 5, 1, 7, 2, 12, 8, 4, 3, 11**. Postorder: **9, 1, 2, 12, 7, 5, 3, 11, 4, 8**.
+
+## aa442caf04  # bottom-up max heap: function + 1,2,7,3,6,5,4,8,10
+    void max_heapify(int a[], int n, int i)
+    {
+        while (1) {
+            int l = 2 * i + 1, r = 2 * i + 2, big = i;
+            if (l < n && a[l] > a[big]) big = l;
+            if (r < n && a[r] > a[big]) big = r;
+            if (big == i) return;
+            int temp = a[i]; a[i] = a[big]; a[big] = temp;
+            i = big;
+        }
+    }
+    void build_max_heap(int a[], int n)
+    {
+        for (int i = n / 2 - 1; i >= 0; i--) max_heapify(a, n, i);
+    }
+    start                [1 2 7 3 6 5 4 8 10]
+    i = 3 (3): swap 10   [1 2 7 10 6 5 4 8 3]
+    i = 2 (7): ok        [1 2 7 10 6 5 4 8 3]
+    i = 1 (2): swap 10, then 8   [1 10 7 8 6 5 4 2 3]
+    i = 0 (1): swap 10, 8, 3     [10 8 7 3 6 5 4 2 1]
+        _10_
+       /    \
+      _8    7
+     /  \  / \
+     3  6  5 4
+    / \
+    2 1
+= Max heap: [10, 8, 7, 3, 6, 5, 4, 2, 1].
+
+## 639a45f2f4  # AVL with A, Z, B, Y, C, X, D, W, E
+    A, Z       → A (−, Z)
+    B          → RL at A → B (A, Z)
+    Y          → right of… Z's left
+    C          → Z has bf +2 (Y → C) → LL at Z → Y (C, Z); tree B (A, Y (C, Z))
+    X          → B has bf −2, X in right child's left subtree → RL: right at Y, left at B → C (B (A), Y (X, Z))
+    D          → left of X
+    W          → X has bf +2, W in left child's right subtree → LR: left at D, right at X → W (D, X)
+    E          → Y has bf +2, E in left-left (W → D) → LL: right rotation at Y → W (D (−, E), Y (X, Z))
+       C__
+      /   \
+      B  _W_
+     /  /   \
+     A  D   Y
+         \ / \
+         E X Z
+- An AVL tree keeps every node's subtree heights within 1; letters are compared alphabetically.
+
+## 57fe16cca3  # DFS and BFS from 0 (digraph)
+> Edges: 0→1, 0→2, 1→2, 1→3, 2→3, 3→4, 4→0, 4→1, 4→5.
+    DFS: 0 → 1 → 2 → 3 → 4 → 5
+    BFS: 0 → (1, 2) → 3 → 4 → 5
+= DFS: **0 1 2 3 4 5**; BFS: **0 1 2 3 4 5**.
+
+## 03dcf08f4e  # B-tree of order 5 with letters; delete the root
+> Order 5: at most 4 keys per node; a node with 5 keys splits and its middle key moves up; non-root nodes need at least 2 keys.
+    a g f b        → [a b f g]
+    k              → [a b f g k] split, f up → [f] / [a b] [g k]
+    d h m          → [f] / [a b d] [g h k m]
+    j              → [g h j k m] split, j up → [f j] / [a b d] [g h] [k m]
+    e s i r        → [f j] / [a b d e] [g h i] [k m r s]
+    x              → [k m r s x] split, r up → [f j r] / [a b d e] [g h i] [k m] [s x]
+    c              → [a b c d e] split, c up → [c f j r] / [a b] [d e] [g h i] [k m] [s x]
+    l n t u        → [c f j r] / [a b] [d e] [g h i] [k l m n] [s t u x]
+    p              → [k l m n p] split, m up → [c f j m r] split, j up
+                                [j]
+                       /                  \
+                  [c f]                  [m r]
+                /   |   \              /   |   \
+           [a b] [d e] [g h i]     [k l] [n p] [s t u x]
+> Delete the root j: replace it with its inorder predecessor **i** (largest key in the left subtree); leaf [g h i] still has 2 keys, so no underflow.
+                                [i]
+                       /                  \
+                  [c f]                  [m r]
+                /   |   \              /   |   \
+           [a b] [d e] [g h]       [k l] [n p] [s t u x]
+
+## cd4f5297cb  # static vs dynamic memory allocation
+    Static allocation                        Dynamic allocation
+    size fixed at compile time               size decided at run time
+    memory in the data segment or stack      memory from the heap
+    allocated/freed automatically            programmer calls malloc/calloc/realloc and free
+    cannot grow or shrink                    can be resized (realloc)
+    faster, no fragmentation, no leaks       flexible, but risk of leaks/dangling pointers
+    int a[100];                              int *p = malloc(n * sizeof(int)); … free(p);
+
+## 6753018591  # doubly circular linked list node
+    typedef struct dnode {
+        int data;             /* the value stored */
+        struct dnode *prev;   /* previous node; the first node's prev points to the last node */
+        struct dnode *next;   /* next node; the last node's next points back to the first node */
+    } DNODE;
+- `data` holds the element; `prev` and `next` allow traversal in both directions; because the ends are linked to each other, the list has no NULL pointers, and from the head both ends are reachable in O(1) (head->prev is the tail).
+
+## e9f90224e0 4120dbc26a ac802eb3a6  # skip list
+> A **skip list** is a sorted linked list with extra levels of "express lane" pointers: level 0 links every node; each higher level links a random subset (about half) of the nodes of the level below.
+    level 2:  head ───────────────► 30 ─────────────────► nil
+    level 1:  head ──────► 10 ────► 30 ──────► 50 ──────► nil
+    level 0:  head ► 5 ► 10 ► 20 ► 30 ► 40 ► 50 ► 60 ► nil
+- **Search**: start at the top level, move right while the next key ≤ target, otherwise drop a level; this skips many nodes, so search takes **O(log n)** expected time instead of O(n) for a plain linked list.
+- **Insert / delete**: search for the position, then link/unlink the node at each of its levels (level chosen by coin flips): O(log n) expected.
+- Advantages over balanced trees: much simpler to implement (no rotations), easy concurrent versions, ordered traversal along level 0. Cost: extra pointers (about 2 per node on average), and the bounds are probabilistic; worst case O(n).
+
+## 9712b55cdd  # stack with a linked list; call stack and Tower of Hanoi
+    typedef struct node { int data; struct node *next; } NODE;
+    NODE *top = NULL;
+    void push(int x)
+    {
+        NODE *temp = malloc(sizeof(NODE));
+        temp->data = x; temp->next = top; top = temp;      /* new node becomes the top */
+    }
+    int pop(void)
+    {
+        if (top == NULL) { printf("Stack underflow\n"); return -1; }
+        NODE *temp = top; int x = temp->data;
+        top = temp->next; free(temp);
+        return x;
+    }
+    void display(void)
+    {
+        for (NODE *cur = top; cur != NULL; cur = cur->next) printf("%d ", cur->data);
+        printf("\n");
+    }
+- **Function execution**: every call pushes an **activation record** (parameters, local variables, return address) on the call stack; `return` pops it and resumes the caller. Recursion works because each recursive call gets its own frame.
+- **Tower of Hanoi**: `hanoi(n, A, C, B)` pushes frames for hanoi(n−1, A, B, C), which pushes hanoi(n−2, …), down to n = 0. Frames are popped in LIFO order: the deepest call finishes first, then its caller prints its move and calls the second half. For n = 3 the stack grows to depth 4 and the 7 moves come out in the right order because of LIFO unwinding.
+
+
+## 8f4643db95  # circular queue program with the given operations
+    #include <stdio.h>
+    #define SIZE 5
+    int q[SIZE], front = -1, rear = -1;
+    void enqueue(int x)
+    {
+        if ((rear + 1) % SIZE == front) { printf("Queue full\n"); return; }
+        if (front == -1) front = 0;
+        rear = (rear + 1) % SIZE; q[rear] = x;
+    }
+    int dequeue(void)
+    {
+        if (front == -1) { printf("Queue empty\n"); return -1; }
+        int x = q[front];
+        if (front == rear) front = rear = -1;
+        else front = (front + 1) % SIZE;
+        return x;
+    }
+    void display(void)
+    {
+        if (front == -1) { printf("Queue empty\n"); return; }
+        for (int i = front; ; i = (i + 1) % SIZE) { printf("%d ", q[i]); if (i == rear) break; }
+        printf("\n");
+    }
+    int main()
+    {
+        enqueue(10); enqueue(20); enqueue(30);
+        printf("dequeued %d\n", dequeue());      /* 10 */
+        enqueue(40);
+        display();                                /* 20 30 40 */
+        return 0;
+    }
+
+## 568c317e31  # Josephus n = 7, k = 3
+- Same circular-list function as for n = 11 (`josephus(n, k)`: move k − 1 steps, delete the k-th node, repeat until one node remains).
+    circle 1 2 3 4 5 6 7
+    eliminated in order: 3, 6, 2, 7, 5, 1
+= The last remaining person is at position **4**.
+
+## 23fb7a109f  # BST from inorder + preorder; postorder and height functions
+> Preorder starts with the root 50; inorder splits into left {20, 30, 40} and right {60, 70, 80}; recursively 30 (20, 40) and 70 (60, 80).
+            50
+          /    \
+        30      70
+       /  \    /  \
+      20  40  60  80
+- 1. Postorder: **20, 40, 30, 60, 80, 70, 50**.
+    void postorder(TNODE *p)
+    {
+        if (p == NULL) return;
+        postorder(p->left); postorder(p->right); printf("%d ", p->data);
+    }
+    int height(TNODE *p)                 /* −1 for empty, 0 for a single node */
+    {
+        if (p == NULL) return -1;
+        int lh = height(p->left), rh = height(p->right);
+        return 1 + (lh > rh ? lh : rh);
+    }
+    /* printf("height = %d\n", height(root));  → 2 */
+
+## 936e8dea07  # forest; convert forest to binary tree
+> **Forest**: a set of zero or more disjoint trees (removing the root of a tree leaves a forest of its subtrees). Properties: no cycles; each tree has its own root; n nodes in k trees have n − k edges.
+> **Algorithm**: (1) convert each tree with left-child right-sibling (left pointer = first child, right pointer = next sibling); (2) link the roots of the trees as siblings: the root of tree i+1 becomes the right child of the root of tree i.
+    trees: A (B, C, D)   E (F)   G (H, I)
+              A
+             / \
+            B   E
+             \  / \
+             C F   G
+              \   /
+               D H
+                  \
+                   I
+- A's first child B is its left; C, D chain to the right of B; E (next tree) is A's right; F is E's left; G is E's right; H is G's left and I is H's right.
+
+## 993f5691f2  # threaded BST; insertRight
+> A **threaded BST** replaces NULL child pointers with **threads**: a NULL left pointer points to the inorder predecessor and a NULL right pointer to the inorder successor (flags `lthread`/`rthread` say which pointers are threads). **Advantage**: inorder traversal and successor lookup need no stack or recursion.
+    void insertRight(Node *S, int key)          /* new node becomes S's right child */
+    {
+        Node *temp = malloc(sizeof(Node));
+        temp->key = key;
+        temp->right = S->right;                 /* inherit S's right link (child or thread) */
+        temp->rthread = S->rthread;
+        temp->left = S;                         /* predecessor of temp is S */
+        temp->lthread = true;
+        S->right = temp;
+        S->rthread = false;
+        if (!temp->rthread) {                   /* S had a right subtree: its leftmost node's */
+            Node *cur = temp->right;            /* left thread must now point to temp */
+            while (!cur->lthread) cur = cur->left;
+            cur->left = temp;
+        }
+    }
+- More efficient: repeated in-order iteration (e.g. range scans, iterators) in memory-constrained code, with no stack. Less suitable: trees with frequent insertions/deletions (thread maintenance is complex) or when the extra flag fields and code complexity aren't worth it.
+
+## dfefa856b4  # binary heap; max-heap 20,5,15,22,9,30; delete root
+> A **binary heap** is a **complete** binary tree stored in an array (children of i at 2i+1 and 2i+2) satisfying the **heap property**: in a max-heap every parent ≥ its children (so the maximum is at the root).
+    insert 20: [20]
+    insert 5 : [20 5]                     5 < 20, no swap
+    insert 15: [20 5 15]
+    insert 22: [20 5 15 22] → 22 > 5 swap → [20 22 15 5] → 22 > 20 swap → [22 20 15 5]
+    insert 9 : [22 20 15 5 9]             9 < 20
+    insert 30: [22 20 15 5 9 30] → 30 > 15 swap → [22 20 30 5 9 15] → 30 > 22 swap → [30 20 22 5 9 15]
+> Delete the root (30): move the last element 15 to the root and sift down with the larger child.
+    [15 20 22 5 9] → 22 > 20, swap 15 and 22 → [22 20 15 5 9]
+= After insertions: [30, 20, 22, 5, 9, 15]; after deleting the max: [22, 20, 15, 5, 9].
+
+## 83aac3c003  # AVL 30,20,40,10,25,35,50,5,15,27
+- Inserting 30, 20, 40, 10, 25, 35, 50, 5, 15, 27 in this order never makes any balance factor reach ±2, so **no rotations** are needed.
+    after 30,20,40          30 (bf 0)
+    after 10,25,35,50       complete tree, all bf 0
+    after 5, 15             bf(10) = 0, bf(20) = +1, bf(30) = +1
+    after 27                bf(25) = −1, bf(20) = 0, bf(30) = +1
+           ____30___
+          /         \
+       __20_       40_
+      /     \     /   \
+     10_   25_   35  50
+    /   \     \
+    5  15    27
+- 3. AVL guarantees height ≤ 1.44 log₂ n, so **every** lookup is O(log n) worst case. A **splay tree** can outperform AVL when access patterns are skewed (a few keys requested repeatedly, or sequential accesses): recently used keys move to the root, giving amortised O(log n) and often O(1) for hot keys, with no balance data stored.
+
+## 169b4edf23  # graph V = {1..5}; BFS/DFS; broadcast
+       1 2 3 4 5         1: 2 → 3
+    1  0 1 1 0 0         2: 1 → 4 → 5
+    2  1 0 0 1 1         3: 1 → 5
+    3  1 0 0 0 1         4: 2
+    4  0 1 0 0 0         5: 2 → 3
+    5  0 1 1 0 0
+- BFS from 1: **1, 2, 3, 4, 5**. DFS from 1: **1, 2, 4, 5, 3**.
+- For broadcasting, **BFS**: it reaches nodes in order of hop distance (level by level), which matches flooding a packet to all neighbours at once; every node is reached by a shortest-hop path (here at most 2 hops), minimising delay. DFS would follow one long path first, so some near nodes would receive the packet late.
+
+## 8169b5ca19  # trie apple, app, banana, band, bat
+    root
+    ├─ a ─ p ─ p● ─ l ─ e●               (app, apple)
+    └─ b ─ a ─┬─ n ─┬─ a ─ n ─ a●        (banana)
+              │     └─ d●                (band)
+              └─ t●                      (bat)
+- **Search "bat"**: b → a → t exist and t is marked end-of-word → **found**.
+- **Prefix "ban"**: b → a → n exists → words below it: **banana, band**.
+- **Delete "band"**: unmark d; d has no children and is not the end of another word, so remove it; n still has child a (banana), so stop.
+    └─ b ─ a ─┬─ n ─ a ─ n ─ a●
+              └─ t●
+
+## 7ff71ae101  # double hashing h1 = x mod 11, h2 = 1 + (x mod 10)
+> Every key has h1 = 1, so each one after the first collides and uses its own step h2:
+    23: h1 = 1                                → 1
+    45: h2 = 1 + 5 = 6  → (1 + 6) % 11 = 7    → 7
+    12: h2 = 1 + 2 = 3  → 4                   → 4
+    56: h2 = 1 + 6 = 7  → 8                   → 8
+    78: h2 = 1 + 8 = 9  → 10                  → 10
+    89: h2 = 1 + 9 = 10 → 11 % 11 = 0         → 0
+    34: h2 = 1 + 4 = 5  → 6                   → 6
+    slot: 0   1   2  3  4   5  6   7   8   9  10
+    key : 89  23  —  —  12  —  34  45  56  —  78
+- Advantages: although all seven keys hash to the same slot, double hashing places each with one extra probe; linear probing would pile them into one run (2, 3, 4, …) needing up to 7 probes (primary clustering).
+
+## 2e718ea4c2  # suffix tree for banana$; longest repeated substring
+    root ─┬─ banana$          (leaf: suffix 0)
+          ├─ a ─┬─ $          (suffix 5: a$)
+          │     └─ na ─┬─ $   (suffix 3: ana$)
+          │            └─ na$ (suffix 1: anana$)
+          ├─ na ─┬─ $         (suffix 4: na$)
+          │      └─ na$       (suffix 2: nana$)
+          └─ $                (suffix 6: $)
+- 2. Leaves: banana$, anana$, nana$, ana$, na$, a$, $.
+- 3. Every **internal node** is a substring that occurs at least twice (it has ≥ 2 leaves below). The **longest repeated substring** is the label of the deepest internal node (by string depth): here "ana" (3 characters), occurring at positions 1 and 3.
+
+## 59578b8fa5  # hashing URL paths by length mod 5
+    "/home"     length 5 → 0
+    "/about"    length 6 → 1
+    "/contact"  length 8 → 3
+    "/home"     length 5 → 0   (duplicate: already present, not inserted again)
+    "/services" length 9 → 4
+    0: /home
+    1: /about
+    2: —
+    3: /contact
+    4: /services
+- Hashing maps a path directly to a bucket, so the server finds the handler/resource for a URL in O(1) expected time instead of comparing it against every route; a better hash (over the characters, not just the length) avoids collisions between same-length paths.
+
+## 4e3533f09a  # missing value in 1..n list
+    int missing_element(NODE *list)
+    {
+        int expected = 1;
+        for (NODE *cur = list; cur != NULL; cur = cur->next, expected++)
+            if (cur->data != expected) return expected;   /* first gap */
+        return expected;                                  /* missing value is n */
+    }
+- Alternative: sum = n(n+1)/2 − (sum of the list), with n = count + 1.
+= 1→2→3→5→6 returns **4**.
+
+## 5666fab4cb  # (A+B)*((C-D)+E)/(F+G*(H-I^J)) to postfix
+    symbol  stack       postfix
+    (       (
+    A       (           A
+    +       ( +         A
+    B       ( +         AB
+    )                   AB+
+    *       *           AB+
+    (       * (         AB+
+    (       * ( (       AB+
+    C       * ( (       AB+C
+    -       * ( ( -     AB+C
+    D       * ( ( -     AB+CD
+    )       * (         AB+CD-
+    +       * ( +       AB+CD-
+    E       * ( +       AB+CD-E
+    )       *           AB+CD-E+
+    /       /           AB+CD-E+*      (* has equal precedence, popped)
+    (       / (         AB+CD-E+*
+    F       / (         AB+CD-E+*F
+    +       / ( +       AB+CD-E+*F
+    G       / ( +       AB+CD-E+*FG
+    *       / ( + *     AB+CD-E+*FG
+    (       / ( + * (   AB+CD-E+*FG
+    H       … ( (       AB+CD-E+*FGH
+    -       … ( -       AB+CD-E+*FGH
+    I       … ( -       AB+CD-E+*FGHI
+    ^       … ( - ^     AB+CD-E+*FGHI
+    J       … ( - ^     AB+CD-E+*FGHIJ
+    )       / ( + *     AB+CD-E+*FGHIJ^-
+    )       /           AB+CD-E+*FGHIJ^-*+
+    end                 AB+CD-E+*FGHIJ^-*+/
+= Postfix: **AB+CD-E+*FGHIJ^-*+/**.
+
+## 5b88029371  # recursive count of a circular list
+    int count_rec(Node *cur, Node *first)
+    {
+        if (cur == NULL) return 0;                 /* empty list */
+        if (cur->next == first) return 1;          /* last node */
+        return 1 + count_rec(cur->next, first);
+    }
+    /* call: count_rec(first, first) */
+
+## 4dc15e17ea  # insert after a key in a DLL
+    void insert_after(Node **head, int key, int x)
+    {
+        Node *cur = *head;
+        while (cur != NULL && cur->data != key) cur = cur->next;
+        if (cur == NULL) { printf("Key %d not found\n", key); return; }
+        Node *temp = malloc(sizeof(Node));
+        temp->data = x;
+        temp->prev = cur;
+        temp->next = cur->next;
+        if (cur->next != NULL) cur->next->prev = temp;   /* not inserting at the end */
+        cur->next = temp;
+    }
+
+## aa93bf8d82  # min-priority queue; enqueue into max PQ (array kept ascending)
+> A **min-priority queue** removes the element with the **smallest** priority value first.
+    void enqueue(QUEUE pq[], int data, int priority, int *count)
+    {
+        if (*count == MAX) { printf("Queue full\n"); return; }
+        int i = *count - 1;
+        while (i >= 0 && pq[i].priority > priority) {   /* shift larger priorities right */
+            pq[i + 1] = pq[i];
+            i--;
+        }
+        pq[i + 1].info = data;
+        pq[i + 1].priority = priority;
+        (*count)++;
+    }
+- The array stays in ascending order of priority, so a **max** priority queue dequeues from the end (`pq[*count − 1]`) in O(1); insertion is O(n).
+
+## 3333fbc10a  # internal node, forest, full binary tree, depth
+- **Internal node**: a node with at least one child (non-leaf). In A (B (D, E), C), A and B are internal.
+- **Forest**: a set of disjoint trees, e.g. removing the root A leaves the forest {B (D, E), C}.
+- **Full binary tree**: every node has 0 or 2 children, e.g. A (B (D, E), C).
+- **Depth of the tree**: the length of the longest path from the root to a leaf (= the maximum node depth); for A (B (D, E), C) it is 2.
+
+## 4bcd507123  # deque insertrear / delrear (linked)
+    void insertrear(Dq *obj, int n)
+    {
+        Node *temp = malloc(sizeof(Node));
+        temp->data = n; temp->next = NULL; temp->prev = obj->rear;
+        if (obj->rear == NULL) obj->front = temp;      /* empty deque */
+        else obj->rear->next = temp;
+        obj->rear = temp;
+    }
+    void delrear(Dq *obj)
+    {
+        if (obj->rear == NULL) { printf("Deque empty\n"); return; }
+        Node *temp = obj->rear;
+        printf("deleted %d\n", temp->data);
+        obj->rear = temp->prev;
+        if (obj->rear == NULL) obj->front = NULL;      /* deque became empty */
+        else obj->rear->next = NULL;
+        free(temp);
+    }
+- (The structure given is linked, so front/rear are node pointers; with an array of size N the same operations use `rear = (rear + 1) % N` and `rear = (rear − 1 + N) % N`.)
+
+## 24820910e4  # tree from inorder D B E A F C, postorder D E B F C A
+> Postorder ends with the root A; in inorder, A splits {D, B, E} (left) and {F, C} (right). Left: postorder D E B → root B with D, E. Right: postorder F C → root C with left child F.
+            A
+          /   \
+         B     C
+        / \   /
+       D   E F
+= Preorder check: **A, B, D, E, C, F** (consistent with both given traversals).
+
+## a0be9663a9  # AVL 70,50,30,90,80,130,120
+    70, 50, 30   → LL at 70 → 50 (30, 70)
+    90, 80       → 70 has bf −2, 80 in right child's left subtree → RL: right at 90, left at 70 → 80 (70, 90)
+    130          → 50 has bf −2 (right-right) → RR: left rotation at 50 → 80 (50 (30, 70), 90 (−, 130))
+    120          → 90 has bf −2, 120 in right child's left subtree → RL: right at 130, left at 90 → 120 (90, 130)
+        __80___
+       /       \
+      50_     120_
+     /   \   /    \
+    30  70  90   130
+
+## e7143eee03  # expression tree for (A+B)*(C-D/E)
+          _*_
+         /   \
+         +   -_
+        / \ /  \
+        A B C  /
+              / \
+              D E
+- Preorder: * + A B - C / D E. Inorder: A + B * C - D / E (with brackets: (A + B) * (C − D / E)). Postorder: A B + C D E / - *.
+
+## e6dacc8231  # max heap: insert 110, then delete max
+> Original heap: [100, 19, 36, 17, 3, 25, 1, 2, 7].
+> i) Insert 110 as the next leaf (right child of 3) and sift up: 110 > 3 swap, 110 > 19 swap, 110 > 100 swap.
+          ____110___
+         /          \
+       _100__      36
+      /      \    /  \
+     17     19   25  1
+    /  \   /
+    2  7   3
+> ii) Delete the max (110): move the last leaf 3 to the root, sift down: 3 < 100 swap with 100, 3 < 19 swap with 19.
+          _100___
+         /       \
+       _19      36
+      /   \    /  \
+     17   3   25  1
+    /  \
+    2  7
+= After insert: [110, 100, 36, 17, 19, 25, 1, 2, 7, 3]; after deleting the max: [100, 19, 36, 17, 3, 25, 1, 2, 7].
+
+## 1d7b198bc6  # splay tree insertions 5,3,7,2,4,6,8
+> Each key is inserted as in a BST and then **splayed** to the root (zig = single rotation at the root; zig-zig = two same-direction rotations; zig-zag = two opposite rotations).
+    insert 5: 5
+    insert 3: 3 is left child of root → zig (right rotation) → 3 ( −, 5 )
+    insert 7: 7 is right of 5, right of 3 → zig-zig → 7 ( 5 ( 3 ) )
+    insert 2: path 7 → 5 → 3 → 2: zig-zig at 5,3 then zig at 7 → 2 ( −, 7 ( 3 ( −, 5 ) ) )
+    insert 4: path 2 → 7 → 3 → 5 → 4: zig-zag at 3,5 then zig-zag at 2,7 → 4 ( 2 ( −, 3 ), 7 ( 5 ) )
+    insert 6: path 4 → 7 → 5 → 6: zig-zag at 7,5 then zig at 4 → 6 ( 4 ( 2 ( −, 3 ), 5 ), 7 )
+    insert 8: path 6 → 7 → 8: zig-zig → 8 ( 7 ( 6 ( 4 (2 (−, 3), 5) ) ) )
+    final:
+          8
+         /
+         7
+        /
+       _6
+      /
+     _4
+    /  \
+    2  5
+     \
+     3
+
+## c2be08f02d  # trie applications; delete a word
+- Applications: autocomplete, spell checking, dictionary/word lookup, longest-prefix matching in IP routers, T9 text prediction, word games.
+    int has_children(struct trienode *p)
+    {
+        for (int i = 0; i < 26; i++) if (p->child[i]) return 1;
+        return 0;
+    }
+    /* returns 1 if the caller should free this node */
+    int delete_word(struct trienode *p, char *word, int depth)
+    {
+        if (p == NULL) return 0;
+        if (word[depth] == '\0') {                  /* end of the word reached */
+            if (!p->endofword) return 0;            /* word not present */
+            p->endofword = 0;
+            return !has_children(p);                /* free only if it leads nowhere else */
+        }
+        int key = word[depth] - 'a';
+        if (delete_word(p->child[key], word, depth + 1)) {
+            free(p->child[key]);
+            p->child[key] = NULL;
+            return !p->endofword && !has_children(p);
+        }
+        return 0;
+    }
+    /* call: delete_word(root, "word", 0); the root itself is never freed */
+
+## e18eeb7568  # suffix trie / tree for APPLE
+> Suffixes: APPLE$, PPLE$, PLE$, LE$, E$.
+    suffix trie                          suffix tree (compressed)
+    root ─┬─ A ─ P ─ P ─ L ─ E ─ $       root ─┬─ APPLE$
+          ├─ P ─┬─ P ─ L ─ E ─ $               ├─ P ─┬─ PLE$
+          │     └─ L ─ E ─ $                   │     └─ LE$
+          ├─ L ─ E ─ $                         ├─ LE$
+          └─ E ─ $                             └─ E$
+- Only "P" is shared (PPLE, PLE), so it is the only internal node besides the root.
+
+## 43c071ce57  # (2i+5) mod 11 with chaining and quadratic probing
+    h: 12→7  44→5  13→9  88→5  23→7  94→6  11→5  39→6  20→1  16→4  5→4
+    1) separate chaining                     2) quadratic probing (h + i²) mod 11
+    0: —                                     12 → 7;  44 → 5;  13 → 9
+    1: 20                                    88: 5 taken → 5+1 = 6
+    2: —                                     23: 7 taken → 8
+    3: —                                     94: 6 taken, 7 taken → 6+4 = 10
+    4: 16 → 5                                11: 5, 6, 9 taken → 5+9 = 14 % 11 = 3
+    5: 44 → 88 → 11                          39: 6, 7, 10 taken → 6+9 = 15 % 11 = 4
+    6: 94 → 39                               20 → 1
+    7: 12 → 23                               16: 4 taken → 5 taken → 8 taken → 13%11 = 2
+    8: —                                     5 : 4, 5, 8, 2, 9, 7, 7, 9, 2, 8, 5 … all taken
+    9: 13                                        → cannot be placed although slot 0 is free
+    10: —
+    slot: 0  1   2   3   4   5   6   7   8   9   10
+    key : —  20  16  11  39  44  88  12  23  13  94
+- Key 5 cannot be inserted with quadratic probing: from home slot 4 the probe sequence 4 + i² (mod 11) only visits slots 4, 5, 8, 2, 9, 7 and never reaches slot 0 (the table is more than half full). A larger prime table or rehashing is needed.
+
+## 5d973dcb5b  # hashing; rehashing
+- **Hashing** maps a key to a table index with a hash function h(key), so insert, search and delete take O(1) expected time; a **collision** happens when two keys map to the same index.
+- **Rehashing**: when the load factor λ = n/m grows too high (e.g. > 0.7 for open addressing) or an insertion fails, create a **new, larger table** (about twice the size, a prime), and re-insert every existing key using the new hash function (h(key) = key mod new_m). Collisions drop because keys spread over more slots.
+    size 7: 13→6, 20→6 (collision → 0), 27→6 (→ 1)    λ = 3/7
+    rehash to size 17: 13→13, 20→3, 27→10              no collisions
+- Cost O(n) per rehash, but amortised O(1) per insertion. (Rehashing also means applying a second hash function on collision, as in double hashing.)
+
+## aeacdb8d1e  # stack and singly linked list with diagrams + applications
+    stack (top at the right):        singly linked list:
+    | 10 | 20 | 30 |  ← top          head → [10 | •] → [20 | •] → [30 | NULL]
+- **Stack**: linear structure with insertion (push) and deletion (pop) at one end only, the top (LIFO). Real-life application: the **undo** feature of an editor (last action undone first), or a stack of plates.
+- **Singly linked list**: sequence of nodes, each holding data and a pointer to the next node; size changes dynamically. Real-life application: a **music playlist** (play next song; insert/remove songs anywhere without shifting), or the image viewer's next-photo chain.
+
+## c6f859533e  # allocation/deallocation functions; advantages
+- `malloc(size)`: allocates `size` bytes from the heap, uninitialised; returns `void *` or NULL.
+- `calloc(n, size)`: allocates n × size bytes and **zeroes** them.
+- `realloc(p, newsize)`: resizes a previously allocated block (may move it; contents preserved up to the smaller size).
+- `free(p)`: releases memory obtained with the above; p should then be set to NULL.
+    int *p = malloc(5 * sizeof(int));
+    p = realloc(p, 10 * sizeof(int));
+    free(p); p = NULL;
+- Advantages in data structures: sizes need not be known at compile time; structures (lists, trees, graphs) grow and shrink as needed; memory is used only when required and returned afterwards; nodes can be created anywhere in memory and linked.
+
+## fc8e9dad14  # circular list: insert at beginning, delete from end
+    typedef struct node { int data; struct node *next; } NODE;
+    /* last points to the last node; last->next is the first node */
+    void insert_begin(NODE **last, int x)
+    {
+        NODE *temp = malloc(sizeof(NODE));
+        temp->data = x;
+        if (*last == NULL) { temp->next = temp; *last = temp; return; }
+        temp->next = (*last)->next;
+        (*last)->next = temp;
+    }
+    void delete_end(NODE **last)
+    {
+        if (*last == NULL) { printf("List empty\n"); return; }
+        NODE *cur = *last;
+        if (cur->next == cur) { free(cur); *last = NULL; return; }   /* single node */
+        NODE *prev = cur->next;
+        while (prev->next != *last) prev = prev->next;               /* node before the last */
+        prev->next = (*last)->next;
+        free(*last);
+        *last = prev;
+    }
+
+## 08ce751a4c  # evaluate 6 2 3 * + 5 -
+    symbol  action                     stack
+    6       push                       6
+    2       push                       6 2
+    3       push                       6 2 3
+    *       pop 3, 2 → 2 * 3 = 6        6 6
+    +       pop 6, 6 → 6 + 6 = 12       12
+    5       push                       12 5
+    -       pop 5, 12 → 12 − 5 = 7      7
+= Result: **7**.
+
+## ab128e07f0  # five tree terms + inorder function
+- **Root**: the topmost node with no parent (A in A (B (D, E), C)).
+- **Parent / child**: B is the parent of D and E; D, E are its children.
+- **Leaf**: a node with no children (D, E, C).
+- **Siblings**: nodes with the same parent (D and E).
+- **Height / depth / level**: depth of D = 2 (edges from the root); height of the tree = 2; level of B = 1. Also degree (number of children), subtree, ancestor/descendant.
+    void inorder(TNODE *p)
+    {
+        if (p == NULL) return;
+        inorder(p->left);
+        printf("%d ", p->data);
+        inorder(p->right);
+    }
+
+## 6a037bdcf7  # CPU scheduling algorithms using queues; round robin steps
+- **FCFS**: one FIFO ready queue; the process at the head runs to completion.
+- **Round Robin**: a circular FIFO ready queue with a time quantum.
+- **Priority scheduling**: a **priority queue** (process with the highest priority dequeued first).
+- **Multilevel queue**: separate queues per class (system, interactive, batch), each with its own algorithm; **multilevel feedback queue** lets processes move between queues.
+> Round Robin steps:
+- Put all ready processes in a circular FIFO queue; choose a time quantum q.
+- Dequeue the process at the front and run it for at most q.
+- If it finishes within q, it leaves; otherwise it is pre-empted and enqueued at the rear.
+- Newly arriving processes are added at the rear; repeat until the queue is empty.
+    q = 2, P1 (5), P2 (3): P1 0–2, P2 2–4, P1 4–6, P2 6–7, P1 7–8
+
+## 5074ae7712  # traversals with examples + recursive postorder
+    tree:     A
+             / \
+            B   C
+           / \
+          D   E
+- **Pre-order** (root, left, right): A B D E C.
+- **In-order** (left, root, right): D B E A C.
+- **Post-order** (left, right, root): D E B C A.
+    void postorder(TNODE *p)
+    {
+        if (p == NULL) return;
+        postorder(p->left);
+        postorder(p->right);
+        printf("%c ", p->data);
+    }
+
+## 79811a9358  # array priority queue for tasks (highest value first)
+    typedef struct { char name[4]; int arrival, priority; } TASK;
+    TASK pq[10]; int n = 0;                 /* kept in descending order of priority */
+    void enqueue(TASK t)
+    {
+        int i = n - 1;
+        while (i >= 0 && pq[i].priority < t.priority) { pq[i + 1] = pq[i]; i--; }
+        pq[i + 1] = t; n++;
+    }
+    TASK dequeue(void)                      /* highest priority at index 0 */
+    {
+        TASK t = pq[0];
+        for (int i = 1; i < n; i++) pq[i - 1] = pq[i];
+        n--;
+        return t;
+    }
+> If all five tasks are in the queue before processing starts:
+    after inserts: T3 (8), T5 (7), T1 (5), T2 (3), T4 (2)
+    processing order: T3, T5, T1, T2, T4
+> If tasks are processed as they arrive (one unit of work per task, each taking 2 time units):
+    t = 2: only T1 → process T1
+    t = 4: T2 → process T2
+    t = 6: T3 → process T3; t = 8: T4; t = 10: T5
+    (with longer tasks, waiting ones are always taken in priority order: e.g. if T3 and T5 are both waiting, T3 (8) goes first)
+
+## c4d85298a2  # BST definition, properties, example, operations
+> A **binary search tree** is a binary tree in which, for every node, all keys in the left subtree are smaller and all keys in the right subtree are larger than the node's key.
+- Properties: inorder traversal gives sorted order; no duplicate keys (usually); the smallest key is the leftmost node, the largest the rightmost; search/insert/delete take O(h) time (O(log n) when balanced, O(n) when skewed).
+    example (insert 50, 30, 70, 20, 40):      50
+                                            /    \
+                                          30      70
+                                         /  \
+                                       20    40
+- Common operations: **search** (go left if smaller, right if larger) and **insert** (search for the position, attach a new leaf); also delete, find min/max, traversals.
+
+## 8b76f73666  # heap tree, two types, min-heap example
+> A **heap** is a complete binary tree that satisfies the heap-order property; stored compactly in an array.
+- **Max-heap**: every parent ≥ its children; the largest key is at the root.
+- **Min-heap**: every parent ≤ its children; the smallest key is at the root.
+- Both: complete (filled level by level, left to right), height ⌊log₂ n⌋, insert/delete O(log n).
+    min-heap of 10, 20, 15, 40, 30:
+            10
+           /  \
+         20    15
+        /  \
+       40   30
+    array: [10, 20, 15, 40, 30]
+
+## 1e5ba78dcf  # expression tree; evaluate with postorder
+> An **expression tree** is a binary tree in which leaves are operands and internal nodes are operators; each operator node applies to its two subtrees.
+    (3 + 4) * (5 − 2)
+            *
+          /   \
+         +     -
+        / \   / \
+       3   4 5   2
+- Post-order traversal gives 3 4 + 5 2 − * (postfix). Evaluation: post-order recursively evaluates the left subtree, then the right subtree, then applies the node's operator:
+    eval(+) = 3 + 4 = 7;  eval(−) = 5 − 2 = 3;  eval(*) = 7 × 3 = 21
+    int eval(TNODE *p)
+    {
+        if (p->left == NULL && p->right == NULL) return p->data - '0';
+        int a = eval(p->left), b = eval(p->right);
+        switch (p->data) { case '+': return a + b; case '-': return a - b;
+                           case '*': return a * b; default: return a / b; }
+    }
+= Value: 21.
+
+## d42122f1ea  # graph representations: arrays (matrix) and linked lists
+- **Adjacency matrix (2-D array)**: a[i][j] = 1 (or weight) if edge i–j exists.
+    + O(1) to check/add/remove an edge; simple; good for dense graphs and weighted graphs.
+    − O(V²) space even for sparse graphs; listing a vertex's neighbours costs O(V).
+- **Adjacency list (array of linked lists)**: list i contains the neighbours of vertex i.
+    + O(V + E) space; iterating over neighbours is fast (O(degree)); ideal for sparse graphs and BFS/DFS.
+    − Checking whether a specific edge exists costs O(degree); more complex with pointers.
+    graph 0–1, 0–2, 1–2:
+    matrix: 0 1 1 / 1 0 1 / 1 1 0         list: 0: 1 → 2;  1: 0 → 2;  2: 0 → 1
+
+## 4466631c64  # hashing + two collision techniques with examples
+> **Hashing** stores a key at index h(key) of a table, giving O(1) expected search/insert/delete.
+- **Separate chaining**: each slot holds a linked list of keys hashing there. Example h(k) = k mod 5, keys 10, 15, 7: slot 0: 10 → 15; slot 2: 7.
+- **Linear probing** (open addressing): on a collision try the next slot (h + 1, h + 2, …). Example h(k) = k mod 5, keys 10, 15, 7: 10 → 0, 15 → 0 taken → 1, 7 → 2.
+- (Also quadratic probing h + i² and double hashing h1 + i·h2.)
+
+## 584c09d472  # trie; insert cat, cap, can
+> A **trie** is a tree for strings: each edge is a character, a path from the root spells a prefix, and nodes where words end are marked.
+- Insert: start at the root; for each character follow the child if it exists, otherwise create it; at the end mark the node as end-of-word.
+    insert "cat": create c → a → t, mark t
+    insert "cap": c → a exist; create p under a, mark p
+    insert "can": c → a exist; create n under a, mark n
+    root ─ c ─ a ─┬─ n●
+                  ├─ p●
+                  └─ t●
+
+## 8e5c6db8c0  # all paths from source to destination with DFS
+- Use **backtracking DFS**: keep the current path in an array and a `visited` flag for vertices on the current path.
+- From the current vertex, if it is the destination, **print the path**; otherwise for every unvisited neighbour, add it to the path, recurse, then **remove it and unmark it** (backtrack) so other paths may use it.
+    int path[MAX], len = 0, onpath[MAX];
+    void all_paths(int g[][MAX], int n, int u, int dest)
+    {
+        onpath[u] = 1; path[len++] = u;
+        if (u == dest) {
+            for (int i = 0; i < len; i++) printf("%d ", path[i]);
+            printf("\n");
+        } else {
+            for (int w = 0; w < n; w++)
+                if (g[u][w] && !onpath[w]) all_paths(g, n, w, dest);
+        }
+        onpath[u] = 0; len--;              /* backtrack */
+    }
+- Key steps: mark, extend path, check destination, recurse on neighbours, unmark (unlike ordinary DFS, vertices are unmarked so every simple path is found). Exponential in the worst case.
+
+## c176980dd9  # quadratic probing, size 7
+    42 % 7 = 0 → 0
+    23 % 7 = 2 → 2
+    34 % 7 = 6 → 6
+    52 % 7 = 3 → 3
+    33 % 7 = 5 → 5
+    13 % 7 = 6 → 6 taken; 6 + 1 = 7 % 7 = 0 taken; 6 + 4 = 10 % 7 = 3 taken; 6 + 9 = 15 % 7 = 1 → 1
+    slot: 0   1   2   3   4  5   6
+    key : 42  13  23  52  —  33  34
+
+## c09c4de24c efdcf4b69f  # are two circular lists equal?
+    int to_check(csll_node_t *head1, csll_node_t *head2)
+    {
+        if (head1 == NULL || head2 == NULL) return head1 == head2;   /* both empty → equal */
+        csll_node_t *p = head1, *q = head2;
+        do {
+            if (p->key != q->key) return 0;
+            p = p->link; q = q->link;
+        } while (p != head1 && q != head2);
+        return p == head1 && q == head2;      /* both wrapped together → same length */
+    }
+
+## e34c5c1999 3684ead453  # insert at a position in a DLL
+    void ins_at_pos(int x, int pos, NODE **pstart)
+    {
+        int len = 0;
+        for (NODE *cur = *pstart; cur; cur = cur->next) len++;
+        if (pos < 1 || pos > len + 1) { printf("Invalid position %d\n", pos); return; }
+        NODE *temp = malloc(sizeof(NODE));
+        temp->data = x; temp->prev = temp->next = NULL;
+        if (pos == 1) {                                 /* new first node */
+            temp->next = *pstart;
+            if (*pstart) (*pstart)->prev = temp;
+            *pstart = temp;
+            return;
+        }
+        NODE *cur = *pstart;
+        for (int i = 1; i < pos - 1; i++) cur = cur->next;   /* node at pos−1 */
+        temp->next = cur->next;
+        temp->prev = cur;
+        if (cur->next) cur->next->prev = temp;             /* not at the end */
+        cur->next = temp;
+    }
+
+## acdaad8787  # evaluate a prefix expression with a float stack
+    float evaluatePrefix(char expr[])
+    {
+        stack s; init(&s);
+        for (int i = strlen(expr) - 1; i >= 0; i--) {   /* scan right to left */
+            char c = expr[i];
+            if (isdigit(c)) push(&s, c - '0');
+            else if (c == '+' || c == '-' || c == '*' || c == '/') {
+                float a = pop(&s);                       /* first operand */
+                float b = pop(&s);                       /* second operand */
+                switch (c) {
+                    case '+': push(&s, a + b); break;
+                    case '-': push(&s, a - b); break;
+                    case '*': push(&s, a * b); break;
+                    case '/': push(&s, a / b); break;
+                }
+            }
+        }
+        return pop(&s);
+    }
+- e.g. "-+93*42" → 9 + 3 = 12, 4 × 2 = 8, 12 − 8 = **4.0**. (Operand order: the first popped value is the left operand in prefix.)
+
+## 949f8b51db b1d75c5e9d  # multilist; header and entry nodes for a sparse matrix
+- 1. A **multilist** is a linked structure in which each node can belong to several lists at once (e.g. a matrix element is on both its row list and its column list).
+    typedef struct entry {           /* one non-zero element */
+        int row, col, value;
+        struct entry *right;         /* next non-zero in the same row */
+        struct entry *down;          /* next non-zero in the same column */
+    } ENTRY;
+    typedef struct header {          /* one per row and one per column */
+        int index;                   /* row or column number */
+        struct header *next;         /* next header in the header list */
+        ENTRY *first;                /* first entry in this row (via right) / column (via down) */
+    } HEADER;
+    typedef struct {                 /* the matrix itself */
+        int rows, cols, nonzero;
+        HEADER *rowheads, *colheads;
+    } SPARSE;
+
+## 43e3c85f71  # array queue enqueue, dequeue, findMax
+    /* empty: front = -1; circular indexing */
+    void enqueue(Queue *q, int item)
+    {
+        if ((q->rear + 1) % q->capacity == q->front) { printf("Overflow\n"); return; }
+        if (q->front == -1) q->front = 0;
+        q->rear = (q->rear + 1) % q->capacity;
+        q->array[q->rear] = item;
+    }
+    int dequeue(Queue *q)
+    {
+        if (q->front == -1) { printf("Underflow\n"); return -1; }
+        int item = q->array[q->front];
+        if (q->front == q->rear) q->front = q->rear = -1;
+        else q->front = (q->front + 1) % q->capacity;
+        return item;
+    }
+    int findMax(Queue *q)
+    {
+        int max = q->array[q->front];
+        for (int i = q->front; i != q->rear; ) {
+            i = (i + 1) % q->capacity;
+            if (q->array[i] > max) max = q->array[i];
+        }
+        return max;
+    }
+
+## e511394795 a9c92454a0  # general tree to binary tree + inorder
+> Left-child right-sibling: A's first child B is its left; B's siblings F, J chain to the right; C, D, E (children of B) chain C → D → E; G → H under F; K → L → M → N under J; P → Q under M.
+        __________A
+       /
+     __B__
+    /     \
+    C    _F______
+     \  /        \
+     D  G   _____J
+      \  \ /
+      E  H K
+            \
+            L__
+               \
+              _M
+             /  \
+             P  N
+              \
+              Q
+= Inorder: **C D E B G H F K L P Q M N J A**.
+
+## c83ef31fb3  # iterative inorder with a stack
+    void iterativeInorder(node_t *root)
+    {
+        stack_t s; init(&s);
+        node_t *cur = root;
+        while (cur != NULL || !empty(&s)) {
+            while (cur != NULL) {          /* go as far left as possible */
+                push(&s, cur);
+                cur = cur->left;
+            }
+            cur = pop(&s);                 /* leftmost unvisited node */
+            printf("%d ", cur->data);
+            cur = cur->right;              /* then its right subtree */
+        }
+    }
+
+## 97005a0200 0185a7b5aa  # push into a descending-priority linked list
+    void push(struct Node **head, int data, int priority)
+    {
+        struct Node *temp = malloc(sizeof(struct Node));
+        temp->data = data; temp->priority = priority; temp->next = NULL;
+        if (*head == NULL || priority > (*head)->priority) {   /* new highest priority */
+            temp->next = *head; *head = temp; return;
+        }
+        struct Node *cur = *head;
+        while (cur->next != NULL && cur->next->priority >= priority)   /* equal priority: FIFO */
+            cur = cur->next;
+        temp->next = cur->next;
+        cur->next = temp;
+    }
+
+## 1e70c4df02 bb948213ca  # normal vs threaded binary tree; BST delete
+- A normal binary tree has n + 1 NULL child pointers and needs a stack/recursion for traversal; a **threaded binary tree** replaces those NULLs with threads to the inorder predecessor/successor (with flag bits), so inorder traversal and successor lookup are done iteratively without a stack, at the cost of extra flags and more complex insert/delete.
+    struct node *delete(struct node **t, int key)
+    {
+        struct node *p = *t;
+        if (p == NULL) { printf("Key %d not found\n", key); return NULL; }
+        if (key < p->data) delete(&p->left, key);
+        else if (key > p->data) delete(&p->right, key);
+        else if (p->left == NULL || p->right == NULL) {      /* 0 or 1 child */
+            struct node *temp = p->left ? p->left : p->right;
+            free(p);
+            *t = temp;                                       /* parent now points to the child */
+        } else {                                             /* 2 children */
+            struct node *succ = p->right;
+            while (succ->left != NULL) succ = succ->left;    /* inorder successor */
+            p->data = succ->data;
+            delete(&p->right, succ->data);
+        }
+        return *t;
+    }
+- Cases: key absent (message), leaf (pointer set to NULL), one child (child replaces the node), two children (copy the inorder successor, delete it from the right subtree); deleting the root updates `*t`.
+
+## 47251ed140  # DFS and BFS from 0 for the digraph
+> Edges: 0→1, 0→3, 0→4, 1→2, 1→4, 2→5, 3→4, 3→6, 4→5, 4→7, 6→4, 6→7, 7→5, 7→8 (neighbours in increasing order).
+    DFS: 0 → 1 → 2 → 5, back to 1 → 4 → 7 → 8, back to 0 → 3 → 6
+    BFS: 0 | 1 3 4 | 2 6 5 7 | 8
+= DFS: **0 1 2 5 4 7 8 3 6**; BFS: **0 1 3 4 2 6 5 7 8**.
+
+## ba8dc0a068  # MISSISSIPPI, size 11, linear probing
+    index: M = 13 → 2,  I = 9 → 9,  S = 19 → 8,  P = 16 → 5
+    M → 2
+    I → 9
+    S → 8
+    S → 8, 9 taken → 10
+    I → 9, 10 taken → 0
+    S → 8, 9, 10, 0 taken → 1
+    S → 8, 9, 10, 0, 1, 2 taken → 3
+    I → 9, 10, 0, 1, 2, 3 taken → 4
+    P → 5
+    P → 5 taken → 6
+    I → 9, 10, 0, …, 6 taken → 7
+    slot: 0  1  2  3  4  5  6  7  8  9  10
+    key : I  S  M  S  I  P  P  I  S  I  S
+- Every repeated letter is inserted again (the problem treats them as separate keys), so the table fills completely with long probe sequences.
+
+## 3e0eb161d0 2792d4b885  # prefix vs suffix trie; suffix tree of minimize
+- **Prefix trie**: stores a set of words; each root-to-node path is a prefix of some word; used for word lookup and autocomplete. **Suffix trie**: stores all suffixes of one text; each path is a substring of that text; used for substring/pattern search in the text.
+> Suffixes of minimize$: minimize$, inimize$, nimize$, imize$, mize$, ize$, ze$, e$.
+    root ─┬─ mi ─┬─ nimize$
+          │      └─ ze$
+          ├─ i ─┬─ nimize$
+          │     ├─ mize$
+          │     └─ ze$
+          ├─ nimize$
+          ├─ ze$
+          └─ e$
+- Branching happens only at "mi" (minimize, mize) and "i" (inimize, imize, ize).
+
+## 8b6613c43d  # static vs dynamic linked lists
+    Static linked list (array-based)          Dynamic linked list (pointer-based)
+    nodes are array elements; links are       nodes allocated with malloc; links are
+    indices (next = array index)              pointers
+    maximum size fixed at compile time        grows/shrinks at run time
+    memory reserved even if unused            memory used only for existing nodes
+    free nodes kept in an "available" list    free nodes returned with free()
+    works where pointers aren't available     needs heap allocation, risk of leaks
+
+## a58f2550fa d193757fe0  # count and print occurrences
+    int CountandPrint(NODE *pHead, int num)
+    {
+        if (pHead == NULL) { printf("Error: list is empty\n"); return -1; }
+        int count = 0, pos = 1;
+        for (NODE *cur = pHead; cur != NULL; cur = cur->next, pos++)
+            if (cur->data == num) {
+                count++;
+                printf("%d found at position %d\n", num, pos);
+            }
+        printf("%d appears %d time(s)\n", num, count);
+        return count;
+    }
+
+## ee0bcbac20  # print all songs of a circular playlist
+    void PrintAllSongs(NODE *pHead)
+    {
+        if (pHead == NULL) { printf("Error: playlist is empty\n"); return; }
+        NODE *cur = pHead;
+        int n = 1;
+        do {
+            if (cur->next == NULL) { printf("Error: list is not circular\n"); return; }
+            printf("%d. %s\n", n++, cur->title);
+            cur = cur->next;
+        } while (cur != pHead);              /* stop after one full loop */
+    }
+- Starting from any song, the loop prints every title exactly once and stops when it returns to the starting node.
+
+## cfbd9ba845 c7320bf0e3  # DLL vs SLL: pros and cons
+- Advantages: (1) traversal in **both directions** (backward iteration, e.g. browser back/forward); (2) **deleting a given node** or inserting before it is O(1) because the previous node is available via `prev`.
+- Disadvantages: (1) **extra memory** for the `prev` pointer in every node; (2) every insertion/deletion must update **more pointers**, so the code is more complex and slightly slower.
+
+## 4c75659c2f  # full, complete, perfect, balanced binary trees
+- **Full binary tree**: every node has either 0 or 2 children.
+- **Complete binary tree**: every level is completely filled except possibly the last, which is filled from left to right.
+- **Perfect binary tree**: all internal nodes have 2 children and all leaves are at the same level (2^(h+1) − 1 nodes).
+- **Balanced binary tree**: for every node, the heights of the left and right subtrees differ by at most 1 (e.g. AVL), so the height is O(log n).
+
+## 5e206f2c58  # deque insertFront on a circular array
+    void insertFront(int *qArray, int *front, int *rear, int maxSize, int data)
+    {
+        if (qArray == NULL || maxSize <= 0) { printf("Error: invalid deque\n"); return; }
+        if (isFull(*front, *rear, maxSize)) { printf("Error: deque is full\n"); return; }
+        if (isEmpty(*front)) {                         /* first element */
+            *front = *rear = 0;
+        } else {
+            *front = (*front - 1 + maxSize) % maxSize; /* step back, wrapping around */
+        }
+        qArray[*front] = data;
+    }
+- Empty is represented by front = −1; full when (rear + 1) % maxSize == front.
+
+## b60ee8864f  # N-ary to binary: three rules, applied step by step
+> Rules: (1) the **root** of the binary tree is the root of the general tree; (2) the **leftmost child** of a node becomes its **left** child; (3) each node's **next sibling** (to its right) becomes its **right** child.
+    general tree: A (B (E), C (F, G, H), D (I, J (K)))
+    step 1 (keep only leftmost-child links):     step 2 (link siblings to the right):
+            A                                     A ─ (children chain) B → C → D
+           /                                      B → none, C: F → G → H, D: I → J
+          B   C   D                               J: K
+         /   /   /
+        E   F   I
+                  J
+                 /
+                K
+    step 3 (rotate sibling links to be right children):
+                A
+               /
+              B
+             / \
+            E   C
+               / \
+              F   D
+               \  /
+               G  I
+                \  \
+                 H  J
+                   /
+                  K
+- A's left = B; B's left = E, B's right = C; C's left = F, C's right = D; F → G → H as right children; D's left = I, I's right = J; J's left = K.
+
+## dc73b3b574  # BST height, leaf count, inorder
+    int height(bst_node *p)                       /* empty tree: −1 */
+    {
+        if (p == NULL) return -1;
+        int lh = height(p->left), rh = height(p->right);
+        return 1 + (lh > rh ? lh : rh);
+    }
+    int count_leaves(bst_node *p)
+    {
+        if (p == NULL) return 0;
+        if (p->left == NULL && p->right == NULL) return 1;
+        return count_leaves(p->left) + count_leaves(p->right);
+    }
+    void inorder(bst_node *p)
+    {
+        if (p == NULL) return;
+        inorder(p->left);
+        printf("%d ", p->data);
+        inorder(p->right);
+    }
+
+## 72d1189130 ee18d6e323  # bottom-up max heap 45,20,15,30,10,12,25; delete max
+    start                      [45 20 15 30 10 12 25]
+    i = 2 (15): children 12, 25 → swap with 25   [45 20 25 30 10 12 15]
+    i = 1 (20): children 30, 10 → swap with 30   [45 30 25 20 10 12 15]
+    i = 0 (45): already larger than 30, 25       [45 30 25 20 10 12 15]
+        __45___
+       /       \
+      30_     25_
+     /   \   /   \
+    20  10  12  15
+> Delete max 45: move the last element 15 to the root, sift down: 15 < 30 swap, 15 < 20 swap.
+        __30___
+       /       \
+      20_     25
+     /   \   /
+    15  10  12
+= Heap: [45, 30, 25, 20, 10, 12, 15]; after deletion: [30, 20, 25, 15, 10, 12].
+
+## 62e6df8cba  # insert into an in-threaded BST
+    struct node *insert(struct node *root, int x)
+    {
+        struct node *temp = malloc(sizeof(struct node));
+        temp->data = x; temp->lthread = temp->rthread = true;
+        if (root == NULL) { temp->left = temp->right = NULL; return temp; }
+        struct node *cur = root, *parent = NULL;
+        while (cur != NULL) {                         /* find the parent */
+            if (x == cur->data) { printf("Duplicate %d\n", x); free(temp); return root; }
+            parent = cur;
+            if (x < cur->data) { if (cur->lthread) break; cur = cur->left; }
+            else               { if (cur->rthread) break; cur = cur->right; }
+        }
+        if (x < parent->data) {                       /* new left child */
+            temp->left = parent->left;                /* inherits parent's predecessor */
+            temp->right = parent;                     /* successor is the parent */
+            parent->lthread = false;
+            parent->left = temp;
+        } else {                                      /* new right child */
+            temp->right = parent->right;              /* inherits parent's successor */
+            temp->left = parent;                      /* predecessor is the parent */
+            parent->rthread = false;
+            parent->right = temp;
+        }
+        return root;
+    }
+
+## 7ab38cbfce  # DFS vs BFS; which for shortest path, backtracking
+    DFS                                       BFS
+    goes as deep as possible along a path,    visits vertices level by level
+    then backtracks                           (all neighbours first)
+    uses a stack (or recursion)               uses a queue
+    O(V + E)                                  O(V + E)
+    not shortest paths                        gives shortest paths (in edges)
+- 1. **Shortest path in an unweighted graph: BFS**, because it reaches every vertex first by a path with the fewest edges.
+- 2. **Backtracking problems: DFS**, because it explores one partial solution completely, then backtracks to try alternatives (mazes, N-queens, all paths), using little memory.
+
+## c1ec51f9ba a1ebcdc22b d89edb9ce8  # h(k) = (3k + 4) mod 11
+    27 → 85 % 11 = 8     14 → 46 % 11 = 2     33 → 103 % 11 = 4    6 → 22 % 11 = 0
+    88 → 268 % 11 = 4    19 → 61 % 11 = 6     40 → 124 % 11 = 3    52 → 160 % 11 = 6
+    73 → 223 % 11 = 3
+    (i) separate chaining              (ii) linear probing
+    0: 6                               88: 4 taken → 5
+    1: —                               52: 6 taken → 7
+    2: 14                              73: 3, 4, 5, 6, 7, 8 taken → 9
+    3: 40 → 73
+    4: 33 → 88                         slot: 0  1  2   3   4   5   6   7   8   9   10
+    5: —                               key : 6  —  14  40  33  88  19  52  27  73  —
+    6: 19 → 52
+    7: —
+    8: 27
+    9: —
+    10: —
+
+## 77c7e13d12 dc201a9423  # quadratic probing insert with duplicate check
+    void insert(NODE *hashTable, int key, int n)          /* n = SIZE */
+    {
+        int h = key % n;
+        for (int i = 0; i < n; i++) {
+            int pos = (h + i * i) % n;
+            if (hashTable[pos].flag == 1 && hashTable[pos].data == key) {
+                printf("Key %d already exists\n", key);
+                return;
+            }
+            if (hashTable[pos].flag == 0) {
+                hashTable[pos].data = key;
+                hashTable[pos].flag = 1;
+                return;
+            }
+        }
+        printf("Cannot insert %d: no free slot found\n", key);
+    }
+
+## 4fb4c7b8db  # connected? dfs_visit / dfs_is_connected
+    void dfs_visit(int vertex, GRAPH *g, int *visited, int *count)
+    {
+        visited[vertex] = 1;
+        (*count)++;
+        for (int w = 0; w < g->vertex; w++)
+            if (g->adjMatrix[vertex][w] && !visited[w])
+                dfs_visit(w, g, visited, count);
+    }
+    bool dfs_is_connected(GRAPH *g)
+    {
+        if (g->vertex == 0) return true;
+        int visited[MAX] = { 0 }, count = 0;
+        dfs_visit(0, g, visited, &count);
+        return count == g->vertex;            /* all vertices reached from vertex 0 */
+    }
+
+## cdf09169ba  # insert before a successor value in a DLL
+    DNODE *succnodeinfoins(DNODE *dlist, int x, int succ)
+    {
+        DNODE *cur = dlist;
+        while (cur != NULL && cur->data != succ) cur = cur->next;
+        if (cur == NULL) { printf("Successor %d not found\n", succ); return dlist; }
+        DNODE *temp = malloc(sizeof(DNODE));
+        temp->data = x;
+        temp->next = cur;                     /* x goes just before succ */
+        temp->prev = cur->prev;
+        if (cur->prev != NULL) cur->prev->next = temp;
+        else dlist = temp;                    /* inserted at the front */
+        cur->prev = temp;
+        return dlist;
+    }
+
+## 217f99e285  # SLL: insert front, delete end, sum
+    typedef struct node { int data; struct node *next; } NODE;
+    void insert_front(NODE **head, int x)
+    {
+        NODE *temp = malloc(sizeof(NODE));
+        temp->data = x; temp->next = *head; *head = temp;
+    }
+    void delete_end(NODE **head)
+    {
+        if (*head == NULL) { printf("List empty\n"); return; }
+        NODE *prev = NULL, *cur = *head;
+        while (cur->next != NULL) { prev = cur; cur = cur->next; }
+        if (prev == NULL) *head = NULL;        /* only one node */
+        else prev->next = NULL;
+        free(cur);
+    }
+    int sum(NODE *head)
+    {
+        int s = 0;
+        for (NODE *cur = head; cur != NULL; cur = cur->next) s += cur->data;
+        return s;
+    }
+
+## b6c5c5abe5  # three infix expressions
+    i.   P*(Q+R)-(S/T)+U         postfix PQR+*ST/-U+        prefix +-*P+QR/STU
+    ii.  ((X+Y)/Z)*(W-(P+Q))     postfix XY+Z/WPQ+-*        prefix */+XYZ-W+PQ
+    iii. ((A*(B+C))-D)/(E+F*G)   postfix ABC+*D-EFG*+/      prefix /-*A+BCD+E*FG
+- (In iii the extra closing bracket in the question is treated as a typo.)
+
+## 042ba954b3  # linear queue with arrays
+    #define MAX 10
+    int q[MAX], front = 0, rear = -1;
+    int queue_full(void)  { return rear == MAX - 1; }
+    int queue_empty(void) { return front > rear; }
+    void enque(int x)
+    {
+        if (queue_full()) { printf("Queue full\n"); return; }
+        q[++rear] = x;
+    }
+    int deque(void)
+    {
+        if (queue_empty()) { printf("Queue empty\n"); return -1; }
+        return q[front++];
+    }
+- In a linear queue the space before `front` cannot be reused (the motivation for circular queues).
+
+## ab507aec05  # complete, strictly binary, height for the two trees
+- **Complete binary tree**: all levels full except possibly the last, which is filled from the left. **Strictly binary tree**: every node has 0 or 2 children. **Height**: number of edges on the longest root-to-leaf path.
+- Tree 1 (general tree A (B (E (K), F), C (G (L, M)), D (H, I, J))): not a binary tree (A and D have three children), so it is **neither** complete nor strictly binary; **height = 3** (A → B → E → K or A → C → G → L).
+- Tree 2 (A (B (D, E (H, I)), C (F, G))): **strictly binary** (every node has 0 or 2 children); **not complete** (on the last level H, I hang under E while D, to their left, has no children); **height = 3** (A → B → E → H).
+
+## 40a8113d2c  # BST 47,12,75,88,90,73,57,1,85,50,62
+       47_________
+      /           \
+     12          75___
+    /           /     \
+    1        __73    88_
+            /       /   \
+           57_     85  90
+          /   \
+         50  62
+- Postorder: 1, 12, 50, 62, 57, 73, 85, 90, 88, 75, 47.
+- Preorder: 47, 12, 1, 75, 73, 57, 50, 62, 88, 85, 90.
+
+## 85b5e27ab1  # deque on a singly linked list: insert front, delete end
+    typedef struct node { int data; struct node *next; } NODE;
+    NODE *front = NULL, *rear = NULL;
+    void insert_beginning(int x)
+    {
+        NODE *temp = malloc(sizeof(NODE));
+        temp->data = x; temp->next = front;
+        front = temp;
+        if (rear == NULL) rear = temp;
+    }
+    int delete_end(void)
+    {
+        if (front == NULL) { printf("Deque empty\n"); return -1; }
+        int x = rear->data;
+        if (front == rear) { free(rear); front = rear = NULL; return x; }
+        NODE *cur = front;
+        while (cur->next != rear) cur = cur->next;    /* node before rear: O(n) in an SLL */
+        free(rear);
+        cur->next = NULL;
+        rear = cur;
+        return x;
+    }
+
+## e06a977a48  # min heap: heapify and delete-min
+    void heapify(int *h, int n)                /* n = index of the last element (0-based) */
+    {
+        for (int k = (n - 1) / 2; k >= 0; k--) {
+            int j = k, key = h[j];
+            while (2 * j + 1 <= n) {
+                int c = 2 * j + 1;
+                if (c + 1 <= n && h[c + 1] < h[c]) c++;   /* smaller child */
+                if (key <= h[c]) break;
+                h[j] = h[c];                               /* move child up */
+                j = c;
+            }
+            h[j] = key;
+        }
+    }
+    int min_delete(int *h, int *n)             /* *n = number of elements */
+    {
+        if (*n == 0) { printf("Heap empty\n"); return -1; }
+        int min = h[0];
+        h[0] = h[*n - 1];                      /* last element to the root */
+        (*n)--;
+        if (*n > 0) heapify(h, *n - 1);        /* rebuild with the same heapify */
+        return min;
+    }
+- Example: [5, 9, 7, 12, 10] → delete 5 → [10, 9, 7, 12] → heapify → [7, 9, 10, 12].
+
+## becaa73bcd  # AVL with EAT, APPLE, DOG, BAT, COT, CAT (alphabetical)
+    EAT                → EAT (bf 0)
+    APPLE              → EAT (bf +1)
+    DOG                → right of APPLE: EAT bf +2, APPLE bf −1 → LR → DOG (APPLE, EAT), all bf 0
+    BAT                → right of APPLE: APPLE −1, DOG +1
+    COT                → right of BAT: APPLE −2, BAT −1 → RR at APPLE → BAT (APPLE, COT); DOG +1
+    CAT                → left of COT: DOG +2, BAT −1 → LR at DOG: left at BAT, right at DOG
+           ____COT_
+          /        \
+       __BAT_     DOG_
+      /      \        \
+    APPLE   CAT      EAT
+    balance factors: COT 0, BAT 0, DOG −1, APPLE 0, CAT 0, EAT 0
+
+## 481600fd9f  # BST stored in an array: preorder, postorder, smallest
+    /* t[i] holds a key or -1 for empty; children of i at 2i+1 and 2i+2; n = array size */
+    void preorder(int t[], int i, int n)
+    {
+        if (i >= n || t[i] == -1) return;
+        printf("%d ", t[i]);
+        preorder(t, 2 * i + 1, n);
+        preorder(t, 2 * i + 2, n);
+    }
+    void postorder(int t[], int i, int n)
+    {
+        if (i >= n || t[i] == -1) return;
+        postorder(t, 2 * i + 1, n);
+        postorder(t, 2 * i + 2, n);
+        printf("%d ", t[i]);
+    }
+    int smallest(int t[], int n)
+    {
+        if (n == 0 || t[0] == -1) return -1;
+        int i = 0;
+        while (2 * i + 1 < n && t[2 * i + 1] != -1) i = 2 * i + 1;   /* keep going left */
+        return t[i];
+    }
+
+## dabcacc8d0  # DFS and BFS from A
+- DFS uses a **stack** (or recursion); BFS uses a **queue**.
+> Edges: A→B, A→C, A→D, B→C, B→E, C→E, D→C, D→F, E→A, F→C, G→D, G→F, G→H, H→C.
+    DFS: A → B → C → E (E → A already visited), back to A → D → F
+    BFS: A | B C D | E F
+= DFS: **A B C E D F**; BFS: **A B C D E F**. G and H are not reachable from A.
+
+## ba396713dc  # P R O B I N G, N = 5, h(K) = K(K+3) mod 5
+    P = 16: 16·19 = 304 → 4      R = 18: 18·21 = 378 → 3      O = 15: 15·18 = 270 → 0
+    B = 2 : 2·5 = 10 → 0         I = 9 : 9·12 = 108 → 3       N = 14: 14·17 = 238 → 3
+    G = 7 : 7·10 = 70 → 0
+    separate chaining            linear probing
+    0: O → B → G                 P → 4, R → 3, O → 0, B → 0 taken → 1, I → 3, 4, 0, 1 taken → 2
+    1: —                         slot: 0  1  2  3  4
+    2: —                         key : O  B  I  R  P
+    3: R → I → N                 N and G cannot be inserted: the table of size 5 is full
+    4: P                         (open addressing needs N ≥ number of keys; rehash to a bigger table)
+
+## dbeaeb631a  # trie node; trie for THEY, THERE, THIS, THAT, DOES, DID, DO
+    typedef struct trienode {
+        struct trienode *child[26];
+        int endofword;
+    } TRIENODE;
+    root
+    ├─ D ─┬─ I ─ D●                 (DID)
+    │     └─ O● ─ E ─ S●            (DO, DOES)
+    └─ T ─ H ─┬─ A ─ T●             (THAT)
+              ├─ E ─┬─ R ─ E●       (THERE)
+              │     └─ Y●           (THEY)
+              └─ I ─ S●             (THIS)
+- Children are listed in lexicographic order; "DO" ends at an internal node (flag set) that continues to DOES.
+
+## 37d6795f40  # double hashing, size 12, h1 = key mod 13, h2 = 7 − key mod 7
+    18: h1 = 18 mod 13 = 5                         → 5
+    41: h1 = 41 mod 13 = 2                         → 2
+    22: h1 = 22 mod 13 = 9                         → 9
+    44: h1 = 44 mod 13 = 5 taken; h2 = 7 − 2 = 5   → (5 + 5) mod 12 = 10
+    slot: 0  1  2   3  4  5   6  7  8  9   10  11
+    key : —  —  41  —  —  18  —  —  —  22  44  —
+- (h1 uses mod 13 as given; probe positions are taken mod 12, the table size.)
+
+## 53158b7d70  # separate chaining, linear probing, quadratic probing
+- **a) Separate chaining**: each table slot holds a linked list; all keys hashing to that slot are kept in its list. Simple, the table never "fills up", deletion is easy; costs extra memory for pointers, and long chains slow search (O(1 + λ)).
+- **b) Linear probing**: on a collision at h(k), try h(k)+1, h(k)+2, … (mod m) until a free slot is found. Good cache behaviour but **primary clustering** (long runs of filled slots).
+- **c) Quadratic probing**: try h(k)+1², h(k)+2², h(k)+3², … (mod m). Reduces primary clustering, but keys with the same home slot follow the same sequence (secondary clustering) and not all slots may be reached unless m is prime and λ ≤ 0.5.
+    example m = 7, keys 10, 17, 24 (all hash to 3):
+    chaining: 3: 10 → 17 → 24     linear: 3, 4, 5     quadratic: 3, 4, 0 (3 + 4 = 7 mod 7)

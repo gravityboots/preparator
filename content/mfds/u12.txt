@@ -1,0 +1,223 @@
+TITLE: MFDS Prep Book Units 1–2
+COURSE: UE25MA242A · Mathematical Foundation for AI and Data Science · PES University
+H1: Two units, one book:<br>linear systems, subspaces, projections and eigenvalues.
+INTRO: Key takeaways as one-liners that open into the detail and a calculator or picture you can change, a cheatsheet for each unit, and every class-work problem with a typed, searchable worked solution. The matrix calculator works in exact fractions and shows each row operation, so it doubles as a check on your own elimination.
+SPLIT: Unit 1 | Row and column pictures, Gaussian elimination, LU, rank, consistency, inverses, vector spaces, the four fundamental subspaces, independence, basis, dimension, linear transformations. ;; Unit 2 | Dot product, norms, orthogonality, projections, least squares, Gram–Schmidt, eigenvalues, diagonalisation, positive definite matrices, SVD, PCA. ;; How to use it | Read the one-liners. Open a card when the line isn't enough. Then work the class-work problems and open each solution to check.
+FILTER: Filter — try pivot, rank, nullspace, projection, Gram, eigen, SVD…
+JS: la.js
+FOOT: Built from the Unit 1 and Unit 2 combined slides and notes (UE25MA242A; texts: Strang, Lay) and the class-work problem and solution sheets. The class-work section is carried over from your earlier linear algebra book: typed, searchable worked solutions, with a note wherever the printed key and the arithmetic disagree. Definiteness questions 6.1–6.6, which had no key, are now worked.
+=== u1 | Unit 1 — reference | Linear systems and structural foundations
+## u1-take | Key takeaways | from the slides and notes
+> One card per topic, in the order the unit teaches them.
+@ Row picture and column picture | two views of Ax = b | Rows are lines or planes that intersect; columns are vectors combined to reach b. | rowcol
+- Row picture: each equation is a line (2 unknowns) or a plane (3); the solution is where they meet.
+- Column picture: x(column 1) + y(column 2) = b; solving means finding the right combination.
+- Ax is always a combination of the columns of A.
+@ Gaussian elimination | forward elimination + back substitution | Subtract multiples of the pivot row to clear the entries below each pivot, then solve upward. | matrix solve
+- Multiplier l_(ij) = (entry to eliminate) ÷ (pivot). Pivots can never be zero.
+- A zero in the pivot position: exchange with a lower row. No nonzero below either → the matrix is **singular**.
+- Result: an upper triangular system Ux = c, solved from the last equation up.
+- Work on the augmented matrix [A ∣ b] so the right side follows along.
+@ Consistency and the number of solutions | rank test | A system has a solution exactly when rank(A) = rank([A ∣ b]).
+- rank(A) < rank([A ∣ b]) → a row 0 = nonzero → **no solution**.
+- rank = number of unknowns n → **unique** solution.
+- rank < n → **infinitely many**, with n − r free variables.
+- Homogeneous Ax = 0 is always consistent; it has nonzero solutions exactly when r < n.
+- Parameter questions: reduce, then ask what value makes the last pivot (and the right side) zero.
+@ Elimination matrices and LU | A = LU | Elimination factors A into a lower triangular L of multipliers and an upper triangular U of pivots. | matrix lu
+- E_(21) subtracts l_(21) × row 1 from row 2; its inverse adds it back.
+- L has 1s on the diagonal and the multipliers l_(ij) below, with no further calculation.
+- A = LDU pulls the pivots into a diagonal D so both L and U have unit diagonals.
+- Row exchanges needed → PA = LU with a permutation matrix P.
+- Use: solve Lc = b forward, then Ux = c backward; cheap for many right-hand sides.
+- Symmetric A: LDU becomes LDLᵀ. Cost: about n³/3 to factor, n² per right side; computing A⁻¹ costs n³.
+@ Inverses and Gauss–Jordan | A⁻¹ | Reduce [A ∣ I] to [I ∣ A⁻¹]; the inverse exists exactly when A has n nonzero pivots. | matrix inv
+- A⁻¹A = AA⁻¹ = I; if it exists it is unique.
+- (AB)⁻¹ = B⁻¹A⁻¹ and (Aᵀ)⁻¹ = (A⁻¹)ᵀ.
+- 2 × 2: swap the diagonal, negate the off-diagonal, divide by ad − bc.
+- Invertible ⇔ det ≠ 0 ⇔ rank n ⇔ Ax = 0 only for x = 0 ⇔ independent columns.
+@ Rank and echelon forms | r | The rank is the number of pivots: the true size of the system. | matrix rref
+- Row echelon form: zeros below each pivot. **Reduced** (RREF): pivots are 1 with zeros above as well; RREF is unique.
+- Rank = independent rows = independent columns = dimension of the column space.
+- Pivot columns ↔ basic variables; the other columns ↔ free variables.
+@ Vector spaces and subspaces | closed under + and scaling | A subspace contains every linear combination of its vectors, so it always contains 0.
+- Test: u + v and cu stay inside. A line or plane **through the origin** is a subspace; one that misses the origin is not.
+- Examples: Rⁿ, all 2 × 2 matrices, polynomials of degree ≤ n.
+- The union of two subspaces is usually not a subspace; their intersection is.
+@ Independence, span, basis, dimension | the counting words | A basis is a set of independent vectors that span the space; the dimension is how many it has.
+- Independent: c₁v₁ + … + cₖvₖ = 0 only when every c = 0. Put the vectors in the columns of A: independent ⇔ N(A) = {0} ⇔ rank = k.
+- More than n vectors in Rⁿ are always dependent.
+- Span: all combinations. Basis: independent + spanning, so each vector has one and only one expansion.
+- Every basis of a space has the same number of vectors.
+@ The four fundamental subspaces | C(A), N(A), C(Aᵀ), N(Aᵀ) | Column space and left nullspace live in Rᵐ; row space and nullspace live in Rⁿ; their dimensions are r, m − r, r, n − r. | matrix four
+- C(A): all b for which Ax = b is solvable. Basis: the pivot columns **of A**.
+- N(A): all solutions of Ax = 0. Basis: one special solution per free variable.
+- C(Aᵀ): the row space. Basis: the nonzero rows of R (or the pivot rows).
+- N(Aᵀ): the left nullspace, solutions of Aᵀy = 0.
+- Rank–nullity: r + (n − r) = n.
+@ Complete solution of Ax = b | particular + nullspace | Every solution is one particular solution plus anything from the nullspace.
+- x_(p): set the free variables to 0 and solve for the pivot variables.
+- x_(n): combinations of the special solutions.
+- Full column rank (r = n): no free variables, 0 or 1 solution. Full row rank (r = m): a solution for every b.
+~ lacalc dim
+@ Linear transformations | T(cu + dv) = cT(u) + dT(v) | A linear transformation is fixed by what it does to a basis, and is multiplication by the matrix whose columns are those images. | lintrans
+- Must send 0 to 0. Shifts (x + a) and squares are not linear.
+- Standard matrix: A = [T(e₁) … T(eₙ)].
+- Rotation by θ: [cos θ, −sin θ; sin θ, cos θ]. Reflection in the y-axis: [−1, 0; 0, 1]. Projection onto the x-axis: [1, 0; 0, 0].
+- Kernel = nullspace of A; range = column space; rank + nullity = n.
+- One-to-one ⇔ kernel = {0}; onto ⇔ range = whole codomain.
+- Vectors needn't be columns: differentiation on polynomials has the matrix with 1, 2, …, n on the superdiagonal; integration has 1, 1/2, 1/3… on the subdiagonal.
+- Composition is multiplication, and order matters: rotate then project is PQ, project then rotate is QP.
+- Changing basis replaces A by S⁻¹AS: the matrix changes, the transformation doesn't.
+## u1-sheet | Cheatsheet | rules and recipes
+### Solving Ax = b
+| Situation | Test | Solutions
+| Inconsistent | rank(A) < rank([A ∣ b]) | None
+| Unique | rank(A) = rank([A ∣ b]) = n | Exactly one
+| Under-determined | rank(A) = rank([A ∣ b]) < n | Infinitely many, n − r parameters
+| Homogeneous Ax = 0 | Always consistent | Nonzero solutions iff r < n
+### The four subspaces of an m × n matrix of rank r
+| Subspace | Inside | Dimension | Basis from elimination
+| Column space C(A) | Rᵐ | r | Pivot columns of the original A
+| Nullspace N(A) | Rⁿ | n − r | Special solutions (one per free variable)
+| Row space C(Aᵀ) | Rⁿ | r | Nonzero rows of R
+| Left nullspace N(Aᵀ) | Rᵐ | m − r | Nullspace of Aᵀ
+### Facts MCQs turn on
+| Fact | Statement
+| Matrix multiplication | Associative, not commutative: AB ≠ BA in general
+| Transpose | (AB)ᵀ = BᵀAᵀ; (A + B)ᵀ = Aᵀ + Bᵀ
+| Inverse | (AB)⁻¹ = B⁻¹A⁻¹; exists iff n pivots
+| Symmetric | Aᵀ = A; AᵀA and AAᵀ are always symmetric
+| Determinant | Product of the pivots, sign flipped for each row exchange
+| Rank bounds | r ≤ min(m, n); rank(AB) ≤ min(rank A, rank B)
+| Independence | Columns independent ⇔ N(A) = {0} ⇔ r = n
+| Dimension of Rⁿ | n; any n independent vectors in Rⁿ form a basis
+| Subspace test | Contains 0, closed under addition and scalar multiplication
+| Elimination cost | About n³/3 multiplications for A, n² for each right side
+$ 2 × 2 inverse | [a b; c d]⁻¹ = 1/(ad − bc) · [d −b; −c a]
+$ LU with multipliers | A = LU, L = unit lower triangular with l_(ij) = (entry) ÷ (pivot) ;; A = LDU, D = diag(pivots)
+$ One-sided inverses, full rank | right inverse Aᵀ(AAᵀ)⁻¹ when r = m ;; left inverse (AᵀA)⁻¹Aᵀ when r = n
+$ Standard matrices | Rotation θ: [cos θ −sin θ; sin θ cos θ] ;; Reflection in line at angle θ: [cos 2θ sin 2θ; sin 2θ −cos 2θ] ;; Projection onto the line through a: aaᵀ / aᵀa
+~ matrix rref
+=== u2 | Unit 2 — reference | Orthogonality and matrix decompositions
+## u2-take | Key takeaways | from the slides and notes
+> One card per topic, in the order the unit teaches them.
+@ Dot product, length and angle | xᵀy | The dot product measures length and angle: zero means perpendicular. | lacalc dot
+- ‖x‖ = √(xᵀx). Unit vector: x / ‖x‖.
+- cos θ = xᵀy / (‖x‖‖y‖).
+- Schwarz inequality |xᵀy| ≤ ‖x‖‖y‖; triangle inequality ‖x + y‖ ≤ ‖x‖ + ‖y‖.
+- Other norms: ‖x‖₁ = Σ|xᵢ|, ‖x‖_∞ = max |xᵢ|.
+@ Orthogonal subspaces | fundamental theorem, part 2 | The row space is perpendicular to the nullspace, and the column space to the left nullspace.
+- Ax = 0 says every row is perpendicular to x.
+- They are orthogonal **complements**: N(A) contains every vector perpendicular to the row space, and dimensions add to n.
+- Every x splits uniquely as x = x_(row) + x_(null).
+- A vector orthogonal to the row space: solve Ax = 0. Orthogonal to the column space: solve Aᵀy = 0.
+@ Projection onto a line | p = (aᵀb / aᵀa) a | The projection of b onto a is the multiple of a closest to b; the error is perpendicular to a. | proj
+- x̂ = aᵀb / aᵀa; p = x̂a; e = b − p with aᵀe = 0.
+- Projection matrix P = aaᵀ / aᵀa: symmetric, P² = P, rank 1.
+- I − P projects onto the perpendicular space.
+@ Projection onto a subspace | P = A(AᵀA)⁻¹Aᵀ | Project b onto the column space of A by solving the normal equations.
+- Aᵀ(b − Ax̂) = 0 → AᵀAx̂ = Aᵀb.
+- p = Ax̂ = Pb with P = A(AᵀA)⁻¹Aᵀ; again Pᵀ = P and P² = P.
+- AᵀA is invertible exactly when A has independent columns.
+- If b is already in C(A), Pb = b; if b is perpendicular to C(A), Pb = 0.
+@ Least squares | AᵀAx̂ = Aᵀb | When Ax = b has no solution, x̂ minimises ‖Ax − b‖²; fitting a line is the standard example. | lsq
+- Fit b = C + Dt: columns of A are (1, 1, …, 1) and (t₁, …, tₘ).
+- Normal equations: [m, Σt; Σt, Σt²][C; D] = [Σb; Σtb].
+- The error e = b − Ax̂ is perpendicular to the column space; ‖e‖² is the minimum.
+- Weighted least squares with weight matrix W: AᵀWA x_(w) = AᵀWb.
+- With orthonormal columns (A = QR) it reduces to Rx̂ = Qᵀb, with no AᵀA to form.
+@ Orthonormal bases and orthogonal matrices | QᵀQ = I | Orthonormal columns make every formula simple: Qᵀ replaces the inverse.
+- qᵢᵀqⱼ = 0 for i ≠ j and 1 for i = j.
+- Square Q: Qᵀ = Q⁻¹; Q preserves lengths and angles, ‖Qx‖ = ‖x‖. Rotations, reflections, permutations.
+- Projection onto C(Q): P = QQᵀ; least squares: x̂ = Qᵀb.
+- Expansion in an orthonormal basis: b = Σ (qᵢᵀb) qᵢ.
+@ Gram–Schmidt and A = QR | orthogonalise | Subtract from each vector its projections onto the earlier ones, then normalise. | gs
+- A = a; B = b − (Aᵀb / AᵀA)A; C = c − (Aᵀc / AᵀA)A − (Bᵀc / BᵀB)B.
+- qᵢ = (vector) / (its length).
+- A = QR with R = QᵀA upper triangular; its diagonal holds the lengths ‖A‖, ‖B‖, ‖C‖.
+- Least squares then becomes Rx̂ = Qᵀb.
+@ Eigenvalues and eigenvectors | Ax = λx | An eigenvector keeps its direction under A; the eigenvalue is the stretch factor. | eig
+- Solve det(A − λI) = 0 for λ, then (A − λI)x = 0 for x.
+- Sum of eigenvalues = trace; product = determinant.
+- Triangular matrix: eigenvalues are the diagonal entries.
+- A + cI shifts every eigenvalue by c, with the same eigenvectors; A² has λ²; A⁻¹ has 1/λ.
+- **Cayley–Hamilton**: every matrix satisfies its own characteristic equation, which gives A⁻¹ and high powers directly.
+- Singular ⇔ λ = 0 is an eigenvalue. Projection: λ = 1, 0. Reflection: λ = 1, −1. Rotation: complex.
+@ Diagonalisation | A = SΛS⁻¹ | With n independent eigenvectors in the columns of S, A becomes diagonal, and powers become easy.
+- Aᵏ = SΛᵏS⁻¹; Aᵏ → 0 when every |λ| < 1.
+- Distinct eigenvalues guarantee independent eigenvectors.
+- A repeated eigenvalue may be short of eigenvectors: then A is not diagonalisable (e.g. [1, 1; 0, 1]).
+- Algebraic multiplicity (repeats as a root) ≥ geometric multiplicity (independent eigenvectors).
+@ Symmetric matrices | A = QΛQᵀ | A real symmetric matrix has real eigenvalues and orthonormal eigenvectors.
+- Spectral theorem: A = QΛQᵀ = Σ λᵢqᵢqᵢᵀ.
+- Eigenvectors for different eigenvalues are automatically perpendicular.
+- The signs of the pivots match the signs of the eigenvalues.
+@ Positive definite matrices | xᵀAx > 0 | A symmetric matrix is positive definite when its quadratic form is positive for every nonzero x; five tests agree. | posdef
+- All eigenvalues > 0 · all pivots > 0 · all leading principal minors > 0 · xᵀAx > 0 · A = RᵀR with independent columns.
+- 2 × 2 [a, b; b, c]: a > 0 and ac − b² > 0.
+- Semidefinite: ≥ 0 allowed. Negative definite: −A is positive definite (minors alternate in sign). Indefinite: eigenvalues of both signs, a saddle.
+- AᵀA is always positive semidefinite, and definite when A has independent columns.
+- Positive definite second-derivative matrix → a minimum.
+@ Covariance matrix | S = XᵀX / (n − 1) | Centre the data; the covariance matrix holds variances on the diagonal and covariances off it.
+- Symmetric and positive semidefinite.
+- Total variance = trace(S) = sum of the eigenvalues.
+- Correlation = covariance ÷ (product of standard deviations).
+@ Singular value decomposition | A = UΣVᵀ | Every matrix is (rotation)(stretch)(rotation): orthonormal bases for all four subspaces at once. | svd
+- σᵢ² are the eigenvalues of AᵀA (and of AAᵀ); V holds eigenvectors of AᵀA, U those of AAᵀ.
+- Avᵢ = σᵢuᵢ. The number of nonzero σ is the rank.
+- v₁…vᵣ: row space; vᵣ₊₁…vₙ: nullspace; u₁…uᵣ: column space; the rest of U: left nullspace.
+- A = σ₁u₁v₁ᵀ + … + σᵣuᵣvᵣᵀ; keeping the largest terms gives the best low-rank approximation.
+- For symmetric positive definite A, the SVD is the same as QΛQᵀ.
+@ SVD: reduced form, pseudoinverse, conditioning | what the factors are used for | Keep only the r nonzero singular values; they give the best low-rank approximation, the condition number and the pseudoinverse.
+- Reduced SVD: U is m × r, Σ is r × r, V is n × r. Storing rank k costs k(m + n + 1) numbers.
+- Truncating to rank k is the best rank-k approximation; the squared error is the sum of the discarded σᵢ².
+- Condition number = σ_max / σ_min. Counting σ above a tolerance gives the effective rank.
+- Polar form A = QS: an orthogonal Q times a symmetric positive semidefinite S, with S² = AᵀA.
+- Pseudoinverse A⁺ = VΣ⁺Uᵀ (invert the nonzero σ): x⁺ = A⁺b is the shortest least-squares solution.
+@ Principal component analysis | directions of greatest variance | The principal components are the eigenvectors of the covariance matrix, ranked by eigenvalue. | pca
+- Steps: centre the data → covariance matrix → eigenvalues and eigenvectors → keep the top k → project.
+- Variance explained by PCᵢ = λᵢ / Σλ.
+- Equivalent to the SVD of the centred data matrix: PCs are the v's, and σᵢ² / (n − 1) = λᵢ.
+- Fix the layout first: samples in rows → centre the columns and read directions from V.
+- Standardise when features have different units. Keep the smallest k that reaches the variance target (90%, 95%).
+- When the covariance matrix is too large, use the small matrix: PPᵀ and PᵀP share their nonzero eigenvalues, and v = Pu converts eigenvectors.
+- Selection keeps original features; extraction (PCA) builds new ones. PCA ignores labels; LDA uses them.
+## u2-sheet | Cheatsheet | formulas and recipes
+$ Projection onto a line | x̂ = aᵀb / aᵀa ;; p = x̂a ;; P = aaᵀ / aᵀa
+$ Projection onto C(A) | AᵀAx̂ = Aᵀb ;; p = Ax̂ ;; P = A(AᵀA)⁻¹Aᵀ ;; e = b − p ⟂ C(A)
+$ Line fit b = C + Dt | m·C + (Σt)·D = Σb ;; (Σt)·C + (Σt²)·D = Σtb
+$ Gram–Schmidt | B = b − (Aᵀb / AᵀA)A ;; C = c − (Aᵀc / AᵀA)A − (Bᵀc / BᵀB)B ;; q = v / ‖v‖
+$ 2 × 2 eigenvalues | λ² − (trace)λ + det = 0 ;; λ₁ + λ₂ = a + d, λ₁λ₂ = ad − bc
+$ Covariance | Cov(X, Y) = Σ(xᵢ − x̄)(yᵢ − ȳ) / (n − 1) ;; S = YᵀY / (n − 1) for centred data Y ;; ρ = Cov(X, Y) / (σ_X σ_Y)
+$ Low-rank approximation | A_(k) = σ₁u₁v₁ᵀ + … + σ_(k)u_(k)v_(k)ᵀ ;; error² = σ_(k+1)² + … + σ_(r)² ;; A⁺ = VΣ⁺Uᵀ
+$ Factorisations | A = LU (elimination) ;; A = QR (Gram–Schmidt) ;; A = SΛS⁻¹ (eigenvectors) ;; A = QΛQᵀ (symmetric) ;; A = UΣVᵀ (any matrix)
+### Which matrix has which eigenvalues
+| Matrix | Eigenvalues | Eigenvectors
+| Symmetric | Real | Orthogonal
+| Orthogonal Q | |λ| = 1 | Orthogonal
+| Projection P | 1 and 0 | Column space; nullspace
+| Reflection | 1 and −1 |
+| Triangular | Diagonal entries |
+| Positive definite | All > 0 | Orthogonal
+| Singular | At least one 0 | Nullspace
+| A + cI | λ + c | Unchanged
+| Aᵏ, A⁻¹ | λᵏ, 1/λ | Unchanged
+### Definiteness tests for symmetric A
+| Type | Eigenvalues | Leading principal minors | Pivots
+| Positive definite | All > 0 | All > 0 | All > 0
+| Positive semidefinite | All ≥ 0 | All principal minors ≥ 0 | ≥ 0
+| Negative definite | All < 0 | Signs −, +, −, … | All < 0
+| Indefinite | Both signs | Neither pattern | Both signs
+### SVD recipe
+| Step | Do
+| 1 | Form AᵀA and find its eigenvalues λ₁ ≥ λ₂ ≥ … ≥ 0
+| 2 | σᵢ = √λᵢ; put them on the diagonal of Σ (same shape as A)
+| 3 | Unit eigenvectors of AᵀA → columns of V
+| 4 | uᵢ = Avᵢ / σᵢ for each nonzero σᵢ; complete U with an orthonormal basis of N(Aᵀ)
+| 5 | Check: A = UΣVᵀ
+~ matrix four
+=== cw1 | Unit 1 — class-work problems | Questions 1–31 with worked solutions, grouped by topic. HW marks the homework parts.
+%%OLD:cw1%%
+=== cw2 | Unit 2 — class-work problems | 39 questions across seven topics, each with a worked solution
+%%OLD:cw2%%

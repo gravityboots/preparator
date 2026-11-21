@@ -1,0 +1,320 @@
+TITLE: DLCD Prep Book Units 3–4
+COURSE: UE25CS251A · Digital Logic and Computer Design · PES University
+H1: Two more units, one book:<br>MIPS architecture and the processor that runs it.
+INTRO: Units 3 and 4 cut down to what gets tested, following Harris & Harris as the slides do. Each card is one line; click it for the detail and, where it helps, something to drive: an assembler and disassembler that shows every field, branch and jump address calculators, a control-signal explorer for the single-cycle processor, and the multicycle control FSM stepped state by state.
+SPLIT: Unit 3 | Assembly language, operands, machine language and the R / I / J formats, logical and shift instructions, branches, loops, arrays, function calls and the stack, addressing modes, compiling, assembling and loading. ;; Unit 4 | Architectural state, single-cycle datapath and control, extending with addi and j, performance, multicycle datapath, the control FSM, multicycle performance. ;; How to use it | Revise from the last-minute sheet. Open a card when a line doesn't ring a bell. Check encodings and addresses with the helpers.
+FILTER: Filter — try funct, lui, beq, $ra, pseudo-direct, RegDst, IorD…
+JS: fields.js,dlcd.js
+FOOT: Built from the DLCD Unit 3 and Unit 4 combined slides (UE25CS251A), which follow Harris & Harris, Digital Design and Computer Architecture, 2nd edition. The helpers reproduce the slides' numbers: add $s0, $s1, $s2 = 0x02328020, j to 0x004000A0 = 0x08100028, single-cycle T_c = 925 ps and 92.5 s, and the multicycle state sequence S0–S11.
+=== start | Start here | The one-liners MCQs are built on, and helpers for encodings and addresses
+## facts | Last-minute revision sheet | filterable
+> One row per fact that can become a question.
+### Unit 3: architecture
+:: Architecture vs microarchitecture :: **Architecture**: the programmer's view: instruction set and operand locations. **Microarchitecture**: how it is built in hardware. One architecture, many microarchitectures.
+:: MIPS :: A **RISC** architecture (Hennessy, Stanford, 1980s): few simple instructions, 32-bit, 32 registers.
+:: Four design principles :: 1 **Simplicity favours regularity**. 2 **Make the common case fast**. 3 **Smaller is faster**. 4 **Good design demands good compromises**.
+:: Principle → consequence :: 1: every instruction has the same 3-operand shape. 2: few, simple instructions (RISC). 3: only 32 registers. 4: three formats, not one.
+:: Assembly vs machine language :: Assembly is the human-readable form; machine language is the 32-bit binary. One assembly instruction ↔ one machine instruction.
+:: Operand locations :: **Registers**, **memory**, **constants** (immediates).
+:: Registers :: 32 registers of 32 bits. $0 is always 0. $s0–$s7 **saved** (variables), $t0–$t9 **temporary**.
+:: Register numbers :: $0 = 0, $at 1, $v0–$v1 2–3, $a0–$a3 4–7, $t0–$t7 8–15, **$s0–$s7 16–23**, $t8–$t9 24–25, $gp 28, **$sp 29**, $fp 30, **$ra 31**.
+:: Memory :: Slower than registers but much larger. **Byte-addressable**: each byte has an address; a 32-bit word = 4 bytes, so word addresses are multiples of 4.
+:: lw / sw :: `lw $s0, 4($t1)` reads the word at address $t1 + 4. `sw` writes. Offset is a sign-extended 16-bit constant.
+:: Endianness :: Big-endian: most significant byte at the lowest address. Little-endian: least significant byte first.
+:: Immediates :: 16-bit two's complement, **sign-extended** by addi, slti, lw, sw, beq. **andi, ori, xori zero-extend**.
+:: No subi :: Subtract a constant with `addi` and a negative immediate.
+:: 32-bit constant :: `lui` loads the upper 16 bits (lower half 0), then `ori` fills the lower 16.
+:: Instruction length :: Every MIPS instruction is **32 bits**, in one of three formats.
+:: R-type :: op(6) rs(5) rt(5) rd(5) shamt(5) funct(6). **op = 0**; **funct** names the operation. Assembly order rd, rs, rt.
+:: I-type :: op(6) rs(5) rt(5) imm(16). rt is the **destination** for addi and lw, a source for sw and beq.
+:: J-type :: op(6) addr(26).
+:: Opcodes :: R-type 0, j 2, jal 3, beq 4, bne 5, addi 8, lw **35**, sw **43**.
+:: funct codes :: sll 0, srl 2, sra 3, jr 8, add **32**, sub **34**, and 36, or 37, slt **42**.
+:: Slides' encodings :: `add $s0, $s1, $s2` = 0x02328020. `addi $s0, $s1, 5` = 0x22300005. `lw $t2, 32($0)` = 0x8C0A0020.
+:: Stored program :: Instructions and data are both 32-bit numbers in memory; the **PC** holds the address of the current instruction and normally advances by **4**.
+:: Logical instructions :: and, or, xor, nor (bitwise). **and** masks bits; **or** combines; **nor** with $0 gives NOT. MIPS has no NOT instruction.
+:: Shifts :: sll, srl (fill 0), **sra (fill with the sign bit)**; shamt field gives the amount. sllv, srlv, srav take it from the low 5 bits of **rs**.
+:: Multiply and divide :: `mult` puts the 64-bit product in **hi:lo**; `div` puts the quotient in lo and the remainder in hi; read with mfhi / mflo.
+:: Branches :: `beq`, `bne` (conditional); `j`, `jr`, `jal` (unconditional).
+:: slt :: Sets rd = 1 if rs < rt, else 0. Combine with beq / bne for <, ≤, >, ≥.
+:: if / while / for :: Assembly tests the **opposite** condition and branches **over** the body.
+:: Arrays :: Base address in a register; element i of a word array is at base + 4i. `sll` by 2 computes 4i.
+:: lui + ori for the base :: e.g. base 0x12348000: `lui $s0, 0x1234` then `ori $s0, $s0, 0x8000`.
+:: Bytes and characters :: `lb` sign-extends, `lbu` zero-extends, `sb` stores the low byte. ASCII: 'A' = 0x41, 'a' = 0x61, '0' = 0x30.
+:: Function call :: Caller: arguments in **$a0–$a3**, then `jal`. Callee: result in **$v0**, return with `jr $ra`.
+:: jal :: Jumps and saves the return address **PC + 4** in **$ra**.
+:: Stack :: Grows **down**; **$sp** points to the top. Push: `addi $sp, $sp, -4` then `sw`. Pop: `lw` then `addi $sp, $sp, 4`.
+:: Preserved (callee-saved) :: **$s0–$s7, $ra, $sp**, and the stack above $sp.
+:: Non-preserved (caller-saved) :: **$t0–$t9, $a0–$a3, $v0–$v1**, and the stack below $sp.
+:: Leaf vs non-leaf :: A non-leaf function calls another, so it must save **$ra** on the stack. Recursive functions are non-leaf.
+:: Five addressing modes :: **Register-only** (R-type), **immediate** (addi), **base** (lw, sw), **PC-relative** (beq, bne), **pseudo-direct** (j, jal).
+:: Branch target :: BTA = **PC + 4 + (SignImm × 4)**: the immediate counts instructions from the one after the branch.
+:: Jump target :: JTA = { (PC + 4)[31:28], addr, 00 }. The 26-bit field holds the target's bits 27:2.
+:: Slides' jump :: `j` at 0x0040005C to 0x004000A0: addr field 0x0100028, machine code **0x08100028**.
+:: Memory map :: Text from **0x00400000**; global data from **0x10000000** ($gp = 0x10008000); heap grows up from 0x10010000; stack grows down from **0x7FFFFFFC**; 0x80000000 and above reserved.
+:: Translation chain :: High-level code → **compiler** → assembly → **assembler** → object file → **linker** → executable → **loader** → memory.
+:: Assembler passes :: Pass 1 assigns addresses and builds the **symbol table**; pass 2 produces machine code.
+:: Pseudoinstructions :: Convenience forms the assembler expands: `li`, `move`, `nop`, `mul`, `clear`. `nop` = `sll $0, $0, 0` = 0x00000000.
+### Unit 4: microarchitecture
+:: Architectural state :: **PC, the 32 registers, and memory**: everything a programmer can see.
+:: Datapath and control :: Datapath: registers, memories, ALU, muxes that operate on data. Control: decodes the instruction and sets the selects and enables.
+:: Three microarchitectures :: **Single-cycle**: one instruction per (long) cycle. **Multicycle**: several short cycles per instruction. **Pipelined**: several instructions at once.
+:: State elements :: PC, instruction memory, register file (2 read ports, 1 write port), data memory. Reads are combinational; writes happen on the clock edge.
+:: Execution time :: **#instructions × CPI × T_(c)**.
+:: Single-cycle lw steps :: Fetch → read rs → sign-extend imm → ALU adds → read data memory → write rt → PC + 4.
+:: Single-cycle control signals :: RegWrite, RegDst, ALUSrc, Branch, MemWrite, MemtoReg, ALUOp, (Jump).
+:: RegDst :: 0 → write register = **rt** (lw, addi); 1 → **rd** (R-type).
+:: ALUSrc :: 0 → second ALU operand from register rt; 1 → **SignImm**.
+:: MemtoReg :: 0 → write ALUResult to the register; 1 → write memory data (lw).
+:: PCSrc :: **Branch AND Zero**: selects the branch target instead of PC + 4.
+:: Main decoder rows :: R-type 1 1 0 0 0 0 10 · lw 1 0 1 0 0 1 00 · sw 0 X 1 0 1 X 00 · beq 0 X 0 1 0 X 01 (RegWrite, RegDst, ALUSrc, Branch, MemWrite, MemtoReg, ALUOp).
+:: ALU decoder :: ALUOp 00 → add (010); 01 → subtract (110); 10 → look at funct: add 010, sub 110, and 000, or 001, slt 111.
+:: addi :: 1 0 1 0 0 0 00: same as lw but MemtoReg = 0. Needs no new hardware.
+:: j :: Needs a new mux and a **Jump** signal; PC ← { (PC + 4)[31:28], addr, 00 }.
+:: Single-cycle critical path :: **lw**: T_(c) = t_(pcq_PC) + 2·t_(mem) + t_(RFread) + t_(ALU) + t_(mux) + t_(RFsetup) = **925 ps**.
+:: Single-cycle time :: 100 billion instructions × 1 × 925 ps = **92.5 s**. CPI is always 1.
+:: Single-cycle weaknesses :: Clock set by the slowest instruction; **three adders** (ALU + two for the PC); separate instruction and data memories.
+:: Multicycle idea :: Break an instruction into steps, one per cycle; reuse the ALU and one memory; simpler instructions take fewer cycles.
+:: Non-architectural registers :: **IR (Instr), Data, A, B, ALUOut** hold results between cycles.
+:: Multicycle control signals :: IorD, MemWrite, IRWrite, PCWrite, Branch, PCSrc, ALUSrcA, ALUSrcB, ALUOp, RegDst, MemtoReg, RegWrite.
+:: IorD :: 0 → memory address = **PC** (fetch an instruction); 1 → **ALUOut** (data access).
+:: ALUSrcA / ALUSrcB :: A: 0 = PC, 1 = register A. B: 00 = register B, 01 = **4**, 10 = SignImm, 11 = SignImm << 2.
+:: PCEn :: PCWrite OR (Branch AND Zero).
+:: Cycles per instruction :: **lw 5**, sw 4, R-type 4, addi 4, **beq 3**, j 3.
+:: State sequences :: lw: S0 S1 S2 S3 S4. sw: S0 S1 S2 S5. R-type: S0 S1 S6 S7. beq: S0 S1 S8. addi: S0 S1 S9 S10. j: S0 S1 S11.
+:: Multicycle T_(c) :: t_(pcq) + t_(mux) + max(t_(ALU) + t_(mux), t_(mem)) + t_(setup) = 30 + 25 + 250 + 20 = **325 ps**.
+:: Multicycle time :: SPECINT mix (25% load, 10% store, 11% branch, 2% jump, 52% R-type) → CPI **4.12** → 100 × 10⁹ × 4.12 × 325 ps = **133.9 s**: slower than single-cycle here.
+:: Why multicycle can lose :: The steps aren't equal in length, and every cycle pays register setup and clock-to-Q overhead.
+
+## helpers | Helpers | encode, decode, compute addresses
+> Type your own values. Each one shows the working.
+~ mips
+~ mcalc bta
+~ mcalc jta
+~ mcalc ext
+~ mcalc li
+=== unit3 | Unit 3 | Architecture: the MIPS instruction set
+## u3-asm | Assembly language and operands | instructions, registers, memory, constants
+@ Architecture and microarchitecture | two levels | Architecture is the programmer's view of the computer; microarchitecture is how that view is implemented.
+- An architecture is defined by its instruction set and its operand locations.
+- MIPS is used in the course because it is small and regular; x86 and ARM follow the same ideas.
+@ Instructions and the design principles | add, sub | Every arithmetic instruction has one destination and two sources, in that order.
+- `add a, b, c` means a = b + c; `sub a, b, c` means a = b − c.
+- **Simplicity favours regularity**: a consistent format is easier to encode and decode.
+- **Make the common case fast**: complex statements become several simple instructions (RISC, against CISC such as x86).
+- **Smaller is faster**: a small register file is quicker to read.
+- **Good design demands good compromises**: three instruction formats.
+@ Registers | 32 × 32 bits | Operands live in registers because registers are far faster than memory.
+- Names start with $. $0 is hard-wired to 0.
+- Saved registers hold variables; temporaries hold intermediate values.
+| Name | Number | Use
+| $0 | 0 | The constant 0
+| $at | 1 | Assembler temporary
+| $v0–$v1 | 2–3 | Function return values
+| $a0–$a3 | 4–7 | Function arguments
+| $t0–$t7 | 8–15 | Temporaries
+| $s0–$s7 | 16–23 | Saved variables
+| $t8–$t9 | 24–25 | More temporaries
+| $k0–$k1 | 26–27 | OS temporaries
+| $gp | 28 | Global pointer
+| $sp | 29 | Stack pointer
+| $fp | 30 | Frame pointer
+| $ra | 31 | Return address
+@ Memory operands | lw and sw | Data that doesn't fit in registers lives in memory and is moved with load word and store word. | mcalc base
+- Byte-addressable: word addresses go up in fours, so word 2 of an array is at offset 8.
+- `lw $s3, 8($0)` reads the word at address 8 into $s3.
+- Word-addressable memory (one address per word) is the simpler model used first in the slides.
+@ Endianness | byte order | The two ways to number the four bytes inside a word. | mcalc endian
+- It only matters when the same data is read both as words and as bytes, or exchanged between machines.
+@ Constants | immediates | A 16-bit constant sits inside the instruction itself, so no memory access is needed. | mcalc ext
+- `addi $s0, $s0, -12`: there is no subi.
+- 32-bit constants need `lui` then `ori`.
+~ mcalc li
+## u3-mach | Machine language | R, I and J formats
+@ R-type | register operands | Three registers; opcode 0 and the funct field together choose the operation. | fields 32|op:6:Always 0 for R-type instructions.|rs:5:First source register.|rt:5:Second source register.|rd:5:Destination register. Comes FIRST in assembly, but third here.|shamt:5:Shift amount for sll, srl, sra; otherwise 0.|funct:6:Selects the operation: add 32, sub 34, and 36, or 37, slt 42, sll 0, srl 2, sra 3, jr 8.
+- `add $s0, $s1, $s2` → 0, 17, 18, 16, 0, 32 → 000000 10001 10010 10000 00000 100000 → **0x02328020**.
+@ I-type | immediate operands | Two registers and a 16-bit immediate; the opcode alone chooses the operation. | fields 32|op:6:Identifies the instruction: addi 8, lw 35, sw 43, beq 4, bne 5, andi 12, ori 13, lui 15.|rs:5:Source register, or the base register for lw and sw.|rt:5:Destination for addi and lw; the register to store for sw; second compare register for beq.|imm:16:16-bit two's-complement constant, offset, or branch distance.
+- `addi $s0, $s1, 5` → 8, 17, 16, 5 → **0x22300005**.
+- `lw $t2, 32($0)` → 35, 0, 10, 32 → **0x8C0A0020**. In assembly rt comes first; in machine code rs does.
+@ J-type | jumps | A 6-bit opcode and a 26-bit address field. | fields 32|op:6:j = 2, jal = 3.|addr:26:Bits 27:2 of the jump target. The low two bits are always 00 and the top four come from PC + 4.
+@ Interpreting machine code | decode | Look at the opcode first: zero means R-type and the funct field decides; otherwise the opcode decides. | mips
+- Write the hex in binary, split 6 / 5 / 5 / 5 / 5 / 6 or 6 / 5 / 5 / 16, then name the fields.
+- 0x2237FFF1 → op 8 → `addi $s7, $s1, -15`. 0x02F34022 → op 0, funct 34 → `sub $t0, $s7, $s3`.
+@ Stored program | instructions are data | A program is a sequence of 32-bit numbers in memory, fetched one after another using the PC.
+- Running a different program needs only new memory contents, not rewiring.
+- Fetch the instruction at PC, execute, PC ← PC + 4, unless a branch or jump changes it.
+- In MIPS, programs normally start at 0x00400000.
+@ Logical instructions | and, or, xor, nor | Bitwise operations for masking, combining and inverting.
+- `and` with a mask clears bits; `or` sets them; `xor` flips them.
+- A NOR B with B = $0 gives NOT A.
+- andi, ori and xori **zero-extend** their immediate; there is no nori.
+@ Shift instructions | sll, srl, sra | Shift by a constant in shamt, or by a variable amount in a register.
+- `sll $t0, $s1, 2`: $t0 = $s1 × 4. `sra` keeps the sign, so it divides signed numbers.
+- Variable shifts: `sllv rd, rt, rs` shifts rt by the low 5 bits of rs.
+- In the encoding of constant shifts rs is unused (0).
+## u3-prog | Programming | branches, loops, arrays, functions
+@ Branching | beq, bne, j | Conditional branches compare two registers; jumps always transfer control.
+- `beq $s0, $s1, target` branches if equal; `bne` if not equal.
+- `j` to a label, `jr` to the address in a register, `jal` for calls.
+- Labels mark instruction addresses; they can't be reserved words.
+@ if, if/else, while, for | control flow | Test the opposite condition and branch around the code you want to skip.
+```if / else
+# if (i == j) f = g + h; else f = f - i;
+      bne  $s3, $s4, else      # opposite test
+      add  $s0, $s1, $s2
+      j    done
+else: sub  $s0, $s0, $s3
+done:
+```
+```while and for
+# while (pow != 128) { pow = pow * 2; x = x + 1; }
+      addi $s0, $0, 1          # pow = 1
+      add  $s1, $0, $0         # x = 0
+      addi $t0, $0, 128
+while: beq  $s0, $t0, done
+      sll  $s0, $s0, 1
+      addi $s1, $s1, 1
+      j    while
+done:
+# for (i = 0; i != 10; i = i + 1) sum = sum + i;  -> same shape, i updated at the end
+```
+@ Magnitude comparison | slt | Set-less-than produces 1 or 0, which a branch then tests.
+- `slt $t1, $s0, $t0` then `beq $t1, $0, done` exits when $s0 ≥ $t0.
+@ Arrays | base + index × 4 | Hold the base address in a register and scale the index by the element size.
+```array loop
+# for (i = 0; i < 1000; i = i + 1) array[i] = array[i] * 8;
+      lui  $s0, 0x23B8         # base address 0x23B8F000
+      ori  $s0, $s0, 0xF000
+      addi $s1, $0, 0          # i = 0
+      addi $t2, $0, 1000
+loop: slt  $t0, $s1, $t2       # i < 1000?
+      beq  $t0, $0, done
+      sll  $t0, $s1, 2         # i * 4: byte offset
+      add  $t0, $t0, $s0       # address of array[i]
+      lw   $t1, 0($t0)
+      sll  $t1, $t1, 3         # * 8
+      sw   $t1, 0($t0)
+      addi $s1, $s1, 1
+      j    loop
+done:
+```
+- Character arrays use lb / sb and step the index by 1.
+@ Function calls | jal and jr | The caller passes arguments and jumps with jal; the callee returns its result and jumps back through $ra. | flow Caller: set $a0–$a3::Up to four arguments in registers.|jal func::Jump to func and store PC + 4 in $ra.|Callee: make room::addi $sp, $sp, -N and save any $s registers (and $ra if it calls another function).|Do the work::Result goes in $v0.|Restore::Load the saved registers back; addi $sp, $sp, N.|jr $ra::Return to the instruction after the jal.
+- Slides: diffofsums(2, 3, 4, 5) = (2 + 3) − (4 + 5) = **−4** in $v0.
+@ The stack | last in, first out | Memory used to save registers; it grows down from high addresses and $sp marks the top.
+- A function must leave $sp, the $s registers and $ra as it found them.
+- The callee may freely overwrite $t, $a and $v registers; a caller that needs them saves them first.
+```a function that saves a register
+diffofsums:
+      addi $sp, $sp, -4        # make room for one word
+      sw   $s0, 0($sp)         # save $s0
+      add  $t0, $a0, $a1       # f + g
+      add  $t1, $a2, $a3       # h + i
+      sub  $s0, $t0, $t1
+      add  $v0, $s0, $0        # return value
+      lw   $s0, 0($sp)         # restore $s0
+      addi $sp, $sp, 4
+      jr   $ra
+```
+@ Recursive and non-leaf functions | save $ra | A function that calls another must save its own return address first, because jal overwrites $ra.
+- Factorial: push $a0 and $ra, test the base case, call factorial(n − 1), pop, multiply, return.
+- Each call's stack frame holds its saved registers and locals.
+## u3-mode | Addressing modes | where operands and targets come from
+@ The five modes | summary | Register-only, immediate, base, PC-relative and pseudo-direct.
+| Mode | Used by | Operand / target
+| Register-only | R-type: add, sub, and… | All operands in registers
+| Immediate | addi, andi, ori, lui | 16-bit constant in the instruction
+| Base | lw, sw, lb, sb | Memory at base register + sign-extended offset
+| PC-relative | beq, bne | PC + 4 + (SignImm × 4)
+| Pseudo-direct | j, jal | { (PC + 4)[31:28], addr, 00 }
+@ PC-relative addressing | branches | The immediate is the number of instructions between the one after the branch and the target. | mcalc bta
+- Branches usually go to nearby code, so 16 bits is enough: ±32 768 instructions.
+~ mcalc off
+@ Pseudo-direct addressing | jumps | The instruction holds 26 bits of the target; the low 2 are 00 and the top 4 come from the PC. | mcalc jta
+- Instructions are word-aligned, so the two low bits needn't be stored.
+- A jump can't leave the current 256 MB region; `jr` can go anywhere.
+## u3-load | Compiling, assembling and loading | memory map, translation
+@ The memory map | 4 GB address space | Text, global data, heap and stack each have a fixed place. | memmap
+- Global variables are reached with small offsets from $gp.
+- The stack and heap grow toward each other; if they meet the program is out of memory.
+@ From C to a running program | four tools | Compiler → assembler → linker → loader. | flow High-level code::C source.|Compiler::Produces assembly code.|Assembler::Turns assembly into an object file of machine code.|Linker::Combines object files and libraries into one executable, relocating addresses.|Loader::Copies the executable from disk into memory, sets $sp and $gp, and jumps to main.
+- Assembler pass 1: assign an address to each instruction and record labels and global variables in the **symbol table**.
+- Assembler pass 2: generate machine code using those addresses.
+- Executable file: header (text and data sizes), text segment, data segment.
+@ Pseudoinstructions and odds and ends | conveniences | The assembler expands a few handy forms into real instructions.
+- Exceptions jump to the handler at 0x80000180; the cause is recorded in a coprocessor 0 register.
+- Signed instructions (add, addi, slt, mult) and unsigned ones (addu, addiu, sltu, multu): the signed adds trap on overflow.
+| Pseudoinstruction | Real MIPS
+| li $s0, 0x1234AA77 | lui $s0, 0x1234 then ori $s0, $s0, 0xAA77
+| move $s1, $s2 | add $s1, $s2, $0
+| clear $t0 | add $t0, $0, $0
+| nop | sll $0, $0, 0
+| mul $s0, $s1, $s2 | mult $s1, $s2 then mflo $s0
+=== unit4 | Unit 4 | Microarchitecture: building the processor
+## u4-intro | Microarchitecture basics | state, design process, performance
+@ Architectural state and the design process | where to start | Start with the state elements, then add the logic that computes the next state from the current one.
+- State: PC, register file, memory. They are read combinationally and written on the rising clock edge.
+- Datapath (32-bit data flow) + control unit (decodes op and funct).
+- The slides build a subset: R-type (add, sub, and, or, slt), lw, sw, beq; then addi and j.
+@ Three designs | single-cycle, multicycle, pipelined | They trade cycle time against cycles per instruction.
+- Single-cycle: simple control, long cycle.
+- Multicycle: shorter cycle, variable cycles, less hardware.
+- Pipelined: the single-cycle datapath cut into stages; fastest, most complex.
+@ Performance | the one equation | Time = instructions × cycles per instruction × seconds per cycle. | mcalc perf
+- The instruction count is set by the program and the architecture; CPI and T_c by the microarchitecture.
+- Other goals: cost and power.
+## u4-single | Single-cycle processor | datapath and control
+@ Building the datapath with lw | seven steps | Each step of lw adds the hardware it needs. | flow 1 Fetch::PC → instruction memory → Instr.|2 Read source::Instr[25:21] (rs) → register file → base address on RD1.|3 Sign-extend::Instr[15:0] → SignImm.|4 Compute address::ALU adds the base and SignImm (ALUControl = 010).|5 Read memory::ALUResult → data memory address → ReadData.|6 Write register::ReadData written to rt (Instr[20:16]) with RegWrite = 1.|7 Next PC::A separate adder computes PC + 4.
+- sw adds: read rt on RD2 and write it to memory (MemWrite).
+- R-type adds: a mux for the ALU's second input (ALUSrc), a mux for the write data (MemtoReg), a mux for the destination register (RegDst).
+- beq adds: shift SignImm left 2, an adder for PC + 4 + offset, and a PC mux controlled by PCSrc = Branch AND Zero.
+@ Control signals by instruction | main decoder | The opcode sets the muxes and write enables; pick an instruction to see which blocks it uses. | datapath
+| Instruction | Op | RegWrite | RegDst | ALUSrc | Branch | MemWrite | MemtoReg | ALUOp
+| R-type | 000000 | 1 | 1 | 0 | 0 | 0 | 0 | 10
+| lw | 100011 | 1 | 0 | 1 | 0 | 0 | 1 | 00
+| sw | 101011 | 0 | X | 1 | 0 | 1 | X | 00
+| beq | 000100 | 0 | X | 0 | 1 | 0 | X | 01
+| addi | 001000 | 1 | 0 | 1 | 0 | 0 | 0 | 00
+| j | 000010 | 0 | X | X | X | 0 | X | XX
+@ ALU decoder | two-level control | The main decoder issues a 2-bit ALUOp; the ALU decoder combines it with funct.
+- lw, sw and addi add; beq subtracts and checks Zero; R-type follows funct.
+| ALUOp | funct | ALUControl
+| 00 | X | 010 (add)
+| 01 | X | 110 (subtract)
+| 10 | 100000 add | 010
+| 10 | 100010 sub | 110
+| 10 | 100100 and | 000
+| 10 | 100101 or | 001
+| 10 | 101010 slt | 111
+@ Extending: addi and j | new instructions | addi needs only a new decoder row; j needs a new mux and a Jump signal.
+- addi: the datapath can already add a register and an immediate and write rt.
+- j: PC′ = { (PC + 4)[31:28], Instr[25:0], 00 } selected when Jump = 1.
+- General recipe: can the existing datapath do it? If not, add the hardware, then add the control row.
+@ Single-cycle performance | lw sets the clock | The cycle must fit the longest path, which is the load instruction. | mcalc tc1
+- Path: PC clock-to-Q → instruction memory → register file read → ALU → data memory → mux → register file setup.
+- Memory and ALU delays dominate.
+## u4-multi | Multicycle processor | datapath and control FSM
+@ Why multicycle | three complaints | The single-cycle design wastes time on short instructions and hardware on extra adders and memories.
+- One memory for instructions and data; the ALU also does PC + 4 and the branch target.
+- Simple instructions finish in fewer cycles.
+- The price: registers between steps, and a sequential controller.
+@ Multicycle datapath | reuse over time | Non-architectural registers hold each step's result so the next cycle can use it.
+- **IR** holds the instruction (IRWrite); **Data** holds what memory returned; **A**, **B** hold the register-file outputs; **ALUOut** holds the ALU result.
+- Address mux (IorD): PC for fetch, ALUOut for data.
+- ALU input muxes: SrcA = PC or A; SrcB = B, 4, SignImm, or SignImm << 2.
+- PC is written when PCEn = PCWrite OR (Branch AND Zero).
+@ Control FSM | twelve states | A Moore machine walks each instruction through its states. | multi
+- S0 Fetch and S1 Decode are common to every instruction.
+- During Decode the ALU is free, so it computes the branch target in advance.
+- The FSM replaces the main decoder; the ALU decoder is unchanged.
+| Instruction | States | Cycles
+| lw | S0 → S1 → S2 → S3 → S4 | 5
+| sw | S0 → S1 → S2 → S5 | 4
+| R-type | S0 → S1 → S6 → S7 | 4
+| beq | S0 → S1 → S8 | 3
+| addi | S0 → S1 → S9 → S10 | 4
+| j | S0 → S1 → S11 | 3
+@ Multicycle performance | CPI × T_c | The cycle shrinks to one memory access or one ALU operation, but the average instruction needs about four cycles. | mcalc tc2
+- T_c is limited by the longer of an ALU operation or a memory access, plus register overhead.
+- With the slides' numbers: 133.9 s against 92.5 s for single-cycle.
+- The real benefits are less hardware and the route to pipelining.

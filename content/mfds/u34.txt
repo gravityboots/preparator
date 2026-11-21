@@ -1,0 +1,202 @@
+TITLE: MFDS Prep Book Units 3–4
+COURSE: UE25MA242A · Mathematical Foundation for AI and Data Science · PES University
+H1: Two more units, one book:<br>estimation, confidence intervals, tests and regression.
+INTRO: Key takeaways as one-liners that open into the detail and a calculator or picture you can change, a cheatsheet for each unit, and every class-work problem with a typed, searchable worked solution. The calculators compute z, t, χ² and F probabilities directly, so they give exact P-values where the tables only give a range.
+SPLIT: Unit 3 | Sampling, random variables, binomial and normal distributions, central limit theorem, point estimation, bias and MSE, maximum likelihood, multivariate normal, MAP, confidence intervals. ;; Unit 4 | Hypothesis tests for a mean and a proportion, P-values, small-sample t tests, tests and confidence intervals, chi-squared tests, ANOVA, fixed-level testing, errors and power, simple linear regression. ;; How to use it | Read the one-liners. Open a card when the line isn't enough. Then work the class-work problems and open each solution to check.
+FILTER: Filter — try bias, CLT, likelihood, margin, P-value, power, ANOVA, slope…
+JS: la.js,stat.js
+FOOT: Built from the Unit 3 and Unit 4 combined slides and notes (UE25MA242A; text: Navidi) and the class-work problem and solution sheets. The class-work solutions are typed from the official keys, so they are searchable; Unit 3 problems 13–22 are kept and tagged "excluded". The calculators were checked against table values (z 1.96, t 2.262 for 9 df, χ² 9.488 for 4 df, F 3.239 for 3 and 16 df).
+=== u3 | Unit 3 — reference | Probability and statistical modelling
+## u3-take | Key takeaways | from the slides and notes
+> One card per topic, in the order the unit teaches them.
+@ Population, sample and sampling | where data comes from | A population is everything of interest; a sample is the part we observe; a simple random sample gives every subset the same chance.
+- Simple random sample of size n: every group of n items is equally likely to be chosen.
+- Sample of convenience: chosen because it is easy to get; trustworthy only if it differs in no systematic way from the population.
+- Other designs: stratified, cluster, weighted sampling.
+- Sampling a small fraction (under 5%) of a finite population: treat the items as independent.
+- Tangible population: finite and real. Conceptual population: all values that could have been observed.
+@ Random variables | discrete and continuous | A random variable assigns a number to each outcome; it is described by a mass function or a density.
+- Discrete: p(x) = P(X = x), Σp(x) = 1. Continuous: P(a < X < b) = area under f between a and b; P(X = a) = 0.
+- Mean μ = Σx·p(x) or ∫x·f(x)dx. Variance σ² = E[(X − μ)²] = E[X²] − μ².
+- Cumulative distribution F(x) = P(X ≤ x).
+- E[aX + b] = aμ + b; Var(aX + b) = a²σ².
+- Independent X, Y: Var(X + Y) = Var(X) + Var(Y); Var(X − Y) is the same sum.
+@ Binomial distribution | X ~ Bin(n, p) | The number of successes in n independent trials with the same success probability p. | binom
+- P(X = x) = C(n, x) pˣ(1 − p)ⁿ⁻ˣ.
+- Mean np, variance np(1 − p).
+- Sample proportion p̂ = X / n: mean p, standard deviation √(p(1 − p) / n).
+- Bernoulli is the n = 1 case.
+@ Normal distribution | X ~ N(μ, σ²) | The bell curve: symmetric about μ, with spread σ; standardise with z = (x − μ) / σ. | normal
+- Z ~ N(0, 1) is the standard normal; areas come from the z table.
+- 68 – 95 – 99.7% of values lie within 1, 2, 3 standard deviations.
+- Percentile: x = μ + zσ.
+- Linear combinations of independent normals are normal: aX + bY ~ N(aμ_X + bμ_Y, a²σ_X² + b²σ_Y²).
+@ Central limit theorem | X̄ is nearly normal | For a large sample from any population, the sample mean is approximately N(μ, σ²/n). | clt
+- Sample mean: μ_X̄ = μ, σ_X̄ = σ / √n. Sum: mean nμ, variance nσ².
+- Rule of thumb: n > 30. If the population is itself normal it holds for every n.
+- Normal approximation to the binomial: good when np > 10 and n(1 − p) > 10; use the continuity correction (± 0.5).
+@ Point estimation, bias and MSE | how good is an estimator | Bias is the average miss; MSE = variance + bias² measures total error.
+- A point estimate is a single number computed from the sample; the estimator is the rule (a random variable).
+- Bias = E[θ̂] − θ; unbiased when it is 0. Uncertainty = standard deviation of the estimator.
+- MSE(θ̂) = Var(θ̂) + bias². A slightly biased estimator with small variance can beat an unbiased one.
+- X̄ is unbiased for μ with standard error σ / √n; s² (divide by n − 1) is unbiased for σ².
+@ Maximum likelihood | maximise L(θ) | The MLE is the parameter value that makes the observed data most probable. | est
+- Likelihood L(θ) = Π f(xᵢ; θ), treated as a function of θ. Maximise ln L: differentiate, set to zero.
+- Bernoulli / binomial: p̂ = X / n. Poisson: λ̂ = x̄. Exponential: λ̂ = 1 / x̄.
+- Normal: μ̂ = x̄, σ̂² = Σ(xᵢ − x̄)² / n (biased, but only slightly for large n).
+- MLEs are consistent and, for large n, approximately normal with the smallest possible variance.
+@ Multivariate normal | mean vector and covariance matrix | A vector X ~ N(μ, Σ) has elliptical density contours shaped by the covariance matrix. | mvn
+- Density: (2π)^(−k/2) |Σ|^(−1/2) exp(−½ (x − μ)ᵀΣ⁻¹(x − μ)).
+- Σ is symmetric positive definite; its eigenvectors are the axes of the ellipses.
+- Every marginal and every linear combination is normal: aᵀX ~ N(aᵀμ, aᵀΣa).
+- Zero covariance ⇒ independence (true for the multivariate normal, not in general).
+- MLEs: μ̂ = sample mean vector, Σ̂ = (1/n) Σ (xᵢ − x̄)(xᵢ − x̄)ᵀ.
+@ MAP estimation | prior × likelihood | MAP maximises the posterior, so it is the MLE pulled toward what the prior believes. | mapest
+- Bayes: posterior ∝ likelihood × prior. θ̂_MAP = argmax [ln L(θ) + ln π(θ)].
+- A flat (uniform) prior makes MAP = MLE.
+- More data → the likelihood dominates → MAP approaches the MLE.
+- The log-prior acts as a regulariser: a normal prior gives an L2 (ridge) penalty.
+@ Confidence intervals, large sample | x̄ ± z·s/√n | An interval built so that the method captures the true mean a stated percentage of the time. | ci
+- 100(1 − α)% CI for μ, n large: x̄ ± z_(α/2) · s / √n.
+- z = 1.645 (90%), 1.96 (95%), 2.576 (99%).
+- Margin of error = z_(α/2) · σ / √n; to get margin E use n = (z_(α/2) σ / E)².
+- Higher confidence → wider interval. Larger n → narrower (width ∝ 1 / √n).
+- The 95% refers to the procedure, not to one computed interval.
+@ Confidence intervals, small sample | Student's t | With a small sample from a normal population, replace z by t with n − 1 degrees of freedom.
+- x̄ ± t_(n−1, α/2) · s / √n.
+- The t curve has heavier tails than the normal, so the interval is wider; t → z as the degrees of freedom grow.
+- Needs an approximately normal population: check for outliers and strong skew.
+- If σ is known, use z even for small n.
+@ One-sided bounds and proportions | other intervals | Put all of α in one tail for a bound; for a proportion use p̃ = (X + 2) / (n + 4).
+- Upper bound: x̄ + z_(α) · s / √n; lower bound: x̄ − z_(α) · s / √n (z = 1.645 for 95%).
+- Proportion (Navidi): ñ = n + 4, p̃ = (X + 2) / ñ, interval p̃ ± z_(α/2) √(p̃(1 − p̃) / ñ).
+- Traditional: p̂ ± z_(α/2) √(p̂(1 − p̂) / n), for large samples.
+- Sample size for margin E: n = z² p(1 − p) / E²; with no estimate use p = 0.5.
+~ crit
+## u3-sheet | Cheatsheet | formulas and recipes
+$ Mean and variance rules | E[aX + bY] = aμ_X + bμ_Y ;; Var(aX + bY) = a²σ_X² + b²σ_Y² (independent)
+$ Binomial | P(X = x) = C(n, x) pˣ(1 − p)ⁿ⁻ˣ ;; μ = np, σ² = np(1 − p)
+$ Standardising | z = (x − μ) / σ ;; for a sample mean: z = (x̄ − μ) / (σ / √n)
+$ Central limit theorem | X̄ ≈ N(μ, σ²/n) ;; S_n ≈ N(nμ, nσ²)
+$ Estimator quality | bias = E[θ̂] − θ ;; MSE = Var(θ̂) + bias²
+$ Normal MLEs | μ̂ = x̄ ;; σ̂² = (1/n) Σ(xᵢ − x̄)² ;; unbiased: s² = (1/(n − 1)) Σ(xᵢ − x̄)²
+$ Confidence interval for μ | large n: x̄ ± z_(α/2) s/√n ;; small n: x̄ ± t_(n−1, α/2) s/√n
+$ Sample size | n = (z_(α/2) σ / E)² ;; proportion: n = z² p(1 − p) / E²
+### Critical values worth knowing
+| Confidence | α | z_(α/2) (two-sided) | z_(α) (one-sided)
+| 90% | 0.10 | 1.645 | 1.282
+| 95% | 0.05 | 1.960 | 1.645
+| 98% | 0.02 | 2.326 | 2.054
+| 99% | 0.01 | 2.576 | 2.326
+### Which interval
+| Situation | Use
+| n > 30, any population | z with s
+| n small, population normal, σ unknown | t with n − 1 df
+| n small, population normal, σ known | z with σ
+| n small, population clearly not normal | Neither is valid
+| Proportion | p̃ ± z √(p̃(1 − p̃) / ñ)
+### MLE table
+| Model | Parameter | MLE
+| Bernoulli / binomial | p | X / n
+| Poisson | λ | x̄
+| Exponential | λ | 1 / x̄
+| Normal | μ, σ² | x̄, (1/n) Σ(xᵢ − x̄)²
+| Uniform(0, θ) | θ | max xᵢ
+~ zcalc
+=== u4 | Unit 4 — reference | Hypothesis testing and regression
+## u4-take | Key takeaways | from the slides and notes
+> One card per topic, in the order the unit teaches them.
+@ The logic of a hypothesis test | H₀ vs H₁ | Assume the null hypothesis, measure how surprising the data would be, and reject only if it is too surprising.
+- H₀: the claim of no effect, always with an equals sign. H₁: what we are trying to show.
+- Steps: state H₀ and H₁ → assume H₀ → compute the test statistic → find the P-value → conclude.
+- We never "accept" H₀: we fail to reject it. H₀ is plausible, not proven.
+- H₁ may be one-sided (< or >) or two-sided (≠), decided before seeing the data.
+@ Large-sample test for a mean | z test | z = (x̄ − μ₀) / (s / √n) is compared with the standard normal. | htest
+- Valid for n > 30.
+- H₁: μ > μ₀ → P = area to the right of z. H₁: μ < μ₀ → area to the left. H₁: μ ≠ μ₀ → twice the tail area.
+- Class work: x̄ = 4.5, μ₀ = 5.4, s = 2.7, n = 80 → z = −2.98.
+@ P-values and conclusions | how to read P | The P-value is the probability, if H₀ is true, of a result at least as extreme as the one observed.
+- Small P → the data contradict H₀. Rule of thumb: reject when P < 0.05.
+- P is **not** the probability that H₀ is true.
+- Statistically significant at the 100α% level means P ≤ α.
+- Statistical significance is not practical significance: with a huge n a trivial difference gives a tiny P.
+- Report the P-value itself, not only "reject" or "do not reject".
+@ Small-sample test for a mean | t test | With a small sample from a normal population use t = (x̄ − μ₀) / (s / √n) with n − 1 degrees of freedom.
+- The t table gives a range for P (e.g. 0.0025 < P < 0.005); software gives the exact value.
+- Class work: six measurements with x̄ = 90.55, μ₀ = 85 → t = 4.69, 5 df, P = 0.0027.
+- If σ is known, use z.
+@ Tests and confidence intervals | two views of one fact | A two-sided level-α test rejects H₀: μ = μ₀ exactly when μ₀ lies outside the 100(1 − α)% confidence interval.
+- The CI contains every value of μ₀ that would not be rejected.
+- One-sided tests match one-sided confidence bounds.
+@ Test for a proportion | z test | z = (p̂ − p₀) / √(p₀(1 − p₀) / n), using p₀ in the standard error.
+- Needs np₀ > 10 and n(1 − p₀) > 10.
+- The CI for p uses p̂ (or p̃) in the standard error; the test uses p₀.
+@ Chi-squared tests | Σ (O − E)² / E | Compare observed counts with the counts expected under H₀. | chisq
+- Goodness of fit: Eᵢ = n·pᵢ, df = k − 1.
+- Independence or homogeneity in an I × J table: E_(ij) = (row total × column total) / grand total, df = (I − 1)(J − 1).
+- Always right-tailed: a large χ² means a poor fit.
+- All expected counts should be at least 5.
+@ One-way ANOVA | F = MSTr / MSE | Tests whether several population means are all equal by comparing variation between groups with variation within. | anova
+- H₀: μ₁ = μ₂ = … = μ_I. H₁: at least two differ.
+- SSTr = Σ Jᵢ(X̄ᵢ − X̄)², df I − 1. SSE = ΣΣ(X_(ij) − X̄ᵢ)², df N − I. SST = SSTr + SSE.
+- F = MSTr / MSE with (I − 1, N − I) df; reject for large F.
+- Assumes independent samples, normal populations, equal variances (largest s no more than twice the smallest).
+@ Fixed-level testing | α and the rejection region | Choose α in advance and reject H₀ when the statistic falls in the rejection region.
+- Critical point: the boundary of the rejection region, e.g. z > 1.645 for a right-tailed test at 5%.
+- Equivalent to rejecting when P ≤ α.
+- Loses information compared with reporting P: P = 0.049 and P = 0.0001 both become "reject".
+@ Type I and II errors and power | α, β, 1 − β | Type I: rejecting a true H₀. Type II: failing to reject a false H₀. Power is the chance of detecting a real effect. | power
+- α is chosen by the tester; β depends on the true value, n, σ and α.
+- Power grows with a larger difference, a larger n, a smaller σ, a larger α.
+- Compute power: find the rejection region under H₀, then its probability under the alternative.
+- A power of 0.80 or more is usually considered acceptable.
+| Feature | H₀ true | H₀ false
+| Reject H₀ | Type I error, probability α | Correct: power = 1 − β
+| Do not reject | Correct | Type II error, probability β
+@ Correlation | r | The correlation coefficient measures the strength of a linear relationship, from −1 to 1.
+- r = S_(xy) / √(S_(xx)S_(yy)); no units; unchanged by shifting or rescaling either variable.
+- r = ±1: points exactly on a line. r = 0: no linear relationship (there may be a curved one).
+- Sensitive to outliers. Correlation is not causation; watch for confounding.
+@ Simple linear regression | ŷ = β̂₀ + β̂₁x | Fit the line that minimises the sum of squared residuals. | reg
+- Model: yᵢ = β₀ + β₁xᵢ + εᵢ, errors independent N(0, σ²).
+- β̂₁ = S_(xy) / S_(xx) = r·s_(y) / s_(x); β̂₀ = ȳ − β̂₁x̄. The line passes through (x̄, ȳ).
+- Residual eᵢ = yᵢ − ŷᵢ. r² = 1 − SSE / SST = proportion of variance in y explained by x.
+- s² = SSE / (n − 2) estimates σ².
+- Don't extrapolate beyond the range of the data.
+@ Inference on the slope | t with n − 2 df | The slope has standard error s / √S_(xx); test H₀: β₁ = 0 to ask whether x helps predict y.
+- t = β̂₁ / s_(β̂₁) with n − 2 degrees of freedom.
+- CI: β̂₁ ± t_(n−2, α/2) · s_(β̂₁).
+- Check the assumptions with a residual plot: no pattern, no funnel shape, no outliers.
+## u4-sheet | Cheatsheet | formulas and recipes
+$ Test statistics | large n: z = (x̄ − μ₀) / (s / √n) ;; small n: t = (x̄ − μ₀) / (s / √n), n − 1 df ;; proportion: z = (p̂ − p₀) / √(p₀(1 − p₀) / n)
+$ P-value | H₁ >: right tail ;; H₁ <: left tail ;; H₁ ≠: 2 × the smaller tail
+$ Chi-squared | χ² = Σ (O − E)² / E ;; GOF: E = np, df = k − 1 ;; table: E = (row)(column) / total, df = (I − 1)(J − 1)
+$ ANOVA | SSTr = Σ Jᵢ(X̄ᵢ − X̄)², SSE = Σ (Jᵢ − 1)sᵢ² ;; F = [SSTr / (I − 1)] / [SSE / (N − I)]
+$ Power, right-tailed z test | reject when x̄ > μ₀ + z_(α) σ/√n ;; power = P(Z > (critical − μ₁) / (σ/√n))
+$ Regression | β̂₁ = S_(xy) / S_(xx), β̂₀ = ȳ − β̂₁x̄ ;; S_(xx) = Σx² − n x̄², S_(xy) = Σxy − n x̄ ȳ ;; r² = S_(xy)² / (S_(xx)S_(yy))
+$ Regression inference | s² = SSE / (n − 2), SSE = S_(yy) − β̂₁S_(xy) ;; s_(β̂₁) = s / √S_(xx) ;; t = β̂₁ / s_(β̂₁), n − 2 df
+### Which test
+| Question | Test | Statistic and df
+| One mean, n > 30 | z test | z
+| One mean, n small, normal population | t test | t, n − 1
+| One proportion | z test | z
+| Do counts follow given probabilities? | χ² goodness of fit | χ², k − 1
+| Are two classifications independent? | χ² independence | χ², (I − 1)(J − 1)
+| Are several means equal? | One-way ANOVA | F, (I − 1, N − I)
+| Is there a linear relationship? | t test on the slope | t, n − 2
+### Strength of evidence
+| P-value | Conclusion
+| P > 0.10 | H₀ plausible; no real evidence against it
+| 0.05 < P ≤ 0.10 | Weak evidence against H₀
+| 0.01 < P ≤ 0.05 | Reject at the 5% level
+| P ≤ 0.01 | Strong evidence against H₀
+~ htest
+~ crit
+=== cw3 | Unit 3 — class-work problems | every sheet question with its worked solution
+## cw-u3 | Unit 3 class work | click a question for the solution
+> Typed from the official solution key, problems 1–28. Problems 13–22 carry an "excluded" tag, as on your problem sheet.
+%%TYPED:u3%%
+=== cw4 | Unit 4 — class-work problems | every sheet question with its worked solution
+## cw-u4 | Unit 4 class work | click a question for the solution
+> Typed from the official solution key.
+%%TYPED:u4%%

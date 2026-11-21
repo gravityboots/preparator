@@ -1,0 +1,4 @@
+# OS Unit 1 quiz.
+
+%import os12 u1-prog {hp PREP}
+%import os12 u1-code {hp PREP}

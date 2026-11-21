@@ -1,0 +1,673 @@
+# OS ESA past papers, transcribed by tools/esax.py from materials/OS/PYQs (figures cropped into img/). Not solved.
+
+=== esa-2024-may-1-1 | May 2024 · set 1 | UE22CS242B · Operating Systems · 2022 batch papers
+@ 1.a | 6 | What is a “system call”? What actions are performed by the operating system while executing a system call?
+@ 1.b | 6 | Identify the memory segments allocated and draw the memory map of a process executing the below program Program Execution – ./q1b.exe 3
+             #include <stdio.h>
+             #include <stdlib.h>
+             #define MAX_SIZE 100
+             int g = 0;
+             int my_func(int);
+             void main(int argc, char *argv[])
+             {
+                int x = 0;
+                x = my_func(atoi(argv[1]));
+                char *p = malloc(MAX_SIZE);
+                scanf("%s", p);
+                printf("%s\n", p);
+                free(p);
+                printf("x = %d\n", x);
+             }
+             int my_func(int y)
+             {
+                int z = 0;
+                for (int i = 0; i <= y; i++)
+                    z = z + i;
+                return(z);
+             }
+! img/esa-2022-1-1b-1.png
+@ 1.c | 6 | Identify a serious issue with the below code. Modify the code to fix the issue.
+             #include <stdio.h>
+             #include <stdlib.h>
+             #include <sys/types.h>
+             #include <unistd.h>
+             int main()
+             {
+                 int pid = fork();
+                 if (pid > 0)
+                 {
+                     printf("process id = %d\n", getpid());
+                     exit(0);
+                 }
+                 else if (pid == 0)
+                 {
+                     execl("/bin/ls", "/home", "-l", NULL);
+                     printf("process id = %d\n", getpid());
+                 }
+                 return 0;
+             }
+@ 1.d | 7 | Consider the below table of arrival time and burst time for five processes P1, P2, P3, P4 and P5 If the process scheduling policy is SRTF, calculate the average wait time and average turn around time. Draw the Gantt chart
+! img/esa-2022-1-1d-1.png
+@ 2.a | 6 | Explain pipes, message queues and shared memory techniques of IPC
+@ 2.b | 6 | What is a Thread ? Briefly explain the multithreading models
+@ 2.c | 6 | What is a Critical Section problem? What conditions should be satisfied by the solutions for the critical section problem.
+@ 2.d | 7 | The current state of the resources of a system are given below. Determine the state of the system for the sequence P1, P3, P4, P0, P2
+! img/esa-2022-1-2d-1.png
+@ 3.a | 6 | Explain Paging memory management scheme
+@ 3.b | 6 | Explain the steps taken by the OS to handle a page fault
+@ 3.c | 6 | Briefly explain memory management scheme in Intel IA-32 architecture
+@ 3.d | 7 | Consider a page reference string of 5,1,3,2,4,1,2,5,1,2 and 3 frames with LRU and Optimal page replacement algorithms. Which of the two algorithms produces fewer page faults? Draw the page fault sequence.
+@ 4.a | 6 | Explain the in-memory file system structures provided by the OS to support a read operation on a file
+@ 4.b | 6 | Explain the “Combined Scheme” of disk allocation strategy employed by UNIX file systems
+@ 4.c | 6 | Explain the characteristics of a RAID-5 disk volume
+@ 4.d | 7 | What is an “Access Matrix”. How is this implemented using a “lock-key” mechanism?
+
+=== esa-2023-dec-1-2 | Dec 2023 · set 1 | UE22CS242B · Operating Systems · 2022 batch papers
+@ 1.a | 8 | List and explain any four services provided by the operating system.
+@ 1.b | 6 | What is operating system virtualization? Give an example.
+@ 1.c | 5 | What are the various states of a Process? Explain with a diagram.
+@ 1.d | 6 | Compute the average waiting time for the processes listed in table considering 1. Shortest remaining time first scheduling 2. Round Robin scheduling with a time quantum of 2 units.
++ Depict the order of completion of processes in a Gantt chart. Process Burst Arrival
++ Number Time Time 1 8 0 2 5 1 3 4 3
+@ 2.a | 8 | What is a Thread? Explain the different Multithreading models.
+@ 2.b | 6 | Discuss the trade-off between fairness and throughput of operations in the readers-writers problem. Propose a method for solving the readers-writers problem without causing starvation. (Code is not required)
+@ 2.c | 5 | Consider a system consisting of four resources of the same type that are shared by three processes, each of which needs at most two resources. Is the system deadlock-free?
+@ 2.d | 6 | The following piece of code attempts to solve the critical section problem. Discuss if it is a valid solution by checking for the three conditions.
++ The two processes, P0 and P1, share the following variables: boolean flag[2]; /*initially false*/
+                          int turn;
++ The structure of process Pi (i ==0 or 1) is below; the other process is Pj (j ==1 or 0).
+              do {
+                          flag[i] = true;
+                          while (flag[j]){
+                                      if( turn == j) {
+                                                  flag[i] = false;
+                                                  while (turn == j)
+                                                              ;
+                                                  flag[i] = true;
+                                      }
+                          }
++ //critical section
+                          turn = j;
+                          flag[i] = false;
++ //remainder section
+                    }while (true);
+@ 3.a | 7 | How are processes protected from each other during their execution? (4M) Explain segmentation with suitable diagram and how it implements the above base and limit register hardware address protection. (3M)
+@ 3.b | 4 | What are the drawbacks of the non-contiguous memory allocation method?
+@ 3.c | 9 | Given the page reference string:
++ 1,2,3,4,2,1,5,6,2,1,2,3,7,6,3,2,1,2,3,6. For 4 frames, compare the number of page faults for FIFO, LRU, and Optimal page replacement algorithms.
+@ 3.d | 5 | What is thrashing? Explain the methods used to handle the thrashing.
+@ 4.a | 6 | Consider a disk with 200 tracks and the queue has random requests from different processes in the order:
++ 55, 58, 39, 18, 90, 160, 150, 38, 184 Initially arm is at 100. Find the Average Seek length using FIFO, SSTF algorithms.
+@ 4.b | 6 | Mention the attributes of a file with a brief explanation of the operations that can be performed on files.
+@ 4.c | 6 | Explain Principles and Domain of Protection.
+@ 4.d | 7 | What are some key purposes of shell scripting? Give an example shell script that serves one of the stated purposes.
++ (2M + 5M)
+
+=== esa-2024-jul-1-3 | Jul 2024 · set 1 | UE22CS242B · Operating Systems · 2022 batch papers
+@ 1.a | 6 | (i) Why is it important for the scheduler to distinguish I/O-bound programs from CPU-bound programs?
++ (ii) Consider a parent process P that has forked a child process C in the program below.
+              int a = 5;
+              int fd = open(...) //opening a file
+              int ret = fork();
+              if(ret >0) {
+                close(fd);
+                a = 6;
++ ...
+              }
+              else if(ret==0) {
+                printf("a=%d\n", a);
+                read(fd, something);
+              }
++ After the new process is forked, suppose that the parent process is scheduled first, before the child process i.e. the child process is scheduled only after the parent completes making the mentioned changes.
++ (a) What is the value of the variable a as printed in the child process, when it is scheduled next? Explain.
++ (b) Will the attempt to read from the file descriptor succeed in the child? Explain.
+@ 1.b | 6 | Consider the following code segment:
+              #include <stdio.h>
+              #include <sys/types.h>
+              #include <sys/wait.h>
+              #include <unistd.h>
+              #include <stdlib.h>
+              void main()
+              {
+              pid_t pid;
+              pid = fork();
+              if (pid == 0) { /* child process /*
+                  fork();
+                  printf(“Statement1\n”);
+              }
+              fork();
+              printf("Statement2\n");
+              }
++ a. How many times will Statement1 be printed? Justify your answer b. How many times will Statement2 be printed? Justify your answer
+@ 1.c | 5 | Identify the issue(s) with the below code. Modify the code to fix the issue(s).
+              #include <stdio.h>
+              #include <stdlib.h>
+              #include <sys/types.h>
+              #include <unistd.h>
+              int main()
+              {
+                  pid_t pid = fork();
+                  if (pid > 0)
+                  {
+                      printf("process id1= %d\n", getpid());
+                      sleep(30);
+                  }
+                  else if (pid == 0)
+                  {
+                             printf("process id2 = %d\n", getpid());
+              exit(0);
+                  }
+                  return 0;
+              }
+@ 1.d | 8 | Consider the set of 5 processes whose arrival time and burst time are given below:
++ If the CPU scheduling policy is SJF non-preemptive, calculate the average waiting time and average turnaround time. You must show the Gantt Chart and all the required calculations.
+! img/esa-2022-3-1d-1.png
+@ 2.a | 8 | What resources are used when a thread is created? How do they differ from those used when a process is created?
++ Briefly explain the Multi-threading models:
+@ 2.b | 5 | Define the following:
++ 1) Cooperating process (2) Independent process (3) Race condition (4) Critical section (5) Semaphore
+@ 2.c | 6 | What are the three requirements to be satisfied by a solution to the critical-section problem? Explain each one of them.
+@ 2.d | 6 | Consider the following snapshot of a system using the banker’s algorithm:
++ What is the content of the Need matrix?
++ Explain if the system is in a safe or unsafe state?
+! img/esa-2022-3-2d-1.png
+@ 3.a | 7 | Consider a page reference string of 1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6 and main memory size of 4 frames with LRU and Optimal page replacement algorithms. Which of the two algorithms produces fewer page faults? Draw the page fault sequence for both.
+@ 3.b | 8 | What are the differences between?
++ a) Logical and physical address b) Page table and segment table c) First-fit placement and best-fit placement d) Global replacement and local replacement related to frame allocation?
+@ 3.c | 4 | Consider the following segment table:
++ What are the physical addresses for the following logical addresses? 0, 430 1, 11 2, 101 3, 425
+! img/esa-2022-3-3c-1.png
+@ 3.d | 6 | Explain the steps taken by the OS to handle a page fault.
+@ 4.a | 8 | Discuss briefly RAID levels 0 to 6. . What are the benefits achieved by combining levels 0 and 1?
+@ 4.b | 6 | Consider a disk with 512 cylinders, and the disk is currently at cylinder 110 (and has previously just processed a request for cylinder 105) and the disk queue contains read/write requests for sectors on cylinders 84, 302, 103, 96, 407 and 113.
++ What is the total head movement to satisfy the requests in the queue using (i) LOOK scheduling (ii) C-LOOK scheduling? In each case, show a diagram or the steps leading to the result.
+@ 4.c | 6 | Discuss various security threats and attacks seen on the computer system.
+@ 4.d | 5 | What is an Access Matrix? How is it implemented using a lock-key mechanism?
+
+=== esa-2025-dec-1-4 | Dec 2025 · set 1 | UE22CS242B · Operating Systems · 2022 batch papers
+@ 1.a | 6 | Briefly explain how a system call is executed by the operating system
+@ 1.b | 6 | What is a Process Control Block?
+@ 1.c | 6 | Explain the two models of Interprocess Communication
+@ 1.d | 7 | Consider the set of 5 processes whose arrival time and burst time are given below Process Id Arrival time Burst time P1 3 4 P2 5 3 P3 0 2 P4 5 1 P5 4 3 If the CPU scheduling policy is FCFS, calculate the average waiting time and draw the gantt chart. (Consider the unit for time as ms)
+@ 2.a | 6 | What is a Thread ? Briefly explain the multithreading models
+@ 2.b | 6 | What is a Critical Section problem?
+@ 2.c | 6 | Explain solution for Critical Section problem using mutex locks
+@ 2.d | 7 | Briefly explain Resource Allocation Graph algorithm
+@ 3.a | 6 | Explain    Segmentation        memory management scheme
+@ 3.b | 6 | Explain    Paging    memory management scheme
+@ 3.c | 6 | Briefly explain Virtual Memory Management in Windows
+@ 3.d | 7 | Consider a reference string of 1,2,3,4,1,2,5,1,2 and 3 frames. How many page faults would occur if Optimal page replacement algorithm is used
+@ 4.a | 6 | Explain the disk structure with respect to the file system
+@ 4.b | 6 | List out the layers of a file system. What is the purpose of each layer of the file system?
+@ 4.c | 6 | What is a File Allocation Table (FAT)? Explain how FAT is used for allocating disk space to the files
+@ 4.d | 7 | Consider a disk with 200 cylinders and a disk queue with requests for I/O to blocks on cylinders 99, 180, 36, 126, 15. If the initial position of the head is at cylinder 100 and Shortest Seek Time First disk scheduling algorithm is used, calculate the total number of head movements.
+
+=== esa-2024-jul-3-5 | Jul 2024 · set 3 | UE22CS242B · Operating Systems · 2022 batch papers
+@ 1.a | 8 | Explain the various operating system services concerning the user’s view and system view.
+@ 1.b | 6 | Outline the structure of a process in memory with a diagram. Also, illustrate different process states with a neat diagram.
+@ 1.c | 6 | Consider a set of 5 processes whose arrival time and burst time are given below:
++ Process Arrival Time Burst Time (ms) (ms) P1 2 6 P2 5 2 P3 1 8 P4 0 3 P5 4 4 Apply the CPU scheduling algorithm SRTF, draw the Gantt Chart. Also find the average waiting time and average turn around time.
+@ 1.d | 5 | Explain the process scheduling criteria.
+@ 2.a | 8 | Explain threads and their benefits. Illustrate single and multi- threaded processes.
+@ 2.b | 6 | Outline the requirements to be satisfied for the solution to a critical section problem.
+@ 2.c | 6 | With proper pseudo code for reader process and writer process, explain the Readers Writers problem.
+@ 2.d | 5 | Define cooperating processes.
++ Compare the shared memory model with the message passing model.
+@ 3.a | 6 | Illustrate paging hardware implementation using TLB.
+@ 3.b | 6 | Given five memory partitions of 100Kb, 500Kb, 200Kb, 300Kb, 600Kb (in order), how would the first-fit , best-fit , and worst-fit algorithms place processes of 212 Kb, 417 Kb, 112 Kb, and 426 Kb (in order)?
+@ 3.c | 8 | Consider the following page reference string:
++ 1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6 How many page faults would occur for the following replacement algorithms with four frames in memory? Remember that all frames are initially empty, so the first unique pages will cost one fault each. i) LRU replacement ii) Optimal replacement
+@ 3.d | 5 | Consider the following segment table:
++ Segment Base Length 0 219 600 1 2300 14 2 90 100 3 1327 580 4 1952 96 What are the physical addresses for the following logical addresses? i) 0, 430 ii) 1, 10 iii) 2, 500 iv) 3, 400 v) 4, 112
+@ 4.a | 8 | Suppose that a disk drive has 5,000 cylinders, numbered 0 to 4,999. The drive is currently serving a request at cylinder 2,150, and the previous request was at cylinder 1,805 (i.e., disk arm is moving towards 4999). The queue of pending requests, in FIFO order, is:
++ 2069, 1212, 2296, 2800, 544, 1618, 356, 1523, 4965, 3681 Starting from the current head position, what is the total distance (in cylinders) that the disk arm moves to satisfy all the pending requests for each of the following disk-scheduling algorithms?
++ i) SCAN ii) C-SCAN iii) LOOK iv) C-LOOK
+@ 4.b | 6 | Explain any three methods of implementing the access matrix.
+@ 4.c | 6 | Illustrate any three free space management approaches in disk space.
+@ 4.d | 5 | List and explain the various security threats.
+
+=== esa-2025-may-1-6 | May 2025 · set 1 | UE22CS242B · Operating Systems · 2022 batch papers
+@ 1.a | 6 | List and Explain any four services provided by the operating system.
+@ 1.b | 6 | Explain with a diagram why a Multi-level feedback queue scheduler is the most general CPU-scheduling algorithm.
+@ 1.c | 8 | Explain in detail about Kernel Data Structures.
+@ 1.d | 5 | What are the various states of a Process? Explain with a diagram.
+@ 2.a | 7 | What do you mean by thread? Discuss the benefits of the thread.
+@ 2.b | 6 | How are the processes synchronized? Write the algorithm for Producer - Consumer problem.
+@ 2.c | 6 | What are the criterias that need to be satisfied to the solution to critical section problem?
+@ 2.d | 6 | What are the necessary conditions for deadlock ?
+@ 3.a | 6 | How are processes protected from each other during their execution?
+@ 3.b | 7 | What are the drawbacks of the non-contiguous memory allocation method?
+@ 3.c | 8 | Consider the following page reference string:
++ 1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6 How many page faults would occur for the following page replacement
+             algorithms assuming         four   frames?
++ 1. LRU 2. FIFO Remember all the frames are initially empty. Your answer must show all steps leading to the result.
+@ 3.d | 4 | What is thrashing? What are the causes of thrashing?
+@ 4.a | 8 | What are the operations that can be performed on files?
+@ 4.b | 9 | Explain how the swap space management is done in Linux operating system.
+@ 4.c | 8 | Explain in detail the free space management methods.
+
+=== esa-2024-jul-1-7 | Jul 2024 · set 1 | UE22CS242B · Operating Systems · 2022 batch papers
+@ 1.a | 6 | What is an operating system? Explain its major functions.
+@ 1.b | 6 | Define System call ? and Explain about fork(), vfork() and exec() system calls.
+@ 1.c | 6 | Define Kernel and explain role of kernel data structures in process management.
+@ 1.d | 7 | Explain FCFS and SJF scheduling algorithms. For the given processes, calculate average waiting time and turnaround time using both, with the help of Gantt charts.
++ ProcessArrival TimeBurst Time P1 0 6 P2 1 8 P3 2 7 P4 3 3
+@ 2.a | 6 | What are the methods of inter-process communication (IPC)? Explain?
+@ 2.b | 6 | Write a C program to create a thread using pthreads ? and display thread id?
+@ 2.c | 6 | Explain the Critical Section Problem. How does Peterson’s algorithm solve it?
+@ 2.d | 7 | Explain deadlock prevention techniques with examples?
+@ 3.a | 6 | What is paging? List all page replacement algorithms and explain How does paging eliminate external fragmentation?
+@ 3.b | 7 | Apply FIFO and Optimal page replacement algorithms to the reference string: 1, 2, 3, 2, 4, 1, 5, 2, 1, 2 with 3 frames.
+@ 3.c | 6 | Explain demand paging and copy-on-write with diagrams?
+@ 3.d | 6 | Explain the concept of thrashing and suggest techniques to reduce it.
+@ 4.a | 6 | What are the basic file operations in Unix/Linux?
+@ 4.b | 7 | Given the disk request sequence: 98, 183, 37, 122, 14, 124, 65, 67 with the disk head starting at 53, calculate the total head movement using: i. FCFS ii. SSTF iii. SCAN (Assume the head moves backward cylinders first) Assume the disk has cylinders numbered from 0 to 199.
+@ 4.c | 6 | What is RAID? Differentiate between RAID 0 and RAID 1.
+@ 4.d | 6 | Explain how protection mechanisms are implemented using domains and access rights.
+
+=== esa-2024-jul-0-8 | Jul 2024 | Operating Systems · 2022 batch papers
+@ 1.a | 6 | What are the services provided by the operating systems?
+@ 1.b | 6 | In operating system uses the shortest Remaining Time First (SRTF) process scheduling algorithm. Consider the arrival times and execution times for the following processes:
++ i. What is the average waiting time for these processes?
++ ii. Does this scheduling policy suitable for time-shared operating systems? iii. if no, name the scheduling policy suitable for time-sharing operating systems.
+! img/esa-2022-8-1b-1.png
+@ 1.c | 6 | Describe the differences among short-term, medium-term, and long- term schedulers.
+@ 1.d | 3 | Write a program to create an orphan process.
+@ 1.e | 4 | Given the C code identify the different segments(sections) of the program
+! img/esa-2022-8-1e-1.png
+@ 2.a | 6 | What are the different threading models supported by the operating systems?
+@ 2.b | 6 | What is a semaphore? Write the code snippet for the process synchronization methods wait() and signal() used with the counting semaphores
+@ 2.c | 6 | The process synchronization is provided using the hardware instructions in the operating system. Write the code snippet for the for two hardware instructions test and set , compare and swap.
+@ 2.d | 7 | Consider the system with five processes P0 through P4; three resource types A (7 instances), B (2 instances), and C (6 instances), and Snapshot at time T0 is given below.
++ i. Does the system enter the deadlock state?
++ II. What is the order of completion of the process?
++ Note: show all the intermediate calculations
+! img/esa-2022-8-2d-1.png
+@ 3.a | 6 | Consider a program of size 26 bytes and a page size of 4 bytes. The physical address consists of 200 frames. The user program consists of 26 instructions a, b, c, . . . z. Assume the size of each instruction to be 1byte. Given a page table entry as shown below i. What will be the number of pages for a given process?
++ ii. Find the physical addresses for the instructions a, e , i, o, u? iii. Calculate the size of fragment, if exists?
++ iv. Reference to which instruction causes page fault?
+! img/esa-2022-8-3a-1.png
+@ 3.b | 5 | Consider the reference stream 1,4,3,4,2,1,5,6,2,1,2,3,7,6 for a particular process execution. How many page faults occur while using LRU page replacement algorithms with 4 frames?
++ 1. Calculate the number of page faults 2. What are the data structures used to implement this algorithm? 3. Does it suffer from Belady’s anomaly?
+@ 3.c | 4 | Distinguish between page, frame, segment, and page table.
+@ 3.d | 6 | Given five memory partitions of 100 KB, 500 KB, 200 KB, 300 KB, and 600 KB (in order), how would each of the first-fit, best-fit, and worst-fit algorithms place processes of 212 KB, 417 KB, 112 KB, and 426 KB (in order)?Which algorithm makes the most efficient use of memory?
+@ 3.e | 4 | What is thrashing and explain the methods to avoid thrashing.
+@ 4.a | 6 | Explain the attributes of the files and operations that can be performed on the files
+@ 4.b | 6 | Explain the methods used to keep track of the free space on the hard disk.
+@ 4.c | 6 | Find seek time using FCFS, and SSTF disk scheduling algorithms, for the following string 82,170,43,140,24,16,190 Assume that request queue (0-199) and Head pointer at cylinder 50
+@ 4.d | 4 | Explain domain structure with a example
+@ 4.e | 3 | What is the significance of RAID level 1.
+
+=== esa-2024-may-0-9 | May 2024 | Operating Systems · 2022 batch papers
+@ 1.a | 6 | Explain Process Control Block with a neat diagram.
+@ 1.b | 8 | Consider the set of 4 processes whose arrival time and burst time are givenbelow If the CPU scheduling policy is SRTF, calculate the average turnaround time, average waiting time and draw the gantt chart. (Consider the unit for time as ms)
+! img/esa-2022-9-1b-1.png
+@ 1.c | 6 | Explain the various execution states of a process with diagram.
+@ 1.d | 5 | How does the Operating System manage to switch between two concurrently executing processes P0 and P1 when P0 executes a system call?
+@ 2.a | 6 | Explain the two models of Interprocess Communication
+@ 2.b | 7 | What is the peterson’s solution for process synchronization?
+@ 2.c | 7 | Explain solution for Critical Section problem using Mutex locks (Use code snippits).
+@ 2.d | 5 | Explain producer-consumer problem
+@ 3.a | 8 | What is the need for segmentation? Explain with neat diagram hardware support for the segmentation.
+@ 3.b | 7 | Explain the steps in Handling Page Fault with diagram.
+@ 3.c | 10 | Given page reference string: 6,0,5,2,0,3,0,4,2,3,0,3,2,5,2,0,5,6,0,5 (assuming 3 frame size) Compare the number of page faults for LRU and FIFO.
+@ 4.a | 8 | Explain RAID Structure.
+@ 4.b | 6 | Why does an operating system need a File Control Block?
+@ 4.c | 5 | Explain Indexed Allocation scheme of disk space management
+@ 4.d | 6 | Consider a disk with 200 cylinders and a disk queue with requests for I/O to blocks on cylinders 95,180,36,149,15. If the initial position of the head is at cylinder 66, calculate the total number of head movements using Shortest Seek Time First and SCAN (Head moving towards lower side) disk scheduling algorithms.
+
+=== esa-2025-dec-1-10 | Dec 2025 · set 1 | UE23CS242B · Operating Systems · 2023 batch papers
+@ 1.a | 6 | With neat diagram explain the states of process as it executes
+@ 1.b | 8 | Consider the set of 5 processes whose arrival time and burst time are given below- Process Id Arrival time Burst time P1 3 4 P2 5 3 P3 0 2 P4 5 1 P5 4 3 If the CPU scheduling policy is FCFS, calculate the average waiting time and average turnaround time.
+@ 1.c | 6 | Define Shell? Discuss the importance of Cron Job.
+@ 1.d | 5 | Discuss the process management system calls fork() and exec().
+@ 2.a | 6 | Discuss two models of IPC with neat diagram
+@ 2.b | 6 | What are critical section problems and Discuss solutions to critical section problems .
+@ 2.c | 5 | Discuss necessary conditions for deadlock to occur.
+@ 2.d | 8 | Discuss Reader Writer Problem with structure of a Writer process and structure of a reader process.
+@ 3.a | 6 | Draw the Schematic View of Swapping.
+@ 3.b | 12 | What is the need for segmentation? Explain with neat diagram hardware support for the segmentation.
++ Consider the following segment table:
++ Segment # Base Length address 0 219 600 1 2300 14 2 90 100 3 1327 580 4 1952 96 What are the physical addresses for the following logical addresses?
+             a. 0,430              b.  1,10      c.   2,500    d.  3,400
+@ 3.c | 7 | Discuss the concept of Thrashing and Why there is a decrease in the CPU Utilization when the degree of multiprogramming is increased?
+@ 4.a | 10 | List out the layers of the file system. What is the purpose of each layer of the file system?
+@ 4.b | 5 | What are file attributes, explain them?
+@ 4.c | 10 | Consider a disk with 200 cylinders and disk queue with requests for I/O to blocks on cylinders 99, 180, 36, 126, 15 and the initial position of the head is at cylinder 100. Recommend the best algorithm (minimum seek time) among FCFS, Shortest Seek Time First and SCAN disk scheduling algorithms for this case. If needed, assume the initial direction will be towards the end such that maximum number of requests can be serviced.
+
+=== esa-2025-may-1-11 | May 2025 · set 1 | UE23CS242B · Operating Systems · 2023 batch papers
+@ 1.a | 6 | What is a “system call”? What actions are performed by the operating system while executing the below code?
+             #include <stdio.h>
+             #include <stdlib.h>
+             int main()
+             {
+                 printf("Good Luck!!!\n");
+                 exit(0);
+             }
+@ 1.b | 6 | Identify the memory segments allocated and draw the memory map of a process executing the below program Program Execution – ./q1b.exe 3
+             #include <stdio.h>
+             #include <stdlib.h>
+             #define MAX_SIZE 100
+             int g = 0;
+             int my_func(int);
+             void main(int argc, char *argv[])
+             {
+                int x = 0;
+                x = my_func(atoi(argv[1]));
+                char *p = malloc(MAX_SIZE);
+                scanf("%s", p);
+                printf("x = %d %s\n", x, p);
+                free(p);
+             }
+             int my_func(int y)
+             {
+                int z = 0;
+                for (int i = 0; i <= y; i++)
+                    z = z + i;
+                return(z);
+             }
+@ 1.c | 6 | Identify a serious issue with the below code. Modify the code to fix the issue.
+             #include <stdio.h>
+             #include <stdlib.h>
+             #include <sys/types.h>
+             #include <unistd.h>
+             int main()
+             {
+                 int arr[] = { 23, 12, 45, 20, 90, 89, 95, 32, 65, 19 };
+                 int n = sizeof(arr) / sizeof(arr[0]);
+                 int m = arr[0];
+                 int x = arr[0];
+                 int pid = fork();
+                 if (pid > 0)
+                 {
+                    for (int i = 0; i < n; i++)
+                    {
+                     if (m < arr[i])
+                         m = arr[i];
+                    }
+                    sleep(2);
+                    printf("process id = %d %d\n", getpid(), m);
+                 }
+                 else if (pid == 0)
+                 {
+                    for (int i = 0; i < n; i++)
+                    {
+                     if (x > arr[i])
+                         x = arr[i];
+                    }
+                    sleep(2);
+                    printf("process id = %d %d\n", getpid(), x);
+                 }
+                 return 0;
+             }
+@ 1.d | 7 | Which is the most appropriate data structure for managing processes which are ready to be dispatched by the scheduler if priority based scheduling is employed? Justify your answer.
+@ 2.a | 6 | What is a signal? What are the different types of signals?
+@ 2.b | 6 | What will be the output printed when you execute the below program?
+             #include <stdio.h>
+             #include <stdlib.h>
+             #include <unistd.h>
+             #include <pthread.h>
+             int g = 0;
+             void *myThreadFunction(void *vargp)
+             {
+                 pthread_t thisThread = pthread_self();
+                 static int s = 0;
+                 int l = 0;
+                 ++l; ++s; ++g;
+                 printf("Thread ID: %lu, Local: %d, Static: %d, Global: %d\n", (unsigned
+             long)thisThread, l, s, g);
+                 pthread_exit(NULL);
+             }
+             int main()
+             {
+                 int i;
+                 pthread_t tid;
+                 for (i = 0; i < 3; i++)
+                 {
+                     pthread_create(&tid, NULL, myThreadFunction, (void *)&tid);
+                     pthread_join(tid, NULL);
+                 }
+                 return 0;
+             }
+@ 2.c | 6 | What is a Critical Section problem? What conditions should be satisfied by the solutions for the critical section problem.
+@ 2.d | 7 | The current state of the resources of a system are given below. Determine the state of the system for the sequence P1, P3, P4, P0, P2
+! img/esa-2023-11-2d-1.png
+@ 3.a | 6 | How does the OS execute a program which requires more than the available physical memory to be allocated?
+@ 3.b | 6 | Explain the steps taken by the OS to handle a page fault
+@ 3.c | 6 | Briefly explain memory management scheme in Intel IA-32 architecture
+@ 3.d | 7 | Consider a page reference string of 5,1,3,2,4,1,2,5,1,2 and 3 frames with LRU and Optimal page replacement algorithms. Which of the two algorithms produces fewer page faults? Draw the page fault sequence.
+@ 4.a | 6 | Explain the in-memory file system structures provided by the OS to support execution of the below code
+             #include <stdio.h>
+             #include <stdlib.h>
+             #define MAX_SIZE 100
+             int main()
+             {
+                FILE *fp;
+                char buf[MAX_SIZE];
+                fp = fopen("abc.txt", "r");
+                while (fgets(buf, MAX_SIZE, fp))
+                       printf("%s", buf);
+                fclose(fp);
+                return(0);
+             }
+@ 4.b | 6 | Explain the “Combined Scheme” of disk allocation strategy employed by UNIX file systems
+@ 4.c | 6 | Explain the characteristics of a RAID-5 disk volume.
+@ 4.d | 7 | Briefly describe the role of a Virtual File System
+
+=== esa-2025-may-3-12 | May 2025 · set 3 | UE23CS242B · Operating Systems · 2023 batch papers
+@ 1.a | 6 | Explain different states of the processs with a diagram
+@ 1.b | 7 | Consider the set of 5 processes whose arrival time and burst time are given below- If the CPU scheduling policy is priority preemptive and priority non- preemptive, draw the gantt chart and calculate the average waiting time and average turnaround time. (Higher number represents higher priority)
+! img/esa-2023-12-1b-1.png
+@ 1.c | 6 | Explain in detail any 6 services provided by operating system
+@ 1.d | 6 | List and explain any 6 system calls for process management
+@ 2.a | 6 | Briefly describe the various multithreading models and illustrate them with a diagram.
+@ 2.b | 7 | For the following snapshot find the safe sequence using Banker's algorithm
+! img/esa-2023-12-2b-1.png
+@ 2.c | 6 | What is the significance of the Bounded Buffer Problem in process synchronization, and how can it be solved using semaphores and mutual exclusion? Illustrate with a suitable code.
+@ 2.d | 6 | Explain the necessary conditions for deadlock
+@ 3.a | 6 | Explain various steps in address binding of user program with a neat diagram.
+@ 3.b | 7 | Consider the following page reference string 1,2,3,4,2,1,5,6,2,1,2,3,7,6,3,2,1,2,3,6 Compare the number of page faults for FIFO, LRU and optimal page replacement. Assume number of frame is 4.
+@ 3.c | 6 | What is demand paging, discuss with a neat diagram the steps to handle a page fault.
+@ 3.d | 6 | Explain the concept of thrashing in operating systems. What are its causes, and how does the working set model serve as a solution to prevent it.
+@ 4.a | 6 | Explain in detail any two disk space allocation methods along with suitable diagrams
+@ 4.b | 7 | Suppose we have an order of disk access requests: 20 150 90 70 30 60. The disk head is currently located at track 50.Apply FCFS and SSTF disk scheduling algorithm and find the distance travelled by the disk arm
+@ 4.c | 6 | Explain the working principles of RAID 2 and RAID 6. How do these RAID levels manage data storage and error correction? Illustrate with neat diagrams.
+@ 4.d | 6 | Explain the two-level, tree and general graph directory structures used in file systems. Discuss their organization, advantages, and methods of directory access, along with illustrative diagrams.
+
+=== esa-2024-jul-1-13 | Jul 2024 · set 1 | UE23CS242B · Operating Systems · 2023 batch papers
+@ 1.a | 7 | What is a process? What are the different states of a process?
+@ 1.b | 6 | What is a Process Control Block?
+@ 1.c | 6 | What is a “system call”? What actions are performed by the operating system while executing a system call?
+@ 1.d | 6 | Consider a set of processes whose arrival time and burst time are given below If the CPU scheduling algorithm is preemptive SRTF, what is the waiting time for Process P1?
+! img/esa-2023-13-1d-1.png
+@ 2.a | 6 | How does a pipe work in interprocess communication?
+@ 2.b | 6 | What is a Thread ? Explain the multithreading models.
+@ 2.c | 6 | What is a Critical Section problem?
+@ 2.d | 7 | Explain solution for producer-consumer problem using a counter
+@ 3.a | 6 | Explain    Segmentation        memory management scheme
+@ 3.b | 6 | Explain    Paging    memory management scheme
+@ 3.c | 6 | Briefly explain Virtual Memory Management
+@ 3.d | 7 | Consider the below partitions and processes. If “Best Fit” allocation strategy is used for allocating partitions to processes, compute the internal fragmentation for each of the partitions Partition Size (KB) A 300 B 600 C 350 D 200 Arrival Size Process Time (KB) P1 1 150 P2 2 520 P3 3 200 P4 4 320
+@ 4.a | 6 | List out the layers of a file system. What is the purpose of each layer of the file system?
+@ 4.b | 6 | What is a File Allocation Table (FAT)? Explain how FAT is used for allocating disk space to the files.
+@ 4.c | 6 | Describe the characteristics of a RAID-5 disk volume
+@ 4.d | 7 | Consider a 512-GB disk with 512-byte block size. Estimate the space required for the bit map.
+
+=== esa-2024-jul-1-14 | Jul 2024 · set 1 | UE23CS242B · Operating Systems · 2023 batch papers
+@ 1.a | 5 | Define an Operating System. Explain with suitable examples how system calls provide the interface between process and OS.
+@ 1.b | 10 | Compare SJRF and RR Scheduling Algorithms. Given, P1, P2, P3, P4 Processes in the below table, arrives for execution in the same order, with given Arrival Time and Burst Time.
++ PROCESS ARRIVAL TIME BURST TIME P1 0 6 P2 1 5 P3 2 10 P4 3 4 Draw the Gantt Chart, calculate Average Waiting Time (AWT), Turn Around Time (TAT), and Throughput by using SJRF Algorithm.
+@ 1.c | 10 | Design a bash shell script that reads a list of student names from a file and sends reminders using a cron job. Explain how cron scheduling and process control (via fork() and exec()) are integrated in Linux shell environments.
+@ 2.a | 5 | Differentiate Explain the concept of Inter-Process Communication (IPC) using Pipes with a suitable example using C code.
+@ 2.b | 10 | Thread scheduling in a multicore system is more complex than in a single-core system.” Justify this statement. Also, explain different multithreading models and evaluate how they affect performance, synchronization, and system resource usage.
+@ 2.c | 10 | Consider a system with 5 processes and 3 resource types. Using the data below, apply the Banker's algorithm to determine whether the system is in a safe state:
++ Allocation:
++ P0: 0 1 0 P1: 2 0 0 P2: 3 0 2 P3: 2 1 1 P4: 0 0 2 Max:
++ P0: 7 5 3 P1: 3 2 2 P2: 9 0 2 P3: 2 2 2 P4: 4 3 3 Available: 3 3 2 Show all steps clearly.
+@ 3.a | 5 | What is Address Binding? Explain compile-time, load-time, and execution-time binding.
+@ 3.b | 10 | A system uses paging with 16-bit logical addresses and a page size of 1KB. If the physical memory is 64KB, calculate:
++ Number of pages Number of frames Bits for page number and offset Also, draw the paging architecture.
+@ 3.c | 10 | Consider the page reference string:
++ 2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2 Using FIFO and LRU page replacement algorithms with 3 frames, determine the number of page faults in each case. Also, compare and highlight observations.
+@ 4.a | 5 | Write syntax and purpose of the following file-related system calls: open(), read(), write(), lseek(), stat(). Also, discuss how system calls differ from standard library I/O functions.
+@ 4.b | 10 | A disk has 100 tracks numbered from 0 to 99. The disk head is currently at track 50, and the request queue is: 20, 30, 70, 80 Assume the head moves towards higher-numbered tracks.
++ Calculate and Compare the total head movement using:
++ 1. SCAN 2. C-SCAN
+@ 4.c | 10 | Explain the Access Matrix model of protection. Given a matrix with subjects {User1, Admin} and objects {File1, File2}, define access rights and discuss how ACLs and capability lists can implement this matrix in a UNIX- like system.
+
+=== esa-2024-jul-1-15 | Jul 2024 · set 1 | UE23CS242B · 2023 batch papers
+@ 1.a | 8 | Explain the different states of a process in an operating system. Draw and describe the process state transition diagram.
+@ 1.b | 7 | What are the major services provided by an operating system? Explain any five with examples.
+@ 1.c | 10 | Consider the following set of processes with their arrival times and burst times.
++ ProcessBurst Time P1 6 ms P2 8 ms P3 7 ms P4 3 ms (a) Draw the Gantt chart and calculate the Turnaround Time (TAT), and Waiting Time (WT) for each process using:
++ i. Round Robin scheduling with a time quantum of 4 ms ii. Shortest Job First (SJF) scheduling (b) Compute and compare the average Turnaround Time and average Waiting Time for both scheduling algorithms.
++ (c) Comment on which algorithm is more efficient based on the average waiting time and fairness.
+@ 2.a | 8 | Explain the Reader-Writer problem in operating systems. Write a semaphore-based solution for the reader-priority version.
+@ 2.b | 10 | What are multithreading models in operating systems? Explain the different types of multithreading models with diagrams.
+@ 2.c | 7 | What is deadlock in operating systems? Explain the methods of deadlock detection and avoidance with suitable examples.
+@ 3.a | 8 | Explain the role of Translation Lookaside Buffer (TLB) in a paging system. How does it improve memory access performance? Illustrate with a diagram and example.
+@ 3.b | 10 | Consider the following reference string:
++ 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1 Assume that there are 3 page frames available.
++ (a) Apply the following page replacement algorithms:
++ i. FIFO ii. LRU iii. Optimal (b) Count the number of page faults in each case.
++ (c) Compare the results.
+@ 3.c | 7 | Explain the following memory management concepts in operating systems:
++ (a) Swapping (b) Thrashing (c) Copy-on-Write (COW)
+@ 4.a | 12 | Explain the different types of file allocation methods and free space management techniques used in operating systems.
+@ 4.b | 8 | Explain RAID level with their structure, advantages, and disadvantages.
+@ 4.c | 5 | What is protection in an operating system? Explain its goals and mechanisms.
+
+=== esa-2024-may-1-16 | May 2024 · set 1 | 2023 batch papers
+@ 1.a | 6 | Define an operating system and explain its significance in managing hardware resources.
+@ 1.b | 6 | What are the fundamental elements of an operating system, and how do they interact with each other?
+@ 1.c | 6 | Differentiate between single-tasking and multitasking operating systems.
+@ 1.d | 7 | Write the Linux commands to achieve the tasks given below:
++ 1. Create a user named testuser 2. List all the users in the system 3. Create a group developer 4. Add the testuser to the group developer 5. Modify the primary group of testuser to admin
+@ 2.a | 6 | Discuss an overview of popular Windows file systems FAT64 and NTFS. How do they differ in terms of performance and capabilities?
+@ 2.b | 5 | What protocols and technologies are commonly used to facilitate file and printer sharing across networks?
+@ 2.c | 6 | Write any six File Access Commands for Linux Operating System.
+@ 2.d | 8 | What is File? Explain File attributes and its Types .
+@ 3.a | 5 | Explain the Basic CPU Architecture with Neat Diagram.
+@ 3.b | 7 | What is the difference between Program and Process? Explain the process life cycle with neat diagram
+@ 3.c | 8 | Why CPU Scheduling is an essential aspect of operating system design? Consider the set of 5 processes whose arrival time and burst time are given below Process Arrrival Time Burst Time P1 3 4 P2 5 3 P3 0 2 P4 5 1 P5 4 3 Apply FCFS and calculate the average waiting time.
+@ 3.d | 5 | Define System Bus? Explain the different types of buses.
+@ 4.a | 5 | Write the importance of disk scheduling.
+@ 4.b | 8 | Discuss an Elevator disk scheduling algorithm. Explain with Example.
+@ 4.c | 6 | Why is making backups of data important, and what strategies can be employed for effective backup management?
+@ 4.d | 6 | How can disks be effectively maintained to ensure data integrity and performance? Discuss any 2 disk maintenance tasks.
+
+=== esa-2025-dec-1-17 | Dec 2025 · set 1 | 2023 batch papers
+@ 1.a | 7 | Define an operating system and explain its significance in managing hardware resources.
+@ 1.b | 6 | What are the fundamental elements of an operating system, and how do they interact with each other?
+@ 1.c | 6 | Write the Difference between single-tasking and multitasking operating systems
+@ 1.d | 6 | Write the Linux commands to achieve the tasks given below:
++ i) Create a user named testuser ii) List all the users in the system iii) Create a group developer iv) Add the testuser to the group developer v) Modify the primary group of testuser to admin
+@ 2.a | 7 | Write an overview of popular Windows file systems FAT64 and NTFS. how do they differ in terms of performance and capabilities?
+@ 2.b | 5 | What protocols and technologies are commonly used to facilitate file and printer sharing across networks?
+@ 2.c | 7 | What is File? Explain File attributes. Mention any 2 file types.
+@ 2.d | 6 | Write File Access Commands for Linux Operating System.
+@ 3.a | 5 | Explain the Basic CPU Architecture with Neat Diagram
+@ 3.b | 7 | What is the difference between Program and Process? Explain Process States with a neat diagram?
+@ 3.c | 8 | What is CPU scheduling, and why is it an essential aspect of operating system design? Consider the set of 5 processes whose arrival time and burst time are given below.
++ Process ID Arrival Time Burst Time P1 3 4 P2 5 3 P3 0 2 P4 5 1 P5 4 3 Apply FCFS and calculate the average waiting time.
+@ 3.d | 5 | What is System Bus? Explain the different types of buses.
+@ 4.a | 5 | What is disk scheduling? Write the importance of disk scheduling.
+@ 4.b | 8 | Write Elevator disk scheduling algorithm. Explain with Example
+@ 4.c | 6 | Why is making backups of data important, and what strategies can be employed for effective backup management?
+@ 4.d | 6 | How can disks be effectively maintained to ensure data integrity and performance? Discuss any 2 disk maintenance tasks.
+
+=== esa-2025-may-1-18 | May 2025 · set 1 | 2023 batch papers
+@ 1.a | 6 | Describe the elements of an operating system.
+@ 1.b | 8 | Differentiate between Batch Operating System, Multiprogramming Operating System, and Real-Time Operating System.
+@ 1.c | 6 | Analyze how a Time Sharing Operating System manages multiple user requests simultaneously using a diagram and state its advantages.
+@ 1.d | 5 | With a diagram, explain the roles and interactions of CPUs, registers, caches, and main memory in a multiprocessing computer system. How does each component contribute to overall system performance and efficiency?
+@ 2.a | 9 | Explain, with examples, how file access rights are managed in both Linux and Windows operating systems. Compare the differences in permission models.
+@ 2.b | 8 | Explain the concept of block-based file organization. Analyze how block allocation and partitioning affect file storage, access speed, and disk management in modern operating systems.
+@ 2.c | 8 | Given a scenario where multiple users need different levels of access to a set of files, what is the effectiveness of using Access Control Lists (ACLs) versus traditional permission bits? How can it be improved?
+@ 3.a | 8 | Given the following set of processes, with their arrival times and burst times, and a time quantum of 4 units, use the Round Robin scheduling algorithm to determine:
++ The Gantt chart for process execution The waiting time and turnaround time for each process The average waiting time and average turnaround time ProcessArrival TimeBurst Time P1 0 8 P2 1 4 P3 2 9 P4 3 5
+@ 3.b | 9 | List and briefly explain the main states in a process lifecycle with a neat labelled diagram.
+@ 3.c | 8 | Explain CISC and RISC. Compare CISC and RISC processor architectures.
+@ 4.a | 6 | What is Plug and Play (PnP) in Windows, and how does it simplify device driver installation?
+@ 4.b | 7 | Compare and contrast inkjet and laser printers in terms of technology, output quality, and typical usage.
+@ 4.c | 6 | Discuss the advantages of using device drivers instead of embedding all hardware support directly into the OS kernel.
+@ 4.d | 6 | Describe the steps and best practices involved in file system maintenance and disk defragmentation in Windows.
+
+=== esa-2024-jul-1-19 | Jul 2024 · set 1 | 2023 batch papers
+@ 1.a | 8 | What is an operating system? Describe the main Functions of an operating system.
+@ 1.b | 6 | Write the characteristics of a Batch operating system.
+@ 1.c | 6 | What are the advantages and disadvantages of multitasking compared to single-tasking?
+@ 1.d | 5 | How do access control and authentication mechanisms work in managing users and groups?
+@ 2.a | 8 | Write an overview of popular Windows file systems FAT64 and NTFS. how do they differ in terms of performance and capabilities?
+@ 2.b | 8 | What is File? List and Explain the different File attributes.
+@ 2.c | 9 | Explain the different types of File access methods.
+@ 3.a | 7 | With the help of neat diagram explain the Basic CPU Architecture.
+@ 3.b | 8 | Why is CPU scheduling is important in the architecture of operating systems, and what makes it integral to system performance?
++ Consider the set of 5 processes whose arrival time and burst time are given below.
++ Process ID Arrival Time Burst Time P1 3 4 P2 5 3 P3 0 2 P4 5 1 P4 4 3 Apply FCFS and calculate the average waiting time
+@ 3.c | 6 | Write the difference between Process and Thread.
+@ 3.d | 4 | What role does the address bus play in computer architecture?
+@ 4.a | 8 | What are devices and device drivers, how do they interact with an operating system?
+@ 4.b | 8 | Define Disc Scheduling. Explain the working of SCAN disc Scheduling Algorithm with an Example
+@ 4.c | 9 | Explain the different types of backups used in operating systems, and how do they differ from one another?
+
+=== esa-2024-jul-1-20 | Jul 2024 · set 1 | 2023 batch papers
+@ 1.a | 6 | Define an operating system, and why is it important for managing computer hardware resources? Explain.
+@ 1.b | 6 | What are the core components of an operating system, and how do they work together to ensure system functionality?
+@ 1.c | 7 | What are the key differences between single-user and multiuser operating systems?
+@ 1.d | 6 | Write an overview of popular operating systems like Windows, Linux, and macOS, highlighting their distinguishing features and target user bases?
+@ 2.a | 8 | Explain FAT64 and NTFS. What are their key features, and how do they differ in terms of performance and capabilities?
+@ 2.b | 9 | What is File? Explain File attributes. Mention any 2 file types
+@ 2.c | 8 | How do operating systems manage file storage, including allocation, naming, and retrieval of files?
+@ 3.a | 9 | What is CPU scheduling, and why is it an essential aspect of operating system design? Explain any one CPU scheduling Algorithm
+@ 3.b | 8 | What is the difference between Program and Process? Explain Process States with a neat diagram?
+@ 3.c | 8 | Describe the basic architecture of a CPU, including its design type and components such as cache, address bus, data bus, and control bus.
+@ 4.a | 7 | Describe standard input devices commonly used with computers. How do they facilitate user interaction with the system?
+@ 4.b | 7 | What is virtual memory, and how does it address the limitations of physical memory? Discuss the principles and benefits of virtual memory.
+@ 4.c | 6 | Provide an overview of printers, including various types and their connections to computer systems.
+@ 4.d | 5 | Why is making backups of data important, and what strategies can be employed for effective backup management?
+
+=== esa-2025-dec-1-21 | Dec 2025 · set 1 | UE23EC343A · 2023 batch papers
+@ 1.a | 7 | Create a process with spawn() to execute a file example,in tmp folder.Print child and parent process id .Check the status of child process and then terminate the parent process.
+@ 1.b | 10 | Terminate the child process and get notified using Death Pulse technique. Write sample output for the same.
+@ 1.c | 8 | Write the architecture of QNX RTOS .
++ Explain how these components are accessed, what are the primary responsibilities.
+@ 2.a | 6 | Consider the following scenario in a multithreaded program:
++ Thread 1 locks mutex A; thread 2 locks mutex B; thread 1 then attempts to acquire mutex B which thread 2 still owns; thread 2 then attempts to acquire mutex A which thread 1 still owns.
++ Establish a locking hierarchy that specifies the order in which threads acquire mutexes. Ensure that all threads acquire the mutexes in the specified order to avoid deadlock with a help of a neat diagram.
+@ 2.b | 7 | Write a program for producer- consumer problem using mutex, condvar.(Assume a scenario of one producer and one consumer).
+@ 2.c | 5 | a). When a thread calls pthread_mutex_lock() on a mutex, what happens?
++ b). Explain signaling and broadcasting in condvar.
+@ 2.d | 7 | a).Differentiate between normal thread termination and abnormal thread termination.
++ b). Give a brief note on thread joining .
+@ 3.a | 13 | Write a QNX client program to create a thread to read a sensor data and write onto a shared memory. Find the server using name_open()/name_attach().
++ Write a server program to read shared memory every 2sec . If the data is greater than 30 ,send notification to switch on the fan to the client.
+@ 3.b | 12 | Service/task Time CPU Period(T) Time S1 2 1 S2 5 1 S3 7 2 For above services perform following scheduling policies and draw the timing diagram of each of them 1. RM Scheduling 2. Early Deadline First Scheduling 3. Least Laxity First Scheduling
+@ 4.a | 4 | Give a brief code on a timer to specify an expiry of 1.5 seconds and Repeating every 1.2 seconds thereafter.
+@ 4.b | 5 | What is a build file?. Explain about contents of a buildfile.
+@ 4.c | 8 | Explain direct memory access controller with a neat diagram.
+@ 4.d | 8 | a).Explain Interrupt handling in QNX. Give a note on Interrupt service thread with the help of a pseudo code.
++ b). Explain InterruptAttach*() in detail.
+
+=== esa-2026-feb-1-22 | Feb 2026 · set 1 | 2024 batch papers
+@ 1.a | 9 | Compare and contrast Monolithic, Microkernel, and Layered operating system structures. Discuss one advantage and one disadvantage for each structure.
+@ 1.b | 5 | What are System Calls? Explain any four types of system calls provided by an operating system with examples.
+@ 1.c | 7 | Write the Linux commands to perform the following tasks:
++ 1. Create a directory named Exam 2. Check the current working directory 3. Open a file named sample.c using the gedit editor 4. List all files, including hidden files, in long format 5. Display the first 10 lines of a file named kernel_log.txt 6. Check how many files are there in the directory 7. Remove the Exam directory and all its contents
+@ 1.d | 4 | Explain the concept of Loadable Kernel Modules. Why are they preferred over static kernels in modern OS design?
+@ 2.a | 5 | Explain the State Transition Diagram of a process. Describe the five primary states a process can be in during its lifecycle.
+@ 2.b | 7 | Consider the following set of processes with arrival time and burst time:
++ Apply the Non-Preemptive Shortest Job First algorithm to determine the Average Waiting Time and Average Turnaround Time. Draw the Gantt Chart.
+! img/esa-2024-22-2b-1.png
+@ 2.c | 7 | Define the Critical Section problem. With a buffer of size 5, explain how Semaphores can be used to coordinate a Producer and a Consumer to avoid data inconsistency. Illustrate with code logic for both processes.
+@ 2.d | 6 | What is Deadlock? Describe the four necessary conditions that must hold simultaneously for a Deadlock to occur.
+@ 3.a | 6 | Explain the address translation of Paging.
+@ 3.b | 6 | Consider a page reference string: 7, 0, 1, 2, 0, 3, 0, 4, 2, 3. Assuming 3 page frames, calculate the number of page faults using the Optimal Page Replacement algorithm.
+@ 3.c | 9 | Describe the following file allocation methods with the help of diagrams:
++ 1. Contiguous Allocation 2. Linked Allocation 3. Indexed Allocation
+@ 3.d | 4 | Explain the concepts of Internal Fragmentation and External Fragmentation. Which one occurs in fixed-partitioning schemes?
+@ 4.a | 8 | A disk drive has 200 cylinders (0-199). The drive is currently at cylinder 50. The queue of pending requests is: 95, 180, 34, 119, 11, 123, 62, 64. Calculate the total head movement (seek length) using the SCAN and LOOK disk scheduling algorithm (moving towards 199).
+@ 4.b | 6 | Compare the Character Device Interface and Block Device Interface. Provide two examples of hardware devices for each.
+@ 4.c | 6 | Explain the Kernel IO subsystem on the following:
++ 1. Schedling 2. Buffering 3. Spooling
+@ 4.d | 5 | Explain the Access Matrix model for Global table and Capability Lists.

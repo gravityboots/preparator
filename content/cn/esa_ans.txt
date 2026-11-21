@@ -1,0 +1,1012 @@
+# CN ESA worked solutions. Keys from tools/esa_todo.py; format in pipeline/esa.py.
+
+## fb71aaa52a 7e5c20b362  # when circuit switching is better
+- When traffic is **continuous and steady** at a known rate for a long time, and it needs **guaranteed bandwidth and constant, low delay** (no queuing jitter): reserving the circuit wastes nothing because it is always in use.
+- When there are few users relative to capacity, so reservation never blocks anyone, and set-up time is small compared with the session length.
+- Example: a traditional telephone call / live high-quality video conferencing or a dedicated industrial control link: a 64 kbps voice stream needs exactly that rate for the whole call, with no variable delay; packet switching would add queuing delay and jitter and header overhead without any statistical-multiplexing gain.
+
+## ff081e7145  # voice: 64 kbps, 56-byte packets, 2 Mbps, 10 ms
+    packetisation: 56 B × 8 = 448 bits; at 64 kbps → 448 / 64 000 = 7 ms
+    transmission : 448 bits / 2 Mbps = 0.224 ms
+    propagation  : 10 ms
+    total        : 7 + 0.224 + 10 = 17.224 ms
+- The first bit of a packet must wait until the packet fills (7 ms), then the whole packet is transmitted and propagates; B decodes after receiving the entire packet.
+= About **17.224 ms** from creation of a bit to its decoding.
+
+## ef1c41129b 2559577854  # OSI reference model
+    7 Application   ─ network services to applications (HTTP, FTP, SMTP, DNS)
+    6 Presentation  ─ data representation: translation, encryption, compression
+    5 Session       ─ dialogue control, synchronisation, checkpoints
+    4 Transport     ─ end-to-end delivery between processes: segmentation, ports,
+                      reliability, flow and congestion control (TCP, UDP)
+    3 Network       ─ logical addressing and routing of packets across networks (IP)
+    2 Data link     ─ framing, MAC addressing, error detection, access to the link
+                      (Ethernet, Wi-Fi)
+    1 Physical      ─ transmission of raw bits over the medium: signals, cables,
+                      connectors, data rate
+- Each layer offers services to the layer above and uses the layer below; at the sender each layer adds its header (encapsulation), the receiver strips them in reverse. The Internet stack merges layers 5–7 into the application layer.
+
+## 5a10d9cab0 7f4f0215bf  # HTTPS vs HTTP; SSL/TLS handshake
+- **Advantages of HTTPS**: **confidentiality** (traffic encrypted, eavesdroppers can't read passwords/cookies), **integrity** (MACs detect tampering), **server authentication** with certificates (stops impersonation / man-in-the-middle), trust and SEO benefits; required for HTTP/2 in browsers.
+    client                                   server
+    ClientHello (TLS version, ciphers, nonce) ─►
+                  ◄─ ServerHello (chosen cipher, nonce), Certificate (public key)
+    verify the certificate with the CA's key
+    ClientKeyExchange: pre-master secret encrypted
+    with the server's public key (or DH share)  ─►
+    both derive session keys from pre-master secret + nonces
+    ChangeCipherSpec, Finished (MAC of handshake) ─►
+                  ◄─ ChangeCipherSpec, Finished
+    encrypted HTTP request/response with the session keys
+- The Finished messages contain a MAC of all handshake messages, so tampering with the handshake is detected.
+
+## d759688d21 2933fdaeae  # demultiplexing TCP segments to the right tab
+- TCP sockets are identified by the **4-tuple** (source IP, source port, destination IP, destination port).
+- Each tab's connection uses a different local (ephemeral) port, e.g. pesuacademy on 52010 and Medium on 52011, and they talk to different server IP addresses/ports (443).
+- When a segment arrives, the OS reads the source IP/port and destination IP/port from the IP and TCP headers and looks up the connected socket matching all four values; the payload is placed in that socket's receive buffer and handed to the process (browser tab) that owns it.
+- So even with one IP address, the different port numbers and server addresses let the OS deliver each segment to the right application (**connection-oriented demultiplexing**).
+
+## 0c9729ee01  # root, TLD, authoritative DNS servers
+- **Root servers** (13 logical servers a–m, replicated worldwide via anycast): the top of the hierarchy; they do not know host addresses, they return the addresses of the **TLD servers** for the queried top-level domain. Example: for `www.amazon.com`, the root refers the query to the `.com` TLD servers.
+- **Top-level domain (TLD) servers**: responsible for `.com`, `.org`, `.edu`, country codes like `.in`; they return the address of the **authoritative server** of the second-level domain. Example: the `.com` TLD server returns `dns1.amazon.com`.
+- **Authoritative servers**: maintained by the organisation (or its provider) and hold the actual resource records (A, MX, CNAME) for its hosts. Example: `amazon.com`'s authoritative server answers with the A record (IP address) of `www.amazon.com`.
+- Local DNS resolvers query these in turn and cache the results.
+
+## 429dca76e0  # P2P with BitTorrent; free-riding Bob
+> **P2P architecture**: no always-on central server; peers (end hosts) communicate directly, each acting as client and server. It is **self-scalable**: every new peer adds upload capacity as well as demand. Example: **BitTorrent**: a file is split into 256 KB chunks; a **tracker** lists peers in the **torrent**; a joining peer gets a list of peers, connects to some neighbours, requests the **rarest chunks first**, and uploads to the 4 peers sending to it at the highest rate (**tit-for-tat**), plus one random peer every 30 s (**optimistic unchoking**).
+- a. **Yes, possible.** Bob can still be chosen by other peers through optimistic unchoking (random peers are unchoked regardless of their uploads), so he slowly receives chunks and can eventually assemble the whole file, though much more slowly than peers that upload.
+- b. He runs a separate BitTorrent client on each lab computer (different IP addresses), each joining the swarm and getting optimistically unchoked independently, and has them fetch **different chunks**; then he combines the chunks collected by all machines into one complete copy. Many "random" slots go to him, so he gets the file faster while uploading nothing.
+
+## 3c1ad662b3 54b646875c  # matching UDP checksum ≠ no errors
+- **No.** The Internet checksum is the 1s-complement sum of 16-bit words; some multi-bit error patterns leave the sum unchanged.
+    example: two words 0110 0110 0110 0000 and 0101 0101 0101 0101
+    sum = 1011 1011 1011 0101
+    if the last bit of each word flips: 0110 0110 0110 0001 and 0101 0101 0101 0100
+    sum = 1011 1011 1011 0101   (same!) → checksum still matches
+- Errors that cancel each other (a 0→1 in one word and a 1→0 in the same bit position of another word) go undetected, so a matching checksum only shows the data is very likely correct.
+
+## 2b92a26c58 6bc34cb915  # NAT and UDP statement is false
+- The false part is "**UDP … doesn't work with NATs**". NAT translates the (source IP, source port) of **any** packet with port numbers and keeps a translation-table entry for it; a UDP datagram's port pair is translated just like a TCP connection's (entries for UDP flows are kept with timeouts). So UDP works through NAT (DNS, QUIC, VoIP all use UDP through home NATs).
+
+## 8249604d16  # fragment the 4096-byte ICMP datagram for MTU 1500
+> Original datagram: total length 4096 = 20 B IP header + 4076 B payload (8 B ICMP header + 4068 B ICMP data); identifier 0.
+    max payload per fragment = 1500 − 20 = 1480 B (a multiple of 8 → offset unit 1480/8 = 185)
+    payload split: 1480 + 1480 + 1116 = 4076
+    Identifier  Total Length  Fragment bit (MF)  Fragment Offset
+    0           1500          1                  0
+    0           1500          1                  185   (1480 / 8)
+    0           1136          0                  370   (2960 / 8)
+- Only the first fragment carries the 8-byte ICMP header; the last fragment has MF = 0; every fragment repeats the 20-byte IP header with the same identifier.
+
+## 9c722c8496 e11fe5f363  # GBN vs SR: window 3, 10 frames, every 5th transmission lost
+    Go-Back-N (window slides as ACKs return; on timeout resend all unACKed):
+    t:  1  2  3  4  5  6  7 | 8  9  10 11 12 | 13 14 15 16 | 17 18
+    f:  1  2  3  4  5✗ 6  7 | 5  6  7✗ 8  9  | 7  8  9✗ 10 | 9  10
+    Selective Repeat (resend only the lost frame; out-of-order frames buffered):
+    t:  1  2  3  4  5  6  7 | 8 | 9  10 11 | 12
+    f:  1  2  3  4  5✗ 6  7 | 5 | 8  9✗ 10 | 9
+- GBN: each loss forces the frames after it in the window to be resent too.
+= a. GBN: **18** transmissions, ratio 10/18 = **0.56**. b. SR: **12** transmissions, ratio 10/12 = **0.83**.
+
+## 7f67cddcf7 8ecab77405  # generic router architecture
+    input port 1 ─┐                         ┌─ output port 1
+    input port 2 ─┤   switching fabric      ├─ output port 2
+    …            ─┤   (memory / bus /       ├─ …
+    input port N ─┘    crossbar)            └─ output port N
+                         ▲
+                 routing processor (control plane: routing protocols,
+                 computes forwarding tables, management)
+- **Input ports**: line termination (physical layer), link-layer processing (decapsulation), **lookup and forwarding** using the forwarding table (longest-prefix match, done at line speed), input queuing when the fabric is busy.
+- **Switching fabric**: moves packets from input to output ports: via memory, via a shared bus, or via an interconnection network (crossbar).
+- **Output ports**: queue packets (buffer management, drop policy), **packet scheduling** (FIFO, priority, round robin, WFQ), link-layer encapsulation and transmission.
+- **Routing processor**: runs routing protocols (OSPF, BGP) or talks to an SDN controller, computes and installs forwarding tables; the data plane works in nanoseconds, the control plane in milliseconds.
+
+## ca6918e8bf  # addresses used A → B
+    1. Between Host A and Router 1 (interface 218.1.2.6):
+       source IP 218.1.2.4          destination IP 218.1.3.5
+       source MAC 1A-BD-F9-CD-06-00 (A)   destination MAC 1A-23-F9-CD-06-9B (router 1)
+    2. Between Router 2 and Router 3:
+       source IP 218.1.2.4          destination IP 218.1.3.5
+       source MAC 42-94-B3-FF-F6-2C (router 2, 218.1.5.2)
+       destination MAC 13-24-B3-FF-F6-2C (router 3, 218.1.5.1)
+- IP addresses stay end-to-end (A → B); MAC addresses change on every link (sender interface → next-hop interface).
+
+## 698becd3a5  # distance vectors by inspection
+    from \ to   A   B   C   D   E   F
+    A           0   2   2   3   7   6
+    B           2   0   4   5   6   4
+    C           2   4   0   1   5   7
+    D           3   5   1   0   4   6
+    E           7   6   5   4   0   2
+    F           6   4   7   6   2   0
+- b. C's neighbours: A (cost 2, D_A(E) = 7 → 9), B (8, D_B(E) = 6 → 14), D (1, D_D(E) = 4 → 5). Minimum 5 via **D**.
+- c. E's neighbours: B (10, D_B(B) = 0 → 10), D (4, D_D(B) = 5 → 9), F (2, D_F(B) = 4 → 6). Minimum 6 via **F**.
+= C routes to E through D (cost 5); E routes to B through F (cost 6).
+
+## 07092ea02f 9a30ce96cc  # packets when opening a web page
+    (G) ARP request: your machine → Ethernet broadcast, requesting the Ethernet address of the first-hop router
+    (H) ARP response: sent by the first-hop router to your machine
+    (F) DNS request: sent by your machine (client) to the DNS resolver, requesting the IP address of the tech-blog web server
+    (I) DNS response: sent by the DNS resolver to your machine, giving the IP address of the tech-blog web server
+    (B) TCP SYN: sent by your machine to the target web server
+    (A) TCP SYN-ACK: sent by the target web server to your machine
+    (C) TCP ACK: sent by your machine to the target web server
+    (D) HTTP request: sent by your machine to the target web server
+    (E) HTTP response: sent by the target web server to your machine
+= Order: **G, H, F, I, B, A, C, D, E**. (ARP first, because the DNS resolver is reached through the first-hop router whose MAC is not yet known.)
+
+## 214168a260 b2389cfc59  # learning switch with A–F
+    Action          Switch table after              Forwarded to       Explanation
+    (i)  B → E      B: port of B                    A, C, D, E, F      E unknown → flood (all but B's link)
+    (ii) E → B      B, E                            B                  B known → only B's link
+    (iii) A → B     A, B, E                         B                  B known → only B's link
+    (iv) B → A      A, B, E                         A                  A known → only A's link
+- The switch learns each sender's (MAC, interface) pair; table initially empty; after (iv) it holds A, B, E.
+
+## 9fce7c904a  # link 1: 16 000 bits, 100 Mbps, 2 km
+    a. transmission delay = L / R = 16 000 / (100 × 10⁶) = 160 µs
+    b. propagation delay = d / s = 2000 m / (2 × 10⁸ m/s) = 10 µs
+       total delay of link 1 = 160 + 10 = 170 µs   (ignoring queuing and processing)
+
+## a126269993  # four server–client pairs sharing a 300 Mbps link
+    per-pair share of the middle link = 300 / 4 = 75 Mbps
+    throughput = min(Rs, R/4, Rc) = min(100, 75, 80) = 75 Mbps
+- 1. **75 Mbps** per pair. 2. Bottleneck: **R** (the shared link).
+- 3. Server-link utilisation = 75 / 100 = **0.75**. 4. Client-link utilisation = 75 / 80 = **0.9375**. 5. Shared-link utilisation = 300 / 300 = **1.0**.
+
+## 84a701a9f5 467e538095 ed61a55554  # Internet protocol stack
+    Application  ─ network applications and their messages (HTTP, SMTP, DNS, FTP)
+    Transport    ─ process-to-process segments (TCP reliable, UDP best effort)
+    Network      ─ host-to-host datagrams, routing and IP addressing (IP, routing protocols)
+    Link         ─ frames between neighbouring nodes (Ethernet, Wi-Fi, PPP)
+    Physical     ─ bits on the wire/air
+- Encapsulation: message → segment (+ transport header) → datagram (+ IP header) → frame (+ link header/trailer); hosts implement all five layers, routers up to the network layer, switches up to the link layer.
+
+## fb36f985e2  # L = 16 000 bits, R = 1 Mbps
+    1. transmission delay = L / R = 16 000 / 10⁶ = 0.016 s = 16 ms
+    2. packets per second = R / L = 10⁶ / 16 000 = 62.5 packets/s
+
+## c0cbac8ba4 b0d6d23929 5f8095742a  # HTTP connection management
+- **Non-persistent HTTP** (HTTP/1.0 default): one TCP connection per object. For each object: 1 RTT to set up TCP + 1 RTT for request/response + transmission time → 2 RTT + transfer per object; the server closes the connection after sending; heavy OS overhead (many sockets). Browsers open several parallel connections to compensate.
+- **Persistent HTTP** (HTTP/1.1 default): the server leaves the connection open after the response; later requests/responses for the same client use it. **Without pipelining**: a new request only after the previous response (1 RTT per object). **With pipelining**: requests sent back-to-back, about 1 RTT for all referenced objects.
+- Connection closes after a timeout or `Connection: close`.
+- **HTTP/2**: one connection with multiplexed streams, frames interleaved, prioritisation and server push, avoiding head-of-line blocking at the HTTP level; **HTTP/3** runs over QUIC (UDP) to avoid TCP-level HOL blocking.
+    non-persistent, 1 page + 10 images: 11 × (2 RTT) ≈ 22 RTT (serial)
+    persistent with pipelining:          2 RTT (page) + 1 RTT (images) ≈ 3 RTT
+
+## e2ef7509ba  # resolving www.cnn.com recursively + resource records
+    host ─(1)─► local DNS ─(2)─► root
+                          ◄─(5)─ … (root → TLD → authoritative handled recursively)
+    recursive chain: host → local DNS → root → .com TLD → cnn.com authoritative,
+    and the answer returns back along the same path
+- 1. The host asks its **local DNS server** (the university resolver). 2. Not cached, so the local server asks a **root server**. 3. In the recursive case the root asks the **.com TLD server**, which asks **cnn.com's authoritative server**. 4. The authoritative server returns the A record; it flows back TLD → root → local DNS → host; the local server caches it (TTL). (In practice root/TLD servers answer iteratively.)
+> Resource records (name, value, type, ttl):
+- **A**: hostname → IPv4 address, e.g. (www.cnn.com, 151.101.1.67, A).
+- **AAAA**: hostname → IPv6 address.
+- **NS**: domain → authoritative name server, e.g. (cnn.com, ns1.cnn.com, NS).
+- **CNAME**: alias → canonical name, e.g. (www.ibm.com, servereast.backup2.ibm.com, CNAME).
+- **MX**: domain → mail server, e.g. (cnn.com, mail.cnn.com, MX).
+
+## 9d5c0dbbc4  # UDP server → TCP server + TCP client
+    # TCP server
+    from socket import *
+    serverPort = 12000
+    serverSocket = socket(AF_INET, SOCK_STREAM)
+    serverSocket.bind(('127.0.0.1', serverPort))
+    serverSocket.listen(1)
+    print("The server is ready to receive")
+    while True:
+        connectionSocket, addr = serverSocket.accept()      # new socket per client
+        sentence = connectionSocket.recv(2048).decode()
+        connectionSocket.send(sentence.upper().encode())
+        connectionSocket.close()
+    # TCP client
+    from socket import *
+    serverName, serverPort = '127.0.0.1', 12000
+    clientSocket = socket(AF_INET, SOCK_STREAM)
+    clientSocket.connect((serverName, serverPort))          # 3-way handshake
+    sentence = input('Input lowercase sentence: ')
+    clientSocket.send(sentence.encode())
+    print('From server:', clientSocket.recv(2048).decode())
+    clientSocket.close()
+- Changes: SOCK_DGRAM → SOCK_STREAM; the server must `listen()` and `accept()` a connection; `recvfrom`/`sendto` become `recv`/`send` on the connection socket (no address needed).
+
+## b4fac1469a c1aa5d8542 cfaf59779f  # P2P with BitTorrent
+- **P2P**: peers communicate directly without a central server; each peer is both client and server, so capacity grows with the number of peers (self-scalability). Distribution time for N peers grows much more slowly than client–server.
+- **BitTorrent**: the file is divided into 256 KB **chunks**; the set of peers exchanging a file is a **torrent**; a **tracker** keeps track of peers in it.
+- A new peer registers with the tracker, gets a list of peers and connects to a subset (**neighbours**); it periodically asks neighbours which chunks they have.
+- It requests the **rarest chunks first** so rare chunks spread quickly.
+- **Tit-for-tat**: it sends chunks to the **4 neighbours currently sending to it at the highest rate** (re-evaluated every 10 s); every 30 s it **optimistically unchokes** one random peer so new peers can start and better partners can be found.
+- Peers may leave once they have the complete file, or stay as **seeders**.
+
+## ce9c1656b7  # TCP 3-way handshake
+    client                                   server (LISTEN)
+    SYN, seq = x                 ─────────►  SYN_RCVD
+    ESTABLISHED  ◄─────────  SYN + ACK, seq = y, ack = x + 1
+    ACK, seq = x + 1, ack = y + 1 ─────────►  ESTABLISHED
+- 1. The client sends a SYN segment with its initial sequence number x (no data). 2. The server allocates buffers and replies with SYNACK: its own ISN y and ack = x + 1. 3. The client acknowledges with ACK = y + 1 (this segment may carry data). Both sides now know each other's initial sequence numbers.
+
+## 2c39089652  # UDP checksum of three 16-bit words
+      0000 1011 1111 0011
+    + 1010 1010 1010 1010
+    = 1011 0110 1001 1101
+    + 0100 0011 1100 1010
+    = 1111 1010 0110 0111   (no carry out)
+    1s complement → 0000 0101 1001 1000
+= Checksum = **0000 0101 1001 1000** (0x0598).
+
+## fbc4ed8bce ffd26cb18c  # IPv4 header fields
+    0       4       8              16      19                     31
+    | ver  | hlen  | type of service|        total length          |
+    |        identification          | flags |   fragment offset    |
+    | time to live | upper protocol  |       header checksum        |
+    |                    source IP address (32 bits)                |
+    |                 destination IP address (32 bits)              |
+    |                   options (if any) + padding                  |
+- **Version** (4 = IPv4); **header length** (in 32-bit words, usually 5 = 20 bytes); **type of service / DSCP** (priority, ECN); **total length** (header + data, max 65 535).
+- **Identification, flags (DF, MF), fragment offset**: for fragmentation and reassembly.
+- **TTL**: decremented at each router, datagram dropped at 0 (prevents looping). **Protocol**: upper layer (6 TCP, 17 UDP, 1 ICMP). **Header checksum**: over the header only, recomputed at each hop.
+- **Source and destination addresses**; **options** (timestamps, record route) rarely used.
+
+## f0194a613a a2dceb260a  # rdt2.1 sender and receiver FSMs
+    sender
+    [wait for call 0 from above] ─ rdt_send(data): sndpkt = make_pkt(0, data, checksum); udt_send(sndpkt) ─►
+    [wait for ACK or NAK 0] ─ rdt_rcv(rcvpkt) && (corrupt(rcvpkt) || isNAK(rcvpkt)): udt_send(sndpkt) (stay)
+                            ─ rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && isACK(rcvpkt): Λ ─►
+    [wait for call 1 from above] ─ rdt_send(data): sndpkt = make_pkt(1, data, checksum); udt_send(sndpkt) ─►
+    [wait for ACK or NAK 1] ─ corrupt || NAK: udt_send(sndpkt) (stay)
+                            ─ notcorrupt && ACK: Λ ─► back to [wait for call 0]
+    receiver
+    [wait for 0 from below]
+      ─ rdt_rcv && notcorrupt && has_seq0: extract, deliver_data, send ACK (with checksum) ─► [wait for 1 from below]
+      ─ rdt_rcv && corrupt: send NAK (stay)
+      ─ rdt_rcv && notcorrupt && has_seq1: send ACK (duplicate, stay)
+    [wait for 1 from below]
+      ─ rdt_rcv && notcorrupt && has_seq1: extract, deliver_data, send ACK ─► [wait for 0 from below]
+      ─ rdt_rcv && corrupt: send NAK (stay)
+      ─ rdt_rcv && notcorrupt && has_seq0: send ACK (duplicate, stay)
+- rdt2.1 adds a 1-bit **sequence number** to rdt2.0 so the receiver can recognise duplicates caused by corrupted ACK/NAKs; ACK/NAK packets carry checksums.
+
+## c737b9725f  # subnets A (52), B (77), C (47) in 89.125.106.0/24
+> Allocating the largest subnet first: B needs 77 + 2 → /25 (128); A needs 52 + 2 → /26 (64); C needs 47 + 2 → /26 (64).
+    B: 89.125.106.0/25    (.0 – .127)
+    A: 89.125.106.128/26  (.128 – .191)
+    C: 89.125.106.192/26  (.192 – .255)
+- a. 2⁸ = 256 addresses → **254** usable hosts in the /24.
+- b. Broadcast of subnet A: **89.125.106.191**.
+- c. Starting address of subnet B: **89.125.106.0**.
+- d. Broadcast of subnet C: **89.125.106.255**.
+- (With a different allocation order the addresses shift, but each subnet must sit on a boundary of its own size.)
+
+## 414f59f3d8  # three switching fabrics
+- **Switching via memory**: the packet is copied from the input port into memory under CPU control, then from memory to the output port (like an early computer router). Speed limited by memory bandwidth: two bus crossings per packet; one packet at a time.
+- **Switching via a bus**: the input port sends the packet directly to the output port over a shared bus (with a switch-internal label naming the output port); all outputs see it, only the labelled one keeps it. Only one packet can cross the bus at a time, so the fabric speed is limited by the bus bandwidth (enough for enterprise routers).
+- **Switching via an interconnection network** (crossbar / multistage): 2N buses connect N inputs to N outputs; packets to **different** outputs can be forwarded **in parallel** (non-blocking); used in high-end routers (e.g. Cisco 12000), sometimes with cells of fixed size.
+
+## d34b1d862b 69cbc9c9f9  # IPv6 tunnelling A → F
+    A → B   : IPv6 datagram   src A, dst F (flow X, data)
+    B → C   : IPv4 datagram   src B, dst E, protocol 41, payload = the whole IPv6 datagram (src A, dst F)
+    C → D   : same IPv4 datagram (src B, dst E) forwarded by IPv4 routers
+    D → E   : same IPv4 datagram (src B, dst E)
+    E → F   : IPv6 datagram   src A, dst F (decapsulated)
+- B (IPv6/IPv4) puts the IPv6 datagram inside an IPv4 datagram addressed to the far end of the tunnel E; C and D only see IPv4; E (IPv6/IPv4) extracts the IPv6 datagram and forwards it to F. The IPv6 source/destination (A, F) never change; the outer IPv4 addresses are B → E.
+
+## 79961c0cd8  # Dijkstra from the source node u
+    step  N'             D(B),p(B)  D(C),p(C)  D(D),p(D)  D(E),p(E)  D(F),p(F)
+    0     u              2,u        5,u        1,u        ∞          ∞
+    1     uD             2,u        4,D        —          2,D        ∞
+    2     uDB            —          4,D        —          2,D        ∞
+    3     uDBE           —          3,E        —          —          4,E
+    4     uDBEC          —          —          —          —          4,E
+    5     uDBECF         —          —          —          —          —
+= Shortest paths: B = 2 (u-B), D = 1 (u-D), E = 2 (u-D-E), C = 3 (u-D-E-C), F = 4 (u-D-E-F). (The unlabelled dark node is called u.)
+
+## f0461af803  # learning switches S1–S4
+> Ports: S1: C-1, A-2, S2-3, B-4; S2: S4-1, S1-2, F-3, S3-4; S3: S2-1, G-3; S4: D-1, E-3, S2-4.
+    M1 A → B: S1 floods (A unknown destination) → C, B, S2; S2 floods → S4, F, S3; S4 → D, E; S3 → G
+              receivers: S1, B, C, S2, F, S3, G, S4, D, E
+    M2 A → C: C still unknown everywhere → flooded again: same receivers as M1
+    M3 E → A: S4 knows A (port 4) → S2; S2 knows A (port 2) → S1; S1 knows A (port 2) → A
+              receivers: S4, S2, S1, A
+    M4 C → A: S1 knows A → A           receivers: S1, A
+    M5 B → C: S1 knows C (learned in M4) → C        receivers: S1, C
+    M6 G → E: S3 doesn't know E → floods to S2; S2 knows E (port 1) → S4; S4 knows E (port 3) → E
+              receivers: S3, S2, S4, E
+- 2. Forwarding table of S2: **A → port 2, E → port 1, G → port 4** (B, C, D, F never sent anything through S2).
+- 3. **No.** For a packet from A, S2 knows exact ports only for E (1) and G (4); destinations B, C, D, F are not in its table, so it would flood those (it learns hosts only from the source addresses of frames it has seen).
+
+## 0418899b22 81d98ac1bb 543cea48ba  # CRC for 10011101 with x³ + 1
+    generator 1001; append 3 zeros: 10011101 000
+    10011101000 ÷ 1001 (mod-2) → remainder 100
+- a. Transmitted string: **10011101 100**.
+- b. With the third bit inverted the receiver gets 10111101100; dividing by 1001 gives a **non-zero remainder**, so the error is detected (x³ + 1 has two terms, so every single-bit error is caught).
+
+## 70c2245645  # two network-core switching techniques
+> **Circuit switching**: an end-to-end path with reserved resources (a frequency band or time slot on every link) is set up before communication and held for the whole call (telephone network).
+    A ══ reserved slot ══ switch ══ reserved slot ══ switch ══ B
+    FDM: each call gets a frequency band      TDM: each call gets one slot per frame
+- Guaranteed constant rate and delay; set-up time; resources wasted during silences; limited number of simultaneous users.
+> **Packet switching**: messages are split into packets, each carrying a header; packets are forwarded hop by hop with **store-and-forward**, sharing link bandwidth on demand (statistical multiplexing).
+    A ─[p1][p2][p3]→ router (queue) ─→ router (queue) ─→ B
+- No reservation or set-up, efficient for bursty traffic, supports more users; but queuing delay, jitter and packet loss when buffers overflow. Delay for one packet over N links ≈ N·L/R (store-and-forward).
+
+## abe909e638  # caravan analogy (5 cars, 5 s/car, 500 km at 10 km/s)
+    1. one car's service time                  = 5 s
+    2. whole caravan served (5 × 5 s)          = 25 s
+    3. first car's travel to the next booth    = 500 / 10 = 50 s
+    4. last car's travel to the next booth     = 50 s
+    5. first car leaves at t = 5, arrives at t = 55, but must wait until the last car
+       arrives (leaves t = 25, arrives t = 75) → it enters service at t = 75:  70 s after leaving
+    6. two cars in service at the same time (one at each booth)?  No
+    7. zero cars in service at some time?  Yes (between t = 25 and t = 75)
+- Analogy: cars = bits, caravan = packet, service = transmission delay, travel = propagation delay; store-and-forward means the whole packet must arrive before it is retransmitted.
+
+## d2dbfd7b35  # tcpdump and traceroute output
+- **`sudo tcpdump -i any -c5 icmp`**: captures packets on all interfaces (`-i any`), only ICMP (filter `icmp`), and stops after 5 packets (`-c5`). Each output line shows a timestamp, the interface, source > destination IPs, and the ICMP type, e.g. `IP 10.0.0.5 > 8.8.8.8: ICMP echo request, id 3, seq 1, length 64` followed by the echo reply; it then prints "5 packets captured".
+- **`sudo traceroute www.google.com`**: resolves the name, then sends probes with TTL = 1, 2, 3, …; each router where the TTL expires returns an ICMP "time exceeded" message, revealing itself. Output: one line per hop with the hop number, router name/IP and three round-trip times (e.g. `3  10.10.1.1  4.2 ms  4.0 ms  4.5 ms`); `* * *` means no reply within the timeout; the last line is Google's server. It shows the path and per-hop delay (sudo allows raw/ICMP probes).
+
+## fe69f109ea 3a35085a97  # DNS RR types A, NS, MX, CNAME
+- Format: (name, value, type, ttl).
+- **Type A**: name = hostname, value = its IPv4 address: (relay1.bar.foo.com, 145.37.93.126, A).
+- **Type NS**: name = domain, value = hostname of an authoritative DNS server for it: (foo.com, dns.foo.com, NS).
+- **Type CNAME**: name = alias, value = canonical (real) name: (www.ibm.com, servereast.backup2.ibm.com, CNAME).
+- **Type MX**: name = domain, value = canonical name of its mail server: (foo.com, mail.bar.foo.com, MX).
+
+## d493379633  # reading the HTTP GET request
+    1. file retrieved: quotation9.htm (path /kurose_ross_sandbox/interactive/quotation9.htm)
+    2. HTTP version: HTTP/1.1
+    3. accepts html files: True (text/html)
+    4. accepts jpeg images: True (image/jpeg)
+    5. preferred English: en-us (no q → q = 1)
+    6. least preferred English: en-gb (q = 0.5, lower than en at 0.6)
+    7. accepts German: False (de is not listed)
+    8. already has a cached copy: True (If-Modified-Since header present)
+
+## a582d8c62d ae45b20475 ecae9f4f2d  # iterative vs recursive DNS for gaia.cs.umass.edu
+    Iterative (from cse.nyu.edu):                Recursive:
+    1 host → local DNS (dns.nyu.edu)             1 host → local DNS
+    2 local → root;   3 root → local: "ask .edu" 2 local → root
+    4 local → TLD;    5 TLD → local: "ask        3 root → .edu TLD
+      dns.umass.edu"                             4 TLD → dns.umass.edu
+    6 local → dns.umass.edu                      5 authoritative → TLD (answer)
+    7 authoritative → local: IP of gaia          6 TLD → root;  7 root → local
+    8 local → host                               8 local → host
+- **Iterative**: each contacted server replies with the next server to ask; the local DNS server does all the work. Root and TLD servers stay lightly loaded (preferred in practice).
+- **Recursive**: each server asks the next one on the client's behalf and passes the answer back; heavy load on servers higher in the hierarchy. (The host → local DNS query is normally recursive.)
+- In both, the local server caches the result (and TLD server addresses) for later queries.
+
+## 788ad0c23e  # does pipelining increase sender utilisation?
+- **Yes.** With stop-and-wait the sender transmits one packet (L/R) and then idles for an RTT: U = (L/R) / (RTT + L/R).
+    example: L = 8000 bits, R = 1 Gbps, RTT = 30 ms
+    stop-and-wait: U = 0.008 ms / 30.008 ms ≈ 0.00027
+    pipelining 3 packets: U = 3 × 0.008 / 30.008 ≈ 0.0008 (3× higher)
+- Pipelining (GBN, SR) lets the sender have up to N unacknowledged packets in flight, so utilisation grows about N-fold until the pipe is full; it needs a larger sequence-number range and buffers.
+
+## 0a9706238a  # GBN scenarios: packet loss and ACK loss
+> Window N = 4.
+    Packet loss:                               ACK loss:
+    send pkt0 pkt1 pkt2 pkt3                   send pkt0 pkt1 pkt2 pkt3
+    pkt2 lost                                  all arrive; ACK0, ACK2, ACK3 arrive, ACK1 lost
+    rcv: ACK0, ACK1; pkt3 out of order →       cumulative ACK2 also acknowledges pkt1, so the
+         discarded, re-ACK1 (duplicate)        sender just slides the window: no retransmission
+    sender slides to 2, sends pkt4, pkt5;      (only if all ACKs after the lost one are also lost
+    receiver discards them, sends ACK1         does the timer expire and the window be resent)
+    timeout for pkt2 → resend pkt2..pkt5
+- GBN uses cumulative ACKs, a single timer for the oldest unACKed packet, and a receiver that accepts only in-order packets (no buffering): a single loss causes the whole window from the lost packet to be resent.
+
+## 64ddb2441d  # subnets A (201) and B (112) in 194.198.250.0/23
+> A needs 201 + 2 → /24 (256); B needs 112 + 2 → /25 (128). Place A first, then B, leaving one contiguous free /25.
+    A: 194.198.250.0/24     (.250.0 – .250.255)
+    B: 194.198.251.0/25     (.251.0 – .251.127)
+    free: 194.198.251.128/25
+    1. Public (194.198.x.x is not in a private range)
+    2. 2⁹ = 512 addresses → 510 usable hosts
+    3. subnet A: 194.198.250.0/24
+    4. broadcast A: 194.198.250.255
+    5. starting (first host) address of A: 194.198.250.1
+    6. ending (last host) address of A: 194.198.250.254
+    7. subnet B: 194.198.251.0/25
+    8. broadcast B: 194.198.251.127
+
+## 173e1aea02  # fragments of a 5140-byte datagram, MTU 1500
+    payload = 5140 − 20 = 5120 bytes; per fragment 1480 bytes (1480/8 = 185)
+    5120 = 1480 + 1480 + 1480 + 680
+    Seq  Identifier  Total length  DF  MF  Fragment offset
+    1    345         1500          0   1   0
+    2    345         1500          0   1   185
+    3    345         1500          0   1   370
+    4    345         700           0   0   555
+= Four fragments; offsets in 8-byte units; only the last has MF = 0.
+
+## 08e9d78b35  # Dijkstra from u (classic 6-node network)
+    step  N'        D(v),p   D(w),p   D(x),p   D(y),p   D(z),p
+    0     u         2,u      5,u      1,u      ∞        ∞
+    1     ux        2,u      4,x      —        2,x      ∞
+    2     uxy       2,u      3,y      —        —        4,y
+    3     uxyv      —        3,y      —        —        4,y
+    4     uxyvw     —        —        —        —        4,y
+    5     uxyvwz    —        —        —        —        —
+= Least-cost paths: v 2 (u-v), x 1 (u-x), y 2 (u-x-y), w 3 (u-x-y-w), z 4 (u-x-y-z).
+
+## 1cb5694f12  # IPv6 datagram format
+    | version | traffic class |            flow label (20 bits)            |
+    |     payload length (16)  | next header (8) |   hop limit (8)         |
+    |                source address (128 bits)                            |
+    |              destination address (128 bits)                         |
+    |                         data (payload)                              |
+- Fixed **40-byte header**; **version** (6); **traffic class** (priority/QoS); **flow label** identifies datagrams of one flow; **payload length**; **next header** (TCP/UDP or an extension header); **hop limit** (like TTL); 128-bit **addresses**.
+- Removed from IPv4: header checksum (done by other layers), fragmentation fields (no router fragmentation: too-big packets are dropped with an ICMPv6 message), options (moved to extension headers).
+
+## 3e3fc8d172  # CRC; 1101011011 with x⁴ + x + 1
+- **CRC**: the sender treats the d data bits as a polynomial, appends r zeros (r = degree of the generator G) and divides by G using mod-2 (XOR) arithmetic; the remainder R (r bits) is appended. The receiver divides the received bits by G: a zero remainder means no detected error. It detects all burst errors shorter than r + 1 bits and all odd numbers of errors when G has a factor (x + 1).
+    G = x⁴ + x + 1 = 10011, append 0000: 1101011011 0000
+    1101011011 0000 ÷ 10011 (mod-2) → remainder 1110
+= Transmitted bit string: **11010110111110**.
+
+## 846086b398  # addresses at points 3, 4, 6 (A → B; points 4 and 6 lie towards C/D)
+> A (69-9D-DF-CE-8D-72, 128.119.12.63) → B (DC-53-44-4F-1C-C7, 128.119.14.179). The datagram crosses points (1), (2), the router, then (3); IP addresses never change, MAC addresses change at the router.
+    point 3 (router → B's subnet): src MAC 88-55-B6-36-75-D3 (router's B-side interface)
+                                   dst MAC DC-53-44-4F-1C-C7 (B)
+                                   src IP 128.119.12.63, dst IP 128.119.14.179
+- Points 4 and 6 are on the router's other subnet (towards C and D), so a datagram to B never passes them. If the datagram is going to **C** instead (which points 4 and 6 imply):
+    point 6: src MAC DB-B5-7A-FE-38-C9 (router's interface 128.119.69.219; the switch keeps it)
+             dst MAC 90-AA-08-45-82-28 (C)
+             src IP 128.119.12.63, dst IP 128.119.69.114
+- 5. At point 4 vs point 6: **no** (the switch between them doesn't change MACs; both hops show router → C). 6. At point 3 (vs point 2): **yes** (the router rewrote both MACs). 7. Source MAC at point 3: **88-55-B6-36-75-D3**.
+
+## 43640aa038  # OSI vs TCP/IP
+    OSI (7 layers)        TCP/IP (5 layers, Internet stack)
+    Application  ┐
+    Presentation ├──────► Application   (HTTP, DNS, SMTP)
+    Session      ┘
+    Transport    ───────► Transport     (TCP, UDP)
+    Network      ───────► Network       (IP, ICMP, routing)
+    Data link    ───────► Link          (Ethernet, Wi-Fi)
+    Physical     ───────► Physical
+- OSI is a reference model designed before the protocols; TCP/IP grew from working protocols.
+- TCP/IP merges presentation and session into the application (the application handles encryption, compression, sessions itself).
+- OSI distinguishes services, interfaces and protocols strictly; TCP/IP is less formal but is what the Internet runs.
+
+## d83c58a0d6  # four pairs, shared R = 100 Mbps
+    per-pair share of the middle link = 100 / 4 = 25 Mbps
+    throughput = min(Rs, R/4, Rc) = min(100, 25, 80) = 25 Mbps
+- 1. **25 Mbps**. 2. Bottleneck: **R**. 3. Server links: 25/100 = **0.25**. 4. Client links: 25/80 = **0.3125**. 5. Shared link: 100/100 = **1.0**.
+
+## b0d6d23929  # persistent vs non-persistent HTTP + someSchool example
+- **Non-persistent**: at most one object per TCP connection; the connection closes after the response. **Persistent**: the server keeps the connection open, so several objects travel over it (with or without pipelining).
+> Example: www.someSchool.edu/someDepartment/home.index (base HTML + 10 jpeg images) with **non-persistent** HTTP:
+- 1a. The client initiates a TCP connection to the server www.someSchool.edu on port 80. 1b. The server, waiting on port 80, accepts the connection.
+- 2. The client sends an HTTP request message with the URL /someDepartment/home.index into the socket.
+- 3. The server reads the request, forms a response containing the base HTML file and sends it; then it tells TCP to close the connection.
+- 4. The client receives the response; the connection closes; parsing the HTML it finds 10 references to jpeg objects.
+- 5. Steps 1–4 are repeated for each of the 10 images: **11 TCP connections** in total.
+    response time per object = 2 RTT + file transmission time
+    serial total ≈ 11 × 2 RTT = 22 RTT (+ transmission);  persistent with pipelining ≈ 3 RTT
+- Non-persistent costs 2 RTT per object and OS overhead for each connection; browsers mitigate with parallel connections. Persistent HTTP (default in HTTP/1.1) avoids the repeated handshakes.
+
+## cfab785307  # DNS distributed hierarchical database
+                         Root DNS servers
+             ┌────────────────┼─────────────────┐
+         .com TLD          .org TLD          .edu TLD
+        ┌────┴─────┐          │           ┌────┴─────┐
+    yahoo.com  amazon.com  pbs.org   nyu.edu    umass.edu
+     (authoritative DNS servers)
+- No single server holds all mappings (a centralised DNS would be a single point of failure, a traffic bottleneck, far from most clients and hard to maintain).
+- **Root servers** know the TLD servers; **TLD servers** know the authoritative servers of their domains; **authoritative servers** hold the actual records for an organisation's hosts.
+- **Local DNS servers** (not strictly part of the hierarchy) act as proxies for hosts, querying the hierarchy and **caching** answers with TTLs.
+- Example: to resolve www.amazon.com the client goes root → .com TLD → amazon.com authoritative.
+
+## 529008c392  # TCP client-server socket interaction with Python
+    server                                    client
+    serverSocket = socket(AF_INET,            clientSocket = socket(AF_INET,
+                          SOCK_STREAM)                              SOCK_STREAM)
+    serverSocket.bind(('', 12000))
+    serverSocket.listen(1)
+    connSocket, addr = serverSocket.accept()  clientSocket.connect((host, 12000))
+          ◄────────────── TCP 3-way handshake ──────────────►
+    msg = connSocket.recv(1024)          ◄──  clientSocket.send(sentence.encode())
+    connSocket.send(msg.upper())          ──► reply = clientSocket.recv(1024)
+    connSocket.close()                        clientSocket.close()
+    # TCPServer.py
+    from socket import *
+    serverPort = 12000
+    serverSocket = socket(AF_INET, SOCK_STREAM)
+    serverSocket.bind(('', serverPort))
+    serverSocket.listen(1)
+    print('The server is ready to receive')
+    while True:
+        connectionSocket, addr = serverSocket.accept()
+        sentence = connectionSocket.recv(1024).decode()
+        connectionSocket.send(sentence.upper().encode())
+        connectionSocket.close()
+    # TCPClient.py
+    from socket import *
+    serverName, serverPort = 'servername', 12000
+    clientSocket = socket(AF_INET, SOCK_STREAM)
+    clientSocket.connect((serverName, serverPort))
+    sentence = input('Input lowercase sentence: ')
+    clientSocket.send(sentence.encode())
+    print('From Server:', clientSocket.recv(1024).decode())
+    clientSocket.close()
+- The server has a **welcoming socket** (listen/accept) and creates a new **connection socket** for each client; data flows as a reliable byte stream, so no addresses are needed on send/recv.
+
+## 28585ab8ec  # UDP header and error detection
+    |  source port (16)  |  destination port (16) |
+    |     length (16)    |     checksum (16)      |
+    |            application data                 |
+- **UDP**: connectionless, best-effort transport: no handshake, no reliability, no flow/congestion control; small 8-byte header; used for DNS, SNMP, streaming, QUIC/HTTP3.
+- **Length**: header + data in bytes; **checksum**: error detection.
+- **Checksum method**: the sender treats the segment (plus a pseudo-header of IP addresses) as 16-bit words, adds them with **1s-complement** arithmetic (wraparound carries), and puts the **1s complement of the sum** in the checksum field. The receiver adds all words including the checksum: the result must be all 1s (1111 1111 1111 1111); otherwise an error is detected (the segment is discarded or passed with a warning). It cannot detect all errors (e.g. compensating bit flips).
+
+## 3d129fe2c0  # selective repeat with window sizes
+    sender window (N = 4)                    receiver window (N = 4)
+    [ACKed | sent, unACKed | usable | unusable]   [received in order | expected, not yet | buffered out-of-order]
+    pkt0 pkt1 pkt2 pkt3 sent; pkt2 lost
+    rcv: ACK0, ACK1, pkt3 buffered → ACK3
+    sender window slides to 2, sends pkt4, pkt5 (buffered, ACKed)
+    timeout pkt2 → only pkt2 resent → receiver delivers 2, 3, 4, 5 and slides
+- **Sender**: one timer per packet; on timeout resend **only** that packet; on ACK(n) mark n received, and if n is the window base, advance the base to the smallest unACKed number.
+- **Receiver**: ACKs **each** correctly received packet individually; buffers out-of-order packets in its window; delivers in-order runs to the application; re-ACKs packets below its window (so the sender can advance).
+- **Window size**: sender and receiver windows are not synchronised, so with k-bit sequence numbers the window must be **≤ 2^(k−1)** (half the sequence space); otherwise the receiver can't tell a retransmitted old packet from a new one with the same number (e.g. seq 0–3, window 3 fails).
+
+## 2f4a92c9bc b3835237cf  # is a switch self-learning and plug-and-play?
+- **Yes.** A switch builds its forwarding table automatically: when a frame arrives it records (source MAC, incoming interface, time) — **self-learning**; entries age out after a TTL.
+- Forwarding: if the destination is in the table, forward on that interface only (or drop if it is the incoming one); if not, **flood** on all other interfaces.
+- No configuration by an administrator is needed (no addresses on its interfaces, no routing protocol), and hosts are unaware of it (**transparent**) — so it is **plug-and-play**.
+
+## fbd305f4e8  # circuit vs packet switching: four differences
+    Circuit switching                         Packet switching
+    dedicated path reserved before data       no reservation; packets routed hop by hop
+    set-up (and tear-down) phase needed       no set-up; send immediately
+    constant rate, fixed delay, no queuing    variable delay (queuing), jitter, possible loss
+    resources idle during silences            statistical multiplexing: bandwidth shared on demand
+    fewer users supported                     more users for bursty traffic
+    e.g. telephone network                    e.g. the Internet
+
+## 261b23224e  # network of networks, ISP, IXP, peering, two approaches
+- The Internet is a **network of networks**: end systems connect through **access ISPs**, which connect to regional and tier-1 ISPs, so that any two hosts can reach each other.
+- **ISP** (Internet Service Provider): a network providing Internet access/transit to customers (access, regional, tier-1 global ISPs; customers pay providers).
+- **IXP** (Internet Exchange Point): a meeting point (switch fabric) where multiple ISPs and content providers interconnect and **peer**.
+- ISPs at the same level often **peer** directly (exchange traffic settlement-free) to avoid paying an upstream provider for traffic between their customers, and to cut delay.
+- Two fundamental approaches for moving data through links and switches: **circuit switching** and **packet switching**.
+
+## 28797c83aa  # queuing delay: R = 600 kbps, L = 2000 bits
+    L/R = 2000 / 600 000 = 3.333 ms
+    a = 26: I = La/R = 52 000 / 600 000 = 0.0867 → delay = I(L/R)(1 − I) = 0.0867 × 3.333 × 0.9133 = 0.264 ms
+    a = 85: I = 170 000 / 600 000 = 0.2833 → delay = 0.2833 × 3.333 × 0.7167 = 0.677 ms
+- 1. **Yes**, queuing delay varies a lot (it depends on the burst of arrivals in front of each packet).
+- 4. The link sends R/L = 300 packets per second, so 1 s after 874 packets arrive: 874 − 300 = **574** packets remain.
+- 5. With room for 677 packets, 874 − 677 = **197** packets are dropped on arrival.
+= 0.264 ms (a = 26), 0.677 ms (a = 85), 574 packets left, 197 dropped.
+
+## 05e8605b5b  # two sockets of a TCP server + socket activity diagram
+- A TCP server process has a **welcoming (listening) socket**, which all clients contact first to request a connection, and a **connection socket** created by `accept()` for each client, dedicated to communicating with that client.
+    server                                       client
+    create welcoming socket (port 12000)
+    bind, listen
+    wait for incoming connection: accept() ◄──── create client socket, connect to host:12000
+                                                 (TCP 3-way handshake)
+    connectionSocket created
+    read request from connectionSocket ◄──────── send request using clientSocket
+    write reply to connectionSocket ───────────► read reply from clientSocket
+    close connectionSocket                       close clientSocket
+- The welcoming socket stays open to accept further clients; each connection socket is identified by the 4-tuple (client IP, client port, server IP, server port).
+
+## c9c715341d  # Telnet and SNMP
+- **Telnet** (TCP port 23): an application protocol for **remote terminal login**; the client sends the user's keystrokes to the remote host, which runs the commands and returns output (Network Virtual Terminal, option negotiation). Sends everything, including passwords, in **plaintext**, so it has been replaced by **SSH**; still used for testing ports (`telnet host 80`).
+- **SNMP** (Simple Network Management Protocol, UDP ports 161/162): lets a managing server query and configure **managed devices** (routers, switches, servers). Agents on devices keep a **MIB** (management information base) of objects; messages: GetRequest / GetNextRequest / GetBulkRequest, SetRequest, Response, and **Trap** (unsolicited alert from the agent, e.g. link down). Versions v1, v2c (community strings), v3 (authentication and encryption).
+
+## 3a63853f83  # DNS query steps (iterative picture)
+    1. Between steps 1 and 2 the local DNS server first checks: DNS Local (its own cache)
+    2. Between steps 2 and 3 the root's response goes to: DNS Local (a referral to the TLD server)
+    3. Between steps 4 and 5 the TLD's response goes to: DNS Local (a referral to the authoritative server)
+    4. Record type returned by the authoritative server: A record (hostname → IPv4 address)
+    5. Best practice: iterative queries (from the local DNS server), keeping root and TLD servers lightly loaded
+
+## 3268f30ae7  # TCP congestion control; Tahoe vs Reno
+    cwnd
+     ▲          ssthresh
+     │        ●─────────── linear (+1 MSS / RTT)  ✗ triple dup ACK
+     │      ●              Reno: cwnd = ssthresh = cwnd/2 → linear again
+     │    ●                Tahoe: cwnd = 1 → slow start
+     │  ●  exponential (×2 / RTT)
+     │●
+     └──────────────────────────────► transmission round
+- **Slow start**: cwnd starts at 1 MSS and increases by 1 MSS per ACK (doubles every RTT) until it reaches **ssthresh**.
+- **Congestion avoidance (AIMD)**: above ssthresh, cwnd grows by about 1 MSS per RTT (additive increase).
+- **On timeout**: ssthresh = cwnd/2, cwnd = 1 MSS, slow start again.
+- **On 3 duplicate ACKs** (fast retransmit): the missing segment is resent immediately; then the response depends on the version.
+- **TCP Tahoe**: treats triple duplicate ACKs like a timeout: ssthresh = cwnd/2, cwnd = 1, slow start.
+- **TCP Reno**: **fast recovery**: ssthresh = cwnd/2, cwnd = ssthresh + 3 MSS, then grows linearly (no return to slow start); only a timeout resets cwnd to 1. Reno recovers faster from isolated losses.
+
+## 94abe1abbc  # port numbers in reverse direction; seq numbers and timers
+- Segments from B to A have **source port y and destination port x** (the pair is swapped).
+- **Sequence numbers** let the receiver detect **duplicates** (retransmissions after lost ACKs) and **reorder** / detect gaps (missing packets), and let ACKs say exactly which data arrived.
+- **Timers** let the sender recover from **lost packets or lost ACKs**: if no ACK arrives within the timeout, it retransmits; without a timer a lost packet would leave the sender waiting forever.
+
+## cd6768beac  # Dijkstra link-state algorithm with example
+- Every router floods **link-state advertisements**, so all routers know the complete topology and link costs; each runs **Dijkstra** to compute least-cost paths from itself to every destination, then builds its forwarding table.
+    Initialisation: N' = {u}; for each neighbour v: D(v) = c(u, v), else ∞
+    Loop: find w not in N' with minimum D(w); add w to N'
+          for each neighbour v of w not in N': D(v) = min(D(v), D(w) + c(w, v))
+    until all nodes are in N'
+    example (u–v 2, u–x 1, u–w 5, v–x 2, v–w 3, x–w 3, x–y 1, w–y 1, w–z 5, y–z 2):
+    step  N'        D(v)   D(w)   D(x)   D(y)   D(z)
+    0     u         2,u    5,u    1,u    ∞      ∞
+    1     ux        2,u    4,x           2,x    ∞
+    2     uxy       2,u    3,y                  4,y
+    3     uxyv             3,y                  4,y
+    4     uxyvw                                 4,y
+    5     uxyvwz
+- Result: v 2 (u-v), x 1, y 2 (u-x-y), w 3 (u-x-y-w), z 4 (u-x-y-z). Complexity O(n²) (O(n log n) with a heap); oscillations possible with load-dependent costs.
+
+## 0f64db3bfe 69859d9494  # collision and CSMA/CD
+- A **collision** occurs when two or more nodes on a shared broadcast channel transmit at the same time, so their signals overlap and neither frame can be received correctly (possible even with carrier sensing, because of propagation delay).
+    node: frame ready → sense channel ──busy──► wait until idle
+                              │ idle
+                              ▼
+                       transmit, keep listening
+                    ┌─ no collision ─► done
+                    └─ collision detected ─► send 48-bit jam signal, abort
+                                             binary exponential backoff:
+                                             after the m-th collision pick K ∈ {0,…,2^min(m,10) − 1},
+                                             wait K × 512 bit times, sense again
+- **Carrier sense**: listen before transmitting; **collision detection**: abort as soon as a collision is detected (saving time); **backoff**: the random wait grows with the number of collisions, so heavily loaded channels spread retransmissions out. Efficiency = 1 / (1 + 5 t_prop / t_trans).
+
+## 400349a321  # switch filtering/forwarding and self-learning
+- **Filtering**: deciding whether a frame should be forwarded to some interface or dropped. **Forwarding**: deciding which interface(s) the frame should go to. Both use the **switch table** (MAC address, interface, time).
+    when frame arrives on interface x:
+        record (source MAC, x, now) in the table          ← self-learning
+        look up destination MAC:
+        if found on interface y:
+            if y == x: drop the frame                     ← filtering
+            else: forward on interface y only             ← forwarding
+        else: flood on all interfaces except x
+- Entries age out after a timeout, so moved hosts are relearned. No configuration needed (plug-and-play).
+
+## 1f19f69020  # packets in flight on a 100 000 km link
+    packet = 64 B = 512 bits; transmission time = 512 / 8.192 × 10⁹ = 62.5 ns
+    propagation delay = 100 000 km / (2 × 10⁸ m/s) = 10⁸ / 2 × 10⁸ = 0.5 s
+    packets on the link = 0.5 s / 62.5 ns = 8 × 10⁶
+= About **8 million packets** (bandwidth-delay product 8.192 Gbps × 0.5 s = 4.096 Gbits = 8 × 10⁶ × 512 bits). The file size doesn't matter as long as it is larger than this.
+
+## a85655ecb9  # download server queueing (R = 5 Mbps, L = 5000 bits)
+    1. max segments/s = R / L = 5 000 000 / 5000 = 1000 per second
+    2. a = 600: I = La/R = 0.6; L/R = 1 ms; queuing delay = I·(L/R)/(1 − I) = 0.6 × 1 / 0.4 = 1.5 ms
+    3. 1200 arrive in one second, 1000 can be sent → 200 segments remain
+    4. with a 1000-segment buffer, a burst of 1200 → 1200 − 1000 = 200 dropped
+    5. True: smaller L means more segments per second (R/L), though not more bits per second
+
+## 74d40a31a0  # four pairs: R = 400, Rs = 30, Rc = 50 Mbps
+    share of the middle link = 400 / 4 = 100 Mbps
+    throughput = min(30, 100, 50) = 30 Mbps
+- 1. **30 Mbps**. 2. Bottleneck: **Rs** (server links). 3. Server links: 30/30 = **100 %**. 4. Client links: 30/50 = **60 %**. 5. Shared link: 4 × 30 / 400 = **30 %**.
+
+## 8a451bf83d  # reading an HTTP response
+- a. **ETag** is a version identifier for the resource. The client stores it and later sends `If-None-Match: "2d-5e9b2c3b9c000"`; if the resource is unchanged the server replies **304 Not Modified** with no body.
+- b. The client remembers **Last-Modified** and sends it back as `If-Modified-Since`; the server compares dates and sends 304 (no body) if the object hasn't changed, otherwise 200 with the new object, saving bandwidth for unchanged objects.
+- c. **Content-Length: 45** gives the body size in bytes; on a persistent connection the client needs it to know where this response ends and the next begins (otherwise only connection close would mark the end).
+- d. **Date** is when the server generated this response; **Last-Modified** is when the resource itself last changed. Both are needed: Date for cache freshness/age calculations and clock reference, Last-Modified for validation of cached copies.
+- e. The status line gives the protocol version (HTTP/1.1), status code **200** and phrase **OK** (request succeeded, object in the body). On failure the code and phrase change, e.g. 404 Not Found, 400 Bad Request, 301 Moved Permanently (with Location), 500 Internal Server Error, often with an error page body.
+
+## 32555f7456  # cookies for www.ecomstore.com
+- 1. On the first visit the server creates a unique ID (e.g. 1678) and a database entry, and returns `Set-Cookie: 1678`. The browser stores it in its cookie file; on later visits it sends `Cookie: 1678` with each request, so the server looks up the user's session, login and cart.
+    client                               server
+    GET /           ──────────────────►  creates ID 1678 in its database
+                    ◄──────────────────  200 OK, Set-Cookie: 1678
+    POST /login, Cookie: 1678 ────────►  links account to 1678
+    POST /cart (add item), Cookie: 1678 ►  stores cart items for 1678
+    (next day) GET /, Cookie: 1678 ────►  recognises user, restores cart
+                    ◄──────────────────  personalised page
+- 3. Client side: the cookie file (name/ID per site, expiry). Server side: the back-end database keyed by the ID (account, cart, history, preferences).
+- 4. With cookies disabled the server cannot link requests (HTTP is stateless): the user appears new on every visit, must log in again and the cart is lost (unless the site uses URL tokens or another mechanism).
+
+## 3112588a8f  # DNS response times and HTTP object times
+> RTT_l = client ↔ local DNS; RTT_r = local DNS ↔ other servers; RTT₀ = client ↔ web server.
+- a. Figure 1 (iterative): the local server contacts root, TLD and authoritative servers in turn: **RTT_l + 3 RTT_r**.
+- b. Figure 2 (recursive): the query still passes 3 server-to-server hops each way: **RTT_l + 3 RTT_r** (same total, more load on root/TLD).
+- c. Cached at the local server: **RTT_l** in both scenarios.
+> HTML file + 8 small objects, after DNS resolution (time T_DNS):
+    d. non-persistent, serial: T_DNS + 2 RTT₀ (HTML) + 8 × 2 RTT₀ = T_DNS + 18 RTT₀
+    e. non-persistent, 5 parallel: T_DNS + 2 RTT₀ + 2 rounds × 2 RTT₀ = T_DNS + 6 RTT₀
+    f. persistent (pipelined): T_DNS + 2 RTT₀ + 1 RTT₀ = T_DNS + 3 RTT₀
+       (persistent without pipelining: T_DNS + 2 RTT₀ + 8 RTT₀ = T_DNS + 10 RTT₀)
+
+## 455392225b  # distribution time: F = 15 Gbit, us = 30 Mbps, d = 2 Mbps, N = 100
+    client-server: D = max(N·F/us, F/dmin)
+    P2P:           D = max(F/us, F/dmin, N·F/(us + N·u))
+    N·F = 1.5 × 10¹² bits;  F/us = 500 s;  F/dmin = 7500 s
+                    u = 300 kbps                      u = 700 kbps
+    client-server   max(50 000, 7500) = 50 000 s      50 000 s
+    P2P             1.5e12/(30e6 + 30e6) = 25 000 s   1.5e12/(30e6 + 70e6) = 15 000 s
+- Client–server time doesn't depend on peer upload; P2P improves as peers contribute more upload capacity.
+
+## 2eda1f1732  # BitTorrent distributing a 500 MB video
+- 1. The 500 MB file is split into 1000 chunks of 0.5 MB; a tracker lists the swarm. The seed uploads chunks to some peers; peers exchange chunk lists with neighbours and request the **rarest chunks first**, so different peers hold different chunks and quickly start uploading to each other; each peer's 2 Mbps upload adds capacity, so the swarm's total capacity grows with the 100 peers instead of being limited to the seed's 10 Mbps.
+- 2. **Tit-for-tat**: each peer uploads to the 4 neighbours that give it the highest download rate (re-evaluated every 10 s) and chokes the rest; a freeloader that never uploads is rarely chosen and only gets data through the one **optimistically unchoked** slot (random, every 30 s), so its download is slow. Peers that contribute get better rates, which encourages fairness.
+- 3. A peer leaving at 80 % takes away its upload capacity; if it held chunks that few others had, those chunks become rarer or unavailable until the seed or others re-supply them, slowing everyone else (and the leaver must restart or resume later). Many early departures reduce swarm capacity and can threaten availability if no seed remains.
+
+## 1b3fda22cb  # SMTP from Alice to Bob
+- 1. Alice composes the message in her user agent (MIME encodes the image attachment: `multipart/mixed`, base64) and submits it to **companyA.com's mail server** (SMTP, port 587/25); it is placed in the server's outgoing **message queue**.
+- 2. The companyA server looks up the **MX record** of companyB.com in DNS and opens a **TCP connection to port 25** of companyB's mail server.
+- 3. SMTP handshake and transfer:
+    S: 220 mail.companyB.com
+    C: HELO mail.companyA.com          S: 250 Hello
+    C: MAIL FROM:<alice@companyA.com>  S: 250 OK
+    C: RCPT TO:<bob@companyB.com>      S: 250 OK
+    C: DATA                            S: 354 start mail input
+    C: headers + MIME body (text + base64 image) ... "."   S: 250 queued
+    C: QUIT                            S: 221 bye
+- 4. companyB's server places the message in **Bob's mailbox**. (Push protocol; 7-bit ASCII, hence MIME.) Bob later downloads it with **POP3** (port 110) from his server.
+
+## cf0ffd534b  # rdt2.2 (NAK-free) sender and receiver FSMs
+    sender
+    [wait for call 0 from above] ─ rdt_send(data): sndpkt = make_pkt(0, data, checksum); udt_send(sndpkt) ─►
+    [wait for ACK 0] ─ rdt_rcv(rcvpkt) && (corrupt(rcvpkt) || isACK(rcvpkt, 1)): udt_send(sndpkt) (stay)
+                     ─ rdt_rcv(rcvpkt) && notcorrupt(rcvpkt) && isACK(rcvpkt, 0): Λ ─►
+    [wait for call 1 from above] ─ rdt_send(data): sndpkt = make_pkt(1, data, checksum); udt_send(sndpkt) ─►
+    [wait for ACK 1] ─ corrupt || isACK(rcvpkt, 0): udt_send(sndpkt) (stay)
+                     ─ notcorrupt && isACK(rcvpkt, 1): Λ ─► [wait for call 0]
+    receiver
+    [wait for 0 from below] ─ notcorrupt && has_seq0: extract, deliver_data, sndpkt = make_pkt(ACK, 0, checksum), udt_send ─► [wait for 1]
+                            ─ corrupt || has_seq1: udt_send(sndpkt)   (re-send the last ACK, i.e. ACK 1)
+    [wait for 1 from below] ─ notcorrupt && has_seq1: extract, deliver_data, sndpkt = make_pkt(ACK, 1, checksum), udt_send ─► [wait for 0]
+                            ─ corrupt || has_seq0: udt_send(sndpkt)   (re-send ACK 0)
+- Instead of a NAK, the receiver re-sends an **ACK for the last correctly received packet** (with its sequence number). A **duplicate ACK** (wrong number) or a **corrupted ACK** makes the sender retransmit; sequence numbers let the receiver discard duplicates.
+
+## 0674f04fc5  # TCP three-way handshake and connection teardown with states
+    client                                        server
+    CLOSED                                        LISTEN
+    SYN_SENT    ── SYN (seq = x) ──────────────►  SYN_RCVD
+    ESTABLISHED ◄── SYNACK (seq = y, ack = x+1) ─
+                ── ACK (ack = y+1) ────────────►  ESTABLISHED
+    ... data ...
+    FIN_WAIT_1  ── FIN (seq = u) ───────────────►  CLOSE_WAIT
+    FIN_WAIT_2  ◄── ACK (ack = u+1) ─────────────
+                ◄── FIN (seq = v) ─────────────── LAST_ACK
+    TIMED_WAIT  ── ACK (ack = v+1) ─────────────►  CLOSED
+    (wait 2 × MSL) → CLOSED
+- Establishment exchanges initial sequence numbers in three segments; teardown closes each direction separately (FIN + ACK each way); TIMED_WAIT lets the final ACK be resent if it is lost.
+
+## ab0d80e272  # reading the cwnd graph
+- 1. **Slow start**: rounds **1–5** (cwnd doubles: 2, 4, 8, 16, 32) and again **19–22** after the timeout (1, 2, 4, 8).
+- 2. **Congestion avoidance**: rounds **5–10** (32 → 38, +1 per round) and **11–16** (19 → 24, linear).
+- 3. After round 10 the window drops to about half (≈ 19), not to 1, so the loss was detected by a **triple duplicate ACK** (fast recovery): ssthresh = 38/2 = **19**, cwnd = **19** (+3 MSS during fast recovery in Reno).
+- 4. After round 16 the window falls to 1, so the loss was detected by a **timeout**: ssthresh = 24/2 = **12**, cwnd = **1**.
+- 5. Segments sent per round in slow start: 2, 4, 8, 16, 32 → cumulative 2, 6, 14, 30, 62, so the **52nd segment** is sent in **round 5**. (If the first round's window is 1 instead, the totals are 1, 3, 7, 15, 31, 63 and it is round 6.)
+
+## facd3efd96  # VLSM: 10.0.0.0/24 for 50, 20, 10, 4 hosts
+    hosts  block (incl. network + broadcast)   subnet            usable hosts
+    50     64  (/26)                           10.0.0.0/26       10.0.0.1 – 10.0.0.62
+    20     32  (/27)                           10.0.0.64/27      10.0.0.65 – 10.0.0.94
+    10     16  (/28)                           10.0.0.96/28      10.0.0.97 – 10.0.0.110
+    4      8   (/29)                           10.0.0.112/29     10.0.0.113 – 10.0.0.118
+- Allocate largest first so every block starts on a boundary of its own size; 10.0.0.120 – 10.0.0.255 stays free.
+
+## e30d9fb464  # CRC for 110010101 with x⁴ + x² + 1
+    G = 10101; append 0000 → 110010101 0000
+    divide (mod-2) by 10101 → remainder 1011
+    transmitted frame: 110010101 1011
+- At the receiver, 1100101011011 ÷ 10101 leaves remainder **0000**, so (with no channel errors) the frame is **accepted**; any non-zero remainder would cause it to be dropped.
+
+## c578a74a55  # Dijkstra from u (u, v, w, x, y, z)
+> Links: u–x 7, u–w 4, u–v 9, x–w 2, x–y 6, x–z 7, w–y 8, w–v 6, v–y 4, y–z 3.
+    step  N'          D(v),p   D(w),p   D(x),p   D(y),p   D(z),p
+    0     u           9,u      4,u      7,u      ∞        ∞
+    1     uw          9,u      —        6,w      12,w     ∞
+    2     uwx         9,u      —        —        12,w     13,x
+    3     uwxv        —        —        —        12,w     13,x
+    4     uwxvy       —        —        —        —        13,x
+    5     uwxvyz
+= w 4 (u-w), x 6 (u-w-x), v 9 (u-v), y 12 (u-w-y; u-w-x-y also costs 12), z 13 (u-w-x-z).
+
+## 5cb74b8845  # 802.11 frame; hidden terminals
+    | frame control (2) | duration (2) | address 1 (6) | address 2 (6) | address 3 (6) |
+    | seq control (2) | address 4 (6) | payload (0–2312) | CRC (4) |
+- i. **Four address fields**: address 1 = receiver (next hop: AP or wireless host), address 2 = transmitter, address 3 = MAC of the router interface the AP connects to (the AP is transparent to it), address 4 only in ad hoc/bridging (WDS). **Duration** reserves the channel (for RTS/CTS and the ACK); **sequence control** lets the receiver drop duplicates caused by lost ACKs; **frame control** has type/subtype, To/From AP bits, power management, retry, WEP/protected bits. Ethernet has only 2 addresses, no duration or sequence fields, and relies on CSMA/CD rather than link-layer ACKs.
+- ii. **Hidden terminal**: A and C both reach the AP B but can't hear each other, so carrier sensing fails and their frames collide at B. 802.11 uses **CSMA/CA** with optional **RTS/CTS**: the sender sends a short **RTS**; the AP replies with **CTS** heard by all its stations (including hidden ones), which defer for the duration in the CTS (NAV); then DATA and ACK. Collisions can only happen on the short RTS frames. Plus random backoff (DIFS, contention window) and link-layer ACKs (SIFS) instead of collision detection.
+
+## b7086f050a  # delays, loss, throughput
+- **Transmission delay**: time to push all of a packet's bits onto the link: L / R.
+- **Propagation delay**: time for a bit to travel from one end of the link to the other: d / s (s ≈ 2 × 10⁸ m/s).
+- **Queuing delay**: time a packet waits in a router's output buffer before transmission; depends on traffic intensity La/R.
+- **Processing delay**: time to examine the header, check bit errors and decide the output link (microseconds).
+- **Packet loss**: a packet arriving at a full buffer is dropped (and may be retransmitted by the sender/TCP).
+- **Throughput**: the rate (bits/s) at which bits are delivered from sender to receiver; end-to-end it is limited by the bottleneck link, min(R1, R2, …).
+
+## 6c8f59383d  # circuits A–B 14, B–C 16, C–D 20, D–A 17
+- i. Every connection could use a single link: maximum = 14 + 16 + 20 + 17 = **67** connections.
+- ii. Each connection uses two consecutive links clockwise (A→C uses AB + BC, B→D uses BC + CD, C→A uses CD + DA, D→B uses DA + AB). Each connection uses one of {AB, CD} and one of {BC, DA}, so the total ≤ min(14 + 20, 16 + 17) = 33; it is achievable (A→C 13, B→D 3, C→A 17, D→B 0) → **33**.
+- iii. **Yes.** Route A→C: 4 via B (A-B-C) and 8 via D (A-D-C); B→D: 6 via C (B-C-D) and 9 via A (B-A-D).
+    AB: 4 + 9 = 13 ≤ 14    BC: 4 + 6 = 10 ≤ 16    CD: 8 + 6 = 14 ≤ 20    DA: 8 + 9 = 17 ≤ 17
+
+## b318671019  # distribution of F = 8 Gbit to 6 peers
+    us = 79 Mbps; dmin = 17 Mbps (peer 5); Σu = 30 + 16 + 16 + 22 + 14 + 28 = 126 Mbps; N·F = 48 000 Mbit
+    (i) client-server: max(N·F/us, F/dmin) = max(48 000/79, 8000/17) = max(607.6, 470.6) = 607.6 s
+    (ii) the server's upload limits it → S
+    (iii) P2P: max(F/us, F/dmin, N·F/(us + Σu)) = max(101.3, 470.6, 48 000/205 = 234.1) = 470.6 s
+= Client–server **607.6 s** (cause **S**); P2P **470.6 s** (limited by peer 5's download rate).
+
+## a23e62a446 3a1041f4e7  # DHCP
+- **Dynamic Host Configuration Protocol** lets a host obtain an IP address (and subnet mask, default gateway, DNS server) automatically when it joins a network; plug-and-play, addresses are **leased** for a time and can be reused.
+    client (0.0.0.0:68)                     DHCP server (port 67)
+    DHCP DISCOVER  (broadcast 255.255.255.255) ─►
+                 ◄─ DHCP OFFER (offered IP, lease time)
+    DHCP REQUEST   (broadcast, echoes the chosen offer) ─►
+                 ◄─ DHCP ACK (confirms the address + configuration)
+- Runs over UDP; a relay agent in the router forwards messages when the server is on another subnet; the client renews the lease before it expires.
+
+## cebbecc9ed  # causes of congestion
+- **Too many senders / too high input rate** for the bottleneck link capacity: queues grow, so delay grows sharply as throughput approaches capacity.
+- **Finite buffers**: packets are dropped when buffers overflow, and **retransmissions** use capacity for duplicate copies (unneeded retransmissions after premature timeouts add more).
+- **Multi-hop paths**: a packet dropped downstream wastes the upstream capacity already used to carry it; with heavy load, throughput can collapse.
+- Slow routers (processing), bursty traffic, mismatched link speeds and lack of flow/congestion control at senders also cause congestion.
+
+## 5d9182346a  # 5 segments, segment 2 lost: GBN, SR, TCP
+    GBN : A sends 1, 2, 3, 4, 5, then (after timeout) 2, 3, 4, 5  → 9 segments
+          B sends ACK1, ACK1, ACK1, ACK1, ACK2, ACK3, ACK4, ACK5  → 8 ACKs
+    SR  : A sends 1, 2, 3, 4, 5, then 2                           → 6 segments
+          B sends ACK1, ACK3, ACK4, ACK5, ACK2                    → 5 ACKs
+    TCP : A sends 1, 2, 3, 4, 5, then 2 (fast retransmit)         → 6 segments
+          B sends ACK2, ACK2, ACK2, ACK2, ACK6                    → 5 ACKs
+          (TCP ACKs carry the next expected number)
+- (ii) **TCP**: the three duplicate ACKs trigger fast retransmit of segment 2 without waiting for a timeout, while GBN and SR must wait for the (long) timeout.
+
+## a91005efe7  # 16.0.0.0/8 into 500 subnets
+    500 subnets → 9 subnet bits (2⁹ = 512 ≥ 500) → /8 + 9 = /17
+    i.   subnet mask 255.255.128.0 (/17)
+    ii.  addresses per subnet = 2^(32−17) = 2¹⁵ = 32 768
+    iii. first subnet: 16.0.0.0/17 → first 16.0.0.0, last 16.0.127.255
+         500th subnet (index 499): 499 × 32 768 → 16.249.128.0/17
+                                   first 16.249.128.0, last 16.249.255.255
+
+## 92dd66c732  # classful addressing
+    class  first bits  first octet   network/host bits   default mask       networks × hosts
+    A      0           1 – 126       8 / 24              255.0.0.0          126 × 16 777 214
+    B      10          128 – 191     16 / 16             255.255.0.0        16 384 × 65 534
+    C      110         192 – 223     24 / 8              255.255.255.0      2 097 152 × 254
+    D      1110        224 – 239     multicast           —
+    E      1111        240 – 255     reserved/experimental
+- The class (and so the network/host split) is fixed by the leading bits; 127.x is loopback.
+- Drawback: very coarse blocks (a firm needing 2000 addresses got a class B with 65 534) → wasted addresses and exhaustion; replaced by **CIDR** (a.b.c.d/x) with arbitrary prefix lengths.
+
+## 783fe43952  # distance vector vs link state
+    Distance vector (e.g. RIP)                Link state (e.g. OSPF)
+    each router knows only costs to its       each router learns the full topology via
+    neighbours + their distance vectors       flooded link-state advertisements
+    Bellman-Ford: Dx(y) = min_v {c(x,v)+Dv(y)} Dijkstra on the complete graph
+    decentralised, iterative, asynchronous    global information, then local computation
+    messages only to neighbours, when a       LSAs flooded to all routers: O(nE) messages
+    vector changes
+    convergence varies; count-to-infinity     O(n²) computation; fast convergence,
+    problem (poisoned reverse helps)          oscillations possible with load-based costs
+    an error propagates through the network   each router computes its own table: more robust
+
+## 9759572ef8  # Dijkstra from x (least-cost tree)
+> The figure is missing from the paper scan; the standard 6-node network is assumed: u–v 2, u–x 1, u–w 5, v–x 2, v–w 3, x–w 3, x–y 1, w–y 1, w–z 5, y–z 2.
+    step  N'        D(u),p  D(v),p  D(w),p  D(y),p  D(z),p
+    0     x         1,x     2,x     3,x     1,x     ∞
+    1     xu        —       2,x     3,x     1,x     ∞
+    2     xuy       —       2,x     2,y     —       3,y
+    3     xuyv      —       —       2,y     —       3,y
+    4     xuyvw     —       —       —       —       3,y
+    5     xuyvwz
+    least-cost tree:        x
+                          / | \
+                         u  v  y
+                              / \
+                             w   z
+= u 1, v 2, y 1, w 2 (x-y-w), z 3 (x-y-z).
+
+## e89bb19b3a  # switches vs routers
+    Switch                                   Router
+    link-layer (layer 2) device              network-layer (layer 3) device
+    forwards frames by MAC address           forwards datagrams by IP address
+    self-learning table, plug-and-play       forwarding tables from routing algorithms,
+                                             must be configured (IP addresses, protocols)
+    connects hosts within one LAN /          interconnects different networks/subnets,
+    broadcast domain                         separates broadcast domains
+    spanning tree, no loops allowed          supports loops, chooses best paths
+    fast, cheap                              more processing (TTL, checksum, ARP, NAT, ACLs)
+
+## 9b772c9a20  # caravan: 20 cars, 5 s/car, 500 km at 20 km/s
+    1. service time of one car                = 5 s
+    2. whole caravan served (20 × 5 s)        = 100 s
+    3. first car's trip to the next booth     = 500 / 20 = 25 s
+    4. last car's trip to the next booth      = 25 s
+    5. first car leaves at t = 5, arrives t = 30; the last car leaves at t = 100 and arrives
+       at t = 125, so the first car starts service at t = 125 → 120 s after leaving
+    6. two cars in service at once (one per booth)?  No
+    7. zero cars in service at some time?  Yes (between t = 100 and t = 125)
+
+## 8d8ee6e33f  # end-to-end delay over 3 links, L = 12 000 bits
+    link 1: 10 Mbps, 1 km     d_trans = 12 000 / 10⁷ = 1.2 ms      d_prop = 10³ / 3×10⁸ = 0.00333 ms
+    link 2: 100 Mbps, 500 km  d_trans = 0.12 ms                     d_prop = 5×10⁵ / 3×10⁸ = 1.66667 ms
+    link 3: 1 Gbps, 1 km      d_trans = 0.012 ms                    d_prop = 0.00333 ms
+    total = (1.2 + 0.12 + 0.012) + (0.00333 + 1.66667 + 0.00333) = 1.332 + 1.67333 = 3.00533 ms
+= End-to-end delay ≈ **3.01 ms** (0.0030 s), ignoring queuing and processing.
+
+## 7476d685ca  # circuit-switched file transfer with TDM
+    each circuit gets one of 16 slots: 2 Mbps / 16 = 125 kbps
+    transmission time = 1 200 000 / 125 000 = 9.6 s
+    total = circuit set-up 0.3 s + 9.6 s = 9.9 s
+= i. **9.9 s**.
+- ii. Packet vs circuit switching: packet switching sends packets without reservation (store-and-forward, statistical multiplexing, variable delay/loss, no set-up, efficient for bursty data); circuit switching reserves a fixed share (FDM/TDM) end to end after a set-up phase (guaranteed rate and constant delay, idle capacity wasted, fewer users).
+
+## bde907250a  # FTP, SMTP, SNMP, Telnet
+- **FTP** (File Transfer Protocol): transfers files between a client and server; uses **two TCP connections**: a control connection (port 21, commands like USER, PASS, LIST, RETR, STOR, sent *out-of-band*) and a separate data connection (port 20) opened for each file; the server keeps user state (current directory).
+- **SMTP** (Simple Mail Transfer Protocol, TCP port 25): pushes mail from the sender's user agent/mail server to the recipient's mail server; command/response (HELO, MAIL FROM, RCPT TO, DATA, QUIT); 7-bit ASCII messages (MIME for attachments); mail is retrieved with POP3/IMAP/HTTP.
+- **SNMP** (Simple Network Management Protocol, UDP 161/162): a manager polls/sets variables in agents' MIBs on network devices (Get, GetNext, GetBulk, Set, Response) and receives Trap notifications.
+- **Telnet** (TCP 23): remote terminal login; the client relays keystrokes and displays output; insecure plaintext (replaced by SSH).
+
+## e972080264  # multiplexing, demultiplexing; connection-oriented demux
+- **Multiplexing** (at the sender): gathering data from several sockets, adding transport headers (with port numbers) and passing the segments to the network layer. **Demultiplexing** (at the receiver): using header fields to deliver each received segment to the correct socket.
+- **Connection-oriented (TCP) demultiplexing**: a TCP socket is identified by the **4-tuple** (source IP, source port, destination IP, destination port); the receiving host uses all four values to choose the socket.
+    web server 128.119.40.186:80 with three connections:
+    client A 192.168.1.10:9157  → socket 1
+    client A 192.168.1.10:5775  → socket 2   (same host, different source port)
+    client C 64.10.2.2:9157     → socket 3   (same source port, different host)
+- All three segments have destination port 80, yet go to different sockets because their 4-tuples differ (servers create a new socket per connection). UDP, by contrast, demultiplexes only on the destination IP and port.
+
+## 840b2d542b  # GBN and SR working, losses, timing diagrams
+> **Go-Back-N**: sender may have up to N unACKed packets; **cumulative ACKs**; **one timer** for the oldest unACKed packet; on timeout it resends **all** unACKed packets. The receiver accepts only the in-order packet, discards out-of-order ones and re-ACKs the last in-order packet.
+    window N = 4                                   receiver (expects 2)
+    send 0 1 2 3          ACK0, ACK1               0 ✓  1 ✓  2 ✗ lost
+    window slides, send 4, 5                       3, 4, 5 discarded → ACK1, ACK1, ACK1
+    timeout(2): resend 2 3 4 5                     2 3 4 5 accepted → ACK2..ACK5
+> **Selective Repeat**: receiver ACKs each correctly received packet **individually** and **buffers** out-of-order packets; the sender keeps a **timer per packet** and resends **only** the lost/corrupted one; windows of size N at both ends (N ≤ half the sequence space).
+    send 0 1 2 3                                   0 ✓ ACK0, 1 ✓ ACK1, 2 lost, 3 buffered ACK3
+    send 4 5                                       4, 5 buffered, ACK4, ACK5
+    timeout(2): resend only 2                      2 ✓ → deliver 2 3 4 5, ACK2
+- **Corrupted packets** are detected by the checksum and treated as lost (dropped, no ACK, or a duplicate ACK in GBN). **Lost or corrupted ACKs**: in GBN a later cumulative ACK covers them; otherwise the timeout retransmits. In SR the sender retransmits the un-ACKed packet on its timeout and the receiver re-ACKs the duplicate.
+
+## d9e0b4cd0f  # TCP segment structure
+    0                    16                    31
+    |  source port #      |  dest port #        |
+    |            sequence number                |
+    |         acknowledgement number            |
+    | hdr len | unused |C|E|U|A|P|R|S|F| receive window |
+    |  Internet checksum  |  urgent data pointer |
+    |          options (variable length)        |
+    |          application data (variable)      |
+- **Ports** for multiplexing; **sequence number** = byte-stream number of the first data byte; **acknowledgement number** = next byte expected (cumulative ACK); **header length** in 32-bit words (20 bytes without options); flags: **ACK**, **RST**, **SYN**, **FIN** (connection management), PSH, URG, plus **CWR/ECE** for congestion notification; **receive window** = bytes the receiver is willing to accept (flow control); **checksum** like UDP's; options (MSS, window scaling, timestamps, SACK).
+
+## 3198a95035  # VLSM 192.168.1.0/24 for 28, 52, 15, 5 hosts
+    hosts  block       subnet               usable hosts
+    52     64 (/26)    192.168.1.0/26       192.168.1.1 – 192.168.1.62     (broadcast .63)
+    28     32 (/27)    192.168.1.64/27      192.168.1.65 – 192.168.1.94    (broadcast .95)
+    15     32 (/27)    192.168.1.96/27      192.168.1.97 – 192.168.1.126   (broadcast .127)
+    5      8  (/29)    192.168.1.128/29     192.168.1.129 – 192.168.1.134  (broadcast .135)
+- 15 hosts + network + broadcast = 17 > 16, so it needs a /27; allocating largest first keeps all blocks aligned; 192.168.1.136 onwards stays free.
+
+## d1a14e692f  # NAT translation with port numbers
+    private LAN 10.0.0.0/24              NAT router                      Internet
+    10.0.0.1 ─┐                     WAN side 138.76.29.7
+    10.0.0.2 ─┼── switch ── LAN side 10.0.0.4
+    10.0.0.3 ─┘
+    NAT translation table
+    WAN side address        LAN side address
+    138.76.29.7, 5001       10.0.0.1, 3345
+    138.76.29.7, 5002       10.0.0.2, 4621
+    138.76.29.7, 5003       10.0.0.3, 3345
+- Outgoing datagram: the router replaces (source IP, source port) = (10.0.0.1, 3345) with (138.76.29.7, 5001), records the mapping, recomputes checksums and forwards.
+- Incoming reply to 138.76.29.7:5001: the router looks up the table and rewrites the destination to 10.0.0.1:3345.
+- All hosts share one public IP; the 16-bit port field allows ~60 000 simultaneous connections; hosts behind NAT are not directly reachable from outside (unless port forwarding), and NAT violates the end-to-end principle.
+
+## 416b39d9c8  # Dijkstra steps + least-cost paths from u
+> Steps: (1) N' = {u}; D(v) = c(u, v) for neighbours, ∞ otherwise. (2) Repeat: pick the node w ∉ N' with the smallest D(w), add it to N', and update D(v) = min(D(v), D(w) + c(w, v)) for its neighbours not in N'. (3) Stop when all nodes are in N'; the predecessor p(v) gives the paths.
+> Links: u–x 5, u–w 3, u–v 7, x–w 4, x–y 7, x–z 9, w–y 8, w–v 3, v–y 4, y–z 2.
+    step  N'         D(v),p   D(w),p   D(x),p   D(y),p   D(z),p
+    0     u          7,u      3,u      5,u      ∞        ∞
+    1     uw         6,w      —        5,u      11,w     ∞
+    2     uwx        6,w      —        —        11,w     14,x
+    3     uwxv       —        —        —        10,v     14,x
+    4     uwxvy      —        —        —        —        12,y
+    5     uwxvyz
+= w 3 (u-w), x 5 (u-x), v 6 (u-w-v), y 10 (u-w-v-y), z 12 (u-w-v-y-z).
+
+## 2f039d4e91  # 802.11 LAN architecture; active vs passive scanning
+    Internet ── router ── switch ──┬── AP 1 (BSS 1) ··· wireless hosts
+                                   └── AP 2 (BSS 2) ··· wireless hosts
+- i. The basic unit is a **Basic Service Set (BSS)**: wireless hosts plus an **access point (AP)** (infrastructure mode); APs connect through a wired distribution system (switch/router) to the Internet; several BSSs form an extended service set. Each AP has an SSID and channel; hosts **associate** with one AP. Without an AP, hosts form an ad hoc network (IBSS).
+- ii. **Passive scanning**: APs periodically broadcast **beacon frames** (SSID, MAC); the host listens on each channel, then sends an association request to the chosen AP. **Active scanning**: the host broadcasts **probe request** frames; APs in range reply with probe responses; the host then selects an AP and associates. Active is faster, passive saves energy and generates no traffic.

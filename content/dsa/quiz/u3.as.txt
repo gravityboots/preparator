@@ -1,0 +1,29 @@
+# DSA Unit 3 weekly assignments (materials/DSA/Assignments), transcribed, not solved.
+
+## Assignment · trees
+? Implement tree using an array of nodes. Provide a suitable {AS}
+    memory manager - which holds indices of all free nodes.
+    On allocation, it pops an index.
+    on deallocation, it pushes the index.
+    On this tree, support the following functions.
+
+? count the # of nodes {AS}
+
+? count the # of leaves {AS}
+
+? compare two trees {AS}
+    d) copy a tree to anotherthe
+    e) provide different ways of traversal
+    
+    also,
+    f) thread such a tree
+    g) make it an expression tree
+
+? provide a level order display of a tree {AS}
+    (for both the implementations)
+
+? check whether a given tree is a BST (challenging) {AS}
+
+? create a binary tree (not a BST) where the insertion specifies the {AS}
+    key of the parent and whether the new node should be to the left or
+    the right of the parent.

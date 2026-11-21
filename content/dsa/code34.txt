@@ -1,0 +1,1329 @@
+=== u3-code | Codes & algorithms | every Unit 3 file | Codes & algorithms
+> Every operation in the Unit 3 course code, in your naming, plus the expression tree, heapsort and AVL insert from the notes (marked). Open a card for how it works, then read the code below it. Each group was compiled and run.
+
+### Binary search tree · tree/one … five
+@ Structure and init | tree.h | The tree wraps a root pointer; node functions recurse on node_t *, tree functions call them with the root.
+- Empty tree: `root == NULL`.
+- Pattern used everywhere: `void op(tree_t *p)` calls `op_recursive(p->root)`.
+```c
+typedef struct node {
+    int key;
+    struct node *left;
+    struct node *right;
+} node_t;
+typedef struct tree {
+    node_t *root;
+} tree_t;
+
+void init(tree_t *p) { p->root = NULL; }
+```
+@ Insert | tree.c (one) | Smaller keys go left, the rest right, until an empty spot; the recursive call returns the subtree root so the parent can relink it.
+- At NULL, return the new node: that is how the leaf gets attached.
+- Every other call returns `root` unchanged, so the assignments `root->left = …` are harmless on the way back.
+- Equal keys go right. Cost ∝ height.
+- 50, 30, 70, 20, 40 builds root 50 with 30 (children 20, 40) on the left and 70 on the right.
+```c
+static node_t *insert_recursive(node_t *root, node_t *temp) {
+    if (root == NULL)
+        root = temp;                        // empty spot: attach here
+    else if (root->key > temp->key)
+        root->left = insert_recursive(root->left, temp);
+    else
+        root->right = insert_recursive(root->right, temp);
+    return root;
+}
+void insert(tree_t *p, int key) {
+    node_t *temp = malloc(sizeof(node_t));
+    temp->key = key;
+    temp->left = temp->right = NULL;
+    p->root = insert_recursive(p->root, temp);
+}
+```
+@ Preorder, inorder, postorder | tree.c (four) | Same three lines in a different order: print before (pre), between (in) or after (post) the two recursive calls.
+- **Preorder** root-left-right: copies a tree's shape; first item is the root.
+- **Inorder** left-root-right: a BST comes out **sorted**.
+- **Postorder** left-right-root: last item is the root; used for freeing and for evaluating.
+- Each visits every node once: ∝ n. The recursion depth is the height.
+```c
+static void preorder(node_t *temp) {
+    if (temp) {
+        printf("%d ", temp->key);
+        preorder(temp->left);
+        preorder(temp->right);
+    }
+}
+static void inorder(node_t *temp) {
+    if (temp) {
+        inorder(temp->left);
+        printf("%d ", temp->key);
+        inorder(temp->right);
+    }
+}
+static void postorder(node_t *temp) {
+    if (temp) {
+        postorder(temp->left);
+        postorder(temp->right);
+        printf("%d ", temp->key);
+    }
+}
+void disp_preorder(tree_t *p)  { preorder(p->root);  printf("\n"); }
+void disp_inorder(tree_t *p)   { inorder(p->root);   printf("\n"); }
+void disp_postorder(tree_t *p) { postorder(p->root); printf("\n"); }
+```
+@ Count nodes and leaves | tree.c (two) | Answer for NULL, then combine left and right: nodes = 1 + L + R; leaves = 1 at a childless node, else L + R.
+- The leaf test comes after the NULL test, or `temp->left` dereferences NULL.
+```c
+int number_of_nodes_recursive(node_t *temp) {
+    if (temp == NULL) return 0;
+    return 1 + number_of_nodes_recursive(temp->left)
+             + number_of_nodes_recursive(temp->right);
+}
+int number_of_leaves_recursive(node_t *temp) {
+    if (temp == NULL) return 0;
+    if (temp->left == NULL && temp->right == NULL) return 1;
+    return number_of_leaves_recursive(temp->left)
+         + number_of_leaves_recursive(temp->right);
+}
+int number_of_nodes(tree_t *p)  { return number_of_nodes_recursive(p->root); }
+int number_of_leaves(tree_t *p) { return number_of_leaves_recursive(p->root); }
+```
+@ Copy a tree | tree.c (three) | Preorder copy: make a node with the same key, then set its left and right to copies of the source's subtrees.
+- NULL copies to NULL; that is the base case.
+- The copy has the same shape, not just the same keys, so it is an exact duplicate.
+- The tree function is `copy(src, dst)`: source first.
+```c
+node_t *copy_recursive(node_t *src) {
+    if (src == NULL)
+        return NULL;
+    node_t *temp = malloc(sizeof(node_t));
+    temp->key = src->key;
+    temp->left = copy_recursive(src->left);
+    temp->right = copy_recursive(src->right);
+    return temp;
+}
+void copy(tree_t *src, tree_t *dst) {
+    dst->root = copy_recursive(src->root);
+}
+```
+@ Are two trees the same? | tree.c (three) | Both NULL: same. Exactly one NULL: different. Otherwise the keys must match and both pairs of subtrees must be the same.
+- `&&` short-circuits, so it stops at the first difference.
+- Checks shape **and** keys. Two BSTs holding the same keys can still differ if the insert order differed.
+```c
+int are_same_recursive(node_t *root1, node_t *root2) {
+    if (root1 == NULL && root2 == NULL) return 1;
+    if (root1 == NULL || root2 == NULL) return 0;
+    return root1->key == root2->key
+        && are_same_recursive(root1->left, root2->left)
+        && are_same_recursive(root1->right, root2->right);
+}
+int are_same(tree_t *t1, tree_t *t2) {
+    return are_same_recursive(t1->root, t2->root);
+}
+```
+@ Search | tree.h (listed as step 5) | Compare with the current key and go left or right; stop at a match or at NULL.
+- Listed in the course header but not written there; this is the standard version from the notes.
+- One root-to-leaf path at most: ∝ height. No recursion needed.
+```c
+node_t *search(tree_t *p, int key) {
+    node_t *cur = p->root;
+    while (cur != NULL && cur->key != key)
+        cur = key < cur->key ? cur->left : cur->right;
+    return cur;                             // NULL if not found
+}
+```
+@ Delete a key | tree.c (five) | Find the key; leaf: free it; one child: the child takes its place; two children: copy the inorder successor's key in, then delete the successor from the right subtree.
+- Like insert, each call returns the new root of its subtree, so the parent relinks automatically.
+- Case 1, **leaf**: free and return NULL.
+- Case 2/3, **one child**: save the child, free the node, return the child.
+- Case 4, **two children**: the inorder successor is the **leftmost node of the right subtree**. Copy its key into this node, then recursively delete that key from the right subtree (where it has at most one child).
+- Delete 50 from 50(30, 70(60, 80)): successor 60 replaces 50.
+```c
+node_t *inorder_successor(node_t *root) {   // leftmost node of a subtree
+    node_t *temp = root;
+    while (temp->left != NULL)
+        temp = temp->left;
+    return temp;
+}
+node_t *delete_key_recursive(node_t *root, int key) {
+    if (root == NULL)
+        return root;                        // key not in the tree
+    if (key < root->key)
+        root->left = delete_key_recursive(root->left, key);
+    else if (key > root->key)
+        root->right = delete_key_recursive(root->right, key);
+    else if (root->left == NULL && root->right == NULL) {   // 1. leaf
+        free(root);
+        return NULL;
+    } else if (root->left == NULL) {        // 2. only a right child
+        node_t *temp = root->right;
+        free(root);
+        return temp;
+    } else if (root->right == NULL) {       // 3. only a left child
+        node_t *temp = root->left;
+        free(root);
+        return temp;
+    } else {                                // 4. two children
+        node_t *temp = inorder_successor(root->right);
+        root->key = temp->key;
+        root->right = delete_key_recursive(root->right, temp->key);
+    }
+    return root;
+}
+void delete_key(tree_t *p, int key) {
+    p->root = delete_key_recursive(p->root, key);
+}
+```
+@ Deinit | tree.c | Free in postorder, so both children are freed before the node that points to them.
+```c
+static void deinit_recursive(node_t *root) {
+    if (root) {
+        deinit_recursive(root->left);
+        deinit_recursive(root->right);
+        free(root);
+    }
+}
+void deinit(tree_t *p) {
+    deinit_recursive(p->root);
+    p->root = NULL;
+}
+```
+```test
+int main(void){ tree_t t,c; init(&t); init(&c); int a[]={50,30,70,20,40,60,80}; for(int i=0;i<7;i++) insert(&t,a[i]);
+ disp_preorder(&t); disp_inorder(&t); disp_postorder(&t); printf("%d %d ",number_of_nodes(&t),number_of_leaves(&t));
+ copy(&t,&c); printf("same=%d ",are_same(&t,&c)); printf("found=%d miss=%d\n",search(&t,60)!=NULL,search(&t,65)!=NULL);
+ delete_key(&t,20); delete_key(&t,30); delete_key(&t,50); delete_key(&t,99); disp_inorder(&t); disp_preorder(&t); printf("same=%d\n",are_same(&t,&c)); deinit(&t); deinit(&c); return 0; }
+```
+
+### BST stored in an array of nodes · Array Implementation of Tree/one … four
+@ Structure and init | tree.h | Nodes live in elem[MAXSIZE]; left and right are array indices, and −1 plays the role of NULL.
+- `root` is an index (−1 when empty) and `count` is the next free slot.
+- Nodes are never moved, so insert order decides where each sits in the array; the links decide the tree.
+- This is the "array of nodes with indices" scheme. The other array scheme (children at 2i + 1 and 2i + 2) is the one heaps use.
+```c
+#define TSIZE 200
+typedef struct anode {
+    int key;
+    int left;                               // index, -1 = none
+    int right;
+} anode_t;
+typedef struct atree {
+    int root;
+    int count;
+    anode_t elem[TSIZE];
+} atree_t;
+
+void init_atree(atree_t *p) {
+    p->root = -1;
+    p->count = 0;
+}
+```
+@ Insert | tree.c (one) | Take slot count++, fill it with the key and −1 links, then run the usual recursive insert on indices.
+- Identical logic to the pointer version: `-1` replaces `NULL`, `elem[root].left` replaces `root->left`.
+- Full when `count == MAXSIZE`; the course exits.
+```c
+static int ainsert_recursive(anode_t elem[], int root, int temp) {
+    if (root == -1)
+        root = temp;
+    else if (elem[root].key > elem[temp].key)
+        elem[root].left = ainsert_recursive(elem, elem[root].left, temp);
+    else
+        elem[root].right = ainsert_recursive(elem, elem[root].right, temp);
+    return root;
+}
+void ainsert(atree_t *p, int key) {
+    if (p->count == TSIZE) { printf("tree full\n"); exit(1); }
+    int temp = p->count++;                  // next free slot
+    p->elem[temp].key = key;
+    p->elem[temp].left = p->elem[temp].right = -1;
+    p->root = ainsert_recursive(p->elem, p->root, temp);
+}
+```
+@ Traversals and counts | tree.c (two, four) | Same recursions as the pointer tree, passing the array and an index; stop at −1.
+```c
+static void ainorder(anode_t elem[], int temp) {
+    if (temp != -1) {
+        ainorder(elem, elem[temp].left);
+        printf("%d ", elem[temp].key);
+        ainorder(elem, elem[temp].right);
+    }
+}
+static void apreorder(anode_t elem[], int temp) {
+    if (temp != -1) {
+        printf("%d ", elem[temp].key);
+        apreorder(elem, elem[temp].left);
+        apreorder(elem, elem[temp].right);
+    }
+}
+static void apostorder(anode_t elem[], int temp) {
+    if (temp != -1) {
+        apostorder(elem, elem[temp].left);
+        apostorder(elem, elem[temp].right);
+        printf("%d ", elem[temp].key);
+    }
+}
+int anodes(anode_t elem[], int temp) {
+    if (temp == -1) return 0;
+    return 1 + anodes(elem, elem[temp].left) + anodes(elem, elem[temp].right);
+}
+int aleaves(anode_t elem[], int temp) {
+    if (temp == -1) return 0;
+    if (elem[temp].left == -1 && elem[temp].right == -1) return 1;
+    return aleaves(elem, elem[temp].left) + aleaves(elem, elem[temp].right);
+}
+```
+@ Copy and compare | tree.c (three) | Copy is just copying root, count and the whole array; compare recurses on two (array, index) pairs.
+- No mallocs, so copying the array copies the whole tree, links and all.
+- `are_same` has the same three cases as the pointer version, with −1 for NULL.
+```c
+void acopy(atree_t *src, atree_t *dst) {
+    dst->root = src->root;
+    dst->count = src->count;
+    for (int i = 0; i < TSIZE; ++i)
+        dst->elem[i] = src->elem[i];
+}
+int asame(anode_t e1[], int r1, anode_t e2[], int r2) {
+    if (r1 == -1 && r2 == -1) return 1;
+    if (r1 == -1 || r2 == -1) return 0;
+    return e1[r1].key == e2[r2].key
+        && asame(e1, e1[r1].left, e2, e2[r2].left)
+        && asame(e1, e1[r1].right, e2, e2[r2].right);
+}
+```
+```test
+int main(void){ static atree_t t,c; init_atree(&t); int a[]={50,30,70,20,40}; for(int i=0;i<5;i++) ainsert(&t,a[i]);
+ ainorder(t.elem,t.root); apreorder(t.elem,t.root); apostorder(t.elem,t.root); printf("| %d %d ",anodes(t.elem,t.root),aleaves(t.elem,t.root));
+ acopy(&t,&c); printf("same=%d root=%d left=%d\n",asame(t.elem,t.root,c.elem,c.root),t.root,t.elem[0].left); return 0; }
+```
+
+### Threaded binary search tree · Threaded Binary Tree/tree.c
+@ Structure and create_node | tree.h | Each node has two flags: lthread / rthread = 1 means that link is a thread to the inorder predecessor / successor, not a child.
+- A new node starts with both flags 1 and both links NULL; insert then aims its threads.
+- The first node's left thread and the last node's right thread stay NULL: that is how traversal knows it's done.
+- The course zip's "Expression Tree" folder holds this same threaded tree code.
+```c
+typedef struct tnode {
+    int key;
+    struct tnode *left, *right;
+    int lthread, rthread;                   // 1 = thread, 0 = child
+} tnode_t;
+typedef struct ttree { tnode_t *root; } ttree_t;
+
+void init_ttree(ttree_t *p) { p->root = NULL; }
+
+static tnode_t *create_tnode(int key) {
+    tnode_t *temp = malloc(sizeof(tnode_t));
+    if (temp == NULL) { printf("no more memory\n"); exit(1); }
+    temp->key = key;
+    temp->left = temp->right = NULL;
+    temp->lthread = temp->rthread = 1;      // both links are threads
+    return temp;
+}
+```
+@ Insert | tree.c | Walk down while the link you need is a real child; then the new leaf inherits the parent's thread on that side, threads back to the parent on the other, and the parent's flag becomes 0.
+- The walk stops at the parent when the needed side is a thread (flag 1).
+- **As left child**: `temp->left = parent->left` (parent's predecessor becomes temp's), `temp->right = parent` (temp's successor is the parent), then `parent->left = temp; parent->lthread = 0`.
+- **As right child**: mirror image: `temp->right = parent->right`, `temp->left = parent`.
+- Still ∝ height, and no stack is needed later for inorder.
+```c
+static tnode_t *tinsert_key(tnode_t *root, int key) {
+    tnode_t *temp = create_tnode(key);
+    if (root == NULL)
+        return temp;
+    tnode_t *parent = NULL, *cur = root;
+    while (cur != NULL) {
+        parent = cur;
+        if (key < cur->key) {
+            if (cur->lthread == 0) cur = cur->left;
+            else break;                     // left is a thread: insert here
+        } else {
+            if (cur->rthread == 0) cur = cur->right;
+            else break;
+        }
+    }
+    if (key < parent->key) {                // insert as left child
+        temp->left = parent->left;          // inherit the predecessor
+        temp->right = parent;               // successor is the parent
+        parent->left = temp;
+        parent->lthread = 0;
+    } else {                                // insert as right child
+        temp->right = parent->right;        // inherit the successor
+        temp->left = parent;
+        parent->right = temp;
+        parent->rthread = 0;
+    }
+    return root;
+}
+void tinsert(ttree_t *p, int key) { p->root = tinsert_key(p->root, key); }
+```
+@ Inorder with no stack or recursion | tree.c | Start at the leftmost node. After printing a node, follow its right thread if it has one, otherwise go right once and then leftmost again.
+- `leftmost` follows left links while `lthread == 0`.
+- A right thread jumps straight to the inorder successor (an ancestor), which replaces the stack a normal traversal would need.
+- The traversal ends when it follows the last node's NULL right thread.
+- Deinit uses the same walk, freeing each node after stepping off it.
+```c
+static tnode_t *leftmost(tnode_t *temp) {
+    if (temp == NULL) return NULL;
+    while (temp->lthread == 0)
+        temp = temp->left;
+    return temp;
+}
+void tinorder(ttree_t *p) {
+    tnode_t *temp = leftmost(p->root);
+    while (temp != NULL) {
+        printf("%d ", temp->key);
+        if (temp->rthread == 1)
+            temp = temp->right;             // thread: jump to the successor
+        else
+            temp = leftmost(temp->right);   // child: go right, then leftmost
+    }
+    printf("\n");
+}
+void deinit_ttree(ttree_t *p) {
+    tnode_t *temp = leftmost(p->root), *cur;
+    while (temp != NULL) {
+        cur = temp;
+        temp = temp->rthread == 1 ? temp->right : leftmost(temp->right);
+        free(cur);                          // step off, then free
+    }
+    p->root = NULL;
+}
+```
+```test
+int main(void){ ttree_t t; init_ttree(&t); int a[]={40,20,60,10,70,30,50}; for(int i=0;i<7;i++) tinsert(&t,a[i]); tinorder(&t); deinit_ttree(&t);
+ init_ttree(&t); for(int i=1;i<=7;i++) tinsert(&t,i*10); tinorder(&t); deinit_ttree(&t); tinorder(&t); return 0; }
+```
+
+### Expression tree · from the notes (no file in the zip)
+@ Build from postfix | notes | Read postfix left to right: an operand becomes a node that is pushed; an operator pops the right child, then the left child, and the new node is pushed.
+- The stack holds **node pointers**, not values.
+- First pop is the **right** operand, exactly as in postfix evaluation.
+- At the end the stack holds one pointer: the root.
+- `a b + c *` gives root `*` with left `+(a, b)` and right `c`.
+```c
+typedef struct enode {
+    char ch;
+    struct enode *left, *right;
+} enode_t;
+
+enode_t *build_expr(const char *postfix) {
+    enode_t *st[100];
+    int top = -1;
+    char ch;
+    while ((ch = *postfix++) != '\0') {
+        if (ch == ' ') continue;
+        enode_t *temp = malloc(sizeof(enode_t));
+        temp->ch = ch;
+        temp->left = temp->right = NULL;
+        if (ch == '+' || ch == '-' || ch == '*' || ch == '/') {
+            temp->right = st[top--];        // first pop: right child
+            temp->left = st[top--];
+        }
+        st[++top] = temp;                   // push operand or new subtree
+    }
+    return st[top];                         // the root
+}
+```
+@ Evaluate and print | notes | A leaf returns its digit's value; an operator node applies itself to eval(left) and eval(right). Inorder prints infix, preorder prefix, postorder postfix.
+- Evaluation is a **postorder** walk: both operands are computed before the operator.
+- Inorder needs brackets around each operator subtree to keep the meaning.
+- `3 4 + 2 *` evaluates to 14; inorder with brackets prints ((3+4)*2).
+```c
+int eval_expr(enode_t *p) {
+    if (p->left == NULL && p->right == NULL)
+        return p->ch - '0';                 // operand leaf
+    int l = eval_expr(p->left), r = eval_expr(p->right);
+    switch (p->ch) {
+    case '+': return l + r;
+    case '-': return l - r;
+    case '*': return l * r;
+    default:  return l / r;
+    }
+}
+void infix(enode_t *p) {                    // inorder, bracketed
+    if (p == NULL) return;
+    if (p->left) printf("(");
+    infix(p->left);
+    printf("%c", p->ch);
+    infix(p->right);
+    if (p->left) printf(")");
+}
+void prefix(enode_t *p) {                   // preorder
+    if (p) { printf("%c", p->ch); prefix(p->left); prefix(p->right); }
+}
+```
+```test
+int main(void){ enode_t *r=build_expr("3 4 + 2 *"); printf("%d ",eval_expr(r)); infix(r); printf(" "); prefix(r); printf("\n"); return 0; }
+```
+
+### Heap and priority queue · heap1, heap2, priority_queue
+@ Structure | heap.h | A max-heap in key[1..n] of an array; index 0 is unused so that the children of i are 2i and 2i + 1 and the parent is i / 2.
+- Complete tree: filled level by level, left to right, so no gaps in the array.
+- Max at `key[1]`; `peek_max` just returns it.
+```c
+#define HSIZE 200
+typedef struct heap {
+    int key[HSIZE];                         // key[0] unused
+    int n;
+} heap_t;
+
+void init_heap(heap_t *p) { p->n = 0; }
+int peek_max(heap_t *p)   { return p->key[1]; }
+void disp_heap(heap_t *p) {
+    for (int i = 1; i <= p->n; ++i) printf("%d ", p->key[i]);
+    printf("\n");
+}
+```
+@ Heapify (sift down) | heap.c (heap1) | Hold the key at pos; while it has a child, pick the larger child; if that child is bigger, move it up into the hole and go down; else stop and drop the key in.
+- `j = 2i` is the left child; `j + 1 <= n && a[j+1] > a[j]` switches to the right child if it's larger.
+- Children move **up** into the hole instead of swapping each time; the saved value is written once at the end.
+- `is_heap` ends the loop early once the key is at least as big as its larger child.
+- At most log₂ n levels.
+```c
+static void heapify(int a[], int n, int pos) {
+    int i = pos;
+    int j = 2 * i;                          // left child
+    int val = a[i];
+    int is_heap = 0;
+    while (j <= n && !is_heap) {
+        if (j + 1 <= n && a[j + 1] > a[j])
+            ++j;                            // larger child
+        if (a[j] > val) {
+            a[i] = a[j];                    // child moves up into the hole
+            i = j;
+            j = 2 * i;
+        } else
+            is_heap = 1;
+    }
+    a[i] = val;
+}
+```
+@ Build heap, bottom-up | heap.c (heap1) | Copy the array in, then heapify every parent from n/2 down to 1.
+- Nodes after n/2 are leaves, which are already heaps.
+- Going from the bottom up means both subtrees are heaps when a node is heapified.
+- Cost ∝ n overall: cheaper than n inserts.
+- Input 20 10 40 30 15 25 35 (1-based) becomes 40 30 35 10 15 25 20.
+```c
+void build_heap(heap_t *p, int a[], int n) {   // a[1..n]
+    p->n = n;
+    for (int i = 1; i <= n; ++i)
+        p->key[i] = a[i];
+    for (int i = n / 2; i >= 1; --i)
+        heapify(p->key, p->n, i);
+}
+```
+@ Insert (sift up) | heap.c (heap2) | Put the key at position ++n, then swap it with its parent while it is bigger than the parent.
+- Keeps the tree complete (new leaf at the end), then repairs order along one path to the root.
+- Stops at the root (`pos > 1`) or when the parent is at least as big.
+- At most log₂ n swaps.
+```c
+static void swap(int *a, int *b) { int t = *a; *a = *b; *b = t; }
+
+void heap_insert(heap_t *p, int key) {
+    int pos = ++p->n;
+    if (pos >= HSIZE) { printf("heap full\n"); exit(1); }
+    p->key[pos] = key;                      // add at the end
+    while (pos > 1 && p->key[pos] > p->key[pos / 2]) {
+        swap(&p->key[pos], &p->key[pos / 2]);   // move up past the parent
+        pos = pos / 2;
+    }
+}
+```
+@ Delete max | heap.c (heap2) | Save key[1], move the last key to the root, shrink n, and heapify from 1.
+- The last leaf is the only node that can be removed without breaking completeness.
+- One sift-down repairs the order: ∝ log n.
+```c
+int delete_max(heap_t *p) {
+    if (p->n == 0) { printf("heap empty\n"); exit(1); }
+    int res = p->key[1];
+    p->key[1] = p->key[p->n];               // last leaf to the root
+    heapify(p->key, --p->n, 1);
+    return res;
+}
+```
+@ Priority queue by composition | priority_queue/queue.c | The queue contains a heap: enqueue → heap insert, dequeue → delete_max.
+- Same composition idea as the Unit 2 stack over a deque; each call is delegated.
+- Both operations ∝ log n, better than any of the Unit 2 list or array versions.
+```c
+typedef struct hqueue {
+    heap_t q;                               // composition
+} hqueue_t;
+
+void init_queue(hqueue_t *p)         { init_heap(&p->q); }
+void enqueue(hqueue_t *p, int key)   { heap_insert(&p->q, key); }
+int dequeue(hqueue_t *p)             { return delete_max(&p->q); }
+```
+@ Heapsort | notes | Build a max-heap, then repeatedly swap the root with the last element, shrink the heap by one and heapify the root.
+- Each step parks the current maximum at the end, so the array ends up ascending.
+- ∝ n log n, sorts in place.
+```c
+void heapsort(int a[], int n) {             // sorts a[1..n] ascending
+    for (int i = n / 2; i >= 1; --i)
+        heapify(a, n, i);
+    for (int last = n; last > 1; --last) {
+        swap(&a[1], &a[last]);              // max goes to the end
+        heapify(a, last - 1, 1);
+    }
+}
+```
+```test
+int main(void){ int a[]={-1,20,10,40,30,15,25,35}; heap_t h; init_heap(&h); build_heap(&h,a,7); disp_heap(&h);
+ heap_t g; init_heap(&g); int b[]={10,50,30,60,20}; for(int i=0;i<5;i++) heap_insert(&g,b[i]); disp_heap(&g); printf("%d %d ",delete_max(&g),delete_max(&g)); disp_heap(&g);
+ hqueue_t q; init_queue(&q); enqueue(&q,5); enqueue(&q,9); enqueue(&q,1); printf("%d ",dequeue(&q));
+ int c[]={-1,5,2,9,1,7,3}; heapsort(c,6); for(int i=1;i<=6;i++) printf("%d ",c[i]); printf("\n"); return 0; }
+```
+
+### AVL tree · from the notes (no file in the zip)
+@ Height, balance and rotations | notes | Balance = height(left) − height(right). A right rotation lifts the left child; a left rotation lifts the right child; inorder order is unchanged.
+- An empty subtree has height 0; a leaf has height 1.
+- **Right rotation at y**: x = y->left becomes the root; x's right subtree moves across to become y's left. Fixes **LL**.
+- **Left rotation at x**: mirror image. Fixes **RR**.
+- Update heights bottom-up: the node that moved down first, then the new root.
+```c
+typedef struct vnode {
+    int key, height;
+    struct vnode *left, *right;
+} vnode_t;
+
+int height(vnode_t *p)   { return p ? p->height : 0; }
+int max2(int a, int b)   { return a > b ? a : b; }
+int balance(vnode_t *p)  { return p ? height(p->left) - height(p->right) : 0; }
+
+vnode_t *rotate_right(vnode_t *y) {         // LL fix
+    vnode_t *x = y->left;
+    y->left = x->right;                     // x's right subtree moves across
+    x->right = y;
+    y->height = 1 + max2(height(y->left), height(y->right));
+    x->height = 1 + max2(height(x->left), height(x->right));
+    return x;                               // new subtree root
+}
+vnode_t *rotate_left(vnode_t *x) {          // RR fix
+    vnode_t *y = x->right;
+    x->right = y->left;
+    y->left = x;
+    x->height = 1 + max2(height(x->left), height(x->right));
+    y->height = 1 + max2(height(y->left), height(y->right));
+    return y;
+}
+```
+@ Insert with rebalancing | notes | Do a normal BST insert, update the height on the way back up, and at the first node with balance ±2 apply one of four fixes.
+- **LL** (balance +2, key went left of left child): rotate right.
+- **RR** (−2, right of right child): rotate left.
+- **LR** (+2, right of left child): rotate the left child left, then this node right.
+- **RL** (−2, left of right child): rotate the right child right, then this node left.
+- 30, 20, 10 / 10, 20, 30 / 30, 10, 20 / 10, 30, 20 all end with 20 at the root.
+```c
+vnode_t *avl_insert(vnode_t *p, int key) {
+    if (p == NULL) {
+        vnode_t *temp = malloc(sizeof(vnode_t));
+        temp->key = key;
+        temp->height = 1;
+        temp->left = temp->right = NULL;
+        return temp;
+    }
+    if (key < p->key) p->left = avl_insert(p->left, key);
+    else              p->right = avl_insert(p->right, key);
+    p->height = 1 + max2(height(p->left), height(p->right));
+    int b = balance(p);
+    if (b > 1 && key < p->left->key)   return rotate_right(p);        // LL
+    if (b < -1 && key >= p->right->key) return rotate_left(p);        // RR
+    if (b > 1) {                                                       // LR
+        p->left = rotate_left(p->left);
+        return rotate_right(p);
+    }
+    if (b < -1) {                                                      // RL
+        p->right = rotate_right(p->right);
+        return rotate_left(p);
+    }
+    return p;
+}
+```
+```test
+int main(void){ int s[4][3]={{30,20,10},{10,20,30},{30,10,20},{10,30,20}}; for(int k=0;k<4;k++){ vnode_t *r=NULL; for(int i=0;i<3;i++) r=avl_insert(r,s[k][i]); printf("%d(%d,%d) ",r->key,r->left->key,r->right->key);}
+ vnode_t *r=NULL; for(int i=1;i<=7;i++) r=avl_insert(r,i); printf("h=%d root=%d\n",r->height,r->key); return 0; }
+```
+
+=== u4-code | Codes & algorithms | every Unit 4 file | Codes & algorithms
+> Every operation in the Unit 4 course code, in your naming. Open a card for how it works, then read the code below it. Each group was compiled and run.
+
+### Graph on an adjacency matrix · graph_adjacency_matrix/dfs_adj_mat, bfs_adj_mat
+@ Structure, init, add_edge | graph.h, graph.c | An n × n matrix of 0/1; an undirected edge sets both adj_mat[u][v] and adj_mat[v][u].
+- `init_graph` stores the counts and zeroes the n × n corner of the matrix.
+- Vertices are numbers 0 … n − 1; the course prints them as letters with `u + 'A'`.
+- `disp` prints row by row; a row's 1s are that vertex's neighbours.
+```c
+#define GSIZE 20
+typedef struct graph {
+    int n_vertices;
+    int n_edges;
+    int adj_mat[GSIZE][GSIZE];
+} graph_t;
+
+void init_graph(graph_t *p, int n_vertices, int n_edges) {
+    p->n_vertices = n_vertices;
+    p->n_edges = n_edges;
+    for (int i = 0; i < n_vertices; ++i)
+        for (int j = 0; j < n_vertices; ++j)
+            p->adj_mat[i][j] = 0;
+}
+void add_edge(graph_t *p, int from, int to) {
+    p->adj_mat[from][to] = 1;
+    p->adj_mat[to][from] = 1;               // undirected: symmetric
+}
+void disp(graph_t *p) {
+    for (int i = 0; i < p->n_vertices; ++i) {
+        printf("%c  ", i + 'A');
+        for (int j = 0; j < p->n_vertices; ++j)
+            printf("%2d ", p->adj_mat[i][j]);
+        printf("\n");
+    }
+}
+```
+@ DFS | dfs_adj_mat/graph.c | Mark u visited, then for each i from 0 to n − 1 with an edge u–i that isn't visited, recurse into i.
+- Neighbours are tried in index order, so the lowest-numbered unvisited neighbour goes first.
+- The recursion is the stack; returning from a call is the backtrack.
+- `dfs` clears `visited` and starts the recursion; ∝ n² on a matrix (each vertex scans a row).
+```c
+void dfs_recursive(int n, int a[][GSIZE], int visited[], int u) {
+    visited[u] = 1;
+    printf("%c ", u + 'A');
+    for (int i = 0; i < n; ++i)
+        if (a[u][i] && !visited[i])
+            dfs_recursive(n, a, visited, i);
+}
+void dfs(graph_t *p, int u) {
+    int visited[GSIZE];
+    for (int i = 0; i < p->n_vertices; ++i) visited[i] = 0;
+    dfs_recursive(p->n_vertices, p->adj_mat, visited, u);
+    printf("\n");
+}
+```
+@ BFS | bfs_adj_mat/graph.c | Mark and enqueue the start; repeatedly dequeue v, visit it, and mark and enqueue every unvisited neighbour.
+- Mark **when enqueuing**, not when dequeuing, so a vertex can't sit in the queue twice.
+- Uses the Unit 2 linked-list queue (`queue.c` is copied into the folder).
+- Visits vertices in order of their distance (in edges) from the start.
+```c
+void bfs(graph_t *p, int u) {
+    int n = p->n_vertices, v;
+    queue_t q;
+    init_queue(&q);
+    int visited[GSIZE];
+    for (int i = 0; i < n; ++i) visited[i] = 0;
+    visited[u] = 1;
+    enqueue(&q, u);
+    while (!is_empty(&q)) {
+        v = dequeue(&q);
+        printf("%c ", v + 'A');
+        for (int i = 0; i < n; ++i)
+            if (p->adj_mat[v][i] && !visited[i]) {
+                visited[i] = 1;             // mark on enqueue
+                enqueue(&q, i);
+            }
+    }
+    printf("\n");
+    deinit_queue(&q);
+}
+```
+```hide
+typedef struct qnode { int key; struct qnode *next; } qnode_t;
+typedef struct queue { qnode_t *front, *rear; } queue_t;
+void init_queue(queue_t *p){p->front=p->rear=NULL;} int is_empty(queue_t *p){return p->front==NULL;}
+void enqueue(queue_t *p,int k){qnode_t *t=malloc(sizeof *t);t->key=k;t->next=NULL;if(p->rear)p->rear->next=t;else p->front=t;p->rear=t;}
+int dequeue(queue_t *p){qnode_t *t=p->front;int k=t->key;p->front=t->next;if(!p->front)p->rear=NULL;free(t);return k;}
+void deinit_queue(queue_t *p){while(!is_empty(p))dequeue(p);}
+```
+```test
+int main(void){ graph_t g; int e[][2]={{0,1},{0,2},{1,4},{2,3},{3,4},{3,5},{5,6},{6,7}}; init_graph(&g,8,8); for(int i=0;i<8;i++) add_edge(&g,e[i][0],e[i][1]); dfs(&g,0); bfs(&g,0); return 0; }
+```
+
+### Graph on an adjacency list · graph_adjacency_list/dfs_adj_list, bfs_adj_list
+@ Structure, add_list, add_edge | graph.h, graph.c | adj_list[u] is a linked list of u's neighbours, with head and tail so appending is a few steps; an undirected edge appends to both lists.
+- `add_list` is the queue-style append: empty list → head; otherwise `tail->next`; then `tail = temp`.
+- Neighbours appear in the order the edges were added; that order decides DFS/BFS order.
+- Space ∝ n + 2|E|.
+- The course's `deinit_graph` only resets the heads to NULL and leaks the nodes; the version here frees them.
+```c
+#define GSIZE 20
+typedef struct node {
+    int vertex;
+    struct node *next;
+} node_t;
+typedef struct list {
+    node_t *head, *tail;
+} list_t;
+typedef struct graph {
+    int n_vertices, n_edges;
+    list_t adj_list[GSIZE];
+} graph_t;
+
+void init_list(list_t *p) { p->head = p->tail = NULL; }
+void add_list(list_t *p, int v) {           // append at the tail
+    node_t *temp = malloc(sizeof(node_t));
+    temp->vertex = v;
+    temp->next = NULL;
+    if (p->head == NULL) p->head = temp;
+    else p->tail->next = temp;
+    p->tail = temp;
+}
+void init_graph(graph_t *p, int n_vertices, int n_edges) {
+    p->n_vertices = n_vertices;
+    p->n_edges = n_edges;
+    for (int i = 0; i < n_vertices; ++i)
+        init_list(&p->adj_list[i]);
+}
+void add_edge(graph_t *p, int u, int v) {
+    add_list(&p->adj_list[u], v);
+    add_list(&p->adj_list[v], u);
+}
+void deinit_graph(graph_t *p) {
+    for (int i = 0; i < p->n_vertices; ++i) {
+        node_t *cur = p->adj_list[i].head, *temp;
+        while (cur) { temp = cur; cur = cur->next; free(temp); }
+        init_list(&p->adj_list[i]);
+    }
+    p->n_vertices = p->n_edges = 0;
+}
+```
+@ DFS | dfs_adj_list/graph.c | Mark u, then walk u's list and recurse into each unvisited vertex on it.
+- Same algorithm as on the matrix; only "for each neighbour" changes, from a row scan to a list walk.
+- Total ∝ n + |E|.
+```c
+void dfs_recursive(list_t a[], int visited[], int u) {
+    visited[u] = 1;
+    printf("%c ", u + 'A');
+    for (node_t *temp = a[u].head; temp; temp = temp->next)
+        if (!visited[temp->vertex])
+            dfs_recursive(a, visited, temp->vertex);
+}
+void dfs(graph_t *p, int u) {
+    int visited[GSIZE];
+    for (int i = 0; i < p->n_vertices; ++i) visited[i] = 0;
+    dfs_recursive(p->adj_list, visited, u);
+    printf("\n");
+}
+```
+@ BFS | bfs_adj_list/graph.c | Dequeue u, then walk u's list, marking and enqueuing each unvisited vertex.
+```c
+void bfs(graph_t *p, int u) {
+    queue_t q;
+    init_queue(&q);
+    int visited[GSIZE], v;
+    for (int i = 0; i < p->n_vertices; ++i) visited[i] = 0;
+    visited[u] = 1;
+    enqueue(&q, u);
+    while (!is_empty(&q)) {
+        u = dequeue(&q);
+        printf("%c ", u + 'A');
+        for (node_t *temp = p->adj_list[u].head; temp; temp = temp->next) {
+            v = temp->vertex;
+            if (!visited[v]) {
+                visited[v] = 1;
+                enqueue(&q, v);
+            }
+        }
+    }
+    printf("\n");
+    deinit_queue(&q);
+}
+```
+@ Connected components | Graph Connected Component/dfs_adj_mat, bfs_adj_list | Keep one visited array for the whole graph; while to_visit finds an unvisited vertex, count one more component and traverse from it.
+- `to_visit` returns the first vertex with `visited == 0`, or −1 when none is left.
+- Each traversal marks exactly one component, so the number of starts is the number of components.
+- The BFS version takes `visited` as a parameter instead of clearing its own; that change is what lets it be reused. The DFS matrix version calls `dfs_recursive` directly for the same reason.
+- Course example: 12 vertices with edges {0–1–2}, {3–4–5–6}, {7 … 11} give 3.
+```c
+int to_visit(int visited[], int n) {
+    for (int i = 0; i < n; ++i)
+        if (visited[i] == 0)
+            return i;
+    return -1;
+}
+int connected_components(graph_t *p) {
+    int visited[GSIZE], count = 0;
+    for (int i = 0; i < p->n_vertices; ++i) visited[i] = 0;
+    int u = to_visit(visited, p->n_vertices);
+    while (u != -1) {
+        ++count;                            // a new component starts at u
+        dfs_recursive(p->adj_list, visited, u);
+        u = to_visit(visited, p->n_vertices);
+    }
+    return count;
+}
+```
+```hide
+typedef struct qnode { int key; struct qnode *next; } qnode_t;
+typedef struct queue { qnode_t *front, *rear; } queue_t;
+void init_queue(queue_t *p){p->front=p->rear=NULL;} int is_empty(queue_t *p){return p->front==NULL;}
+void enqueue(queue_t *p,int k){qnode_t *t=malloc(sizeof *t);t->key=k;t->next=NULL;if(p->rear)p->rear->next=t;else p->front=t;p->rear=t;}
+int dequeue(queue_t *p){qnode_t *t=p->front;int k=t->key;p->front=t->next;if(!p->front)p->rear=NULL;free(t);return k;}
+void deinit_queue(queue_t *p){while(!is_empty(p))dequeue(p);}
+```
+```test
+int main(void){ graph_t g; int e[][2]={{0,1},{0,2},{1,4},{2,3},{3,4},{3,5},{5,6},{6,7}}; init_graph(&g,8,8); for(int i=0;i<8;i++) add_edge(&g,e[i][0],e[i][1]); dfs(&g,0); bfs(&g,0); deinit_graph(&g);
+ int f[][2]={{0,1},{1,2},{2,0},{3,4},{4,5},{5,6},{6,3},{3,5},{7,8},{8,9},{9,10},{10,11},{11,7},{7,9}}; init_graph(&g,12,14); for(int i=0;i<14;i++) add_edge(&g,f[i][0],f[i][1]); printf("components=%d\n",connected_components(&g)); deinit_graph(&g); return 0; }
+```
+
+### Finding a path · Graph Path/path_dfs_adj_mat, path_bfs_adj_list
+@ DFS path with backtracking | path_dfs_adj_mat/graph.c | Put the start in path; from each vertex try every unvisited neighbour: append it, recurse, and if that fails remove it again (--len).
+- Returns 1 as soon as `from == to`; the path array then holds start … destination.
+- `--(*ptr_len)` is the backtrack: a dead end is taken back off the path.
+- `visited` stays set after backtracking, so no vertex is tried twice.
+- Finds **a** path, not necessarily the shortest.
+- `findpath1.c` is an older version of the same algorithm with globals, 1-based vertices and `length` as the last index.
+```c
+int find_path_recursive(graph_t *p, int path[], int *ptr_len,
+                        int from, int to, int visited[]) {
+    visited[from] = 1;
+    if (from == to)
+        return 1;
+    for (int i = 0; i < p->n_vertices; ++i)
+        if (p->adj_mat[from][i] && !visited[i]) {
+            path[(*ptr_len)++] = i;         // try i
+            if (find_path_recursive(p, path, ptr_len, i, to, visited))
+                return 1;
+            --(*ptr_len);                   // dead end: take i back off
+        }
+    return 0;
+}
+int find_path_dfs(graph_t *p, int path[], int *ptr_len, int from, int to) {
+    int visited[GSIZE];
+    for (int i = 0; i < p->n_vertices; ++i) visited[i] = 0;
+    path[(*ptr_len)++] = from;
+    return find_path_recursive(p, path, ptr_len, from, to, visited);
+}
+```
+@ BFS path with a parent array | path_bfs_adj_list/graph.c | Run BFS from the start, recording parent[v] = u when v is first enqueued; then walk parents back from the destination and reverse.
+- `parent[]` starts as −1 everywhere; the start keeps −1, which is where the walk back stops.
+- BFS returns 1 the moment the destination is discovered.
+- `fill_path` collects to, parent[to], … , start, then `reverse` puts it in forward order.
+- Because BFS works outwards in rings, the path has the **fewest edges**.
+```c
+int find_path_bfs(lgraph_t *p, int parent[], int from, int to) {
+    queue_t q;
+    init_queue(&q);
+    int visited[GSIZE], u, v;
+    for (int i = 0; i < p->n_vertices; ++i) visited[i] = 0;
+    visited[from] = 1;
+    enqueue(&q, from);
+    while (!is_empty(&q)) {
+        u = dequeue(&q);
+        for (lnode_t *temp = p->adj_list[u].head; temp; temp = temp->next) {
+            v = temp->vertex;
+            if (!visited[v]) {
+                visited[v] = 1;
+                parent[v] = u;              // reached v from u
+                if (v == to) { deinit_queue(&q); return 1; }
+                enqueue(&q, v);
+            }
+        }
+    }
+    deinit_queue(&q);
+    return 0;
+}
+static void reverse(int a[], int n) {
+    for (int i = 0, j = n - 1; i < j; ++i, --j) {
+        int t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+}
+void fill_path(int parent[], int path[], int *ptr_len, int to) {
+    while (parent[to] != -1) {
+        path[(*ptr_len)++] = to;
+        to = parent[to];
+    }
+    path[(*ptr_len)++] = to;                // the start
+    reverse(path, *ptr_len);
+}
+int find_path(lgraph_t *p, int path[], int *ptr_len, int from, int to) {
+    int parent[GSIZE];
+    for (int i = 0; i < p->n_vertices; ++i) parent[i] = -1;
+    int res = find_path_bfs(p, parent, from, to);
+    if (res) fill_path(parent, path, ptr_len, to);
+    return res;
+}
+```
+```hide
+#define GSIZE 20
+typedef struct graph { int n_vertices, n_edges; int adj_mat[GSIZE][GSIZE]; } graph_t;
+typedef struct lnode { int vertex; struct lnode *next; } lnode_t;
+typedef struct llist { lnode_t *head, *tail; } llist_t;
+typedef struct lgraph { int n_vertices; llist_t adj_list[GSIZE]; } lgraph_t;
+void ladd(llist_t *l,int v){lnode_t *t=malloc(sizeof *t);t->vertex=v;t->next=NULL;if(l->head)l->tail->next=t;else l->head=t;l->tail=t;}
+typedef struct qnode { int key; struct qnode *next; } qnode_t;
+typedef struct queue { qnode_t *front, *rear; } queue_t;
+void init_queue(queue_t *p){p->front=p->rear=NULL;} int is_empty(queue_t *p){return p->front==NULL;}
+void enqueue(queue_t *p,int k){qnode_t *t=malloc(sizeof *t);t->key=k;t->next=NULL;if(p->rear)p->rear->next=t;else p->front=t;p->rear=t;}
+int dequeue(queue_t *p){qnode_t *t=p->front;int k=t->key;p->front=t->next;if(!p->front)p->rear=NULL;free(t);return k;}
+void deinit_queue(queue_t *p){while(!is_empty(p))dequeue(p);}
+```
+```test
+int main(void){ int e[][2]={{0,1},{1,2},{2,3},{3,4},{4,5},{5,6},{0,6}}; graph_t g={7,7}; memset(g.adj_mat,0,sizeof g.adj_mat); lgraph_t l; l.n_vertices=7; for(int i=0;i<7;i++) l.adj_list[i].head=NULL;
+ for(int i=0;i<7;i++){ g.adj_mat[e[i][0]][e[i][1]]=g.adj_mat[e[i][1]][e[i][0]]=1; ladd(&l.adj_list[e[i][0]],e[i][1]); ladd(&l.adj_list[e[i][1]],e[i][0]); }
+ int path[20],len=0; find_path_dfs(&g,path,&len,0,5); for(int i=0;i<len;i++) printf("%d ",path[i]); printf("| "); len=0; find_path(&l,path,&len,0,5); for(int i=0;i<len;i++) printf("%d ",path[i]); printf("\n"); return 0; }
+```
+
+### Hashing with separate chaining · Hash/separate_chaining
+@ Structure and init | hash.h | head[TABLESIZE] is an array of list heads; a node holds the key, its word and next. TABLESIZE is 19, a prime.
+- The hash function is the division method, `key % TABLESIZE`.
+- Each slot starts as an empty list (NULL).
+```c
+#define TABLESIZE 19
+#define WORDSIZE 100
+typedef struct node {
+    int key;
+    char word[WORDSIZE];
+    struct node *next;
+} node_t;
+typedef struct hash_table {
+    node_t *head[TABLESIZE];
+} hash_table_t;
+
+void init_hash_table(hash_table_t *p) {
+    for (int i = 0; i < TABLESIZE; ++i)
+        p->head[i] = NULL;
+}
+```
+@ Insert | separate_chaining/hash.c | Hash to an index and push the new node on the front of that slot's list.
+- Front insertion is a few steps, whatever the chain length.
+- Collisions just make the chain longer; the table never fills.
+- 40 and 21 both hash to 2 (40 % 19 = 21 % 19 = 2), so they share a chain.
+```c
+node_t *make_node(int key, char word[]) {
+    node_t *temp = malloc(sizeof(node_t));
+    temp->key = key;
+    strcpy(temp->word, word);
+    temp->next = NULL;
+    return temp;
+}
+void insert_word(hash_table_t *p, int key, char word[]) {
+    node_t *temp = make_node(key, word);
+    int index = key % TABLESIZE;
+    temp->next = p->head[index];            // push on the chain's front
+    p->head[index] = temp;
+}
+```
+@ Search | separate_chaining/hash.c | Hash, then walk that one chain until the key matches or the chain ends.
+- Returns the word, or `""` when the key isn't there.
+- Cost ∝ chain length, which stays small when the keys spread well.
+```c
+char *search(hash_table_t *p, int key) {
+    node_t *temp = p->head[key % TABLESIZE];
+    while (temp != NULL && temp->key != key)
+        temp = temp->next;
+    return temp == NULL ? "" : temp->word;
+}
+```
+@ Delete and deinit | separate_chaining/hash.c | Ordinary linked-list delete inside one chain: walk with prev and cur, then unlink from the head or from prev.
+- If the match is the first node, the slot's head moves; otherwise `prev->next = cur->next`.
+- Deinit frees every chain, then clears all heads.
+```c
+void delete_key(hash_table_t *p, int key) {
+    int index = key % TABLESIZE;
+    node_t *cur = p->head[index], *prev = NULL;
+    while (cur != NULL && cur->key != key) {
+        prev = cur;
+        cur = cur->next;
+    }
+    if (cur == NULL) { printf("key not found to delete\n"); return; }
+    if (prev == NULL)
+        p->head[index] = cur->next;         // first in its chain
+    else
+        prev->next = cur->next;
+    free(cur);
+}
+void deinit_hash_table(hash_table_t *p) {
+    for (int i = 0; i < TABLESIZE; ++i) {
+        node_t *temp = p->head[i], *cur;
+        while (temp) { cur = temp; temp = temp->next; free(cur); }
+        p->head[i] = NULL;
+    }
+}
+```
+```test
+int main(void){ hash_table_t h; init_hash_table(&h); insert_word(&h,40,"forty"); insert_word(&h,21,"twentyone"); insert_word(&h,2,"two"); insert_word(&h,7,"seven");
+ printf("[%s][%s][%s] ",search(&h,40),search(&h,2),search(&h,59)); delete_key(&h,21); delete_key(&h,2); printf("[%s][%s] ",search(&h,40),search(&h,21)); delete_key(&h,99); deinit_hash_table(&h); return 0; }
+```
+
+### Hashing with open addressing · Hash/linear_probing, quadratic_hashing, double_hashing
+@ Structure and init | hash.h | One array of slots, each with in_use, key and word, plus a count of used slots.
+- Everything lives inside the table, so it can fill: insert refuses when `count == TABLESIZE`.
+- `in_use = 0` marks a free slot. The course's delete just clears `in_use`.
+- The three versions differ only in the **next index** they try.
+```c
+#define TABLESIZE 19
+#define WORDSIZE 100
+typedef struct slot {
+    int in_use;
+    int key;
+    char word[WORDSIZE];
+} slot_t;
+typedef struct otable {
+    slot_t elem[TABLESIZE];
+    int count;
+    int (*hash_fn)(int);                    // double hashing only
+} otable_t;
+
+void init_otable(otable_t *p, int (*hash_fn)(int)) {
+    p->count = 0;
+    p->hash_fn = hash_fn;
+    for (int i = 0; i < TABLESIZE; ++i)
+        p->elem[i].in_use = 0;
+}
+static void put(otable_t *p, int index, int key, char word[]) {
+    p->elem[index].key = key;
+    strcpy(p->elem[index].word, word);
+    p->elem[index].in_use = 1;
+    ++p->count;
+}
+```
+@ Linear probing: insert | linear_probing/hash.c | Start at key % TABLESIZE and step forward one slot at a time, wrapping round, until a free slot.
+- Next index: `(index + 1) % TABLESIZE`.
+- Guaranteed to find a slot when the table isn't full.
+- **Primary clustering**: runs of full slots grow and merge, so later keys probe longer.
+- Inserting 40, 21, 59 (all hash to 2) puts them in slots 2, 3, 4.
+```c
+void insert_linear(otable_t *p, int key, char word[]) {
+    if (p->count == TABLESIZE) { printf("table full; cannot insert\n"); return; }
+    int index = key % TABLESIZE;
+    while (p->elem[index].in_use != 0)
+        index = (index + 1) % TABLESIZE;    // try the next slot
+    put(p, index, key, word);
+}
+```
+@ Linear probing: search and delete | linear_probing/hash.c | Probe from the home slot, counting used slots seen; stop on a match or after seeing count used slots.
+- The loop does **not** stop at an empty slot. That is why the course can delete by just clearing `in_use`: a hole can't cut a probe sequence short.
+- The price: an unsuccessful search can scan most of the table.
+- Delete is search followed by `in_use = 0; --count`.
+```c
+int find_linear(otable_t *p, int key) {     // index of key, or -1
+    int index = key % TABLESIZE, i = 0;
+    while (i < p->count) {
+        if (p->elem[index].in_use) {
+            ++i;                            // one more used slot seen
+            if (p->elem[index].key == key)
+                return index;
+        }
+        index = (index + 1) % TABLESIZE;
+    }
+    return -1;
+}
+char *search_linear(otable_t *p, int key) {
+    int index = find_linear(p, key);
+    return index == -1 ? "" : p->elem[index].word;
+}
+void delete_linear(otable_t *p, int key) {
+    int index = find_linear(p, key);
+    if (index == -1) { printf("key not found\n"); return; }
+    p->elem[index].in_use = 0;
+    --p->count;
+}
+```
+@ Quadratic probing | quadratic_hashing/hash.c | Try home + 1², home + 2², home + 3² … (mod TABLESIZE); give up after TABLESIZE tries.
+- Next index: `(init_index + i * i) % TABLESIZE` with `i = 1, 2, 3, …`.
+- Jumps spread out, so no primary clustering; keys with the same home still follow the same jumps (**secondary clustering**).
+- May miss free slots even when the table isn't full, which is why the loop is capped and insert can fail.
+- Search and delete probe the same sequence for up to TABLESIZE steps.
+- 40, 21, 59 (home 2) go to 2, 3, 6.
+```c
+void insert_quadratic(otable_t *p, int key, char word[]) {
+    if (p->count == TABLESIZE) { printf("table full; cannot insert\n"); return; }
+    int init_index = key % TABLESIZE, index = init_index, i = 0;
+    while (i < TABLESIZE && p->elem[index].in_use != 0) {
+        ++i;
+        index = (init_index + i * i) % TABLESIZE;
+    }
+    if (i == TABLESIZE) { printf("no empty slot found; insertion failed\n"); return; }
+    put(p, index, key, word);
+}
+int find_quadratic(otable_t *p, int key) {
+    int init_index = key % TABLESIZE, index = init_index;
+    for (int i = 0; i < TABLESIZE; ) {
+        if (p->elem[index].in_use && p->elem[index].key == key)
+            return index;
+        ++i;
+        index = (init_index + i * i) % TABLESIZE;
+    }
+    return -1;
+}
+```
+@ Double hashing | double_hashing/hash.c, client.c | Step size comes from a second hash passed in as a function pointer: home + i · h2(key), with h2(key) = 7 − key % 7.
+- `init_hash_table(&h, hash_double)` stores the callback in the table; probes call `p->hash_fn(key)`.
+- `7 − key % 7` is between 1 and 7, never 0, so the probe always moves.
+- Different keys with the same home usually get different steps, so clustering mostly disappears.
+- 40, 21, 59: home 2, steps 2, 7, 4 → slots 2, 9, 6.
+```c
+int hash_double(int key) { return 7 - key % 7; }
+
+void insert_double(otable_t *p, int key, char word[]) {
+    if (p->count == TABLESIZE) { printf("table full; cannot insert\n"); return; }
+    int init_index = key % TABLESIZE, index = init_index, i = 0;
+    while (i < TABLESIZE && p->elem[index].in_use != 0) {
+        ++i;
+        index = (init_index + i * p->hash_fn(key)) % TABLESIZE;
+    }
+    if (i == TABLESIZE) { printf("could not insert\n"); return; }
+    put(p, index, key, word);
+}
+int find_double(otable_t *p, int key) {
+    int init_index = key % TABLESIZE, index = init_index;
+    for (int i = 0; i < TABLESIZE; ) {
+        if (p->elem[index].in_use && p->elem[index].key == key)
+            return index;
+        ++i;
+        index = (init_index + i * p->hash_fn(key)) % TABLESIZE;
+    }
+    return -1;
+}
+```
+```test
+int main(void){ int k[]={40,21,59}; otable_t a,b,c; init_otable(&a,NULL); init_otable(&b,NULL); init_otable(&c,hash_double);
+ for(int i=0;i<3;i++){ insert_linear(&a,k[i],"w"); insert_quadratic(&b,k[i],"w"); insert_double(&c,k[i],"w"); }
+ for(int i=0;i<3;i++) printf("%d/%d/%d ",find_linear(&a,k[i]),find_quadratic(&b,k[i]),find_double(&c,k[i]));
+ delete_linear(&a,21); printf("after del: %d [%s] %d\n",find_linear(&a,59),search_linear(&a,21),a.count); return 0; }
+```
+
+### Trie · Trie/trie.h, trie.c, stack.c
+@ Structure and init | trie.h | A node has 256 child pointers, one per character code, and an is_word_end flag; init mallocs an empty root.
+- A character `ch` selects `child[ch]` directly: no comparisons.
+- The root stands for the empty prefix and holds no character.
+- `create_node` sets all 256 children to NULL and the flag to 0.
+```c
+#define ALPHA 256
+typedef struct tnode {
+    struct tnode *child[ALPHA];
+    int is_word_end;
+} tnode_t;
+typedef struct trie {
+    tnode_t *root;
+} trie_t;
+
+static tnode_t *create_node(void) {
+    tnode_t *temp = malloc(sizeof(tnode_t));
+    for (int i = 0; i < ALPHA; ++i)
+        temp->child[i] = NULL;
+    temp->is_word_end = 0;
+    return temp;
+}
+void init_trie(trie_t *p) { p->root = create_node(); }
+```
+@ Insert a word | trie.c | Walk from the root one character at a time, creating any missing child, and set is_word_end on the last node.
+- Shared prefixes reuse existing nodes: inserting "car" after "cat" adds only the r node.
+- Cost ∝ word length L, however many words are stored.
+- `int ch` (not `char`) so characters above 127 can't index negatively.
+```c
+void insert_word(trie_t *p, char *s) {
+    tnode_t *cur = p->root;
+    int ch;
+    while ((ch = (unsigned char)*s++) != '\0') {
+        if (cur->child[ch] == NULL)
+            cur->child[ch] = create_node(); // extend the path
+        cur = cur->child[ch];
+    }
+    cur->is_word_end = 1;                   // a word ends here
+}
+```
+@ Search and prefix | trie.c | prefix() follows the characters and returns the node reached, or NULL if a child is missing; a word is found only if that node exists and is_word_end is set.
+- "ca" is a prefix of "cat" but not a word unless it was inserted: the path exists, the flag is 0.
+- `prefix` is reused by search and by all_prefix.
+```c
+static tnode_t *prefix(tnode_t *cur, char *s) {
+    int ch;
+    while ((ch = (unsigned char)*s++) != '\0') {
+        if (cur->child[ch] == NULL)
+            return NULL;                    // path breaks: not a prefix
+        cur = cur->child[ch];
+    }
+    return cur;
+}
+int search(trie_t *p, char *s) {
+    tnode_t *cur = prefix(p->root, s);
+    return cur != NULL && cur->is_word_end;
+}
+```
+@ Display all words and all words with a prefix | trie.c | Depth-first over children 0 … 255, keeping the current word in a buffer: append the character, print if it ends a word, recurse, then remove the character.
+- `word[(*len)++] = i` appends; `--(*len)` backtracks after the recursive call.
+- Children are tried in character order, so the words come out **sorted**.
+- `all_prefix`: find the prefix node, print the prefix itself if it is a word, then run the same display from that node with the buffer starting as the prefix.
+```c
+static void display_recursive(tnode_t *cur, char word[], int *len) {
+    for (int i = 0; i < ALPHA; ++i)
+        if (cur->child[i] != NULL) {
+            word[(*len)++] = i;             // append this character
+            if (cur->child[i]->is_word_end) {
+                word[*len] = '\0';
+                printf("%s ", word);
+            }
+            display_recursive(cur->child[i], word, len);
+            --(*len);                       // backtrack
+        }
+}
+void display(trie_t *p) {
+    char word[100] = "";
+    int len = 0;
+    display_recursive(p->root, word, &len);
+    printf("\n");
+}
+void all_prefix(trie_t *p, char *s) {
+    tnode_t *cur = prefix(p->root, s);
+    if (cur == NULL) return;
+    if (cur->is_word_end) printf("%s ", s);
+    char word[100];
+    strcpy(word, s);
+    int len = strlen(s);
+    display_recursive(cur, word, &len);
+    printf("\n");
+}
+```
+@ Delete a word | trie.c | Walk down pushing each parent on a stack; clear is_word_end; if the last node has no children, pop parents one by one, unlink and free the child, and stop at a parent that has other children or ends another word.
+- Word not present (missing child or flag 0): print and stop.
+- If the last node still has children, the word was a prefix of another word: only the flag changes.
+- The stack (from `stack.c`, a stack of node pointers) replaces the parent pointers a trie node doesn't have.
+- Deleting "cat" when "car" exists frees only the t node; deleting "ca" when it is just a prefix does nothing.
+```c
+static int has_no_child(tnode_t *cur) {
+    for (int i = 0; i < ALPHA; ++i)
+        if (cur->child[i]) return 0;
+    return 1;
+}
+void delete_word(trie_t *p, char *s) {
+    tnode_t *st[100];                       // stack of parents
+    int top = -1, ch;
+    tnode_t *cur = p->root, *parent;
+    while ((ch = (unsigned char)*s++) != '\0') {
+        if (cur->child[ch] == NULL) { printf("word does not exist\n"); return; }
+        st[++top] = cur;                    // push the parent
+        cur = cur->child[ch];
+    }
+    if (!cur->is_word_end) { printf("word does not exist\n"); return; }
+    cur->is_word_end = 0;
+    if (!has_no_child(cur))
+        return;                             // still a prefix of another word
+    while (top >= 0) {                      // prune upwards
+        parent = st[top--];
+        for (int i = 0; i < ALPHA; ++i)
+            if (parent->child[i] == cur) { parent->child[i] = NULL; break; }
+        free(cur);
+        if (!has_no_child(parent) || parent->is_word_end)
+            return;                         // parent is still needed
+        cur = parent;
+    }
+}
+```
+@ Deinit | trie.c | Postorder: free every child's subtree, then the child itself.
+- The course version frees all children but never the root; free the root last as well.
+```c
+static void deinit_recursive(tnode_t *cur) {
+    for (int i = 0; i < ALPHA; ++i)
+        if (cur->child[i]) {
+            deinit_recursive(cur->child[i]);
+            free(cur->child[i]);
+        }
+}
+void deinit_trie(trie_t *p) {
+    deinit_recursive(p->root);
+    free(p->root);
+    p->root = NULL;
+}
+```
+```test
+int main(void){ trie_t t; init_trie(&t); char *w[]={"cat","car","cart","dog","do"}; for(int i=0;i<5;i++) insert_word(&t,w[i]); display(&t);
+ printf("%d%d%d ",search(&t,"car"),search(&t,"ca"),search(&t,"cow")); all_prefix(&t,"car"); delete_word(&t,"car"); delete_word(&t,"ca"); delete_word(&t,"cat"); delete_word(&t,"dog"); display(&t); printf("%d%d\n",search(&t,"cart"),search(&t,"do")); deinit_trie(&t); return 0; }
+```

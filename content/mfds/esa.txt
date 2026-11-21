@@ -1,0 +1,659 @@
+# MFDS ESA past papers, transcribed by tools/esax.py from materials/MFDS/PYQs (figures cropped into img/). Not solved.
+
+=== esa-2024-may-0-1 | May 2024 · Linear Algebra | UE22MA241B · Linear Algebra and Its Applications · 2022 batch papers
+@ 1.a | 7 | (see figure)
+! img/esa-2022-1-1a-1.png
+@ 1.b | 7 | (see figure)
+! img/esa-2022-1-1b-1.png
+@ 1.c | 6 | (see figure)
+! img/esa-2022-1-1c-1.png
+@ 1.d | 5 | (see figure)
+! img/esa-2022-1-1d-1.png
+@ 2.a | 7 | (see figure)
+! img/esa-2022-1-2a-1.png
+@ 2.b | 7 | (see figure)
+! img/esa-2022-1-2b-1.png
+@ 2.c | 6 | (see figure)
+! img/esa-2022-1-2c-1.png
+@ 2.d | 5 | (see figure)
+! img/esa-2022-1-2d-1.png
+@ 3.a | 7 | (see figure)
+! img/esa-2022-1-3a-1.png
+@ 3.b | 7 | (see figure)
+! img/esa-2022-1-3b-1.png
+@ 3.c | 6 | (see figure)
+! img/esa-2022-1-3c-1.png
+@ 3.d | 5 | (see figure)
+! img/esa-2022-1-3d-1.png
+@ 4.a | 10 | (see figure)
+! img/esa-2022-1-4a-1.png
+@ 4.b | 8 | (see figure)
+! img/esa-2022-1-4b-1.png
+@ 4.c | 7 | (see figure)
+! img/esa-2022-1-4c-1.png
+
+=== esa-2024-may-1-2 | May 2024 · set 1 · Linear Algebra | UE22MA241B · Linear Algebra and Its Applications · 2022 batch papers
+@ 1.a | 7 | (see figure)
+! img/esa-2022-2-1a-1.png
+@ 1.b | 7 | (see figure)
+! img/esa-2022-2-1b-1.png
+@ 1.c | 6 | (see figure)
+! img/esa-2022-2-1c-1.png
+@ 1.d | 5 | (see figure)
+! img/esa-2022-2-1d-1.png
+@ 2.a | 7 | (see figure)
+! img/esa-2022-2-2a-1.png
+@ 2.b | 7 | (see figure)
+! img/esa-2022-2-2b-1.png
+@ 2.c | 6 | (see figure)
+! img/esa-2022-2-2c-1.png
+@ 2.d | 5 | (see figure)
+! img/esa-2022-2-2d-1.png
+@ 3.a | 7 | (see figure)
+! img/esa-2022-2-3a-1.png
+@ 3.b | 7 | (see figure)
+! img/esa-2022-2-3b-1.png
+@ 3.c | 6 | (see figure)
+! img/esa-2022-2-3c-1.png
+@ 3.d | 5 | (see figure)
+! img/esa-2022-2-3d-1.png
+@ 4.a | 10 | (see figure)
+! img/esa-2022-2-4a-1.png
+@ 4.b | 8 | (see figure)
+! img/esa-2022-2-4b-1.png
+@ 4.c | 7 | (see figure)
+! img/esa-2022-2-4c-1.png
+
+=== esa-2024-jul-1-3 | Jul 2024 · set 1 · Linear Algebra | UE22MA241B · Linear Algebra and Its Applications · 2022 batch papers
+@ 1.a | 7 | (see figure)
+! img/esa-2022-3-1a-1.png
+@ 1.b | 7 | (see figure)
+! img/esa-2022-3-1b-1.png
+@ 1.c | 6 | (see figure)
+! img/esa-2022-3-1c-1.png
+@ 1.d | 5 | (see figure)
+! img/esa-2022-3-1d-1.png
+@ 2.a | 7 | (see figure)
+! img/esa-2022-3-2a-1.png
+@ 2.b | 7 | (see figure)
+! img/esa-2022-3-2b-1.png
+@ 2.c | 6 | (see figure)
+! img/esa-2022-3-2c-1.png
+@ 2.d | 5 | (see figure)
+! img/esa-2022-3-2d-1.png
+@ 3.a | 7 | (see figure)
+! img/esa-2022-3-3a-1.png
+@ 3.b | 7 | (see figure)
+! img/esa-2022-3-3b-1.png
+@ 3.c | 6 | (see figure)
+! img/esa-2022-3-3c-1.png
+@ 3.d | 5 | (see figure)
+! img/esa-2022-3-3d-1.png
+@ 4.a | 10 | (see figure)
+! img/esa-2022-3-4a-1.png
+@ 4.b | 8 | (see figure)
+! img/esa-2022-3-4b-1.png
+@ 4.c | 7 | (see figure)
+! img/esa-2022-3-4c-1.png
+
+=== esa-2024-jul-1-4 | Jul 2024 · set 1 · Linear Algebra | UE22MA241B · Linear Algebra and Its Applications · 2022 batch papers
+@ 1.a | 6 | (see figure)
+! img/esa-2022-4-1a-1.png
+@ 1.b | 7 | (see figure)
+! img/esa-2022-4-1b-1.png
+@ 1.c | 7 | (see figure)
+! img/esa-2022-4-1c-1.png
+@ 1.d | 5 | (see figure)
+! img/esa-2022-4-1d-1.png
+@ 2.a | 7 | (see figure)
+! img/esa-2022-4-2a-1.png
+@ 2.b | 12 | (see figure)
+! img/esa-2022-4-2b-1.png
+@ 2.c | 6 | (see figure)
+! img/esa-2022-4-2c-1.png
+@ 3.a | 6 | (see figure)
+! img/esa-2022-4-3a-1.png
+@ 3.b | 4 | (see figure)
+! img/esa-2022-4-3b-1.png
+@ 3.c | 8 | (see figure)
+! img/esa-2022-4-3c-1.png
+@ 3.d | 7 | (see figure)
+! img/esa-2022-4-3d-1.png
+@ 4.a | 7 | (see figure)
+! img/esa-2022-4-4a-1.png
+@ 4.b | 6 | (see figure)
+! img/esa-2022-4-4b-1.png
+@ 4.c | 12 | (see figure)
+! img/esa-2022-4-4c-1.png
+
+=== esa-2025-may-1-5 | May 2025 · set 1 · Linear Algebra | UE22MA241B · Linear Algebra and Its Applications · 2022 batch papers
+@ 1.a | 8 | Solve the following system of equations using Gauss Elimination: 2x+3y−z=5 4x+y+2z=6 −2x+5y+2z=−3
+@ 1.b | 10 | Find the inverse of the matrix using Gauss-Jordan method.
+! img/esa-2022-5-1b-1.png
+@ 1.c | 7 | Find the matrices L and U such that A=LU for the given matrix.
+! img/esa-2022-5-1c-1.png
+@ 2.a | 10 | Define the following:
+             i) Linear Independence  ii) Basis   iii) Dimension   iv) Rank    v) Span
+@ 2.b | 10 | Find the fundamental subspaces , Column, Null and Row spaces for the given matrix:
+! img/esa-2022-5-2b-1.png
+@ 2.c | 5 | Determine whether the following set of vectors is linearly independent or not.
+! img/esa-2022-5-2c-1.png
+@ 3.a | 6 | Given the vector apply the following linear transformations in order:
++ i) Rotate the vector by 90° counterclockwise.
++ ii) Reflect the result across the x-axis.
++ iii) Project the resulting vector onto the x-axis.
++ Find the final vector after all transformations.
+! img/esa-2022-5-3a-1.png
+@ 3.b | 10 | Apply the Gram-Schmidt orthogonalization process to the following set of vectors and obtain an orthonormal basis:
+! img/esa-2022-5-3b-1.png
+@ 3.c | 4 | Mention any four properties of eigenvalues and eigenvectors.
+@ 3.d | 5 | State the Cayley-Hamilton Theorem. Mention also the steps to use the Cayley-Hamilton theorem.
+@ 4.a | 5 | Check whether the given matrix is positive definite or not. Use one of the method to check.
+! img/esa-2022-5-4a-1.png
+@ 4.b | 12 | Find the Singular Value Decomposition (SVD) of the matrix
+! img/esa-2022-5-4b-1.png
+@ 4.c | 8 | Given the data matrix where each row represents an observation and each column represents a variable , compute the covariance matrix of the dataset.
+! img/esa-2022-5-4c-1.png
+
+=== esa-2024-jul-1-6 | Jul 2024 · set 1 · Linear Algebra | UE22MA241B · Linear Algebra and Its Applications · 2022 batch papers
+@ 1.a | 6 | Solve the following system by the method of Gaussian elimination x+2y-z= 6 2x+y+z= 3 x-y+z= -2
+@ 1.b | 6 | A small shoe company took out a loan of $1,500,000 to expand its inventory. Part of the money was borrowed at 7%, part was borrowed at 8%, and part was borrowed at 10%. The amount borrowed at 10% was four times the amount borrowed at 7%, and the annual interest on all three loans was $130,500. Use Gauss elimination to find the amount borrowed at each rate.
+@ 1.c | 6 | (see figure)
+! img/esa-2022-6-1c-1.png
+@ 1.d | 7 | (see figure)
+! img/esa-2022-6-1d-1.png
+@ 2.a | 9 | (see figure)
+! img/esa-2022-6-2a-1.png
+@ 2.b | 8 | (see figure)
+! img/esa-2022-6-2b-1.png
+@ 2.c | 8 | (see figure)
+! img/esa-2022-6-2c-1.png
+@ 3.a | 7 | (see figure)
+! img/esa-2022-6-3a-1.png
+! img/esa-2022-6-3a-2.png
+@ 3.b | 6 | (see figure)
+! img/esa-2022-6-3b-1.png
+@ 3.c | 6 | (see figure)
+! img/esa-2022-6-3c-1.png
+@ 3.d | 6 | (see figure)
+! img/esa-2022-6-3d-1.png
+@ 4.a | 4 | (see figure)
+! img/esa-2022-6-4a-1.png
+@ 4.b | 4 | State the necessary and sufficient condition to test for positive definiteness.
+@ 4.c | 4 | Mention the applications of SVD
+@ 4.d | 13 | (see figure)
+! img/esa-2022-6-4d-1.png
+
+=== esa-2024-jul-2-7 | Jul 2024 · set 2 · Linear Algebra | UE22MA241B · Linear Algebra and Its Applications · 2022 batch papers
+@ 1.a |  | Solve the system of equations:
++ x + 2 y + 3 z = 6 2 x − 3 y + 2 z = 14 3 x + y − z = − 2
+@ 1.b | 6 | (see figure)
+! img/esa-2022-7-1b-1.png
+@ 1.c | 8 | (see figure)
+! img/esa-2022-7-1c-1.png
+@ 1.d | 5 | (see figure)
+! img/esa-2022-7-1d-1.png
+@ 2.a | 6 | (see figure)
+! img/esa-2022-7-2a-1.png
+@ 2.b | 6 | (see figure)
+! img/esa-2022-7-2b-1.png
+@ 2.c | 8 | (see figure)
+! img/esa-2022-7-2c-1.png
+@ 2.d | 5 | (see figure)
+! img/esa-2022-7-2d-1.png
+@ 3.a | 8 | (see figure)
+! img/esa-2022-7-3a-1.png
+@ 3.b | 10 | (see figure)
+! img/esa-2022-7-3b-1.png
+@ 3.c | 7 | (see figure)
+! img/esa-2022-7-3c-1.png
+@ 4.a | 10 | (see figure)
+! img/esa-2022-7-4a-1.png
+@ 4.b | 10 | (see figure)
+! img/esa-2022-7-4b-1.png
+@ 4.c | 5 | (see figure)
+! img/esa-2022-7-4c-1.png
+
+=== esa-2025-may-1-8 | May 2025 · set 1 · Linear Algebra | UE23MA241B · Linear Algebra and its Applications · 2023 batch papers
+@ 1.a | 6 | (see figure)
+! img/esa-2023-8-1a-q1.png
+@ 1.b | 6 | (see figure)
+! img/esa-2023-8-1b-q1.png
+@ 1.c | 7 | (see figure)
+! img/esa-2023-8-1c-q1.png
+@ 1.d | 6 | (see figure)
+! img/esa-2023-8-1d-q1.png
+@ 2.a | 6 | (see figure)
+! img/esa-2023-8-2a-q1.png
+@ 2.b | 6 | Determine if the set of vectors ( v 1 , v 2 , v 3 ) is linearly independent where v 1 = ( 1 , 2 , 3 ) , v 2 = ( 4 , 5 , 6 ) and v 3 = ( 2 , 1 , 0 .
++ ) Check if the vector v = ( 6 , 9 , 12 ) lie in the span of the these vectors , If yes what linear combination of the above vectors results into the vector v = ( 6 , 9 , 12 ) .
+@ 2.c | 6 | Determine the transformed vector ' x' after applying the following transformations .
+               1)  Project the vector     x =  ( − 2  ,  1  )   on ' y axis ' and then Rotate the vector
++ by 45 0 counter clockwise direction.
++ 2) Reflect the vector x = ( − 2 , 1 ) along the line θ = 60 0 and then project it on 'x axis ' .
+@ 2.d | 7 | Find the Basis and Dimension of the following subspaces
+             W  1 ,  W 2  a nd W 3   of  V  = M 2 X 2   , where V  is the vector space of
+                all 2 by 2 matrices .What is the       Dimension of V       .
++ 1) W 1 = All diagonal matrices of order 2 by 2.
+               2)   W 2   = All symmetric matrices of order 2 by 2.
++ 3) W 3 = All skew symmetric matrices of order 2 by 2 .
+@ 3.a | 8 | (see figure)
+! img/esa-2023-8-3a-q1.png
+@ 3.b | 8 | (see figure)
+! img/esa-2023-8-3b-q1.png
+@ 3.c | 9 | (see figure)
+! img/esa-2023-8-3c-q1.png
+@ 4.a | 6 | Apply Gradient descend to obtain the minimum of function
+                                y + 3 2  . Perform only     two iterations      by  choosing the
++ x − 2 2 + ( F ( x , y ) = ( ) )
+             initial conditions    (  x = 0  a nd y = 0  ) and selecting the learning rate as     0.1 .
+@ 4.b | 6 | (see figure)
+! img/esa-2023-8-4b-q1.png
+@ 4.c | 13 | (see figure)
+! img/esa-2023-8-4c-q1.png
+
+=== esa-2025-may-3-9 | May 2025 · set 3 · Linear Algebra | UE23MA241B · Linear Algebra and its Applications · 2023 batch papers
+@ 1.a | 7 | (see figure)
+! img/esa-2023-9-1a-1.png
+@ 1.b | 7 | What are L and D for the matrix A? What is U in A=LU and What is new U in A=LDU?
+! img/esa-2023-9-1b-1.png
+@ 1.c | 6 | Using Gauss-Jordan Method find inverse of A where
++ ( Show all the row operations clearly)
+! img/esa-2023-9-1c-1.png
+@ 1.d | 5 | (see figure)
+! img/esa-2023-9-1d-1.png
+@ 2.a | 8 | Do mention the pivot variables and the free variables while solving the problem. Also explicitly mention when Cx=d will have a solution
+! img/esa-2023-9-2a-1.png
+@ 2.b | 8 | (see figure)
+! img/esa-2023-9-2b-1.png
+! img/esa-2023-9-2b-2.png
+@ 2.c | 4 | Find the left/or right inverse for the following matrix
+! img/esa-2023-9-2c-1.png
+@ 2.d | 5 | Also, does the transformation v ∣∣ v ∣∣ s a tis f y T ( v + w ) = T ( v ) + T ( w ) a nd T ( cv ) = cT ( v ) T ( v ) = (2+2+1 Marks)
+! img/esa-2023-9-2d-1.png
+@ 3.a | 4 | (see figure)
+! img/esa-2023-9-3a-1.png
+@ 3.b | 5 | (see figure)
+! img/esa-2023-9-3b-1.png
+@ 3.c | 8 | (see figure)
+! img/esa-2023-9-3c-1.png
+@ 3.d | 8 | (see figure)
+! img/esa-2023-9-3d-1.png
+@ 4.a | 9 | Consider the following 2x2 matrix and compute the Principal components of it via SVD Differentiate between Full SVD and Thin or reduced SVD. ( 7+2 )
+! img/esa-2023-9-4a-1.png
+@ 4.b | 6 | (see figure)
+! img/esa-2023-9-4b-1.png
+@ 4.c | 5 | Describe how the concepts of linear algebra are applicable in image processing.
+@ 4.d | 5 | (1+1+2+1)
+! img/esa-2023-9-4d-1.png
+
+=== esa-2025-may-5-10 | May 2025 · set 5 · Linear Algebra | UE23MA241B · Linear Algebra and its Applications · 2023 batch papers
+@ 1.a | 5 | (see figure)
+! img/esa-2023-10-1a-1.png
+@ 1.b | 7 | (see figure)
+! img/esa-2023-10-1b-1.png
+@ 1.c | 7 | (see figure)
+! img/esa-2023-10-1c-1.png
+@ 1.d | 6 | (see figure)
+! img/esa-2023-10-1d-1.png
+@ 2.a | 6 | (see figure)
+! img/esa-2023-10-2a-1.png
+@ 2.b | 4 | (see figure)
+! img/esa-2023-10-2b-1.png
+@ 2.c | 4 | (Best right/left inverse)
+! img/esa-2023-10-2c-1.png
+@ 2.d | 6 | (see figure)
+! img/esa-2023-10-2d-1.png
+@ 2.e | 5 | (see figure)
+! img/esa-2023-10-2e-1.png
+@ 3.a | 6 | (see figure)
+! img/esa-2023-10-3a-1.png
+@ 3.b | 6 | (see figure)
+! img/esa-2023-10-3b-1.png
+@ 3.c | 7 | (see figure)
+! img/esa-2023-10-3c-1.png
+@ 3.d | 6 | (see figure)
+! img/esa-2023-10-3d-1.png
+@ 4.a | 4 | (see figure)
+! img/esa-2023-10-4a-1.png
+@ 4.b | 10 | (see figure)
+! img/esa-2023-10-4b-1.png
+@ 4.c | 7 | (see figure)
+! img/esa-2023-10-4c-1.png
+@ 4.d | 4 | (see figure)
+! img/esa-2023-10-4d-1.png
+
+=== esa-2024-jul-1-11 | Jul 2024 · set 1 · Linear Algebra | UE23MA241B · Linear Algebra and its Applications · 2023 batch papers
+@ 1.a | 6 | (see figure)
+! img/esa-2023-11-1a-1.png
+@ 1.b | 7 | (see figure)
+! img/esa-2023-11-1b-1.png
+@ 1.c | 6 | A small shoe company took out a loan of $1,500,000 to expand its inventory. Part of the money was borrowed at 7%, part was borrowed at 8%, and part was borrowed at 10%. The amount borrowed at 10% was four times the amount borrowed at 7%, and the annual interest on all three loans was $130,500. Use Gauss elimination to find the amount borrowed at each rate.
+@ 1.d | 6 | (see figure)
+! img/esa-2023-11-1d-1.png
+@ 2.a | 9 | (see figure)
+! img/esa-2023-11-2a-1.png
+@ 2.b | 8 | (see figure)
+! img/esa-2023-11-2b-1.png
+@ 2.c | 8 | (see figure)
+! img/esa-2023-11-2c-1.png
+@ 3.a | 7 | (see figure)
+! img/esa-2023-11-3a-1.png
+@ 3.b | 6 | (see figure)
+! img/esa-2023-11-3b-1.png
+@ 3.c | 6 | (see figure)
+! img/esa-2023-11-3c-1.png
+@ 3.d | 6 | (see figure)
+! img/esa-2023-11-3d-1.png
+@ 4.a | 4 | (see figure)
+! img/esa-2023-11-4a-1.png
+@ 4.b | 4 | State the necessary and sufficient condition to test for positive definiteness.
+@ 4.c | 13 | (see figure)
+! img/esa-2023-11-4c-1.png
+@ 4.d | 4 | Mention the applications of SVD
+
+=== esa-2024-jul-1-12 | Jul 2024 · set 1 · Linear Algebra | UE23MA241B · Linear Algebra and its Applications · 2023 batch papers
+@ 1.a | 6 | Solve the following system of Linear equations using Gauss Elimination Algorithm.
++ x + y + z = 6 2 x − y + z = 3 x + z = 4
+@ 1.b | 6 | (see figure)
+! img/esa-2023-12-1b-q1.png
+@ 1.c | 7 | (see figure)
+! img/esa-2023-12-1c-q1.png
+@ 1.d | 6 | (see figure)
+! img/esa-2023-12-1d-q1.png
+@ 2.a | 6 | Check whether the given set of vectors {
++ } is linearly independent or not in R 3 .
+! img/esa-2023-12-2a-1.png
+@ 2.b | 6 | (see figure)
+! img/esa-2023-12-2b-q1.png
+@ 2.c | 6 | (see figure)
+! img/esa-2023-12-2c-q1.png
+@ 2.d | 7 | (see figure)
+! img/esa-2023-12-2d-q1.png
+@ 3.a | 6 | Find  a matrix    ' P ' which projects every point in        R 3 onto the line of
++ intersection of the planes x + y + z = 0 and x − z = 0 .
+@ 3.b | 6 | (see figure)
+! img/esa-2023-12-3b-1.png
+@ 3.c | 7 | (see figure)
+! img/esa-2023-12-3c-q1.png
+@ 3.d | 6 | (see figure)
+! img/esa-2023-12-3d-q1.png
+@ 4.a | 7 | (see figure)
+! img/esa-2023-12-4a-1.png
+@ 4.b | 6 | (see figure)
+! img/esa-2023-12-4b-1.png
+@ 4.c | 12 | (see figure)
+! img/esa-2023-12-4c-q1.png
+
+=== esa-2025-dec-1-13 | Dec 2025 · set 1 · Statistics | UE23MA242A · Mathematics for Computer Science Engineers · 2023 batch papers
+@ 1.a | 4 | Each of the following processes involves sampling from a population. Define the population, and state whether it is tangible or conceptual. i) A quality engineer needs to estimate the percentage of bolts manufactured on a certain day that meet a strength specification. At 2:00 in the afternoon he samples the last 100 bolts to be manufactured. ii) A geologist weighs a rock several times on a sensitive scale. iii) The resistance of a certain resistor is measured 5 times with the same ohmmeter.
++ iv) A student wants to estimate average screen time among local teenagers. She asks a sample of students to record their daily mobile- phone use for one month.
+@ 1.b | 4 | For the following data
+             30   75   79   80   80   105   126   138   149   179   179   191
+             223   232   232   236   240   242   245   247   254   274   384   470
++ Compute the mean, median, and the 10% trimmed means.
+@ 1.c | 5 | A dataset of exam scores has a mean of 75 and a standard deviation of 10. Using Chebyshev's Inequality, find the minimum proportion of exam scores that lie between 55 and 95.
+@ 1.d | 5 | A random sample of size n = 16 from a normal distribution with μ = 10 and σ = 8. Find the probability of x̄ >12.
+@ 1.e | 7 | (see figure)
+! img/esa-2023-13-1e-q1.png
+@ 2.a | 6 | A random sample of n = 50 adult males showed that their mean average daily intake of dairy products is 756 grams, with a sample standard deviation of 35 grams.
++ Find the following confidence intervals for the population mean (μ): i. 95% confidence interval ii. 99% confidence interval
+@ 2.b | 6 | Find a 95% confidence interval for the mean difference in tread wear between old and new materials in a way that takes advantage of the reduced variability produced by the paired design.
+! img/esa-2023-13-2b-1.png
+@ 2.c | 6 | For a sample of 1225 baselines, 926 gave results that were within the class C spirit leveling tolerance limits. Can we conclude that this method produces results within the tolerance limits more than 75% of the time? The null and alternate hypotheses are H : P ≤ 0.75 and H : P > 0.75. 0 1
+@ 2.d | 7 | The process that manufactures the collars is supposed to be calibrated so that the mean thickness is 39.00 mm, which is in the center of the specification window.
++ A sample of six collars is drawn and measured for thickness. The six thicknesses are 39.030, 38.997, 39.012, 39.008, 39.019, and 39.002. Assume that the population of thicknesses of the collars is approximately normal. Can we conclude that the process needs recalibration? The null and alternate hypotheses are H0 : μ = 39 versus H1 : μ ≠ 39.
+@ 3.a | 6 | The nickel content for six welds was measured to be:
++ 9.3, 0.9, 9.0, 21.7, 11.5, and 13.9.
++ Use these data to test the hypothesis:
++ H0 :μ ≤ 5 versus H1 :μ > 5 at the 5% significance level using the Wilcoxon signed-rank test. State the test statistic, p-value, and conclusion.
+@ 3.b | 4 | A test is made of the hypotheses H0: μ ≤ 10 versus H1: μ>10. For each of the following situations, determine whether the decision was correct, a type I error occurred, or a type II error occurred. a. μ =8, H0 is rejected.
++ b. μ =10, H0 is not rejected.
++ c. μ =14, H0 is not rejected.
++ d. μ =12, H0 is rejected.
+@ 3.c | 8 | For the given table of observed values, Construct the corresponding table of expected values and perform the chi-square test for the null hypothesis that the row and column outcomes are independent. (α = 0.05) 1 2 3 Total A 15 10 12 37 B 3 11 11 25 C 9 14 12 35 Total 27 35 35 97
+@ 3.d | 7 | In a study of ground motion caused by earthquakes, the peak velocity (in m/s) and peak acceleration (in m/s ) were recorded for five 2 earthquakes. The results are presented in the following table. Compute the correlation coefficient between peak velocity and peak acceleration.
+! img/esa-2023-13-3d-1.png
+@ 4.a | 8 | Solve the LP problem using simplex method.
+! img/esa-2023-13-4a-1.png
+@ 4.b | 7 | Solve the LP problem using Branch and Bound method.
+             Maximize      z = 5x      + 4x
++ 1 2 such that x + x ≤ 5 1 2
+             and,         10x   + 6x   ≤ 45
++ 1 2 where x , the design variables, can only take positive integer values.
+@ 4.c | 5 | Solve this constrained optimization problem using the Karush-Kuhn- Tucker (KKT) conditions.
++ Problem Statement Given: Minimize f(x)=x 2 subject to: g(x)=2−x ≤0
+@ 4.d | 5 | Find the minimum using gradient descent f(x)=x -6x+9 from the point 2 x=0, taking the learning rate 0.1. Perform 5 iteration.
+
+=== esa-2025-may-1-14 | May 2025 · set 1 · Statistics | UE23MA242A · Mathematics for Computer Science Engineers · 2023 batch papers
+@ 1.a | 7 | I. List out the probability sampling methods-------------2M II. Given data below, caluculate 5-number summary statistic----------------- -3M Data=[4,7,8,12,13,16,21,23,27,30] Find the 5% trimmed mean for the given data 2,5,6,8,12,15,18,20,21,30. ---- ------2M
+@ 1.b | 6 | Let X denote the number of flaws in a 1 in. length of copper wire. The probability mass function of X is presented in the following table. A sample of 225 wires is drawn from the population of wires. Find the probability that fewer than 110 of these wires have no flaws.
+! img/esa-2023-14-1b-1.png
+@ 1.c | 7 | A 500-page book contains 250 sheets of paper. The thickness of the paper used to manufacture the book has a mean 0.08 mm and a standard deviation 0.01 mm.
++ a). What is the probability that a randomly chosen book is more than 20.2 mm thick (not including the covers)?
++ b). What is the 10th percentile of book thicknesses?
++ c). Someone wants to know the probability that a randomly chosen page is more than 0.1 mm thick. Is enough information given to compute this probability? If so, compute the probability. If not, explain why not.
+@ 1.d | 5 | A factory produces light bulbs with a mean lifespan of 1,000 hours and a standard deviation of 100 hours. Using Chebyshev's Inequality, find the minimum proportion of light bulbs that will have a lifespan between 800 and 1,200 hours
+@ 2.a | 8 | In a sample of 100 steel wires the average breaking strength is 50 kN, with a standard deviation of 2 kN a. An engineer claims that the mean breaking strength is between 49.7 kN and 50.3kN. With what level of confidence can this statement be made?------------5M b. How many wires must be sampled so that a 95% confidence interval specifies the mean breaking strength to within ±0.3 kN?------------3M
+@ 2.b | 6 | A chemist made eight independent measurements of the melting point of tungsten. She obtained a sample mean of 3410.14 degrees Celsius and a sample standard deviation of 1.018 degrees.Use the Student’s t distribution to find a 95%confidence interval for the melting point of tungsten.
+@ 2.c | 6 | The article “Simulation of the Hot Carbonate Process for Removal of CO2 and H2S from Medium Btu Gas” (K. Park and T. Edgar, Energy Progress, 1984:174 180) presents an equation used to estimate the equilibrium vapor pressure of CO2 in a potassium carbonate solution. The actual equilibrium pressure (in kPa) was measured in nine different reactions and compared with the value estimated from the equation. The results are presented in the following table:
++ Find a 95% confidence interval for the mean difference between the estimated and actual pressures.
+! img/esa-2023-14-2c-1.png
+@ 2.d | 5 | A simple random sample consists of 65 lengths of piano wire that were tested for the amount of extension under a load of 30 N. The average extension for the 65 lines was 1.102mm and the standard deviation was 0.020 mm. Let μ represent the mean extension for all specimens of this type of piano wire. Find the P-value for testing H0: μ ≤ 1.1 versus H1: μ>1.1.
+@ 3.a | 6 | The thicknesses of eight pads designed for use in air craft engine mounts are measured. The results, in mm, are 41.83, 41.01, 42.68, 41.37, 41.83, 40.50, 41.70, and 41.42 . Assume that the thicknesses are a sample from an approximately symmetric distribution.
++ a. Can you conclude that the mean thickness is greater than 41 mm? Compute the appropriate test statistic and find the P-value.
+@ 3.b | 7 | At an assembly plant for light trucks, routine monitoring of the quality of welds yields the following data:
++ Can you conclude that the quality varies among shifts?
++ a. State the appropriate null hypothesis.
++ b. Compute the expected values under the null hypothesis.
++ c. Compute the value of the chi-square statistic.
++ d. Find the P-value. What do you conclude?
+! img/esa-2023-14-3b-1.png
+@ 3.c | 6 | I.
++ A vendor claims that no more than 10% of the parts she supplies are defective. Let p denote the actual pro portion of parts that are defective. A test is made of the hypotheses H0: p ≤ 0.10 versus H1: p > 0.10. For each of the following situations, determine whether the decision was correct, a type I error occurred, or a type II error occurred. a. The claim is true, and H0 is rejected.
++ b. The claim is false, and H0 is rejected.
++ c. The claim is true, and H0 is not rejected.
++ d. The claim is false, and H0 is not rejected.
++ II. A test is made of the hypotheses H0: μ ≤ 10 versus H1: μ>10. For each of the following situations, determine whether the decision was correct, a type I error occurred, or a type II error occurred. a. μ =8, H0 is rejected.
++ b. μ =10, H0 is not rejected.
++ c. μ =14, H0 is not rejected.
++ d. μ =12, H0 is rejected.
+@ 3.d | 6 | Compute the correlation coefficient for the following data set.
+! img/esa-2023-14-3d-1.png
+@ 4.a | 8 | Use the linear Programing approach
+! img/esa-2023-14-4a-1.png
+@ 4.b | 7 | Minimize f(x,y)=2x+3y, subject to the constrint, g(x,y)=x +y -9=0 2 2
+@ 4.c | 6 | Find the solution using the Integer programing
+! img/esa-2023-14-4c-1.png
+@ 4.d | 4 | Consider the function 2 f(x)=(x−3) You are using Gradient Descent to minimize f(x). what will be value of f(x) after 2 iterations
+
+=== esa-2024-jul-1-15 | Jul 2024 · set 1 · Statistics | UE23MA242A · Mathematics for Computer Science Engineers · 2023 batch papers
+@ 1.a | 6 | There are 10 employees in a particular division of a company. Their salaries have a mean of $70,000, a median of $55,000, and a standard deviation of $20,000. The largest number on the list is $100,000. By accident, this number is changed to $1,000,000.
++ a. What is the value of the mean after the change?
++ b. What is the value of the median after the change?
+@ 1.b | 6 | Answer the following questions------------(1+1+2+1+1) I. How do you find the interquartile range (IQR)?
++ II. Q2 is at what percentile of the data in any data set?
++ III. What is the IQR minus the minimum of the following boxplot? IV Which value is larger: the percentage of data between Q1 and Q2 or the percentage of data between Q2 and Q3?
++ V. Name the sources from which outliers may be generated
+! img/esa-2023-15-1b-1.png
+@ 1.c | 6 | Answer the following questions I At a large university, the mean age of the students is 22.3 years, and the standard deviation is 4 years. A random sample of 64 students is drawn. What is the probability that the average age of these students is greater than 23 years?-------------- -4M II. What are the advantages of stratified sampling?-------2M
+@ 1.d | 7 | Derive the MLE estimators for the mean μ and variance σ for 2 Normal distribution
+@ 2.a | 6 | The sample mean and standard deviation for the fill weights of 100 − boxes are X = 12.05 and s = 0.1. Find an 85% confidence interval for the mean fill weight of the boxes.
+@ 2.b | 7 | In a random sample of 53 concrete specimens, the average porosity (in percent) was 21.6 and the standard deviation was 3.2.
++ I. Find a 90% confidence interval for the mean porosity of specimens of this type of concrete.
++ II. What is the confidence level of the interval (21.0, 22.2)?
+@ 2.c | 6 | The article “Hatching Distribution of Eggs Varying in Weight and Breeder Age” (S. Viera, J. Almeida, et al., Brazilian Journal of Poultry Science 2005: 73–78) presents the results of a study in which the weights of 296 eggs from 27 week-old breeding hens averaged 54.1 g with a standard deviation of 4.4 g, and weights of 296 eggs from 59 week-old hens averaged 72.7 g with a standard deviation of 4.7 g. Find a 95% confidence interval for the difference between the mean weights.
+@ 2.d | 6 | In an experiment to measure the lifetimes of parts manufactured from a certain aluminum alloy, 73 parts were loaded cyclically until failure. The mean number of kilocycles to failure was 783, and the standard deviation was 120. Let μ represent the mean number of kilocycles to failure for parts of this type. A test is made of H0 :μ ≤ 750 versus H1 :μ > 750.
++ a. Find the P-value.
++ b. Either the mean number of kilocycles to failure is greater than 750, or the sample is in the most extreme % of its distribution.
+@ 3.a | 6 | The nickel content for six welds was measured to be 9.3, 0.9, 9.0, 21.7, 11.5, and 13.9. Use these data to test H0 :μ ≤ 5 versus H1 :μ > 5. Calculate the p value and conclude whether H0 is accepted or rejected. [Hint use a distribution-free test]
+@ 3.b | 6 | What are the types of chi-square test? Give an exmple for each
+@ 3.c | 6 | An educational researcher looks at the relationship between students' success on standardized tests (pass, fail) and whether or not they participate in after-school programs. The information is as follows: Use a chi-square test to determine if involvement in after-school programs and test scores are connected. Consider confidence level as 5%
+! img/esa-2023-15-3c-1.png
+@ 3.d | 7 | In a study of ground motion caused by earthquakes, the peak velocity (in m/s) and peak acceleration (in m/s2) were recorded for five earthquakes. The results are presented in the following table. Compute the correlation coefficient between peak velocity and peak acceleration.
+! img/esa-2023-15-3d-1.png
+@ 4.a | 10 | Consider a system of equations. Find the solution by using the LLP method
+! img/esa-2023-15-4a-1.png
+@ 4.b | 7 | Optimization Problem Using KKT Conditions Minimise the function:
++ f(x)=x² subject to the inequality constraint:
++ 1−x≤0.
++ I. Write down the Karush-Kuhn-Tucker (KKT) conditions for this problem. II. Find the optimal x and the Lagrange multiplier λ III. Verify primal feasibility, dual feasibility, and complementary slackness at the solution.
+@ 4.c | 4 | Find the local minimum of a function y = (x + 5) starting from the 2 point x = 3. Learning rate = 0.01. What will be the value of function after 2 iterations
+@ 4.d | 4 | Explain the main steps involved in a genetic algorithm. Illustrate how selection, crossover, and mutation operators contribute to finding optimal solutions in a search space.
+
+=== esa-2024-jul-2-16 | Jul 2024 · set 2 · Statistics | UE23MA242A · Mathematics for Computer Science Engineers · 2023 batch papers
+@ 1.a | 6 | (see figure)
+! img/esa-2023-16-1a-1.png
+@ 1.b | 6 | (see figure)
+! img/esa-2023-16-1b-1.png
+@ 1.c | 6 | (see figure)
+! img/esa-2023-16-1c-1.png
+@ 1.d | 7 | (see figure)
+! img/esa-2023-16-1d-1.png
+@ 2.a | 6 | (see figure)
+! img/esa-2023-16-2a-1.png
+@ 2.b | 6 | (see figure)
+! img/esa-2023-16-2b-1.png
+@ 2.c | 6 | (see figure)
+! img/esa-2023-16-2c-1.png
+@ 2.d | 7 | (see figure)
+! img/esa-2023-16-2d-1.png
+@ 3.a | 6 | (see figure)
+! img/esa-2023-16-3a-1.png
+@ 3.b | 6 | (see figure)
+! img/esa-2023-16-3b-1.png
+@ 3.c | 6 | (see figure)
+! img/esa-2023-16-3c-1.png
+@ 3.d | 7 | (see figure)
+! img/esa-2023-16-3d-1.png
+@ 4.a | 8 | (see figure)
+! img/esa-2023-16-4a-1.png
+@ 4.b | 9 | (see figure)
+! img/esa-2023-16-4b-1.png
+@ 4.c | 8 | (see figure)
+! img/esa-2023-16-4c-q1.png
+
+=== esa-2025-dec-0-17 | Dec 2025 · Statistics | UE24MA242A · Mathematics for Computer Science and Engineering · 2024 batch papers
+@ 1.a | 6 | A researcher is conducting a study on the weekly time spent on online learning among college students.
++ (i) Population and Type Identification Two statements are given below. For each, identify whether it represents a population or a sample, and its type (tangible or conceptual):
++ Statement A: All students who are currently enrolled in the college. Statement B: All possible weekly online learning hours that could theoretically occur among students.
++ (ii) Sampling Method Identification For each scenario, identify the most suitable sampling method (name only):
++ Scenario 1: The researcher has a complete and accurate list of all 2,400 students in the college. Each student has a unique ID number. The researcher wants to select a sample of 200 students in such a way that every student has an equal chance of being selected. They plan to use a random number generator to pick the sample.
++ Scenario 2: During the college annual festival, students are gathered in naturally occurring groups such as class batches, departments, clubs, and event teams. The researcher wants to save time and effort by selecting entire groups rather than individual students. Only some of these groups are selected, and all students within the selected groups are surveyed.
++ (iii) Trimmed Mean The researcher collected the following weekly online learning hours (in hours):
++ 5, 7, 8, 10, 12, 15, 18, 20
+             Compute the       10% trimmed mean            of these observations.
+@ 1.b | 5 | (see figure)
+! img/esa-2024-17-1b-1.png
+@ 1.c | 4 | The following data represent the IQ test scores of 15 students: 85, 92, 78, 96, 88, 104, 115, 92, 101, 90, 87, 82, 108, 95, 99 Calculate:
++ 1. The first quartile (Q ₁ ) 2. The third quartile (Q ₃ ) 3. The 60th percentile (P ₆₀ ) 4. The interquartile range (IQR)
+@ 1.d | 6 | i) At a large university, the mean age of students is 22.3 years with a standard deviation of 4 years. A random sample of 64 students is selected. What is the probability that the average age of these students is greater than 23 years?
++ ii) The time to complete a task has a mean of 12 minutes and a standard deviation of 3 minutes. If 100 tasks are performed independently, what is the distribution of the total time?
+@ 1.e | 4 | (see figure)
+! img/esa-2024-17-1e-1.png
+@ 2.a | 6 | (see figure)
+! img/esa-2024-17-2a-1.png
+@ 2.b | 7 | In a simple random sample of 70 automobiles registered in a certain state, 28 of them were found to have emission levels that exceed a state standard.
++ i) What proportion of the automobiles in the sample had emission levels that exceed the standard?
++ ii) Find a 95% confidence interval for the proportion of automobiles in the state whose emission levels exceed the standard. (Use Agresti Coull method) iii) How many automobiles must be sampled to specify the proportion that exceed the standard to within ±0.10 with 98% confidence? (Use Agresti Coull method)
+@ 2.c | 6 | To study the effect of curing temperature on shear strength of a certain rubber compound, 80 specimens were cured at 150°C and 95 were cured at 130°C. The specimens cured at 150°C had an average shear strength of 620 psi, with a standard deviation of 20 psi. Those cured at 130°C had an average shear strength of 750 psi, with a standard deviation of 30 psi.
++ Find a 95% confidence interval for the difference between the mean shear strengths of specimens cured at the two temperatures and also interpret the confidence interval.
+@ 2.d | 6 | (see figure)
+! img/esa-2024-17-2d-1.png
+@ 3.a | 5 | The article “Supply Voltage Quality in Low-Voltage Industrial Networks of Estonia” (T. Vinnal, K. Janson, et al., Estonian Journal of Engineering, 2012:102–126) presents voltage measurements for a sample of 66 industrial networks in Estonia. Assume the rated voltage for these networks is 232 V. The sample mean voltage was 231.7 V. Assume the population standard deviation is 2.19 V. Let µ represent the population mean voltage for these networks.
++ a. Find the P-value for testing H0 : μ = 232 H1 : μ ≠ 232.
++ b. Either the mean voltage is not equal to 232, or the sample is in the most extreme ___________ % of its distribution.
+@ 3.b | 5 | The thicknesses of eight pads designed for use in aircraft engine mounts are measured. The results, in mm, are 41.83, 41.01, 42.68, 41.37, 41.83, 40.50, 41.70, and 41.42. Assume that the thicknesses are a sample from an approximately symmetric distribution.
++ a. Can you conclude that the mean thickness is greater than 41 mm? Compute the appropriate test statistic and find the P-value. [Hint: Use distribution free test]
+@ 3.c | 6 | In testing the hypothesis H0 : μ ≤ 80 vs H1 : μ > 80 regarding the mean yield of the new process, how many times must the new process be run so that a test conducted at a significance level of 5% will have power 0.90 against the alternative µ=81, if it is assumed that σ = 5
+@ 3.d | 5 | At an assembly plant for light trucks, routine monitoring of the quality of welds yields the following data:
++ Can you conclude that the quality varies among shifts?
++ a. State the appropriate null hypothesis.
++ b. Compute the expected values under the null hypothesis.
++ c. Compute the value of the chi-square statistic.
++ d. Find the P-value. What do you conclude?
+! img/esa-2024-17-3d-1.png
+@ 3.e | 4 | Compute the correlation coefficient for the following data set.
+! img/esa-2024-17-3e-1.png
+@ 4.a | 6 | (see figure)
+! img/esa-2024-17-4a-q1.png
+@ 4.b | 6 | Solve the following objective function with given constraints using the branch and bound method.
++ Maximize Z = 3x + 5x 1 2 subject to the constraints 2x + 4x ≤ 25 1 2 x ≤ 8 1 2x ≤ 10 2 x , x ≥ 0 and integer
++ 1 2
+@ 4.c | 5 | (see figure)
+! img/esa-2024-17-4c-q1.png
+@ 4.d | 5 | (see figure)
+! img/esa-2024-17-4d-q1.png
+@ 4.e | 3 | (see figure)
+! img/esa-2024-17-4e-q1.png
+
+=== esa-2025-dec-0-18 | Dec 2025 · Statistics | UE24MA242A · Mathematics for Computer Science and Engineering · 2024 batch papers
+@ 1.a | 6 | Mention the appropriate sampling method(name the method) for the following scenario:
+     Scenario1     : To study TV-viewing habits, a researcher selects every              10th
++ household from a list of all households in the city.
++ Scenario2 : A healthcare study wants to measure average daily screen time. Instead of selecting people randomly, the researcher first divides the population into age groups, from each age group, a random sample is selected.
++ Identify the population and mention the type of population for the following scenario.
++ Scenario3 :In a clinical trial to test a new drug that is designed to lower cholesterol, 100 people with high cholesterol levels are tested to try the new drug.
+     Find the   12.5% trimmed mean            of the  test scores of     8 students     in a quiz:
++ 22, 25,12, 28, 40,15, 18, 20
+@ 1.b | 5 | (see figure)
+! img/esa-2024-18-1b-q1.png
+@ 1.c | 4 | The daily electricity consumption (in kWh) recorded in a hostel for 15 days is given below:
++ 35, 36, 38, 40, 48, 50, 52, 55, 22, 25, 28, 30, 32,42, 45
+          (a)       Compute Q1   , Q3 , and hence find the      Interquartile Range (IQR)         .
+          (b)       Find the 60th percentile      of the data.
+         (c)       Interpret the value of   60th percentile        in the context of
++ electricity consumption.
+@ 1.d | 6 | The time taken by an automobile mechanic to complete an oil
+             change is random, with         mean 29.5 minutes          and standard deviation        3
++ minutes .
+               a. What is the probability that       50 oil changes      take more than 1500
++ minutes ?
++ b. What is the probability that a mechanic can complete 80 or more oil changes in 40 hours ?
+@ 1.e | 4 | Generate      3 Poisson variates       ,
+             Given : Random Numbers :             0.4357,   0.4146,    0.8353,    0.9952,   0.8004
++ considering (λ = 0.2).
+@ 2.a | 6 | (see figure)
+! img/esa-2024-18-2a-q1.png
+@ 2.b | 7 | In a sample of     100 steel wires      the average breaking strength is          50
+             kN,   with a standard deviation of        2 kN   .
++ 1.An engineer claims that the mean breaking strength is between 49.7
+             kN   and   50.3kN   . With what    level of confidence        can this statement be
++ made?
++ 2. How many wires must be sampled so that a 99% confidence interval
+             specifies the mean breaking strength to be within               ±0.3 kN   ?
+@ 2.c | 6 | A nutritionist wants to compare the average daily intake of protein (in grams) between engineering students and medical students using a 95% confidence interval.
++ The following data were collected from two independent random samples:
++ Engineering Medical Students:
++ Students:
++ Sample size 60 55 Sample mean 72 g 68 g Sample standard 10 g 12 g deviation Using a 95% confidence interval, estimate the difference in population means.
+@ 2.d | 6 | Five randomly selected students were asked how many hours they listen to music per week.
++ Their responses (in hours) were:
++ 12, 15, 10, 18, 14
+                 Obtain a   95% confidence interval          ,estimate   true average       (population
++ mean) hours per week — that is, an interval that, under repeated sampling, would contain the true mean about 95% of the time..
+@ 3.a | 5 | A particular type of gasoline is supposed to have a mean octane rating greater than 90%. Five measurements are taken of the octane rating, as follows:
++ 90.1, 88.8, 89.5, 91.0, 92.1 Assume that the measurements are a sample from an approximately symmetric distribution.
++ (i) State the appropriate null and alternate hypotheses.
++ (ii) Compute the P-value.
++ (iii) Can you conclude that the mean octane rating is greater than 90%? Use a 5% significance level.
++ (Total:1+3+1=5 Marks)
+@ 3.b | 5 | The article “n-Nonane Hydroconversion on Ni and Pt Containing HMFI, HMOR and HBEA” (G. Kinger and H. Vinek, Applied Catalysis A: General, 2002:139–149) presents hydroconversion rates (in μmol/g·s) of n-nonane over both HMFI and HBEA catalysts.
++ The results are as follows:
++ HMFI: 0.43, 0.93, 1.91, 2.56, 3.72, 6.19, 11.00 HBEA: 0.73, 1.12, 1.24, 2.93 Using Wilcoxon rank-sum test (Mann–Whitney U test) , can you conclude that the mean rate differs between the two catalysts?
+@ 3.c | 6 | (see figure)
+! img/esa-2024-18-3c-1.png
+@ 3.d | 5 | (Total: 1+2+2=5Marks)
+! img/esa-2024-18-3d-1.png
+@ 3.e | 4 | (see figure)
+! img/esa-2024-18-3e-1.png
+@ 4.a | 6 | (see figure)
+! img/esa-2024-18-4a-1.png
+@ 4.b | 6 | (see figure)
+! img/esa-2024-18-4b-1.png
+@ 4.c | 5 | (see figure)
+! img/esa-2024-18-4c-1.png
+@ 4.d | 5 | (see figure)
+! img/esa-2024-18-4d-1.png
+@ 4.e | 3 | (see figure)
+! img/esa-2024-18-4e-1.png

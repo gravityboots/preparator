@@ -1,0 +1,160 @@
+"""Build the Preparator from content/ + web/ into dist/ (what Cloudflare Pages serves).
+
+    python3 pipeline/main.py
+
+1. the ten two-unit books are built as before into .build/books/<id>.html (dsl.py / patch.py / mfds.py / dsacode.py)
+2. site.py cuts them into dist/<subj>/u1…u4.html (+ mfds/cwp.html); quiz.py and esa.py build the question pages
+3. dist/index.html is the landing page; dist/assets/ is a copy of web/
+"""
+import sys, os, re, shutil, runpy, html, json
+sys.dont_write_bytecode = True
+import common as C
+from common import P, CONTENT, WEB, WORK
+import dsl, patch, mfds, dsacode, favicon, pages as site, quiz, esa
+from bs4 import BeautifulSoup
+
+CFG = runpy.run_path(os.path.join(CONTENT, 'books.py'))
+BOOKS, SUBJECTS = CFG['BOOKS'], CFG['SUBJECTS']
+BYID = {b['id']: b for b in BOOKS}
+DIST = P('dist')
+
+def build_book(b, out):
+    src = os.path.join(CONTENT, b['src'])
+    if b['kind'] == 'dsl': dsl.build(src, out)
+    elif b['kind'] == 'patch': patch.patch(src, out, b['title'], **runpy.run_path(os.path.join(CONTENT, b['spec']))['BOOK'])
+    elif b['kind'] == 'mfds': mfds.make(src, out)
+    else: raise SystemExit('unknown kind %r for %s' % (b['kind'], b['id']))
+    if b.get('code'): dsacode.inject(out, os.path.join(CONTENT, b['code']))
+
+def write(rel, text):
+    f = os.path.join(DIST, rel); os.makedirs(os.path.dirname(f), exist_ok=True)
+    open(f, 'w', encoding='utf8').write(text)
+
+def ids_in(els):
+    out = set()
+    for el in els:
+        if el.get('id'): out.add(el['id'])
+        out.update(x['id'] for x in el.find_all(id=True))
+    return out
+
+def subject_pages(S, books):
+    """books: [split of the 1–2 book, split of the 3–4 book] → {page: (book, [elements], rail groups, hero html)}"""
+    pages = {}
+    for u in (1, 2, 3, 4):
+        B = books[(u - 1) // 2]
+        els = list(B['parts'].get(('unit', u), []))
+        by = ''
+        if els and els[0].name == 'div' and 'unitbar' in els[0].get('class', []) and re.match(r'^(unit|u)%d$' % u, els[0].get('id', '')):
+            ub = els.pop(0); p = ub.find('p')                      # the unit's own bar repeats the hero; keep its byline
+            by = p.decode_contents() if p else ''
+        groups = list(B['rail'].get(('unit', u), []))
+        both = B['parts'].get(('both', None), [])
+        if both:
+            bar = both[0]
+            if bar.h2: bar.h2.string = 'Both units'
+            els += both
+            groups += [('Both units', [l for _, ls in B['rail'].get(('both', None), []) for l in ls])]
+        h = site.hero(B['course'], html.escape(S['units'][u - 1]), B['blurbs'].get(u, ''), 'Unit %d' % u, by)
+        pages['u%d' % u] = (B, els, groups, h)
+    cw = [(u, books[(u - 1) // 2]) for u in (1, 2, 3, 4) if ('cwp', u) in books[(u - 1) // 2]['parts']]
+    if cw:
+        B = cw[0][1]
+        els = [e for u, Bk in cw for e in Bk['parts'][('cwp', u)]]
+        groups = [g for u, Bk in cw for g in Bk['rail'].get(('cwp', u), [])]
+        h = site.hero(B['course'], 'Every class-work problem, worked',
+                      'All four units of class-work problems with their worked solutions, in the order of the sheets. Open a problem to see its solution.', 'Class-work problems')
+        pages['cwp'] = (B, els, groups, h)
+    return pages
+
+def render_subject(S):
+    books = [site.split_book(os.path.join(WORK, 'books', bid + '.html'), 1 + 2 * i) for i, bid in enumerate(S['books'])]
+    pages = subject_pages(S, books)
+    where = {}
+    for p, (B, els, _, _) in pages.items():
+        for i in ids_in(els): where.setdefault(i, p)
+    for p, (B, els, groups, h) in pages.items():
+        here = ids_in(els)
+        body = '\n'.join(str(e) for e in els)
+        body = site.fix_links(body, here, where)
+        main = h + site.tools(B['placeholder']) + body + ('<footer class="src">%s</footer>' % B['foot'] if B['foot'].strip() else '')
+        side = site.rail_html(groups)
+        style = '\n'.join(B['styles'])
+        scripts = B['legacy_js'] + B['js'] + ['book.js']
+        write('%s/%s.html' % (S['id'], p), site.page(SUBJECTS, title='%s %s · Preparator 9000' % (S['label'], 'Unit ' + p[1] if p.startswith('u') else 'CWPs'),
+              cur_s=S['id'], cur_p=p, side=side, main=main,
+              pre_style=style if B['legacy'] else '', inline_style='' if B['legacy'] else style,
+              scripts=scripts, bid='%s-%s' % (S['id'], p)))
+    return pages
+
+SRC_NAMES = {'PREP': 'already in the Preparator', 'MCQ': 'the given MCQ sheets', 'CW': 'class work', 'NUM': 'worked numericals',
+             'QA': 'the Q&A banks', 'QB': 'the question banks', 'AS': 'assignments'}
+
+def quiz_pages(S):
+    course = site.split_book(os.path.join(WORK, 'books', S['books'][0] + '.html'), 1)['course']
+    files = quiz.subject_files(CONTENT, S['id'])
+    img = os.path.join(CONTENT, S['id'], 'img')
+    if os.path.isdir(img): shutil.copytree(img, os.path.join(DIST, S['id'], 'img'), dirs_exist_ok=True)
+    sets = [('quiz', files)]
+    if any(p == 'mcq' for p, _, _ in site.nav_items(S)): sets.append(('mcq', [f for f in files if f.endswith('mcq.txt')]))
+    for p, fs in sets:
+        data = quiz.finish(quiz.load(S['id'], os.path.join(WORK, 'books'), fs))
+        qs = data['q']; hp = sum(1 for q in qs if q.get('hp'))
+        by = {}
+        for q in qs: by[q['s']] = by.get(q['s'], 0) + 1
+        srcs = ', '.join('%d from %s' % (n, SRC_NAMES.get(k, k or 'other')) for k, n in sorted(by.items(), key=lambda x: -x[1]))
+        if p == 'quiz':
+            h = site.hero(course, 'Quiz', '%d questions across %d units, %d of them high priority. Pick units and topics, filter by priority, difficulty and type, then practise or sit it as an exam. %s.' % (
+                len(qs), len({q['u'] for q in qs}), hp, srcs[0].upper() + srcs[1:] if srcs else ''), S['label'])
+        else:
+            h = site.hero(course, 'Main MCQs', '%d MCQs: the given Unit 1–2 sheets and the Unit 3–4 questions written in their pattern. All high priority; your answers count in the DSA quiz too.' % len(qs), S['label'])
+        main = h + quiz.app_html(data, 'prep-quiz-' + S['id'], p)
+        write('%s/%s.html' % (S['id'], p), site.page(SUBJECTS, title='%s %s · Preparator 9000' % (S['label'], 'Quiz' if p == 'quiz' else 'Main MCQs'),
+              cur_s=S['id'], cur_p=p, side='', main=main, scripts=['quiz.js'], bid='%s-%s' % (S['id'], p)))
+        print('%s/%s: %d questions, %d hp, %s' % (S['id'], p, len(qs), hp, by))
+
+def esa_page(S):
+    course = site.split_book(os.path.join(WORK, 'books', S['books'][0] + '.html'), 1)['course']
+    src = os.path.join(CONTENT, S['id'], 'esa.txt')
+    papers = esa.parse(src) if os.path.exists(src) else []
+    body, rail, n, solved = esa.render(papers, esa.load_answers(os.path.join(CONTENT, S['id'], 'esa_ans.txt')), os.path.join(CONTENT, S['id']))
+    h = site.hero(course, 'End-semester papers', '%d questions from %d past ESA papers, newest batch last. Every question is shown in full; open it for a worked solution. Click a figure to enlarge it.' % (
+        n, sum(1 for p in papers if p['qs'])), S['label'])
+    main = h + site.tools('Filter the papers — try a topic, an algorithm, a year…') + body
+    write('%s/esa.html' % S['id'], site.page(SUBJECTS, title='%s ESA PYQs · Preparator 9000' % S['label'], cur_s=S['id'], cur_p='esa',
+          side=rail, main=main, scripts=['book.js'], bid='%s-esa' % S['id']))
+    print('%s/esa: %d questions, %d solved, %d missing' % (S['id'], n, solved, n - solved))
+
+def stub(S, p, label, text):
+    main = site.hero(S['name'], label, text, S['label'])
+    write('%s/%s.html' % (S['id'], p), site.page(SUBJECTS, title='%s %s · Preparator 9000' % (S['label'], label), cur_s=S['id'], cur_p=p, side='', main=main))
+
+OLD = {'os12': 'os/u1', 'os34': 'os/u3', 'dsa12': 'dsa/u1', 'dsa34': 'dsa/u3', 'cn12': 'cn/u1', 'cn34': 'cn/u3',
+       'dlcd12': 'dlcd/u1', 'dlcd34': 'dlcd/u3', 'mfds12': 'mfds/u1', 'mfds34': 'mfds/u3'}
+
+def landing():
+    cards = []
+    for S in SUBJECTS:
+        links = ''.join('<a href="%s/%s.html"><b>%s</b><span>%s</span></a>' % (S['id'], p, lab, html.escape(sm)) for p, lab, sm in site.nav_items(S))
+        cards.append('<div class="lcp-subcard"><h2><span>%s</span>%s</h2><nav>%s</nav></div>' % (S['label'], html.escape(S['name']), links))
+    main = ('<header class="hero home"><p class="course">PES University · B.Tech CSE · Semester 3</p><h1>Pick a subject.</h1>'
+            '<p>One-line takeaways that open into detail and interactive visuals, cheatsheets, worked class-work problems, a quiz built from the course question banks, and every end-semester paper.</p>'
+            '<p class="lcp-cont" hidden><a id="lcp-continue" href="#">Continue where you left off →</a></p></header>'
+            '<div class="lcp-subgrid">%s</div>' % ''.join(cards))
+    redirect = '<script>(function(){var M=%s,h=location.hash.slice(1);if(M[h])location.replace(M[h]+".html")})();</script>' % json.dumps(OLD)
+    write('index.html', site.page(SUBJECTS, title=site.SITE_TITLE, cur_s='', cur_p='home', side=None, main=main, root='', head_scripts=redirect))
+
+def build():
+    if os.path.isdir(DIST): shutil.rmtree(DIST)
+    shutil.copytree(WEB, os.path.join(DIST, 'assets'), ignore=shutil.ignore_patterns('favicon'))
+    lp, _, svg, _ = favicon.favicon()
+    open(os.path.join(DIST, 'favicon.png'), 'wb').write(lp); write('favicon.svg', svg)
+    bdir = os.path.join(WORK, 'books'); os.makedirs(bdir, exist_ok=True)
+    for b in BOOKS: build_book(b, os.path.join(bdir, b['id'] + '.html'))
+    for S in SUBJECTS:
+        render_subject(S)
+        quiz_pages(S)
+        esa_page(S)
+    landing()
+
+if __name__ == '__main__':
+    build()

@@ -1,0 +1,68 @@
+# DSA Unit 1 weekly assignments (materials/DSA/Assignments), transcribed, not solved.
+
+## Assignment · Stack
+? Given the type of stack of int, develop the following functions. {AS}
+    These will not be efficient. What if the client wants?
+    // get the ith element from the top of stack
+    int get_ith_element(stack_t *ptr_stack, int i);
+    // set th ith element
+    int set_ith_element(stack_t *ptr_stack, int i, int val);
+    Hint : use a local stack
+    
+    List:
+    Polynomial :
+
+? Given the polynomial (developed as part of the experiential learning) {AS}
+    develop a function to differentiate the polynomial.
+    void differentiate(poly_t *ptr_poly, poly_t* ptr_diff_poly);
+
+## Assignment · Assignments 1 : Week 1
+? Write a function to fill a 2D matrix spirally. {AS}
+    Write a function to display such a matrix.
+    
+    ex:
+    4 X 5
+    1  2  3  4  5
+    14 15 16 17  6
+    13 20 19 18  7
+    12 11 10  9  8
+
+? Given an array with elements -not all distinct - in ascending order, {AS}
+    write a function to remove the duplicates. Do not use another array.
+
+? Write a program to generate Pascal Triangle - coefficients of {AS}
+    binomial expansion.
+    if n = 5, output should be
+    1
+    1   1
+    1   2  1
+    1  3  3  1
+    1 4  6  4  1
+    1  5 10 10  5  1
+
+? check whether a given square of numbers is a magic square {AS}
+
+## Assignment · Assignments : Week 2 : list and stack
+? In linked list implementations of the ordered list {AS}
+    - simple linked list  and list with the header node,
+    implement the following functions.
+    - deinitialize
+    - delete based on the key
+
+? Modify the above lists and add a new function {AS}
+    Note : cannot modify the existing function signature
+    but can always add a new function
+    int find_length(list_t *ptr_list);
+    
+    a) Try on the simple linked list
+    b) modify the list structure to have an integer field
+    to keep track of the length; suitable modify the
+    implementations of all functions required
+
+? Write a client program to check whether a given string is {AS}
+    a palindrome given that the char 'c' will be the central
+    character. Use any of our stack implementations.
+
+? Make the display function of list call a function on node {AS}
+    which is recursive.
+    Note : list is either empty or has a node followed by a list

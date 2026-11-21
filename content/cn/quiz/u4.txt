@@ -1,0 +1,87 @@
+# CN Unit 4 quiz.
+
+## Preparator MCQs
+? A DHCP Discover message is sent with which source and destination IP addresses? {hp PREP}
+*a) 0.0.0.0 and 255.255.255.255
+b) 127.0.0.1 and 255.255.255.255
+c) 0.0.0.0 and the DHCP server's address
+d) The old address and 0.0.0.0
+= The client has no address yet and doesn't know the server, so it broadcasts.
+? Traceroute learns that a probe reached the destination when it receives: {hp PREP}
+a) ICMP 11/0, TTL expired
+b) ICMP 0/0, echo reply
+*c) ICMP 3/3, port unreachable
+d) A TCP RST
+= Intermediate routers send 11/0; the destination has no listener on the unlikely UDP port.
+? Which field exists in the IPv4 header but not in the IPv6 header? {hp PREP}
+a) Source address
+b) Hop limit
+*c) Header checksum
+d) Version
+= IPv6 dropped the checksum, router fragmentation and in-header options to speed up processing.
+? The shortest valid form of 2001:0db8:0000:0000:0000:ff00:0042:8329 is: {hp PREP}
+a) 2001:db8:0:0:0:ff00:42:8329
+*b) 2001:db8::ff00:42:8329
+c) 2001:db8::ff::42:8329
+d) 2001:db8:ff00:42:8329
+= Drop leading zeros and replace the single run of zero groups with ::, once.
+? In Dijkstra's algorithm on the notes' first example, starting at u with c(u,v) = 2, c(u,x) = 1, c(u,w) = 5, the first node added to N′ after u is: {hp PREP}
+a) v
+*b) x
+c) w
+d) y
+= The node with the smallest current D is added: D(x) = 1.
+? Poisoned reverse means that if z routes to x through y, then z: {hp PREP}
+a) Stops sending updates to y
+*b) Advertises an infinite distance to x in its updates to y
+c) Sets its link cost to y to infinity
+d) Floods a link-state packet
+= y can then never choose a path to x that runs back through z.
+? Data 101110 is sent with generator 1001. The CRC bits appended are: {hp PREP}
+a) 101
+*b) 011
+c) 110
+d) 001
+= Divide 101110000 by 1001 with XOR; the remainder is 011, so 101110011 is sent.
+? Two-dimensional even parity can: {hp PREP}
+a) Detect but not correct single-bit errors
+*b) Correct any single-bit error
+c) Correct any two-bit error
+d) Detect nothing
+= One failing row and one failing column pinpoint the bit.
+? After its 3rd consecutive collision, an Ethernet adapter chooses K from: {hp PREP}
+a) {0, 1}
+b) {0, 1, 2, 3}
+*c) {0, 1, …, 7}
+d) {0, 1, …, 1023}
+= 2³ values. It then waits K × 512 bit times.
+? An ARP query is sent to which destination MAC address? {hp PREP}
+a) The router's MAC
+b) 00-00-00-00-00-00
+*c) FF-FF-FF-FF-FF-FF
+d) The target's MAC
+= The target's MAC is what's unknown, so the query is broadcast; the reply is unicast.
+? Host A sends an IP datagram to host B on another subnet through router R. In the frame from A to R: {hp PREP}
+a) Destination IP = R, destination MAC = R
+b) Destination IP = B, destination MAC = B
+*c) Destination IP = B, destination MAC = R
+d) Destination IP = R, destination MAC = B
+= IP addresses are end to end; MAC addresses are per hop.
+? A switch receives a frame whose destination MAC is not in its table. It: {hp PREP}
+a) Drops the frame
+*b) Floods it out of every port except the one it arrived on
+c) Sends an ARP request
+d) Returns it to the sender
+= It also records the source address against the arrival port.
+? How many VLANs can the 802.1Q tag identify for use? {hp PREP}
+a) 256
+b) 1024
+*c) 4094
+d) 65 536
+= 12 bits give 4096 values; 0 and 4095 are reserved.
+? Manchester encoding is self-clocking because: {hp PREP}
+a) It uses three voltage levels
+*b) Every bit has a transition in the middle
+c) It sends the clock on a separate wire
+d) It sends each bit twice at the same level
+= The price is double the bandwidth of NRZ.

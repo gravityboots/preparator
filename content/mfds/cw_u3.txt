@@ -1,0 +1,490 @@
+UNIT 3 – CLASS WORK PROBLEMS SOLUTIONS
+Topic 1: Sample, Population, Types of Population
+Problem 1
+A quality engineer wants to inspect rolls of wallpaper in order to obtain information on
+the rate at which flaws in the printing are occurring. She decides to draw a sample of 50
+rolls of wallpaper from a day's production. Each hour for 5 hours, she takes the 10 most
+recently produced rolls and counts the number of flaws on each. Is this a simple random
+sample? If not, what type of sample is it? Describe the population.
+Solution:
+Step 1: Identify the population.
+The population is all wallpaper rolls produced during that particular day.
+Step 2: Examine the sampling procedure.
+The engineer selects the 10 most recently produced rolls in each of 5 hours. The rolls
+are selected because of their production time, not by a random selection process.
+Step 3: Is it a simple random sample?
+No. It is not a simple random sample because the possible samples of 50 rolls do not
+all have an equal chance of being selected.
+Step 4: Classify the sampling method.
+This is non-probability sampling, specifically time-based/consecutive sampling. The
+most recently produced rolls are chosen at each sampling time.
+Step 5: State the possible problem.
+Rolls produced close together in time may be affected by the same temporary machine
+settings, ink conditions, operator actions, or other production conditions. Hence the
+sample may not represent the entire day's production.
+Final answer: Population = all rolls produced that day. Sampling method = nonprobability time-based/consecutive sampling. Therefore, it is not a simple random
+sample.
+Problem 2
+Each process involves sampling from a population. Define the population and state
+whether it is tangible or conceptual.
+Solution:
+(a) Chemical process run 15 times: Population = all possible yields from repeated runs
+of the process under the specified conditions. Type = conceptual population.
+(b) Poll of 1000 registered voters: Population = all registered voters in the specified
+state. Type = tangible population.
+(c) Clinical trial with 100 people having high cholesterol: Population = the possible
+outcomes from the target high-cholesterol population under the trial conditions. Type
+= conceptual population.
+(d) Eight concrete specimens: Population = compressive strengths of all specimens
+that could be produced from the formulation under the specified conditions. Type =
+conceptual population.
+(e) Bolts manufactured on a certain day: Population = all bolts manufactured on that
+day. Type = tangible population.
+Topic 2: Sampling Methods (Random Sampling)
+Problem 3
+A group of physical education professors want to study the physical fitness levels of
+students at their university. There are 20,000 students, and a sample of 100 is required.
+A computer generates 100 random integers between 1 and 20,000 and the corresponding
+students are invited. Is this a simple random sample? Explain.
+Solution:
+Step 1: Number all population units from 1 to 20,000.
+Step 2: Use a computer random-number generator to select 100 distinct numbers
+without replacement.
+Step 3: Each student has the same opportunity of selection, and each possible group of
+100 students has the same probability of being selected.
+Final answer: Yes. Assuming distinct numbers are selected without replacement, this
+is a simple random sample.
+Problem 4
+A quality engineer wants to inspect rolls of wallpaper in order to obtain information on
+the rate at which flaws in the printing are occurring. She decides to draw a sample of 50
+rolls of wallpaper from a day's production. Each hour for 5 hours, she takes the 10 most
+recently produced rolls and counts the number of flaws on each. Is this a simple random
+sample? If not, what type of sampling method is being used? What is the potential
+problem with this sampling method?
+Solution:
+Step 1: Is it a simple random sample?
+No. The rolls are not selected randomly from the complete day's production.
+Step 2: Classify the sampling method.
+The method is non-probability sampling, specifically time-based/consecutive
+sampling, because the 10 most recently produced rolls are selected at each hour.
+Step 3: Identify the potential problem.
+Rolls produced close together in time may have similar flaw rates because of
+temporary changes in machine settings, ink, raw materials, operator conditions, or the
+production environment.
+Step 4: State the consequence.
+The 50-roll sample may overrepresent the conditions present at the selected times and
+may not accurately represent the entire day's production.
+Final answer: Not a simple random sample. It is non-probability timebased/consecutive sampling, with a risk of a time-related sampling bias.
+Topic 3: The Central Limit Theorem and Its Applications
+Problem 5
+X = number of flaws in a 1-inch copper wire. P(X=0,1,2,3) = 0.48, 0.39, 0.12, 0.01. For
+n=100, find P(X̄ < 0.5).
+Solution:
+Step 1: Population mean
+μ = ΣxP(X=x)
+= 0(0.48)+1(0.39)+2(0.12)+3(0.01)
+= 0.66.
+Step 2: Population variance
+E(X²)=0²(0.48)+1²(0.39)+2²(0.12)+3²(0.01)
+= 0.96.
+σ² = E(X²)−μ² = 0.96−(0.66)² = 0.5244.
+σ = 0.7242.
+Step 3: By the Central Limit Theorem, for n=100,
+X̄ ≈ N(μ, σ²/n), so
+SE(X̄)=σ/√n = 0.7242/10 = 0.0724.
+Step 4: Standardize:
+Z = (0.50−0.51)/0.0724 = -2.2095.
+Therefore,
+P(X̄<0.50)=P(Z<-2.2095) ≈ 0.0136.
+Answer: approximately 1.36%.
+Problem 6
+Student ages have μ=22.3 years and σ=4 years. For n=64, find P(X̄>23).
+Solution:
+SE(X̄)=σ/√n = 4/√64 = 0.5.
+Z=(23−22.3)/0.5 = 1.40.
+Therefore P(X̄>23)=P(Z>1.40)=1−Φ(1.40)≈0.0808.
+Answer: approximately 8.08%.
+Problem 7
+For machine 1: μ1=0.4 h, σ1=0.1 h. Machine 2: μ2=0.45 h, σ2=0.15 h. Times are
+independent. For 65 parts, find the distributions of total times and P(50<T1+T2<55).
+Solution:
+For 65 parts:
+Machine 1 total T1:
+E(T1)=65(0.4)=26 h.
+SD(T1)=√65(0.1)=0.8062 h.
+By CLT, T1≈N(26, 65×0.1²), i.e. variance = 0.6500.
+Machine 2 total T2:
+E(T2)=65(0.45)=29.25 h.
+SD(T2)=√65(0.15)=1.2093 h.
+Thus T2≈N(29.25, 65×0.15²), variance = 1.4625.
+Since the two machine times are independent:
+T=T1+T2.
+E(T)=26+29.25=55.25 h.
+Var(T)=65(0.1²+0.15²)=25.025.
+SD(T)=√25.025=1.4534 h.
+Now:
+P(50<T<55)
+= Φ((55−55.25)/1.4534) − Φ((50−55.25)/1.4534)
+≈ 0.4316.
+Answer: approximately 43.16%.
+Problem 8
+Bottle fill volume has μ=12.01 oz and σ=0.2 oz. (a) n=144, find P(X̄<12). (b) μ=12.03,
+n=144, find P(X̄<12). (c) Find n so P(X̄<12)=0.01 when μ=12.03, σ=0.2.
+Solution:
+(a) n=144:
+SE=0.2/√144=0.016667.
+Z=(12−12.01)/0.016667=−0.60.
+P(X̄<12)=Φ(−0.60)≈0.2743.
+Answer: 27.43%.
+(b) μ=12.03:
+SE=0.016667.
+Z=(12−12.03)/0.016667=−1.80.
+P(X̄<12)=Φ(−1.80)≈0.0359.
+Answer: 3.59%.
+(c) Require P(X̄<12)=0.01.
+For the standard normal, Φ(z)=0.01 gives z≈−2.326.
+Thus:
+(12−12.03)/(0.2/√n)=−2.326
+0.03√n/0.2=2.326
+√n=(2.326×0.2)/0.03≈15.509
+n≈240.53.
+Round up to the next whole bottle: n=241.
+Answer: at least 241 bottles.
+Topic 4: Principles of Point Estimation and Introduction to MSE
+Problem 9
+X1 and X2 are independent, each with mean μ and variance 1. Find bias, variance and
+MSE for μ̂1=(X1+X2)/2, μ̂2=(X1+2X2)/3, μ̂3=(X1+X2)/4; then find μ values for which
+MSE(μ̂3)<MSE(μ̂1).
+Solution:
+(a) μ̂1=(X1+X2)/2.
+E(μ̂1)=(μ+μ)/2=μ.
+Bias=0.
+Var(μ̂1)=(1/4)(1+1)=1/2.
+MSE=Variance+Bias²=1/2.
+(b) μ̂2=(X1+2X2)/3.
+E(μ̂2)=(μ+2μ)/3=μ.
+Bias=0.
+Var(μ̂2)=(1/9)(1+4)=5/9.
+MSE=5/9.
+(c) μ̂3=(X1+X2)/4.
+E(μ̂3)=(μ+μ)/4=μ/2.
+Bias=μ/2−μ=−μ/2.
+Var(μ̂3)=(1/16)(1+1)=1/8.
+MSE=1/8+μ²/4.
+(d) Require:
+1/8+μ²/4 < 1/2
+μ²/4 < 3/8
+μ² < 3/2
+|μ| < √(3/2) ≈ 1.225.
+Answer: μ̂3 has smaller MSE than μ̂1 when −√(3/2)<μ<√(3/2).
+Problem 10
+X1,X2,X3 are a random sample with mean μ and variance σ². For μ̂=(X1+X2+X3)/2,
+find bias, variance, MSE, and compare with X̄=(X1+X2+X3)/3.
+Solution:
+E(μ̂)=3μ/2.
+(a) Bias = E(μ̂)−μ = μ/2.
+(b) Because the Xi are independent:
+Var(μ̂)=(1/4)(σ²+σ²+σ²)=3σ²/4.
+(c) MSE = Variance + Bias²
+= 3σ²/4 + μ²/4
+= (3σ²+μ²)/4.
+For X̄=(X1+X2+X3)/3:
+Bias(X̄)=0,
+Var(X̄)=σ²/3,
+MSE(X̄)=σ²/3.
+(d) Require:
+(3σ²+μ²)/4 < σ²/3.
+Multiply by 12:
+9σ²+3μ² < 4σ²
+3μ² < −5σ².
+For the usual parameter space σ²≥0, the right-hand side is non-positive while 3μ² is nonnegative. Hence there are no real μ and positive σ² for which this estimator has smaller
+MSE than X̄. At σ²=0, strict inequality also cannot hold.
+Thus X̄ has lower MSE for all admissible μ and σ²>0.
+Problem 11
+An estimator has Bias=2 and Variance=9. Another estimator has E(θ̃)=θ and Var(θ̃)=25.
+Find both MSEs and compare.
+Solution:
+MSE = Variance + (Bias)².
+For θ̂:
+MSE(θ̂)=9+2²=13.
+For θ̃:
+E(θ̃)=θ, so Bias(θ̃)=0.
+MSE(θ̃)=25+0²=25.
+Therefore, based on MSE, θ̂ has the smaller MSE: 13 < 25.
+Topic 6: Mean Squared Error for Normal
+Problem 12
+Xi are a random sample from N(μ,σ²), with σ² known. For μ̂=X̄, find bias, variance and
+MSE.
+Solution:
+For X̄=(X1+…+Xn)/n:
+(a) Bias:
+E(X̄)=μ, so Bias(X̄)=0.
+(b) Variance:
+Var(X̄)=σ²/n.
+(c) MSE:
+MSE(X̄)=Var(X̄)+Bias²=σ²/n.
+Thus X̄ is unbiased and its MSE equals σ²/n.
+Problem 13
+Xi are a random sample from N(μ,σ²), where μ is known. Find the log-likelihood for σ²,
+the MLE, its bias and MSE.
+Solution:
+The likelihood is
+L(σ²)=∏[1/√(2πσ²)] exp{−(Xi−μ)²/(2σ²)}.
+Taking logs:
+ℓ(σ²)=−(n/2)ln(2π)−(n/2)ln(σ²)−[Σ(Xi−μ)²]/(2σ²).
+Differentiate with respect to σ² and set equal to zero:
+dℓ/d(σ²)=−n/(2σ²)+Σ(Xi−μ)²/[2(σ²)²]=0.
+Therefore:
+σ̂² = (1/n) Σ(Xi−μ)².
+Because μ is known, E[Σ(Xi−μ)²]=nσ², so
+E(σ̂²)=σ².
+Bias=0.
+Also, Σ(Xi−μ)²/σ² ~ χ²_n.
+Hence Var(σ̂²)=σ⁴/n² × 2n = 2σ⁴/n.
+Therefore:
+MSE(σ̂²)=Var+Bias²=2σ⁴/n.
+Topic 7: MLE - Maximum Likelihood Estimate for Normal
+Problem 14
+Xi are a random sample from N(μ,1). Find the MLE of μ.
+Solution:
+The likelihood is proportional to
+L(μ) = exp[−(1/2)Σ(Xi−μ)²].
+Log-likelihood:
+ℓ(μ)=constant−(1/2)Σ(Xi−μ)².
+Differentiate:
+dℓ/dμ = Σ(Xi−μ).
+Set equal to zero:
+ΣXi−nμ=0
+⇒μ̂ = ΣXi/n = X̄.
+Second derivative:
+d²ℓ/dμ²=−n<0,
+so this is the maximum.
+Answer: μ̂_MLE=X̄.
+Topic 8: Introduction to Multivariate Normal Distribution, MAP Distribution
+Problem 15
+Xi are a random sample from N(μ,σ²). Find the MLEs of μ and σ.
+Solution:
+The log-likelihood is
+ℓ(μ,σ²)=−(n/2)ln(2π)−(n/2)ln(σ²)−Σ(Xi−μ)²/(2σ²).
+Differentiate with respect to μ:
+∂ℓ/∂μ = Σ(Xi−μ)/σ² = 0
+⇒μ̂ = X̄.
+Substitute μ̂=X̄ and differentiate with respect to σ²:
+∂ℓ/∂(σ²)=−n/(2σ²)+Σ(Xi−X̄)²/[2(σ²)²]=0.
+Thus:
+σ̂² = (1/n)Σ(Xi−X̄)².
+Therefore:
+μ̂_MLE=X̄,
+σ̂_MLE=√[(1/n)Σ(Xi−X̄)²].
+Note: the MLE uses n in the denominator, not n−1.
+Topic 8: Introduction to Multivariate Normal Distribution, MAP Distribution
+Problem 16 (Multivariate Normal)
+Define the multivariate normal distribution.
+Solution:
+A random vector X=(X1,…,Xp)ᵀ has a p-dimensional multivariate normal distribution
+with mean vector μ and covariance matrix Σ if every linear combination aᵀX is normally
+distributed for every constant vector a.
+When Σ is positive definite, its density is
+f(x)=1/[(2π)^(p/2)|Σ|^(1/2)] exp{−1/2(x−μ)ᵀΣ⁻¹(x−μ)}.
+Here μ is the p×1 mean vector and Σ is the p×p covariance matrix.
+Topic 9: Introduction to Confidence Interval
+Problem 17
+n=100, x̄=12.05 oz, σ=0.1 oz. Find 95%, 85%, and 99% confidence intervals and
+comment on confidence level.
+Solution:
+Since σ is known, use the large-sample z interval:
+x̄ ± z_(α/2) σ/√n.
+SE=0.1/√100=0.01 oz.
+(a) 95%: z=1.96.
+ME=1.96(0.01)=0.0196.
+CI=(12.05−0.0196,12.05+0.0196)
+=(12.0304,12.0696) oz.
+(b) 85%: α=0.15, α/2=0.075, so z≈1.440.
+ME≈1.440(0.01)=0.01440.
+CI≈(12.0356,12.0644) oz.
+(c) 99%: z=2.576.
+ME≈2.576(0.01)=0.02576.
+CI≈(12.0242,12.0758) oz.
+(d) As the confidence level increases, the critical z-value increases, so the margin of
+error and interval width increase. Higher confidence produces a wider interval.
+Problem 18
+A 95% confidence interval for a mean is (48.2, 51.8). Find the sample mean and margin
+of error. What happens to margin of error if sample size increases?
+Solution:
+(a) Sample mean is the midpoint:
+x̄=(48.2+51.8)/2=50.0.
+(b) Margin of error:
+E=(51.8−48.2)/2=1.8.
+(c) For a fixed confidence level and population standard deviation, E=zσ/√n. Therefore,
+increasing n decreases the margin of error (approximately in proportion to 1/√n).
+Problem 19
+n=114 and 95% CI for mean reduction is (0.88,1.02) mmol/L. Find sample mean and
+sample standard deviation.
+Solution:
+(a) Sample mean:
+x̄=(0.88+1.02)/2=0.95 mmol/L.
+Margin of error:
+E=(1.02−0.88)/2=0.07.
+(b) Since σ is unknown and the problem asks for the sample standard deviation, use
+E=t_(0.025,113) s/√114.
+For df=113, t_(0.025,113)≈1.981.
+Thus
+s=E√n/t
+=0.07√114/1.981
+≈0.377 mmol/L.
+Answer: x̄=0.95 mmol/L; s≈0.377 mmol/L.
+Problem 20
+n=80, x̄=1217 h, σ=52 h. Find 95% and 98% CIs, and the confidence level for the claim
+1208<μ<1226.
+Solution:
+SE=52/√80≈5.813.
+(a) 95%: z=1.96.
+E=1.96(5.813)≈11.594.
+CI≈(1217−11.594,1217+11.594)
+=(1205.41,1228.59) h.
+(b) 98%: z≈2.326.
+E≈2.326(5.813)=13.52.
+CI≈(1203.48,1230.52) h.
+(c) The interval (1208,1226) is centered at 1217, with E=9 h.
+Find z from E=zσ/√n:
+z=9√80/52≈1.548.
+Confidence level = 2Φ(1.548)−1 ≈0.878.
+Answer: approximately 87.8% confidence.
+Topic 10: Interval Estimates for Large Sample Confidence Intervals for Population Mean
+Problem 21
+n=70, x̄=408.2 MPa, σ=72.9 MPa. Find a 95% confidence interval.
+Solution:
+SE=72.9/√70≈8.713 MPa.
+95% CI:
+x̄ ± 1.96SE
+=408.2 ± 1.96(8.713)
+≈408.2 ±17.08.
+Therefore CI≈(391.12,425.28) MPa.
+Problem 22
+n=100 gives a 95% CI for a proportion with margin of error ±0.06. If n increases to 400,
+find the approximate width of the new CI.
+Solution:
+For a fixed confidence level and approximately fixed population proportion,
+margin of error E is proportional to 1/√n.
+Original E1=0.06 at n1=100.
+New n2=400=4n1.
+Therefore:
+E2=E1√(n1/n2)
+=0.06√(100/400)
+=0.06/2
+=0.03.
+So the new interval is approximately ±0.03, giving total width:
+2(0.03)=0.06.
+Answer: approximate width = 0.06.
+Problem 23
+n=87, x̄=4.20 mm, s=0.10 mm. Find a 98% CI for μ and approximately how many
+sheets are needed for a 98% CI with E=0.015.
+Solution:
+(a) Since σ is unknown, use the t distribution with df=86.
+For 98% confidence, α=0.02 and α/2=0.01. t_(0.01,86)≈2.37.
+SE=s/√n=0.10/√87≈0.01072.
+E≈2.37(0.01072)=0.0254 mm.
+CI≈4.20±0.0254
+=(4.1746,4.2254) mm.
+(b) Planning sample size using z≈2.326 for 98% confidence:
+n=(zs/E)²
+=(2.326×0.10/0.015)²
+≈240.9.
+Round up:
+n=241 sheets.
+Answer: CI≈(4.175,4.225) mm; required sample size≈241.
+Topic 11: Interval Estimates for Small Samples - Student's t Distribution
+Problem 24
+n=50, x̄=12.68, s=6.83. Find a 95% confidence interval for mean lifetime.
+Solution:
+Use Student's t because σ is unknown.
+df=50−1=49.
+SE=s/√n=6.83/√50≈0.9657.
+For 95% confidence, t_(0.025,49)≈2.009.
+E=2.009(0.9657)≈1.940.
+CI=12.68±1.940
+≈(10.74,14.62).
+Answer: approximately (10.74, 14.62) holes.
+Problem 25
+15 shear-strength measurements are 580, 400, 428, 825, 850, 875, 920, 550, 575, 750,
+636, 360, 590, 735, 950 kN. Determine whether Student's t is appropriate for a 99% CI
+and, if appropriate, construct it.
+Solution:
+For n=15, σ is unknown, so a t interval would normally be considered. However, with
+such a small sample, the underlying population should be reasonably close to normal
+and the data should not show severe outliers/skewness.
+The observations range from 360 to 950 kN and include substantial spread. With only
+15 observations, the t procedure is sensitive to non-normality. Based on the listed values
+alone, a formal normality check/subject-matter justification would be needed before
+claiming that the t interval is appropriate.
+If the normal-population assumption is accepted, proceed as follows:
+x̄=668.2667 kN,
+s=192.0891 kN,
+df=14,
+SE=s/√15=49.5972 kN.
+For 99% confidence, t_(0.005,14)≈2.9768.
+Margin of error=2.9768(49.5972)≈147.64 kN.
+99% CI≈(520.62,815.91) kN.
+Thus, conditional on the normality assumption, the interval is approximately (520.62,
+815.91) kN.
+Problem 26
+n=15, x̄=2.64, s=1.02. Find a 95% confidence interval.
+Solution:
+Use Student's t because n=15 and σ is unknown.
+df=14.
+SE=1.02/√15≈0.2633.
+For 95% confidence, t_(0.025,14)≈2.145.
+E=2.145(0.2633)≈0.5646.
+CI=2.64±0.5646
+≈(2.075,3.205).
+Answer: approximately (2.08, 3.20).
+Topic 12: Factors Affecting Margin of Error
+Problem 27
+Population σ=12, sample mean=75. Find 95% CIs for n=25, 100, 400 and compare.
+Solution:
+Use x̄±1.96σ/√n.
+(a) n=25:
+SE=12/5=2.4.
+E=1.96(2.4)=4.704.
+CI=(70.296,79.704) ≈ (70.30,79.70).
+(b) n=100:
+SE=12/10=1.2.
+E=1.96(1.2)=2.352.
+CI=(72.648,77.352) ≈ (72.65,77.35).
+(c) n=400:
+SE=12/20=0.6.
+E=1.96(0.6)=1.176.
+CI=(73.824,76.176) ≈ (73.82,76.18).
+Comparison: increasing n reduces SE and therefore reduces the margin of error. The
+interval becomes narrower, while the center remains 75.
+Problem 28
+Population σ=30, sample mean=90. Find 95% CIs for n=25, 100, 400 and compare.
+Solution:
+Use x̄±1.96σ/√n.
+(a) n=25:
+SE=30/5=6.
+E=1.96(6)=11.76.
+CI=(78.24,101.76).
+(b) n=100:
+SE=30/10=3.
+E=1.96(3)=5.88.
+CI=(84.12,95.88).
+(c) n=400:
+SE=30/20=1.5.
+E=1.96(1.5)=2.94.
+CI=(87.06,92.94).
+(d) Increasing sample size reduces the margin of error according to E=1/√n.
+Quadrupling the sample size halves the margin of error. Therefore the confidence
+interval becomes narrower as n increases.
+Formula Summary Used
+ Sample mean: X̄ = ΣXi/n.
+ Bias(θ̂) = E(θ̂) − θ.
+ MSE(θ̂) = Var(θ̂) + [Bias(θ̂)]².
+ SE(X̄) = σ/√n.
+ Known σ confidence interval: x̄ ± z_(α/2) σ/√n.
+ Unknown σ confidence interval: x̄ ± t_(α/2,n−1) s/√n.
+ Normal MLE: μ̂ = X̄; σ̂² = (1/n)Σ(Xi−X̄)².
+ Multivariate normal density: f(x) = [(2π)^(p/2)|Σ|^(1/2)]⁻¹ exp{−½(x−μ)ᵀΣ⁻¹(x−μ)}.
+Note: Numerical answers are rounded to a practical number of decimal places. Problem
+25's t-interval is explicitly conditional on the normality assumption because the sample
+size is only 15.

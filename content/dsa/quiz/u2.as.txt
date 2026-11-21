@@ -1,0 +1,83 @@
+# DSA Unit 2 weekly assignments (materials/DSA/Assignments), transcribed, not solved.
+
+## Assignment · Week 6 Assignments
+? topics: priority queue : experiential learning {AS}
+
+? In our implementations of priority queue, we used two pointers rear and front. {AS}
+    Convert this an implementations with a singly pointer in the list.
+    One of the operations dequeue or enqueue should be efficient.
+    Try for both unordered and ordered list implementations.
+
+? In the priority queue implementation, provide an option to boost the priority {AS}
+    of existing jobs by 1 because of aging.
+    The job should provide an interface for boosting.
+    The queue will traverse and call the function of the job to increase priority for existing
+    jobs at that point.
+
+? Complete the round robin scheduling task - which was part of our experiential learning. {AS}
+
+## Assignment · Assignment : L13-L16
+? Assignment on doubly linked list {AS}
+    provide the following functions.
+
+? add after a key {AS}
+
+? add before a key {AS}
+
+? remove the key {AS}
+
+? Assignment on circular list {AS}
+
+? remove a node with a given if it exists {AS}
+
+? Assignment on multilist(implementation not part of the syllabus {AS}
+    you may try if you want to challenge yourself)
+    input :
+    name_of_batsman score
+    gill 125
+    jaiswal 55
+    rahul 50
+    gill 60
+    rahul 100
+    pant 40
+    ...
+    
+    Observe that the names repeat.
+
+? create a list of names - each node contains a name and a pointer {AS}
+    to the node containing the next name
+
+? In each node, create a list of scores. The head of the list of {AS}
+    scores is stored in the node of list of names. Each node of scores
+    has a score and a pointer to the next containing the score.
+    
+    - create such a list
+    - display
+    - find the total for each batsman
+
+## Assignment · Week 5 Assignments
+? Assignment : L17-L20 {AS}
+    queue
+    priority queue
+    
+    ------------
+    1.Reverse a queue so that the front becomes the rear and
+    the rear becomes the front. Nodes do not change their position.
+
+? The component of the queue has an entry time. It could be an integer {AS}
+    like the epoch time in Unix.
+    There are two queues which have to be merged based on the entry time.
+    Provide a function in queue.h and queue.c to support such a merger.
+
+? There are jobs in the queue to be services which are temporarily {AS}
+    blocked (may be for IO completion). When their turns come, they will
+    others to go ahead, but hold the position. When they get unblocked,
+    they get serviced.
+    Can you implement such a variation?
+
+? implement a priority queue as multilist of queues. There is a list of {AS}
+    queues - one for each priority. Evert new entry will join at the back
+    of the queue with the particular priority. Always the first job in the
+    highest priority queue shall be serviced.
+    [degree of difficulty : high; not part of the syllabus]
+    [ for those who want to challenge themselves]

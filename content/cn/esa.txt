@@ -1,0 +1,391 @@
+# CN ESA past papers, transcribed by tools/esax.py from materials/CN/PYQs (figures cropped into img/). Not solved.
+
+=== esa-2024-may-1-1 | May 2024 · set 1 | UE22CS252B · Computer Networks · 2022 batch papers
+@ 1.a | 5 | Under what conditions would circuit switching be a better network design than packet switching? Give an example to justify the same.
+@ 1.b | 6 | Consider sending real-time voice from Host A to Host B over a packet
+             switched    network. Host A    converts   analog voice to a digital   64 kbps bit stream
+             on the fly. Host A then groups into     56-byte packets    . There is one   link between
+             Host A and B; its   transmission rate     is 2 Mbps   and its propagation delay      is 10
++ msec . As soon as Host A gathers a packet, it sends it to Host B. As soon as Host B receives an entire packet, it converts the packet’s bits to an analog signal . How much time elapses from the time the bit is created until the bit is decoded?
+@ 1.c | 8 | Draw the diagram of the ISO-OSI reference model . Explain the functionality of each layer in detail .
+@ 1.d | 6 | What are the advantages of HTTPS over HTTP ? Explain the steps involved in the SSL handshake between a HTTPS client and a HTTPS server.
+@ 2.a | 5 | While watching a recorded lecture on pesuacademy , you open a second browser tab to scroll through your favorite Medium blog. You can assume that these are the only applications connecting to the Internet on your machine, that each tab (pesuacademy + Medium) opens TCP sockets , and that your machine has one IP address .
++ Given this, when a TCP segment arrives , how does the OS figure out which application to deliver it to? Explain your answer in detail .
+@ 2.b | 6 | Explain the role of Root DNS servers, Top-level domain servers and Authoritative DNS servers with examples each.
+@ 2.c | 8 | Explain   in detail  the P2P architecture    with an  example    .
++ Suppose Bob joins a BitTorrent torrent, but he does not want to upload any data to any other peers (so called free-riding).
++ a. Bob claims that he can receive a complete copy of the file that is shared by the swarm. Is Bob’s claim possible? Why or why not?
++ b. Bob further claims that he can further make his “free-riding” more efficient by using a collection of multiple computers (with distinct IP addresses) in the computer lab in his department. How can he do that?
+@ 2.d | 6 | Suppose that the UDP receiver computes the Internet checksum for the received UDP segment and finds that it matches the value carried in the checksum field . Can the receiver be absolutely certain that no bit errors have occurred? Explain with an example.
+@ 3.a | 5 | The following statement is     False.  Using 1–3 concise     sentences   explain why
++ (and which part of) the statement is False .
++ “NATs translate the address and port of a TCP connection between the ‘internal’ IP/port to the ‘external‘ IP/port. UDP is connectionless, so it doesn’t work with NATs.”
+@ 3.b | 6 | Here is an ICMP packet.
++ The original packet:
+             Fragment     the above packet if the    MTU is 1500B    . Tabulate   as follows.
++ [Show complete calculation]
+! img/esa-2022-1-3b-1.png
+! img/esa-2022-1-3b-2.png
+@ 3.c | 8 | Assume that the    sender’s window size       is 3 . If we have to send 10 frames    in
+             total, and the channel of transmission is such that       every 5th    transmission is lost
++ ( but no ACKs ), how many data transmissions (including both original transmissions and any necessary retransmissions) does the sender make in total if:- a. The go-back-N protocol is followed b. The selective repeat protocol is followed Calculate the ratio of the effective number of frames sent to the total number of frames sent in each of the above cases. Draw the diagram to show the calculations.
+@ 3.d | 6 | Discuss the Generic Router Architecture in detail with a neat diagram of all the components.
+@ 4.a | 5 | The figure below gives a topology of hosts and routers with the corresponding MAC and IP addresses .
++ Assume that Host A sends a message to Host B, using the route indicated in red in the above figure. Indicate the addresses that are used in the frame , including the source and destination IP addresses and the source and destination MAC addresses.
++ 1. Between Host A & Router 1 2. For the network between Router 2 & Router 3
+! img/esa-2022-1-4a-1.png
+@ 4.b | 6 | Consider the network shown below.
++ a. What are A, B, C, D, E, and F’s distance vectors?
++ b. Consider node C . Through which neighbor will C route its packets destined to E? Explain how you arrived at your answer, given the distance vectors that C has received from its neighbors.
++ c. Consider node E. Through which neighbor will E route its packets destined to B. Explain how you arrived at your answer , given the distance vectors that E has received from its neighbors.
++ [Note: Compute distance vectors by inspection. Recall that a nodes distance vector is the vector of the least cost paths from itself to each of the other nodes in the network]
+! img/esa-2022-1-4b-1.png
+@ 4.c | 8 | What happens when you type the URL of your favorite tech blog in your Web browser and press “enter”?
++ Below is a template list of packets that you would observe being sent from and received by your machine if this communication is the only one on the network at the time.
+             (1) Fill in the blanks;
++ (2) Indicate the order of steps in which your machine will send or receive these packets.
++ Image description: An illustration of some of the assumptions about the network listed below. (No additional information relevant to the problem is in this image.) Assumptions:
++ 1. All local caches on your machine are initially empty.
++ 2. Your device’s ARP cache — which starts out empty — is populated as in the NetworkInterface in the lab.
++ 3. Packets between your machine and the target Web server travel through multiple routers.
++ 4. Your device is connected to a network via an Ethernet cable and has been assigned an IP address.
++ 5. You have a single gateway, or “first hop,” router. Its IP address is the target of the default route, which is the only entry in your device’s routing table. Your DNS resolver is accessible via this router.
++ 6. There are no middleboxes (intermediary devices) involved in the communication (no proxies, no NApTs, no firewalls, etc.) 7. The Web server uses HTTP over TCP over IP.
++ 8. We say that a packet is “sent by X” if X originates the packet. We say that this packet is sent “to Y” if Y is the target (final) destination of the packet. Hint: terms that might be useful in filling in the blanks:
++ 1. DNS resolver 2. Your machine (client) 3. Target (tech blog) web server 4. First-hop router (from your machine/the client) (A) A TCP segment with the SYN flag and the ACK flag set; sent by ______________________ to _________________.
++ (B) A TCP segment with the SYN flag set (ACK flag not set) sent by ________________ to _______________________.
++ (C) A TCP segment with the ACK flag set (SYN flag not set) sent by _______________ to _______________________.
++ (D) HTTP request(s) over an established TCP connection, asking for the content of the Web page sent by _________________ to ___________________. (E) HTTP response(s) over an established TCP connection, containing the contents of the Web page sent by to _____________________ to _______________. (F) A DNS request sent by ____________ to _________________, requesting the ______________ (IP / Ethernet: choose one) address of ___________. (G) An ARP request sent by your machine to Ethernet broadcast, requesting the _______________ (IP / Ethernet - choose one) address of _____________. (H) An ARP response sent by ____________________ to your machine. (I) A DNS response sent by ________________ to ____________________ providing the ___________________ (IP / Ethernet: choose one) address of __________________.
+! img/esa-2022-1-4c-1.png
+@ 4.d | 6 | Consider the operation of a learning switch in the context of a network in
+             which 6 nodes     labeled A through F     are  star connected    into an Ethernet    switch  .
++ Suppose that, (i) B sends a frame to E, (ii) E replies with a frame to B, (iii) A sends a frame to B, (iv) B replies with a frame to A .
++ The switch table is initially empty . Show the state of the switch table before and after each of these events. For each of these events, identify the link(s) on which the transmitted frame will be forwarded, and briefly explain. Fill the table as below to answer:
+! img/esa-2022-1-4d-1.png
+
+=== esa-2024-jul-1-2 | Jul 2024 · set 1 | UE22CS252B · Computer Networks · 2022 batch papers
+@ 1.a | 4 | Consider the figure below, with three links, each with the specified transmission rate and link length. Packet size is 16000 bits. a. What is the transmission delay of link 1?
++ b. What is the total delay of link 1?
+! img/esa-2022-2-1a-1.png
+@ 1.b | 5 | Consider the scenario shown below, with four different servers connected to four different clients over four three-hop paths. The four pairs share a common middle hop with a transmission capacity of R = 300 Mbps. The four links from the servers to the shared link have a transmission capacity of R = 100 Mbps. Each of the four links from the S shared middle link to a client has a transmission capacity of R = 80 Mbps. C 1. What is the maximum achievable end-end throughput (in Mbps) for each of four client-to-server pairs, assuming that the middle link is fairly shared (divides its transmission rate equally)?
++ 2. Which link is the bottleneck link? Format as Rc, Rs, or R 3. Assuming that the servers are sending at the maximum rate possible, what are the link utilizations for the server links (R )? Answer as a decimal S 4. Assuming that the servers are sending at the maximum rate possible, what are the link utilizations for the client links (R )? Answer as a decimal C 5. Assuming that the servers are sending at the maximum rate possible, what is the link utilizations for the shared link (R)? Answer as a decimal
+! img/esa-2022-2-1b-1.png
+@ 1.c | 5 | Explain all the layers in the Internet Protocol Stack with a neat diagram.
+@ 1.d | 4 | Consider the figure below, in which a single router is transmitting packets, each of length L bits, over a single link with transmission rate R Mbps to another router at the other end of the link.
++ Suppose that the packet length is L= 16000 bits, and that the link transmission rate along the link to router on the right is R = 1 Mbps. 1. What is the transmission delay?
++ 2. What is the maximum number of packets per second that can be transmitted by this link?
+! img/esa-2022-2-1d-1.png
+@ 1.e | 7 | Explain Connection Management in HTTP.
+@ 2.a | 6 | You are accessing www.cnn.com from your university network. Describe the process of obtaining the IP address for the hostname assuming that it is not cached at the local DNS server. Describe this for the recursive case with a neat diagram.
++ Write a short note on various DNS resource records with an example for each.
+@ 2.b | 6 | Convert the UDP server program given below to a TCP server and also write the corresponding TCP Client for the same.
++ ffrom socket import * serverPort = 12000 serverSocket = socket(AF_INET, SOCK_DGRAM) serverSocket.bind(('127.0.0.1', serverPort)) print (“The server is ready to receive”) while True:
++ message, clientAddress = serverSocket.recvfrom(2048) modifiedMessage = message.decode().upper() serverSocket.sendto(modifiedMessage.encode(), clientAddress)
+@ 2.c | 6 | Explian P2P arcitecture with Bit Torrent.
+@ 2.d | 4 | With a neat diagram, describe the steps involved in opening a TCP connection.
+@ 2.e | 3 | (see figure)
+! img/esa-2022-2-2e-1.png
+@ 3.a | 5 | Explain the different fields in IP header format with a neat diagram.
+@ 3.b | 6 | Write rdt2.1 sender and receiver transition diagram.
+@ 3.c | 4 | Consider the router and the three attached subnets below (A, B, and C). The number of hosts is also shown below. The subnets share the 24 high-order bits of the address space: 89.125.106.0/24 a. How many hosts can there be in this address space?
++ b. What is the broadcast address of subnet A?
++ c. What is the starting address of subnet B?
++ d. What is the broadcast address of subnet C?
+! img/esa-2022-2-3c-1.png
+@ 3.d | 5 | Explain the router architecture with a neat diagram.
+@ 3.e | 5 | Explain the three major types of switching fabric.
+@ 4.a | 6 | Explain the IPv6 tunneling process with respect to the topology given above. Consider the source as A & destination as F. Depict how the source and the destination address change in the journey of every packet
+! img/esa-2022-2-4a-1.png
+@ 4.b | 6 | Find the shortest path from the source to all nodes using Dijkstra Algorithm.
+! img/esa-2022-2-4b-1.png
+@ 4.c | 8 | Consider hosts A, B, C, D, E, F, G and learning switches S1, S2, S3, S4, with their corresponding port numbers marked as shown.
++ Assume the switches were just powered on so their forwarding tables are empty. Also assume that entries added to each forwarding table do not have a timeout.
++ 1. Given that hosts send packets to each other in the following order, list all of the hosts and switches that receive each packet. M1: Host A sends a packet to Host B, M2: Host A sends a packet to Host C, M3: Host E sends a packet to Host A, M4: Host C sends a packet to Host A, M5: Host B sends a packet to Host C, M6: Host G sends a packet to Host E 2. Fill in the forwarding table for switch S2 as it will look after the above six packets have been sent (note: some entries may be unused).
++ 3.With this forwarding table, will switch S2 know the exact port to send a packet when it receives a packet from host A destined to any other host on the network? Justify your answer.
+! img/esa-2022-2-4c-1.png
+@ 4.d | 5 | A bit stream 10011101 is transmitted using the standard CRC method. The generator polynomial is x +1.
++ 3 a. What is the actual bit string transmitted?
++ b.Suppose the third bit from the left is inverted during transmission. How will receiver detect this error?
+
+=== esa-2024-jul-2-3 | Jul 2024 · set 2 | UE22CS252B · Computer Networks · 2022 batch papers
+@ 1.a | 8 | Narrate with diagram two network core switching techniques
+@ 1.b | 5 | List Benefits of HTTPS over HTTP using SSL Certificates
+@ 1.c | 8 | Consider the figure below:
++ Suppose the caravan has 5 cars, and that the tollbooth services (that is, transmits) a car at a rate of one car per 5 seconds. Once receiving serving a car proceeds to the next tool both, which is 500 kilometers away at a rate of 10 kilometers per second. Also assume that whenever the first car of the caravan arrives at a tollbooth, it must wait at the entrance to the tollbooth until all of the other cars in its caravan have arrived, and lined up behind it before being serviced at the toll booth. (That is, the entire caravan must be stored at the tollbooth before the first car in the caravan can pay its toll and begin driving towards the next tollbooth). Questions 1.Once a car enters service at the tollbooth, how long does it take until it leaves service?
++ 2. How long does it take for the entire caravan to receive service at the tollbooth (that is the time from when the first car enters service until the last car leaves the tollbooth)?
++ 3. Once the first car leaves the tollbooth, how long does it take until it arrives at the next tollbooth?
++ 4. Once the last car leaves the tollbooth, how long does it take until it arrives at the next tollbooth?
++ 5. Once the first car leaves the tollbooth, how long does it take until it enters service at the next tollbooth?
++ 6. Are there ever two cars in service at the same time, one at the first toll booth and one at the second toll booth? Answer Yes or No 7. Are there ever zero cars in service at the same time, i.e., the caravan of cars has finished at the first toll both but not yet arrived at the second tollbooth? Answer Yes or No
+! img/esa-2022-3-1c-1.png
+@ 1.d | 4 | Analyze the output of the following commands i.sudo tcpdump -i any -c5 icmp ii.sudo traceroute www.google.com
+@ 2.a | 4 | What is type A, type NS, type MX, type CNAME, DNS Resoruce records.Give example
+@ 2.b | 5 | Does checksum detects errors in UDP ? Illustrate with example
+@ 2.c | 8 | Suppose the client-to-server HTTP GET message is the following: GET /kurose_ross_sandbox/interactive/quotation9.htm HTTP/1.1 Host: gaia.cs.umass.edu Accept: text/plain, text/html, text/xml, image/jpeg, image/png, audio/vnf.wave, audio/mp4, video/wmv, video/mp4, Accept-Language: en-us, en-gb;q=0.5, en;q=0.6, fr, fr-ch, fi, ar If-Modified-Since: Thu, 09 May 2024 00:54:46 -0700 User Agent: Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/18.0.1025.168 Safari/535.19 1. What is the name of the file that is being retrieved in this GET message? 2. What version of HTTP is the client running?
++ 3. True or False: The client will accept html files 4. True or False: The client will accept jpeg images 5. What is the client's preferred version of English?
++ 6. What is the client's least preferred version of English?
++ 7. True or False: The client will accept the German language 8. True or False: The client already has a cached copy of the file
+@ 2.d | 8 | Assume that a user is trying to visit gaia.cs.umass.edu, but his browser doesn't know the IP address of the website. In this example, examine the difference between an iterative and recursive DNS query. (write necessary diagram and mention steps to score full marks)
+@ 3.a | 5 | Does pipelining increases sender utilization in transport layer? Justify
+@ 3.b | 8 | Illustrate the different scenarios with GO-Back–N protocol with acknowledgment loss and packet loss
+@ 3.c | 8 | Consider the router and the two attached subnets below (A and B). The number of hosts is also shown below. The subnets share the 23 high- order bits of the address space: 194.198.250.0/23 Assign subnet addresses to each of the subnets (A and B) so that the amount of address space assigned is minimal, and at the same time leaving the largest possible contiguous address space available for assignment if a new subnet were to be added. Then answer the questions below.
++ 1. Is the address space public or private?
++ 2. How many hosts can there be in this address space?
++ 3. What is the subnet address of subnet A? (CIDR notation) 4. What is the broadcast address of subnet A?
++ 5. What is the starting address of subnet A?
++ 6. What is the ending address of subnet A?
++ 7. What is the subnet address of subnet B? (CIDR notation) 8. What is the broadcast address of subnet B?
+! img/esa-2022-3-3c-1.png
+@ 3.d | 4 | List the different fragments of IP Packet with MTU =1500 bytes and length of IP datagram is 5140 bytes
+! img/esa-2022-3-3d-1.png
+@ 4.a | 5 | Consider the 6-node network shown below, with the given link costs. Using Dijkstra's algorithm, find the least cost path from source node U to all other destinations
+! img/esa-2022-3-4a-1.png
+@ 4.b | 5 | Explain IPV6 datagram format
+@ 4.c | 8 | How does CRC helps in error detection? A bit stream 1101011011 is transmitted using the standard CRC method. The generator polynomial is x +x+1. What is the actual bit string transmitted?
++ 4
+@ 4.d | 7 | Consider the figure below. The IP and MAC addresses are shown for nodes A,B,C and D, as well as for the router's interfaces Consider an IP datagram being sent from node A to node B.
++ QUESTION LIST 1. What is the source mac address at point 6?
++ 2. What is the destination mac address at point 6?
++ 3. What is the source IP address at point 6?
++ 4. What is the destination IP address at point 6?
++ 5. Do the source and destinaton mac addresses change at point 4? Answer with yes or no.
++ 6. Do the source and destinaton mac addresses change at point 3? Answer with yes or no.
++ 7. What is the source mac address at point 3?
+! img/esa-2022-3-4d-1.png
+
+=== esa-2025-may-1-4 | May 2025 · set 1 | UE22CS252B · Computer Networks · 2022 batch papers
+@ 1.a | 5 | Explain OSI vs TCP/IP Protocol Suite with a neat diagram.
+@ 1.b | 10 | Consider the scenario shown below, with four different servers connected to four different clients over four three-hop paths. The four pairs share a common middle hop with a transmission capacity of R = 100 Mbps. The four links from the servers to the shared link have a transmission capacity of R = 100 Mbps. Each of the four links from the shared middle link to a S client has a transmission capacity of R = 80 Mbps. C 1. What is the maximum achievable end-end throughput (in Mbps) for each of four client-to-server pairs, assuming that the middle link is fairly shared (divides its transmission rate equally)?
++ 2. Which link is the bottleneck link? Format as Rc, Rs, or R 3. Assuming that the servers are sending at the maximum rate possible, what are the link utilizations for the server links (R )? Answer as a decimal S 4. Assuming that the servers are sending at the maximum rate possible, what are the link utilizations for the client links (R )? Answer as a decimal C 5. Assuming that the servers are sending at the maximum rate possible, what is the link utilizations for the shared link (R)? Answer as a decimal
+! img/esa-2022-4-1b-1.png
+@ 1.c | 10 | Explain persistent and non-persistent HTTP connection. Using the non-persistent, explain the following example
+! img/esa-2022-4-1c-1.png
+@ 2.a | 5 | Explain a distributed, hierarchical database architecture of DNS with a neat diagram.
+@ 2.b | 12 | Explain client server socket interaction using TCP with python scripts.
+@ 2.c | 8 | Explain UDP with the UDP segment header. Explain the method used by UDP to detect errors in the transmitted segment.
+@ 3.a | 12 | Explain how rdt2.1 server handle garbled ACK/NAKs using a neat FSM diagram.
+@ 3.b | 13 | Explain selective repeat with the sender and receiver window size.
+@ 4.a | 10 | Explain tunneling and encapsulation methods required to transit from IPV4 to IPV6.
+@ 4.b | 10 | A bit stream 10011101 is transmitted using the standard CRC method. The generator polynomial is x3+1.
++ What is the actual bit string transmitted?
++ Suppose the third bit from the left is inverted during transmission. How will receiver detect this error?
+@ 4.c | 5 | Does a switch a self learning , plug and play component? Justify
+
+=== esa-2025-dec-1-5 | Dec 2025 · set 1 | UE23CS252B · Computer Networks · 2023 batch papers
+@ 1.a | 10 | With neat diagram explain the ISO-OSI reference model. Explain the roles and responsibilities of all layers.
+@ 1.b | 5 | Compare circuit switching and packet switching with any four important differences
+@ 1.c | 5 | What is network of networks? Explain the ISP and IXP terminologies in brief. Why the two ISPs at the same level of hierarchy often peer with each other? Also mention the two fundamental approaches for moving data through a network of links and switches?
+@ 1.d | 5 | Consider the queuing delay in a router buffer, where the packet experiences a delay as it waits to be transmitted onto the link. The length of the queuing delay of a specific packet will depend on the number of earlier-arriving packets that are queued and waiting for transmission onto the link. If the queue is empty and no other packet is currently being transmitted, then our packet’s queuing delay will be zero. On the other hand, if the traffic is heavy and many other packets are also waiting to be transmitted, the queuing delay will be long. Assume a constant transmission rate of R = 600000 bps, a constant packet-length L = 2000 bits, and a is the average rate of packets/second. Traffic intensity I = La/R, and the queuing delay is calculated as I(L/R)(1 - I) for I < 1. 1. In practice, does the queuing delay tend to vary a lot? Answer with Yes or No 2. Assuming that a = 26, what is the queuing delay? Give your answer in milliseconds (ms) 3. Assuming that a = 85, what is the queuing delay? Give your answer in milliseconds (ms) 4. Assuming the router's buffer is infinite, the queuing delay is 0.6768 ms, and 874 packets arrive. How many packets will be in the buffer 1 second later?
++ 5. If the buffer has a maximum size of 677 packets, how many of the 874 packets would be dropped upon arrival from the previous question?
+! img/esa-2023-5-1d-1.png
+@ 2.a | 10 | Which are the two sockets with the TCP server process? With suitable diagram highlight the main socket related activity of the client and the server that communicate over the TCP transport service
+@ 2.b | 4 | Explain the working of P2P file distribution: BitTorrent
+@ 2.c | 6 | Write a short note on Telnet and SNMP protocols
+@ 2.d | 5 | Answer the following questions 1. Between steps 1 and 2, where does the Local DNS server check first? Answer with 'User', 'DNS Local', 'DNS Root', 'DNS TLD', or 'DNS Authoritative'.
++ 2. Between steps 2 and 3, assuming the root DNS server doesn't have the IP we want, where does the response link? Answer with 'DNS Local', 'DNS Root', 'DNS TLD', or 'DNS Authoritative'.
++ 3. Between steps 4 and 5, assuming the TLD DNS server doesn't have the IP we want, where does the response link? Answer with 'DNS Local', 'DNS Root', 'DNS TLD', or 'DNS Authoritative'.
++ 4. Between steps 6 and 7, the authoritative DNS server responds with the IP we want. What type of DNS record is returned?
++ 5. Which type of query is considered best practice: iterative or recursive?
+! img/esa-2023-5-2d-1.png
+@ 3.a | 10 | Explain TCP congestion control Algorithm with diagram.
++ Also explain the difference between TCP Tahoe & TCP Reno
+@ 3.b | 6 | Consider a TCP connection between host A and Host B. Suppose that the TCP segments travelling from Host A to host B have source port number x and destination port number y, what are the source port number and destination port number for the segments travelling from Host B to host A? Also explain the need of introducing sequence numbers and timers while building a reliable data transfer protocol
+@ 3.c | 5 | Explain with neat diagram IP datagram format.
+@ 3.d | 4 | In GB3, if every 5th packet that is transmitted is lost and if we have to send 10 packets, then how many transmissions are required?
++ Show with the sender and receiver transmissions.
+@ 4.a | 10 | Explain Dijikstra's Link state routing algorithm with example
+@ 4.b | 10 | What is Collision? Explain with diagram how collision is handled in Carrier Sense Multiple Access Collision Detection (CSMA/CD) algorithm.
+@ 4.c | 5 | What is filtering and forwarding function in switch?
++ Link layer switches are self-learning. Explain how self-learning capability is accomplished using algorithms
+
+=== esa-2025-may-1-6 | May 2025 · set 1 | UE23CS252B · Computer Networks · 2023 batch papers
+@ 1.a | 5 | Under what conditions woud circuit swithing be a better network design than packet switching ? Given an example to justify the same.
+@ 1.b | 6 | Consider sending real-time voice from Host A to Host B over a
+             packet     switched network. Host A converts analog voice to a digital                64
+             kbps    bit stream on the fly. Host A then groups into            56-byte    packets.
+             There is   one   link between Host A and B; its transmission rate is             2 Mbps
+             and its propagation delay is         10 msec.    As soon as Host A gathers a packet,
++ it sends it to Host B. As soon as Host B receives an entire packet, it converts the packet's bits to an analog signal. How much time elapses from the time the bit is created until the bit is decoded?
+@ 1.c | 8 | Draw the diagram of the ISO-OSI reference model . Explain the functionality of each layer in detail .
+@ 1.d | 6 | What are the advantages of HTTPS over HTTP ? Explain the steps involved in the SSL handshake between a HTTPS client and a HTTPS server.
+@ 2.a | 5 | While watching a recorded lecture on pesuacademy , you open a second browser tab to scroll through your favorite Medium blog . You can assume that these are the only two tabs connecting to the Internet on your machine at this time & each tab (pesuacademy + Medium) opens TCP sockets & your machine has one IP address . Given this, when a TCP segment arrives, how does the OS figure out which tab it has to deliver the segment to? Explain your answer in detail .
+@ 2.b | 6 | Explain the role of Root DNS servers, Top-level domain servers and Authoritative DNS servers with examples each.
+@ 2.c | 8 | Explain    in detail   the P2P architecture        with an   example     .
++ Suppose Bob joins a BitTorrent torrent, but he does not want to upload any data to any other peers (so called free-riding).
++ a. Bob claims that he can receive a complete copy of the file that is shared by the swarm. Is Bob's claim possible ? Why or why not ? b. Bob further claims that he can further make his "free-riding" more efficient by using a collection of multiple computers (with distinct IP addresses) in the computer lab in his department.
++ How can he do that ?
+@ 2.d | 6 | Suppose that the UDP receiver computes the Internet checksum for the received UDP segment and finds that it matches the value carried in the checksum field. Can the receiver be absolutely certain that no bit errors have occurred? Explain with an example .
+@ 3.a | 5 | The following statement is False . Using one to three concise sentences explain why (and which part of) the statement is False . "NATs translate the address and port of a TCP connection between the 'internal' IP/port to the 'external' IP/port. UDP is connectionless, so it doesn't work with NATs."
+@ 3.b | 6 | Here is an ICMP packet .
++ The original packet:
+             Fragment       the above packet if the      MTU    is 1500B   .
++ Tabulate as follows.
++ [Show complete calculation]
+! img/esa-2023-6-3b-1.png
+! img/esa-2023-6-3b-2.png
+@ 3.c | 8 | Assume      that the   sender's    window size is     3 . If we have to send     10
+             frames     in total, and the channel of transmission is such that             every 5th
++ transmission is lost ( but no ACKs ), how many data transmissions (including both original transmissions and any necessary retransmissions) does the sender make in total if:- a. The go-back-N protocol is followed b. The selective repeat protocol is followed Calculate the ratio of the effective number of frames sent to the total number of frames sent in each of the above cases.
++ Draw the diagram to show the calculations.
+@ 3.d | 6 | Discuss the Generic Router Architecture in detail with a neat diagram of all the components .
+@ 4.a | 5 | The figure below gives a topology of hosts and routers with the corresponding MAC and IP addresses.
++ Assume that Host A sends a message to Host B, using the route indicated in red in the above figure. Indicate the addresses that are used in the frame , including the source and destination IP addresses and the source and destination MAC addresses .
++ 1. Between Host A & Router 1
+             2. For the   network      between Router 2 & Router 3
+! img/esa-2023-6-4a-1.png
+@ 4.b | 6 | Consider the network shown below.
++ a. What are A, B, C, D, E, and F's distance vectors ? b. Consider node C . Through which neighbor will C route its packets destined to E? Explain how you arrived at your answer, given the distance vectors that C has received from its neighbors.
++ c. Consider node E. Through which neighbor will E route its packets destined to B. Explain how you arrived at your answer, given the distance vectors that E has received from its neighbors.
++ [Note: Compute distance vectors by inspection. Recall that a nodes distance vector is the vector of the least cost paths from itself to each of the other nodes in the network]
+! img/esa-2023-6-4b-1.png
+@ 4.c | 8 | What happens when you type the URL of your favorite tech blog in your Web browser and press " enter "?
++ Below is a template list of packets that you would observe being sent from and received by your machine if this communication is the only one on the network at the time.
+             (1) Fill in the blanks;
++ (2) Indicate the order of steps in which your machine will send or receive these packets.
++ Image description: An illustration of some of the assumptions about the network listed below.
++ (No additional information relevant to the problem is in this image.) Assumptions:
++ 1. All local caches on your machine are initially empty.
++ 2. Your device's ARP cache which starts out empty - is populated as in the NetworkInterface in the lab.
++ 3. Packets between your machine and the target Web server travel through multiple routers.
++ 4. Your device is connected to a network via an Ethernet cable and has been assigned an IP address.
++ 5. You have a single gateway, or "first hop," router. Its IP address is the target of the default route, which is the only entry in your device's routing table. Your DNS resolver is accessible via this router.
++ 6. There are no middleboxes (intermediary devices) involved in the communication (no proxies, no NATs, no firewalls, etc.) 7. The Web server uses HTTP over TCP over IP.
++ 8. We say that a packet is "sent by X" if X originates the packet. We say that this packet is sent "to Y" if Y is the target (final) destination of the packet.
++ (A) A TCP segment with the SYN flag and the ACK flag set ; sent by _________________________________ to _________________________________________ (B) A TCP segment with the SYN flag set ( ACK flag not set ) sent by _________________________________ to _________________________________________ (C) A TCP segment with the ACK flag set (SYN flag not set) sent by _________________________________ to _________________________________________ (D) HTTP request(s) over an established TCP connection, asking for the content of the Web page sent by _________________________________ to _________________________________________ (E) HTTP response(s) over an established TCP connection, containing the contents of the Web page sent by _________________________________ to _________________________________________ (F) A DNS request sent by _________________________________ to _________________________________________ requesting the (IP / Ethernet: choose one) address of ________________________ (G) An ARP request sent by your machine to Ethernet broadcast, requesting the _________________________________ (IP / Ethernet:choose one) address of ______________________ (H) An ARP response sent by ___________________________ to your machine. (I) A DNS response sent by ________________________________ to _____________________________________________ providing the _____________________________ (IP / Ethernet: choose one) address of ________________________.
++ Hint: terms that might be useful in filling in the blanks:
++ 1. DNS resolver 2. Your machine (client) 3. Target (tech blog) web server 4. First-hop router (from your machine/the client)
+! img/esa-2023-6-4c-1.png
+@ 4.d | 6 | Consider the operation of a learning switch in the context of a
+             network in which       6 nodes    labeled   A  through    F are star connected        into an
+             Ethernet     switch   .
++ Suppose that, (i) B sends a frame to E , (ii) E replies with a frame to B, (iii) A sends a frame to B , (iv) B replies with a frame to A.
++ The switch table is initially empty . Show the state of the switch table before and after each of these events. For each of these events, identify the l ink(s) on which the transmitted frame will be forwarded , and briefly explain .
++ Fill the table as below to answer:
+! img/esa-2023-6-4d-1.png
+
+=== esa-2025-may-2-7 | May 2025 · set 2 | UE23CS252B · Computer Networks · 2023 batch papers
+@ 1.a | 4 | Suppose a huge file of size 500 Giga Bytes is to be transferred over a distance of 100,000 km. The file is broken into packets of size 64 Bytes each. If the transmission speed at the host is 8.192 Gbps and the propagation speed of the dedicated link is 2 × 10 m/s, find the number of 8 packets the link will contain at any point in time.
+@ 1.b | 6 | A file download server delivers fixed-size data chunks (segments) to users. When segment requests arrive faster than the server can serve them, they queue up. The system uses a dedicated high-speed link for this task.
++ System Parameters:
++ Transmission rate (R) = 5,000,000 bps (5 Mbps) Segment size (L) = 5000 bits Average request arrival rate (a) = varies (in segments/second) Answer the following:
++ 1. What is the maximum number of segments the server can transmit per second?
++ 2. If the request arrival rate is a=600 segments/sec, what is the queuing delay (in ms)?
++ 3. If the queuing delay is measured to be 1.5 ms and 1200 segment requests arrive in one second, how many segments will be in the system at the end of that second (assume infinite buffer)?
++ 4. If the server can only buffer 1000 segments, how many of the 1200 requests would be dropped?
++ 5. True or False: Decreasing the segment size increases the number of requests the server can handle per second.
+@ 1.c | 5 | Consider the scenario shown below, with four different servers connected to four different clients over four three-hop paths. The four pairs share a common middle hop with a transmission capacity of R = 400 Mbps. The four links from the servers to the shared link have a transmission capacity of R = 30 Mbps. Each of the four links from the S shared middle link to a client has a transmission capacity of R = 50 Mbps. C 1. What is the maximum achievable end-end throughput (in Mbps) for each of four client-to-server pairs, assuming that the middle link is fairly shared (divides its transmission rate equally)?
++ 2. Which link is the bottleneck link?
++ 3. Assuming that the servers are sending at the maximum rate possible, what are the link utilizations for the server links (R )? (Answer in %) S 4. Assuming that the servers are sending at the maximum rate possible, what are the link utilizations for the client links (R )? (Answer in %) C 5. Assuming that the servers are sending at the maximum rate possible, what is the link utilizations for the shared link (R)? (Answer in %)
+! img/esa-2023-7-1c-1.png
+@ 1.d | 5 | Consider the following message:
++ HTTP/1.1 200 OK Date: Tue, 07 May 2024 16:00:00 GMT Server: Apache/2.4.46 (Unix) Last-Modified: Tue, 07 May 2024 10:30:00 GMT ETag: "2d-5e9b2c3b9c000" Accept-Ranges: bytes Content-Length: 45 Content-Type: text/html <html><body><h1>Hello World</h1></body></html> Answer the folowing:
++ a. What is the significance of the ETag field, and how is it used in conditional GET requests?
++ b. Explain how Last-Modified and If-Modified-Since work together to reduce bandwidth usage.
++ c. What does the Content-Length field signify, and why is it important for persistent connections?
++ d. Compare and contrast the Date and Last-Modified headers. Why are both needed?
++ e. What does the status line HTTP/1.1 200 OK represent? What would change if the request failed?
+@ 1.e | 5 | A user opens their browser and visits the website www.ecomstore.com for the first time. The server sets a cookie on the client machine with a unique ID. Later, the user logs in and adds items to their shopping cart. The next day, the user revisits the site. 1. Explain how cookies help www.ecomstore.com recognize the user when they revisit the website.
++ 2. Illustrate the sequence of HTTP messages (requests and responses) involved in this interaction, including where the cookie is sent with neat diagram.
++ 3. What information is stored on the client side and what on the server side?
++ 4. How would the experience change if cookies were disabled on the client browser?
+@ 2.a | 6 | Assume that the RTT between a client and the local DNS server is TT , l while the RTT between the local DNS server and other DNS servers is RTT . r Assume that no DNS server performs caching.
++ a. What is the total response time for the scenario illustrated in figure-1 ? b. What is the total response time for the scenario illustrated in figure-2 ? c. Assume now that the DNS record for the requested name is cached at the local DNS server. What is the total response time for the two scenarios?
++ Now suppose the HTML file references eight very small objects on the same server. Neglecting transmission times, how much time elapses with the following conditions:
++ d. Non-persistent HTTP with no parallel TCP connections?
++ e. Non-persistent HTTP with the browser configured for 5 parallel connections?
++ f. Persistent HTTP?
++ Figure -1:
++ Figure 2:
+! img/esa-2023-7-2a-1.png
+! img/esa-2023-7-2a-2.png
+@ 2.b | 6 | Consider distributing a file of F=15 Gbits to N peers. The server has an upload rate of u = 30 Mbps, and each peer has a download rate of s d = 2 Mbps and an upload rate of u. For N = 100 and u = 300 Kbps, 700 i Kbps, prepare a chart giving the minimum distribution time for each of the combinations of N and u for both client-server and peer-to-peer distribution.
+@ 2.c | 7 | A multimedia company releases a new 500 MB video file using the BitTorrent protocol for efficient distribution to a large user base. The original file is split into 1000 chunks of equal size. The initial seed has a 10 Mbps upload rate, while each peer has a 2 Mbps upload rate and a 5 Mbps download rate. Assume that a total of 100 peers join the swarm over time.
++ 1. Explain how the BitTorrent protocol handles file distribution in this scenario.
++ 2. Discuss how BitTorrent’s tit-for-tat mechanism helps discourage freeloading (only downloading) and promotes fairness in this scenario.
++ 3. Suppose that after downloading 80% of the file, a peer leaves the swarm. What impact does early departure of peers have on the overall performance and availability of the file?
+@ 2.d | 6 | A user, Alice, composes and sends an email using her email client (User Agent) to her colleague Bob, whose email address is bob@companyB.com. Alice's email address is alice@companyA.com. Alice is using SMTP to send the email. Assume the following details: 1. Alice's email client is configured to use the SMTP server of companyA.com 2. Bob retrieves emails from companyB.com’s mail server using POP3 3. The message includes a text body and one image attachment Describe the step-by-step operation of SMTP as Alice's email is transmitted from her client to Bob's mail server.
+@ 3.a | 8 | Design the FSMs for the sender and receiver of NAK-free reliable data transfer protocol for a channel with bit errors. Clearly label the states, transitions, and actions, and explain how this protocol handles corrupted data packets and ACKs.
+@ 3.b | 6 | Draw and explain the TCP three-way handshake used during connection establishment and termination process. Clearly label the states of both client and server.
+@ 3.c | 7 | Consider the following figure.
++ Answer the following question and provide short justification: 1. Identify the intervals of time when TCP slow start is operating. 2. Identify the intervals of time when TCP congestion avoidance is operating.
++ th 3. After the 10 transmission round, is segment loss detected by a triple duplicate ACK or by a timeout? What are the values of ssthresh and the congestion window size?
++ th 4. After the 16 transmission round, is segment loss detected by a triple duplicate ACK or by a timeout? What are the values of ssthresh and the congestion window size?
++ 5. During what transmission round is the 52 nd segment sent?
+! img/esa-2023-7-3c-1.png
+@ 3.d | 4 | Given the IP address block 10.0.0.0/24, divide it into 4 subnets to accommodate with 20, 50, 10 and 4 hosts each. Give the Network address and usable host addressess for each of the subnets.
+@ 4.a | 5 | Compute the CRC for the message sequence 110010101, If the 4 2 generator polynomial is x +x +1. Check whether the receiver will receive the message or drop.
+@ 4.b | 6 | Explain how a switch performs self-learning to populate its forwarding table in a LAN with suitable example and describe its properties.
+@ 4.c | 6 | Using Dijkstra’s link-state routing algorithm, compute the shortest path from source node ‘u’ to all other nodes in the network.
+! img/esa-2023-7-4c-1.png
+@ 4.d | 8 | i. Describe the structure of an IEEE 802.11 wireless frame and explain how it differs from a traditional Ethernet frame.
++ ii. Explain how does an IEEE 802.11 handle hidden terminal problem and avoids collision.
+
+=== esa-2024-jul-1-8 | Jul 2024 · set 1 | UE23CS252B · Computer Networks · 2023 batch papers
+@ 1.a | 6 | Elucidate the Internet Protocol stack, and give examples of protocols for each layer.
+@ 1.b | 6 | Define the following with respect to packet:
++ a. Transmission Delay b. Propagation Delay c. Queuing Delay d. Processing Delay e. Packet Loss f. Throughput
+@ 1.c | 7 | Consider the circuit-switched network shown in the figure below, with circuit switches A, B, C, and D. Suppose there are 14 circuits between A and B, 16 circuits between B and C, 20 circuits between C and D, and 17 circuits between D and A.
++ i. What is the maximum number of connections that can be ongoing in the network at any one time?
++ ii. Suppose that every connection requires 2 consecutive hops, and calls are connected clockwise. For example, a connection can go from A to C, from B to D, from C to A, and from D to B. With these constraints, what is the maximum number of connections that can be ongoing in the network at any one time?
++ iii. Suppose that 12 connections are needed from A to C, and 15 connections are needed from B to D. Can we route these calls through the four links to accommodate all 27 connections?
+! img/esa-2023-8-1c-1.png
+@ 1.d | 6 | Distinguish between Persistent and non-persistent HTTP Connections
+@ 2.a | 6 | Discuss the types of DNS records. Give examples for each type.
+@ 2.b | 6 | Discuss the 2 queries in DNS Name resolution.
+@ 2.c | 7 | The problem is to distribute a file of size F = 8 Gbits to each of the 6 peers.
++ Suppose the server has an upload rate of u = 79 Mbps.
++ S The 6 peers have upload rates of: u = 30 Mbps, u = 16 Mbps, u = 16 1 2 3 Mbps, u = 22 Mbps, u = 14 Mbps, and u = 28 Mbps 4 5 6 The 6 peers have download rates of: d = 39 Mbps, d = 29 Mbps, d = 38 1 2 3 Mbps, d = 39 Mbps, d = 17 Mbps, and d = 33 Mbps.
++ 4 5 6 (i) What is the minimum time needed to distribute this file from the central server to the 6 peers using the client-server model? (ii) For the question (i), what is the root cause of this specific minimum th time? Answer as 'S' or 'C ' where S- Server and C - is i client's number i i (iii) What is the minimum time needed to distribute this file using peer- to-peer download?
+! img/esa-2023-8-2c-1.png
+@ 2.d | 6 | Discuss the DHCP protocol in brief.
+@ 3.a | 6 | Elucidate its various causes of Congestion.
+@ 3.b | 7 | Assume that the timeout values for all three protocols are sufficiently long such that 5 consecutive data segments and their corresponding ACKs can be received (if not lost in the channel) by the receiving host (Host B) and the sending host (Host A) respectively. Suppose Host A sends 5 data segments to Host B, and the 2 nd segment (sent from A) is lost. In the end, all 5 data segments have been correctly received by Host B.
++ (i) How many segments has Host A sent in total and how many ACKs has Host B sent in total? What are their sequence numbers? Answer this question for each of the three protocols - GBN, SR, and TCP (no delayed ACK).
++ (ii) If the timeout values for all three protocol are much longer than 5 RTT, then which protocol successfully delivers all five data segments in shortest time interval?
+@ 3.c | 6 | An organization is granted the block 16.0.0.0/8. The administrator wants to create 500 fixed- length subnets.
++ i) find the subnet mask ii) find the number of addresses in each subnet.
++ iii) find the first and last address in first subnet and in the last subnet th (500 subnet).
+@ 3.d | 6 | Discuss Classful addressing, in brief.
+@ 4.a | 6 | Distinguish between Distance Vector and Link state routing Algorithm.
+@ 4.b | 7 | Apply Dijkstra’s routing algorithm with ‘x’ as the source node, and draw the resulting least cost path tree for the graph.
+@ 4.c | 6 | Distinguish between switches and Routers.
+@ 4.d | 6 | A bit stream 10011101 is transmitted using the standard CRC method. 3 The generator polynomial is x +1.
++ (i) What is the actual bit string transmitted?
++ (ii) Suppose the third bit from the left is inverted during transmission. How will receiver detect this error?
+
+=== esa-2024-jul-1-9 | Jul 2024 · set 1 | UE23CS252B · Computer Networks · 2023 batch papers
+@ 1.a | 7 | Consider the figure below, which draws the analogy between store- and-forward link transmission and propagation of bits in packet along a link, and cars in a caravan being serviced at a toll booth and then driving along a road to the next tollbooth.
++ Suppose the caravan has 20 cars, and that the tollbooth services (that is, transmits) a car at a rate of one car per 5 seconds. Once receiving serving a car proceeds to the next tool both, which is 500 kilometers away at a rate of 20 kilometers per second. Also assume that whenever the first car of the caravan arrives at a tollbooth, it must wait at the entrance to the tollbooth until all of the other cars in its caravan have arrived, and lined up behind it before being serviced at the toll booth.
++ Answer for the following questions:
++ 1. Once a car enters service at the tollbooth, how long does it take until it leaves service?
++ 2. How long does it take for the entire caravan to receive service at the tollbooth?
++ 3. Once the first car leaves the tollbooth, how long does it take until it arrives at the next tollbooth?
++ 4. Once the last car leaves the tollbooth, how long does it take until it arrives at the next tollbooth?
++ 5. Once the first car leaves the tollbooth, how long does it take until it enters service at the next tollbooth?
++ 6. Are there ever two cars in service at the same time, one at the first toll booth and one at the second toll booth? Answer Yes or No 7. Are there ever zero cars in service at the same time, i.e., the caravan of cars has finished at the first toll both but not yet arrived at the second tollbooth? Answer Yes or No.
+! img/esa-2023-9-1a-1.png
+@ 1.b | 6 | Consider the figure below, with three links, each with the specified transmission rate and link length.
++ Assume the length of a packet is 12000 bits. The speed of light propagation delay on each link is 3x10^8 m/sec. Find the total end – end delay.
++ Round your answer to two decimals after leading zeros.
+! img/esa-2023-9-1b-1.png
+@ 1.c | 6 | i.Explain the Internet Protocol Stack with each layers primary function and Give one example of a protocol used.
++ i.Illustrate how data flows through these layers when sending an email.
+@ 1.d | 6 | i. A file of 1,200,000 bits is to be sent from Host X to Host Y over a circuit- switched network.
++ All links have a transmission rate of 2 Mbps.
++ The links use Time Division Multiplexing (TDM) with 16 slots per second.
++ It takes 300 milliseconds to establish the end-to-end circuit. Calculate the total time required to send the file from Host X to Host Y.
++ ii. Differentiate between Packet Switching and Circuit Switching.
+@ 2.a | 8 | Write short notes on FTP, SMTP, SNMP, Telnet.
+@ 2.b | 6 | A host at engineering.nyu.edu needs to resolve the domain name gaia.cs.umass.edu to its corresponding IP address. Describe how the DNS carries out the name resolution process by involving both recursive and iterative queries.
+@ 2.c | 6 | Define multiplexing and demultiplexing. Explain Connection-oriented demultiplexing with eample.
+@ 2.d | 5 | Explain the working of the BitTorrent file distribution protocol. How does it differ from traditional client-server file distribution?
+@ 3.a | 10 | Explain the working principles of the GBN and SR protocols used for reliable data transfer and how do these protocols handle lost or corrupted packets and acknowledgments? Illustrate the operation of both protocols using a timing diagram (sender and receiver windows).
+@ 3.b | 5 | Draw and explain the TCP segment structure.
+@ 3.c | 5 | Given the block 192.168.1.0/24 create 4 subnets with 28, 52, 15 and 5 hosts each. Give the Network address and usable host address for each of the subnets.
+@ 3.d | 5 | Explain how NAT translates private addresses to the public IP address using port numbers. Sketch an example NAT translation table showing mappings for all three internal hosts.
+@ 4.a | 7 | Explain how DHCP protocol enables a host to dynamically obtains IP address from network server.
+@ 4.b | 8 | Write the steps for Dijkstra’s link-state routing algorithm. Compute least cost path from u to all other nodes for the given network.
+! img/esa-2023-9-4b-1.png
+@ 4.c | 5 | Explain the CSMA/CD protocol operations and its performance efficiency.
+@ 4.d | 5 | i. Draw and exxplain an IEEE 802.11 LAN architecture.
++ ii. Differentiate between active and passive scanning.

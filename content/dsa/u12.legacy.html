@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Structures Guide — Units 1 &amp; 2 · DSA</title>
+<style>
+:root{
+  --bg:#EEF2F1; --panel:#FFFFFF; --panel-2:#F4F7F6; --line:#CFD9D6; --line-soft:#DEE5E3;
+  --ink:#1B2427; --ink-dim:#46555B; --ink-faint:#6A7A80; --head:#0E181B;
+  --green:#277A52; --green-deep:#8CC3A6; --green-wash:rgba(39,122,82,.09);
+  --blue:#2D6592; --blue-deep:#8FB3D1; --blue-wash:rgba(45,101,146,.08);
+  --amber:#86690A; --red:#B2463A; --red-wash:rgba(178,70,58,.08);
+  --code:#27363B; --ans-ink:#1F4A35;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1113; --panel:#161A1D; --panel-2:#1B2125; --line:#242C31; --line-soft:#1E252A;
+    --ink:#D9E0E4; --ink-dim:#93A2AA; --ink-faint:#6C7C85; --head:#EAF1F4;
+    --green:#4FA97B; --green-deep:#2C6B4B; --green-wash:rgba(79,169,123,.10);
+    --blue:#6FA8DC; --blue-deep:#2F5D85; --blue-wash:rgba(111,168,220,.10);
+    --amber:#C9A227; --red:#D9776B; --red-wash:rgba(217,119,107,.10);
+    --code:#C7D4DA; --ans-ink:#CFE8DA;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1113; --panel:#161A1D; --panel-2:#1B2125; --line:#242C31; --line-soft:#1E252A;
+  --ink:#D9E0E4; --ink-dim:#93A2AA; --ink-faint:#6C7C85; --head:#EAF1F4;
+  --green:#4FA97B; --green-deep:#2C6B4B; --green-wash:rgba(79,169,123,.10);
+  --blue:#6FA8DC; --blue-deep:#2F5D85; --blue-wash:rgba(111,168,220,.10);
+  --amber:#C9A227; --red:#D9776B; --red-wash:rgba(217,119,107,.10);
+  --code:#C7D4DA; --ans-ink:#CFE8DA;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{overflow-wrap:break-word;margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration-color:var(--blue-deep);text-underline-offset:2px}
+a:hover{text-decoration-color:var(--blue)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:2px}
+
+.shell{display:grid;grid-template-columns:238px minmax(0,1fr);gap:48px;max-width:1200px;margin:0 auto;padding:0 24px 120px}
+.rail{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:36px 0 40px;border-right:1px solid var(--line-soft)}
+.rail h2{font:500 12px/1.3 var(--sans);letter-spacing:.05em;color:var(--ink-faint);margin:0 0 10px}
+.rail a{display:flex;justify-content:space-between;gap:8px;padding:5px 14px 5px 12px;color:var(--ink-dim);text-decoration:none;font-size:14px;border-left:2px solid transparent;margin-left:-2px}
+.rail a:hover{color:var(--ink);border-left-color:var(--green-deep)}
+.rail a.on{color:var(--green);border-left-color:var(--green)}
+.rail .sc{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);white-space:nowrap}
+.rail .grp{margin-bottom:22px}
+main{padding-top:36px;min-width:0}
+
+.hero{padding:40px 0 34px;border-bottom:1px solid var(--line)}
+.hero .course{font-family:var(--mono);font-size:12.5px;color:var(--green);letter-spacing:.04em;margin:0 0 14px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5vw,50px);line-height:1.06;margin:0 0 18px;color:var(--head)}
+.hero p{max-width:62ch;color:var(--ink-dim);margin:0 0 24px}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:10px;overflow:hidden;margin-top:26px}
+.split div{background:var(--panel);padding:16px 18px}
+.split b{display:block;font-family:var(--mono);font-size:12px;color:var(--green);margin-bottom:5px}
+.split span{font-size:14px;color:var(--ink-dim)}
+
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 4px;position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 78%,transparent);padding:14px 0 12px}
+.tools input{flex:1 1 220px;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:9px 13px;border-radius:7px;font:inherit;font-size:14.5px}
+.tools input::placeholder{color:var(--ink-faint)}
+.tools input:focus{border-color:var(--green-deep);outline:none;box-shadow:0 0 0 3px var(--green-wash)}
+.btn{background:var(--panel);border:1px solid var(--line);color:var(--ink-dim);padding:9px 14px;border-radius:7px;font:inherit;font-size:14px;cursor:pointer}
+.btn:hover{color:var(--ink);border-color:var(--green-deep)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--ink-faint)}
+
+.unitbar{margin:56px 0 0;padding:16px 20px;border-radius:10px;background:linear-gradient(90deg,var(--green-wash),transparent 65%);border-left:3px solid var(--green)}
+.unitbar h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:0;color:var(--head)}
+.unitbar p{overflow-wrap:anywhere;margin:4px 0 0;font-size:14px;color:var(--ink-dim)}
+
+section{padding-top:48px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:24px}
+.sec-head h3{font-family:var(--serif);font-weight:400;font-size:25px;margin:0;color:var(--head)}
+.sec-head .tag{font-family:var(--mono);font-size:12px;color:var(--ink-faint);margin-left:auto;white-space:nowrap}
+h4.sub{font-weight:600;font-size:15px;color:var(--green);margin:32px 0 12px}
+p{margin:0 0 14px}
+.lead{color:var(--ink-dim);max-width:72ch}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:10px;overflow:hidden}
+.card{background:var(--panel);padding:20px}
+.card h5{margin:0 0 3px;font-family:var(--serif);font-weight:400;font-size:18px;color:var(--head)}
+.card .when{font-family:var(--mono);font-size:11.5px;color:var(--green);margin:0 0 10px}
+.card ul{margin:0;padding-left:17px;font-size:14px;color:var(--ink-dim)}
+.card li{margin-bottom:6px}
+.card b{color:var(--ink);font-weight:600}
+
+.fx{background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--blue);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-family:var(--mono);font-size:14px;color:var(--ink);overflow-x:auto;line-height:1.75}
+.fx .lbl{display:block;font-family:var(--sans);font-size:12.5px;color:var(--blue);margin-bottom:6px}
+pre.m{font-family:var(--mono);font-size:13.5px;line-height:1.55;background:var(--panel-2);border:1px solid var(--line-soft);border-radius:7px;padding:12px 14px;margin:12px 0;overflow-x:auto;color:var(--code);white-space:pre;tab-size:4}
+pre.m .c{color:var(--ink-faint)}
+code{font-family:var(--mono);font-size:.92em;background:var(--panel-2);border:1px solid var(--line-soft);padding:1px 5px;border-radius:4px;color:var(--code)}
+.fx code{background:none;border:none;padding:0}
+.file{font-family:var(--mono);font-size:12px;color:var(--blue);margin:18px 0 -6px}
+
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{color:var(--green);font-weight:600;font-size:13px;border-bottom:1px solid var(--line)}
+td:first-child{font-family:var(--mono);font-size:13px;color:var(--ink);white-space:nowrap}
+td.few{color:var(--green)} td.lin{color:var(--amber)}
+
+.note{font-size:13.6px;color:var(--ink-faint);border-left:2px solid var(--blue-deep);padding-left:12px;margin:12px 0}
+.hidden{display:none !important}
+
+/* quiz */
+.mcq{border:1px solid var(--line-soft);border-radius:9px;margin-bottom:10px;background:var(--panel);padding:16px 20px 18px}
+.mcq.right{border-left:3px solid var(--green)}
+.mcq.wrong{border-left:3px solid var(--red)}
+.mcq .stem{font-size:15px;color:var(--ink);margin:0}
+.mcq .qid{font-family:var(--mono);font-size:12px;color:var(--green);margin-right:9px}
+.mcq .flag{font-family:var(--mono);font-size:10.5px;color:var(--amber);border:1px solid var(--amber);border-radius:3px;padding:1px 5px;margin-left:8px;vertical-align:1px;opacity:.85}
+.opts{display:grid;gap:6px;margin-top:12px}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;background:var(--panel-2);border:1px solid var(--line-soft);border-radius:7px;padding:9px 13px;color:var(--ink-dim);font:inherit;font-size:14.5px;line-height:1.5;cursor:pointer}
+.opt:hover{border-color:var(--green-deep);color:var(--ink)}
+.opt .l{font-family:var(--mono);font-size:12.5px;color:var(--ink-faint);padding-top:1px;flex:none}
+.opt code{font-size:.9em}
+.mcq.done .opt{cursor:default}
+.mcq.done .opt:hover{border-color:var(--line-soft);color:var(--ink-dim)}
+.opt.is-right,.mcq.done .opt.is-right:hover{border-color:var(--green);background:var(--green-wash);color:var(--ink)}
+.opt.is-right .l{color:var(--green)}
+.opt.is-wrong,.mcq.done .opt.is-wrong:hover{border-color:var(--red);background:var(--red-wash);color:var(--ink)}
+.opt.is-wrong .l{color:var(--red)}
+.exp{margin-top:12px;padding:11px 15px;border-radius:7px;background:var(--green-wash);border:1px solid var(--green-deep);font-size:14.5px;color:var(--ans-ink)}
+.exp b{color:var(--green);font-weight:600;margin-right:6px}
+.mcq.wrong .exp{background:var(--red-wash);border-color:var(--red)}
+.mcq.wrong .exp b{color:var(--red)}
+.mcq .reveal{margin-top:10px}
+.scorebar{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;margin:0 0 18px;font-size:14px;color:var(--ink-dim)}
+.scorebar .big{font-family:var(--serif);font-size:26px;color:var(--head)}
+
+footer{margin-top:80px;padding-top:24px;border-top:1px solid var(--line);color:var(--ink-faint);font-size:13.5px}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr;gap:0;padding:0 18px 80px}
+  .rail{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line-soft);padding:20px 0}
+  .rail nav{display:flex;flex-wrap:wrap;gap:6px}
+  .rail a{border-left:none;padding:5px 10px;border:1px solid var(--line-soft);border-radius:20px;font-size:13px;margin:0}
+  .rail a:hover,.rail a.on{border-color:var(--green-deep)}
+  .mcq{padding:14px 15px 16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+
+<aside class="rail">
+  <div class="grp">
+    <h2>Unit 1 — reference</h2>
+    <nav>
+      <a href="#u1-take">Key takeaways</a>
+      <a href="#u1-sheet">Cheatsheet &amp; code</a>
+    </nav>
+  </div>
+  <div class="grp">
+    <h2>Unit 2 — reference</h2>
+    <nav>
+      <a href="#u2-take">Key takeaways</a>
+      <a href="#u2-sheet">Cheatsheet &amp; code</a>
+    </nav>
+  </div>
+  <div class="grp">
+    <h2>Your project</h2>
+    <nav>
+      <a href="#proj">Josephus on cll</a>
+    </nav>
+  </div>
+  <div class="grp">
+    <h2>Unit 1 — quiz</h2>
+    <nav>
+      <a href="#q1a">L4 C fundamentals <span class="sc" data-sc="q1a"></span></a>
+      <a href="#q1b">L8 Stack &amp; list <span class="sc" data-sc="q1b"></span></a>
+      <a href="#q1c">L13 Skiplist &amp; multilist <span class="sc" data-sc="q1c"></span></a>
+    </nav>
+  </div>
+  <div class="grp">
+    <h2>Unit 2 — quiz</h2>
+    <nav>
+      <a href="#q2a">DLL &amp; circular list <span class="sc" data-sc="q2a"></span></a>
+      <a href="#q2b">Queue <span class="sc" data-sc="q2b"></span></a>
+      <a href="#q2c">Priority queue <span class="sc" data-sc="q2c"></span></a>
+    </nav>
+  </div>
+</aside>
+
+<main>
+
+<header class="hero">
+  <p class="course">Data Structures and Applications · PES University</p>
+  <h1>Two units, one guide:<br>the structures, then every quiz question.</h1>
+  <p>Session takeaways and a cheatsheet for each unit first, with the course code rewritten in your own naming — <code>node_t</code>, <code>p</code>, <code>temp</code>, <code>cur</code>, <code>init_</code>/<code>deinit_</code>, no trailing underscores. Then all 170 MCQs from both quiz sheets: pick an option to check it and see why.</p>
+  <div class="split">
+    <div><b>Unit 1</b><span>C revision, ADTs, linked lists, header nodes, stacks and their applications, skiplists, multilists.</span></div>
+    <div><b>Unit 2</b><span>Circular and doubly linked lists, queues, four priority-queue implementations, trees and BSTs, deque.</span></div>
+    <div><b>Your project</b><span>cll.h, cll.c, client.c and makefile: Josephus solved on a tail-pointer circular list.</span></div>
+  </div>
+</header>
+
+<div class="tools">
+  <input id="find" type="search" placeholder="Filter questions — try postfix, header node, circular, priority, malloc…" aria-label="Filter questions">
+  <button class="btn" id="revealAll" type="button">Reveal all answers</button>
+  <button class="btn" id="resetAll" type="button">Reset quiz</button>
+  <span class="count" id="count"></span>
+</div>
+
+<!-- ======================= UNIT 1 ======================= -->
+<div class="unitbar" id="unit1">
+  <h2>Unit 1 — reference</h2>
+  <p>From C revision to stacks, skiplists and multilists · DSA_Unit_1_Combined_Notes</p>
+</div>
+
+<section id="u1-take">
+  <div class="sec-head"><h3>Key takeaways</h3><span class="tag">from the session notes</span></div>
+  <p class="lead">One card per topic, in the order the notes teach them.</p>
+
+  <div class="cards">
+    <div class="card">
+      <h5>Functions and parameter passing</h5>
+      <p class="when">C revision</p>
+      <ul>
+        <li>C passes <b>only by value</b>: the argument is copied into the parameter and never copied back. <code>swap(a, b)</code> swaps the copies.</li>
+        <li>To change a caller's variable, pass its address. To change a caller's <b>pointer</b>, pass a pointer to that pointer.</li>
+        <li>Re-pointing a pointer parameter (<code>q = &amp;temp</code>) changes nothing outside.</li>
+        <li>A call builds an <b>activation record</b>: return address, parameters, locals, temporaries and a return slot. It is popped on return.</li>
+        <li>Returning <code>&amp;local</code> gives a <b>dangling pointer</b>: access but no location. Dereferencing it is undefined.</li>
+        <li>The order of argument evaluation is undefined: <code>f(a++, a)</code> may be <code>f(10, 10)</code> or <code>f(10, 11)</code>.</li>
+        <li><b>Aliasing</b>: <code>what(&amp;a, &amp;a)</code> makes both parameters the same variable and can surprise you (the notes' GCD example ends at 0).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Recursion</h5>
+      <p class="when">C revision</p>
+      <ul>
+        <li>Express the problem in terms of a <b>smaller</b> instance of itself, plus a <b>base case</b> (the escape hatch) that stops.</li>
+        <li>To trace, number each call site so you know where each return resumes.</li>
+        <li>Examples: counting 1-bits (<code>n % 2</code> then <code>n / 2</code>) and fast power (square <code>a</code>, halve <code>n</code>, multiply once more when <code>n</code> is odd).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Interface vs implementation, and make</h5>
+      <p class="when">C revision</p>
+      <ul>
+        <li>A <b>declaration</b> (prototype) is the interface: argument count, types, order and return type. The <b>definition</b> is the implementation.</li>
+        <li>Put the interface in a <code>.h</code> with an include guard. Client and implementation both include it and never see each other.</li>
+        <li><b>make</b> records <b>target : sources</b>, followed by tab-indented commands. It rebuilds only what depends on a changed file.</li>
+        <li>Compile each <code>.c</code> with <code>-c</code> to a <code>.o</code>, then link. Changing only the implementation means relinking, not touching client code.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Arrays and pointer arithmetic</h5>
+      <p class="when">C revision</p>
+      <ul>
+        <li>Homogeneous, fixed size, zero-based, <b>random access</b>. There are no bounds checks: out-of-range access is undefined.</li>
+        <li>At runtime an array <b>degenerates to a constant pointer</b>. It cannot be assigned, incremented (<code>a++</code> is an error) or resized.</li>
+        <li>Partial initialization zero-fills the rest: <code>int c[5] = {11, 22}</code>.</li>
+        <li>Legal pointer arithmetic: pointer ± int, and pointer − pointer <b>within the same array</b> (which counts elements). Nothing else.</li>
+        <li><code>(*p)++</code> increments the value; <code>*p++</code> reads, then advances the pointer.</li>
+        <li>An array parameter is always a pointer: <code>sizeof(arr)</code> inside is the pointer size. Pass the size separately, pass begin/end, or use a sentinel.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Two-dimensional arrays</h5>
+      <p class="when">C revision</p>
+      <ul>
+        <li>An array of arrays, stored <b>row-major</b> as one linear block. The name degenerates to a <b>pointer to a row</b>.</li>
+        <li>addr(a[i][j]) = base + (i × columns + j) × element size. Without the column count you can't find a[i].</li>
+        <li>A parameter must fix the column count: <code>int x[][4]</code> or <code>int (*x)[4]</code>. <code>int x[][]</code> is an error.</li>
+        <li><code>*(*(a + 3) + 2)</code> is <code>a[3][2]</code>. The GNU forward parameter declaration lets the sizes be variables.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Structures and typedef</h5>
+      <p class="when">C revision</p>
+      <ul>
+        <li>A named collection of (usually) different types. Field offsets are fixed at compile time, so access is random.</li>
+        <li><b>Size ≥ sum of fields</b> because of alignment <b>padding</b>. <code>#pragma pack(1)</code> trades speed for space and isn't portable.</li>
+        <li>Structs <b>don't decay</b>. Assignment and passing do a <b>memberwise copy</b>, even of array fields. There is no <code>==</code> on structs.</li>
+        <li>Passing by value costs time and space. Pass a pointer to modify, or a <code>const</code> pointer to only read.</li>
+        <li>Designated initializers: <code>{.name = "pes", .marks = 45}</code>. The rest become 0.</li>
+        <li><code>typedef struct node node_t;</code> gives the client one opaque name so the layout can change later.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Dynamic memory</h5>
+      <p class="when">C revision</p>
+      <ul>
+        <li><code>malloc(bytes)</code> returns <code>void *</code> or NULL. <code>calloc(n, size)</code> zero-fills. <code>realloc</code> may move the block and copy the old values. <code>free</code> returns the block.</li>
+        <li>malloc keeps <b>bookkeeping</b> for each block, which is why <code>free</code> takes no size and releases the <b>whole</b> block.</li>
+        <li>Undefined: freeing a non-heap pointer, a pointer malloc didn't return (<code>free(p + 1)</code>), or freeing twice.</li>
+        <li><b>Garbage</b> is a location with no access (e.g. <code>p</code> overwritten). C has no GC, so garbage is a <b>memory leak</b>.</li>
+        <li><b>Dangling</b> is access with no location. After <code>free(q)</code>, every alias of that block dangles. Dereferencing, not the pointer, is the danger.</li>
+        <li>Struct copy is <b>shallow</b>: pointer fields alias. Freeing through one copy leaves the other dangling.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Type, ADT and data structure</h5>
+      <p class="when">Concept of type</p>
+      <ul>
+        <li>A <b>type</b> fixes the legal values and the operations, never how they're done. No language can supply every real-world type.</li>
+        <li>An <b>ADT</b> is a user-made type: an interface of operations. The interface is sacred; the implementation can change without affecting the client.</li>
+        <li><b>Inversion of dependency</b>: client and implementor both depend on the unchanging interface, not on each other.</li>
+        <li>A <b>data structure</b> arranges elements to support some operations efficiently, under time and space limits. No arrangement is "right", only right for a purpose.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Linked lists</h5>
+      <p class="when">Dynamic data structures</p>
+      <ul>
+        <li>List ADT: ordinal positions, <b>sequential</b> access only, and insert/delete in <b>a few operations</b> once the position is known.</li>
+        <li>A <b>self-referential struct</b> holds a <i>pointer</i> to its own type. Holding the struct itself is a compile error (infinite size).</li>
+        <li><code>cur = cur-&gt;next</code> is "the most important statement in data structures". You can't <code>++</code> through nodes.</li>
+        <li>Freeing: <b>save the link before free</b>. <code>free(head)</code> alone turns the rest of the list into garbage.</li>
+        <li>Ordered insert has four cases: empty, beginning, middle, end. Walk with <b>prev</b> trailing <b>cur</b>, since a singly list is one-way traffic.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Header node</h5>
+      <p class="when">Linked list continued</p>
+      <ul>
+        <li>A dummy node, created in <code>init_list</code>, that holds no user data. The list is <b>empty when <code>head-&gt;next == NULL</code></b>.</li>
+        <li><code>head</code> never changes, so the empty-list and insert-at-beginning cases vanish. Insert becomes one loop and two assignments.</li>
+        <li>Only <code>init_list</code>, display (skip one node) and insert change. The client just relinks.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Stack ADT</h5>
+      <p class="when">Stack</p>
+      <ul>
+        <li>Operates at one end, the <b>top</b>: <b>LIFO</b>. push, pop, peek, is_empty, is_full. No traversal.</li>
+        <li>Array version: <code>top = -1</code> means empty, and top is the index of the current top. Changing that convention changes every function.</li>
+        <li>List version: <code>top</code> is a node pointer. Push links the new node to the old top <i>then</i> moves top. Pop copies the key, moves top, then frees.</li>
+        <li>A list's <code>is_full</code> has to <b>try a malloc</b> (and free it).</li>
+        <li>Swapping array for list leaves the header's functions unchanged, but the struct changed, so the client <b>recompiles</b> without editing.</li>
+        <li>Uses: stack frames, undo/redo, bracket matching, expression conversion and evaluation, DFS, backtracking.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Bracket matching</h5>
+      <p class="when">Applications of stack</p>
+      <ul>
+        <li>Equal counts aren't enough: <code>)(</code> is wrong. For each opener <b>push</b>; for each closer <b>pop</b>.</li>
+        <li>For several kinds, push a <b>different marker per kind</b>. The notes push the matching closer, so the check is <code>pop() == ch</code>.</li>
+        <li>With one marker, <code>([)]</code> wrongly passes.</li>
+        <li>Invalid <b>immediately</b> if a closer meets an empty stack or a mismatch. Invalid <b>at the end</b> if the stack isn't empty (unclosed openers).</li>
+        <li>Mid-scan, an empty stack means balanced so far; a non-empty one means more lefts than rights.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Postfix evaluation</h5>
+      <p class="when">Applications of stack</p>
+      <ul>
+        <li>Postfix has no precedence and no parentheses, so each operator applies the moment it's read.</li>
+        <li>Use a <b>stack of operands</b>. On an operator, pop twice: the <b>first pop is the right operand</b>, so compute <code>val2 op val1</code>.</li>
+        <li>At the end a valid expression leaves <b>exactly one value</b>. More than one means missing operators; underflow means missing operands.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Infix to postfix</h5>
+      <p class="when">Applications of stack</p>
+      <ul>
+        <li>Use a <b>stack of operators</b>. Operands go straight to the output.</li>
+        <li>For an incoming operator, pop while the stack top has higher "in-stack" precedence than its "in-string" precedence, then push.</li>
+        <li>Equal precedence: <b>left-associative pops</b>, <b>right-associative pushes</b> (<code>^</code>, <code>=</code>).</li>
+        <li><code>(</code> is very high in the string (always pushed) and very low in the stack (nothing pops past it). <code>)</code> pops to output until <code>(</code>, which is discarded.</li>
+        <li>At the end, pop everything left.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Skiplist</h5>
+      <p class="when">Multilist and skiplist</p>
+      <ul>
+        <li>A <b>sorted</b> list with extra levels of forward pointers, like express buses. Level 0 has every node; each higher level has roughly half.</li>
+        <li>Search starts at the top level and moves right while the next key ≤ target. When the next key is <b>greater, drop down a level</b> at the same node.</li>
+        <li>It makes <b>search</b> faster, not full traversal, and costs more memory. Insert and delete use the same top-down walk.</li>
+        <li>Uses: in-memory ordered data, concurrent structures, an alternative to balanced trees. Implementation isn't in the syllabus.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Multilist</h5>
+      <p class="when">Multilist and skiplist</p>
+      <ul>
+        <li>A list of lists, where <b>one physical node can sit on several lists</b> through several pointers.</li>
+        <li><b>Sparse matrix</b>: store only non-zeros, each on its row list (right pointer) and column list (down pointer). Trades time for memory.</li>
+        <li><b>Student ↔ course</b>: one node per enrolment, traversable by student or by course. No duplicate copies to keep in sync.</li>
+        <li>The cost is complicated pointer management and fiddly insert/delete.</li>
+        <li>Keep the component independent of the container: a term of a polynomial shouldn't point to its own kind.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="u1-sheet">
+  <div class="sec-head"><h3>Cheatsheet &amp; code</h3><span class="tag">in your naming</span></div>
+  <p class="lead">The declarations and traps that most MCQs turn on, then the Unit 1 code rewritten in your project's style.</p>
+
+  <h4 class="sub">C declarations and traps</h4>
+  <div class="tbl"><table>
+    <tr><th>Expression</th><th>Meaning</th></tr>
+    <tr><td>int *p[5]</td><td>Array of 5 <code>int *</code>. <code>[]</code> binds tighter than <code>*</code>.</td></tr>
+    <tr><td>int (*p)[5]</td><td>Pointer to an array of 5 ints (a pointer to a row).</td></tr>
+    <tr><td>float (*fp)(int)</td><td>Pointer to a function taking int and returning float. <code>float *fp(int)</code> is a function.</td></tr>
+    <tr><td>(*p)++ vs *p++</td><td>First increments the pointee (yielding the old value). Second yields <code>*p</code>, then advances <code>p</code>.</td></tr>
+    <tr><td>sizeof(p), sizeof(arr param)</td><td>Pointer size (8 on 64-bit), never the block or array size.</td></tr>
+    <tr><td>q - p</td><td>Element count between them. Only defined within the same array.</td></tr>
+    <tr><td>p + 1 on struct *</td><td>Moves by <code>sizeof(struct)</code>, padding included.</td></tr>
+    <tr><td>return &amp;local</td><td>Dangling pointer. Dereferencing is undefined.</td></tr>
+    <tr><td>free(p + 1), double free</td><td>Undefined: there is no bookkeeping at that address.</td></tr>
+    <tr><td>p = malloc(); p = malloc();</td><td>The first block is garbage, and so a leak.</td></tr>
+    <tr><td>y = x (struct)</td><td>Memberwise, shallow copy. Pointer fields now alias.</td></tr>
+  </table></div>
+
+  <h4 class="sub">Which stack outputs are impossible?</h4>
+  <p>For input 1, 2, …, n, an output is impossible exactly when some larger number comes out and then two smaller ones come out <b>in increasing order</b> later. Once 3 is popped, 1 and 2 are stacked with 2 on top, so 3 … 1 … 2 can never happen.</p>
+  <div class="fx"><span class="lbl">Check any sequence by looking for the pattern high … low … mid</span>3 1 2 ✗ &nbsp;&nbsp; 3 1 4 2 ✗ &nbsp;&nbsp; 2 3 4 1 ✓ &nbsp;&nbsp; 4 3 5 2 1 ✓</div>
+
+  <h4 class="sub">Infix to postfix, worked</h4>
+  <div class="tbl"><table>
+    <tr><th>Infix</th><th>Postfix</th><th>Why</th></tr>
+    <tr><td>a - b + c</td><td><code>a b - c +</code></td><td>Same level, left associative</td></tr>
+    <tr><td>a = b = c</td><td><code>a b c = =</code></td><td>Right associative</td></tr>
+    <tr><td>A * (B + C) / D</td><td><code>A B C + * D /</code></td><td>Parentheses first, then left to right</td></tr>
+    <tr><td>3 * (4 + 5) * 6</td><td><code>3 4 5 + * 6 *</code></td><td>The notes' parentheses example</td></tr>
+    <tr><td>2 ^ 3 ^ 2 * 2 + 1</td><td><code>2 3 2 ^ ^ 2 * 1 +</code></td><td>^ right-assoc: 1025. Wrongly left-assoc: 129</td></tr>
+  </table></div>
+
+  <p class="file">makefile — same shape as yours</p>
+  <pre class="m">client : client.o stack.o
+	gcc client.o stack.o -o client
+client.o : client.c stack.h
+	gcc -Wall -c client.c
+stack.o : stack.c stack.h
+	gcc -Wall -c stack.c
+clean :
+	rm -f client.o stack.o client</pre>
+  <p class="file">stack.h — the interface; include guard like cll.h</p>
+  <pre class="m">#ifndef STACK_H
+#define STACK_H
+
+#define MAXSIZE 5
+
+typedef struct stack {
+    char key[MAXSIZE];
+    int top;
+} stack_t;
+
+void init_stack(stack_t *p);
+void deinit_stack(stack_t *p);
+void push(stack_t *p, char key);
+char pop(stack_t *p);
+char peek(stack_t *p);
+int is_empty(stack_t *p);
+int is_full(stack_t *p);
+
+#endif</pre>
+  <p class="file">ordered insert, no header node</p>
+  <pre class="m">void insert(list_t *p, int key) {
+    node_t *temp = (node_t *)malloc(sizeof(node_t));
+    if (temp == NULL) {
+        printf("Memory allocation failed\n");
+        exit(1);
+    }
+    temp-&gt;key = key;
+
+    node_t *prev = NULL;
+    node_t *cur = p-&gt;head;
+    while (cur != NULL &amp;&amp; cur-&gt;key &lt; key) {
+        prev = cur;              <span class="c">// prev trails cur: we can't walk back</span>
+        cur = cur-&gt;next;
+    }
+    temp-&gt;next = cur;
+    if (prev == NULL) {
+        p-&gt;head = temp;          <span class="c">// empty list, or new first node</span>
+    } else {
+        prev-&gt;next = temp;       <span class="c">// middle or end: same code</span>
+    }
+}</pre>
+  <p class="file">freeing a list — the pattern in your deinit_list</p>
+  <pre class="m">void deinit_list(list_t *p) {
+    node_t *cur = p-&gt;head;
+    while (cur != NULL) {
+        node_t *temp = cur;
+        cur = cur-&gt;next;         <span class="c">// save the link BEFORE free</span>
+        free(temp);
+    }
+    p-&gt;head = NULL;
+}</pre>
+  <p class="file">with a header node, the special cases disappear</p>
+  <pre class="m">void init_list(list_t *p) {
+    p-&gt;head = (node_t *)malloc(sizeof(node_t));   <span class="c">// dummy header, key unused</span>
+    p-&gt;head-&gt;next = NULL;                         <span class="c">// empty = header-&gt;next is NULL</span>
+}
+
+void insert(list_t *p, int key) {
+    node_t *temp = make_node(key);
+    node_t *prev = p-&gt;head;                       <span class="c">// never NULL now</span>
+    node_t *cur = p-&gt;head-&gt;next;
+    while (cur != NULL &amp;&amp; cur-&gt;key &lt; key) {
+        prev = cur;
+        cur = cur-&gt;next;
+    }
+    temp-&gt;next = cur;
+    prev-&gt;next = temp;                            <span class="c">// no special cases left</span>
+}</pre>
+  <p class="file">stack.c — array implementation</p>
+  <pre class="m">void init_stack(stack_t *p) {
+    p-&gt;top = -1;                 <span class="c">// top = index of the current top element</span>
+}
+
+void push(stack_t *p, char key) {
+    if (is_full(p)) {
+        printf("Stack full\n");
+        return;
+    }
+    p-&gt;key[++p-&gt;top] = key;      <span class="c">// move up, then store</span>
+}
+
+char pop(stack_t *p) {
+    if (is_empty(p)) {
+        printf("Stack empty\n");
+        return '\0';
+    }
+    return p-&gt;key[p-&gt;top--];     <span class="c">// read, then move down</span>
+}
+
+int is_empty(stack_t *p) {
+    return p-&gt;top == -1;
+}
+
+int is_full(stack_t *p) {
+    return p-&gt;top == MAXSIZE - 1;
+}</pre>
+  <p class="file">stack.c — list implementation, same stack.h functions</p>
+  <pre class="m">typedef struct node {
+    char key;
+    struct node *next;
+} node_t;
+
+typedef struct stack {
+    node_t *top;                 <span class="c">// NULL when empty</span>
+} stack_t;
+
+void push(stack_t *p, char key) {
+    node_t *temp = (node_t *)malloc(sizeof(node_t));
+    if (temp == NULL) {
+        printf("Memory allocation failed\n");
+        exit(1);
+    }
+    temp-&gt;key = key;
+    temp-&gt;next = p-&gt;top;         <span class="c">// 1. link to the old top</span>
+    p-&gt;top = temp;               <span class="c">// 2. then move top</span>
+}
+
+char pop(stack_t *p) {
+    node_t *temp = p-&gt;top;
+    char key = temp-&gt;key;        <span class="c">// copy the key out</span>
+    p-&gt;top = temp-&gt;next;         <span class="c">// move top down</span>
+    free(temp);                  <span class="c">// only now free</span>
+    return key;
+}
+
+int is_full(stack_t *p) {        <span class="c">// the only honest test: try it</span>
+    node_t *temp = (node_t *)malloc(sizeof(node_t));
+    if (temp == NULL) {
+        return 1;
+    }
+    free(temp);                  <span class="c">// don't leak the probe</span>
+    return 0;
+}</pre>
+  <p class="file">bracket matching — works with either stack.c</p>
+  <pre class="m">int is_balanced(const char *s) {
+    stack_t stack;
+    init_stack(&amp;stack);
+    int is_valid = 1;
+    char ch;
+    while (is_valid &amp;&amp; (ch = *s++) != '\0') {
+        if (ch == '(') {
+            push(&amp;stack, ')');       <span class="c">// push the closer we now expect</span>
+        } else if (ch == '[') {
+            push(&amp;stack, ']');
+        } else if (ch == '{') {
+            push(&amp;stack, '}');
+        } else if (ch == ')' || ch == ']' || ch == '}') {
+            if (is_empty(&amp;stack) || pop(&amp;stack) != ch) {
+                is_valid = 0;        <span class="c">// nothing open, or the wrong type</span>
+            }
+        }
+    }
+    is_valid = is_valid &amp;&amp; is_empty(&amp;stack);   <span class="c">// leftovers = unclosed openers</span>
+    deinit_stack(&amp;stack);
+    return is_valid;
+}</pre>
+  <p class="file">postfix evaluation — stack of int</p>
+  <pre class="m">int evaluate(const char *s) {        <span class="c">// tokens separated by spaces</span>
+    stack_t stack;                  <span class="c">// stack of int operands</span>
+    init_stack(&amp;stack);
+    int val = 0, is_num = 0, val1, val2;
+    char ch;
+    while ((ch = *s++) != '\0') {
+        if (ch &gt;= '0' &amp;&amp; ch &lt;= '9') {
+            val = val * 10 + ch - '0';           <span class="c">// build multi-digit number</span>
+            is_num = 1;
+        } else if (ch == ' ' &amp;&amp; is_num) {
+            push(&amp;stack, val);
+            val = 0;
+            is_num = 0;
+        } else if (ch == '+' || ch == '-' || ch == '*' || ch == '/') {
+            val1 = pop(&amp;stack);                  <span class="c">// RIGHT operand (popped first)</span>
+            val2 = pop(&amp;stack);                  <span class="c">// LEFT operand</span>
+            switch (ch) {
+            case '+': push(&amp;stack, val2 + val1); break;
+            case '-': push(&amp;stack, val2 - val1); break;
+            case '*': push(&amp;stack, val2 * val1); break;
+            case '/': push(&amp;stack, val2 / val1); break;
+            }
+        }
+    }
+    int key = pop(&amp;stack);          <span class="c">// exactly one value should be left</span>
+    deinit_stack(&amp;stack);
+    return key;
+}</pre>
+  <p class="file">infix to postfix — one consistent choice of precedence values</p>
+  <pre class="m">int prec_in_str(char ch) {          <span class="c">// precedence when read from input</span>
+    switch (ch) {
+    case '+': case '-': return 1;
+    case '*': case '/': return 3;
+    case '^':           return 6;   <span class="c">// right assoc: higher in string than in stack</span>
+    case '(':           return 9;   <span class="c">// always gets pushed</span>
+    }
+    return 0;
+}
+
+int prec_in_stack(char ch) {        <span class="c">// precedence while waiting on the stack</span>
+    switch (ch) {
+    case '+': case '-': return 2;   <span class="c">// left assoc: higher in stack than in string</span>
+    case '*': case '/': return 4;
+    case '^':           return 5;
+    case '(':           return 0;   <span class="c">// nothing pops past it</span>
+    }
+    return 0;
+}
+
+<span class="c">// for each operator ch read from the input:</span>
+while (!is_empty(&amp;stack) &amp;&amp; prec_in_str(ch) &lt; prec_in_stack(peek(&amp;stack))) {
+    *out++ = pop(&amp;stack);
+}
+push(&amp;stack, ch);
+
+<span class="c">// on ')':  pop to output until '(' , then discard the '('</span>
+<span class="c">// operand: copy straight to output</span>
+<span class="c">// at end:  pop everything that is left</span></pre>
+</section>
+
+<!-- ======================= UNIT 2 ======================= -->
+<div class="unitbar" id="unit2">
+  <h2>Unit 2 — reference</h2>
+  <p>Circular and doubly linked lists, queues, priority queues, trees · DSA_Unit_2_Combined_Notes</p>
+</div>
+
+<section id="u2-take">
+  <div class="sec-head"><h3>Key takeaways</h3><span class="tag">from the session notes</span></div>
+  <p class="lead">One card per topic. The notes measure cost as "a few operations" versus "proportional to the number of elements", and this guide keeps that wording.</p>
+
+  <div class="cards">
+    <div class="card">
+      <h5>Circular linked list</h5>
+      <p class="when">Circular list</p>
+      <ul>
+        <li>The last node links back to the first; nothing is NULL. You hold a pointer to <b>one</b> node. One node means <code>node-&gt;next == node</code>.</li>
+        <li>Same interface as a singly list. Insert goes <b>after</b> the held node; delete removes the node <b>following</b> the one you hold.</li>
+        <li>Traverse with <b>do-while</b>, stopping when you're back at the start, and check for empty first. <code>while (p != head)</code> runs 0 times; <code>while (p != NULL)</code> never stops.</li>
+        <li>Holding the <b>tail</b> (as your cll does) gives both ends at once: <code>tail-&gt;next</code> is the first node.</li>
+        <li>Uses: round robin, turn-taking, playlists, slideshows, token rings.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Josephus problem</h5>
+      <p class="when">Circular list</p>
+      <ul>
+        <li>n people in a circle; skip k − 1 and remove the k-th; repeat until one is left.</li>
+        <li>n = 7, k = 3 removes 3, 6, 2, 7, 5, 1, and <b>4 survives</b>. Your program prints exactly this.</li>
+        <li>The circle wraps for free, and deletion needs only the predecessor, so a circular list fits it naturally.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Doubly linked list</h5>
+      <p class="when">Doubly linked list</p>
+      <ul>
+        <li>Each node has <b>prev</b> and <b>next</b>; the list keeps <b>head</b> and <b>tail</b>. Empty means both NULL. <code>head == tail</code> means empty or one node.</li>
+        <li>Inserting in the middle changes <b>4 links</b>. Set <code>cur-&gt;prev-&gt;next</code> before overwriting <code>cur-&gt;prev</code>.</li>
+        <li>Boundaries: empty (both head and tail change), at the front (head), at the end (tail). Deleting can change head, tail or both.</li>
+        <li>Trades one extra pointer per node for time. Moving back, inserting before and deleting a given node take a few steps.</li>
+        <li>It does <b>not</b> make search faster.</li>
+        <li>Uses: browser history, undo/redo, LRU cache, playlists.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Queue ADT</h5>
+      <p class="when">Queue</p>
+      <ul>
+        <li>Two ends: add at the <b>rear</b>, remove at the <b>front</b>. <b>FIFO</b>, first come first served.</li>
+        <li>Operations: init, enqueue, dequeue, peek, is_empty, is_full, deinit. Nothing may leave from the middle.</li>
+        <li>Uses: printer spooler, batch CPU scheduling, BFS, simulation, message queues, toll booths.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Queue on a linked list</h5>
+      <p class="when">Queue using list</p>
+      <ul>
+        <li>Link nodes <b>from front towards rear</b>. The reverse direction would make dequeue walk the whole list.</li>
+        <li>Enqueue: if rear is NULL, set <b>front</b> too; otherwise <code>rear-&gt;next = temp</code>; then move rear.</li>
+        <li>Dequeue: copy the key, move front, and if front became NULL <b>ground rear too</b>. Forgetting this is the classic bug.</li>
+        <li>Empty means <code>front == NULL</code>. Full means malloc fails, so try it and free the probe.</li>
+        <li>Both operations take a few operations.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Queue on a circular array</h5>
+      <p class="when">Queue using array</p>
+      <ul>
+        <li>Advance indices with <b><code>i = (i + 1) % MAXSIZE</code></b>, so freed slots at the start get reused.</li>
+        <li>A plain linear array signals full once rear hits the end, even if the front has freed slots.</li>
+        <li><b>Waste one slot</b> and the same test, <code>front == rear</code>, means empty <i>before</i> advancing front and full <i>after</i> advancing rear. Capacity is MAXSIZE − 1.</li>
+        <li>front and rear can start at <b>any valid index</b> as long as they're equal.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Priority queue ADT</h5>
+      <p class="when">Priority queue</p>
+      <ul>
+        <li>Each element has a priority, and dequeue removes the <b>highest priority</b>. Ties are served <b>FIFO</b>.</li>
+        <li>"Highest" might mean the largest number (the notes) or the smallest (Unix <code>nice</code>). Always check which one a question uses.</li>
+        <li>Same interface as a queue. The work moves between enqueue and dequeue depending on the implementation.</li>
+        <li>Uses: CPU scheduling, ER triage, packet scheduling, Dijkstra, Prim, Huffman, event simulation.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Unordered list or array</h5>
+      <p class="when">Priority queue</p>
+      <ul>
+        <li><b>Enqueue</b>: add at the rear or end, a few operations. Arrival order is kept, so FIFO among ties is free.</li>
+        <li><b>Dequeue</b>: scan everything for the maximum (proportional to n). Use strict <code>&gt;</code> so the earliest of equal priorities wins.</li>
+        <li>The list version unlinks with <code>max_prev</code>/<code>max_cur</code>, fixing front and rear at the boundaries. The array version shifts left to close the gap.</li>
+        <li>The list isn't broken for being messy: order is enforced at removal time.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Ordered list or array</h5>
+      <p class="when">Priority queue</p>
+      <ul>
+        <li><b>Enqueue</b> finds the spot (proportional to n). <b>Dequeue</b> takes from one end in a few operations.</li>
+        <li>Ordered list: highest at the <b>front</b>. Walk while <code>cur priority &gt;= new</code>, so the new job goes <b>after</b> its equals.</li>
+        <li>Ordered array: highest at the <b>end</b>, so dequeue is <code>key[--n]</code> with no shifting. Shift right while <code>&gt;=</code>, so the new job lands <b>left</b> of its equals.</li>
+        <li>The <code>&gt;=</code> is what keeps ties FIFO. With <code>&gt;</code>, ties would come out LIFO.</li>
+        <li>A heap makes both operations proportional to log₂ n (later in the course).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Trees</h5>
+      <p class="when">Tree</p>
+      <ul>
+        <li>Non-linear, for one-to-many relationships. A tree is empty, or a root plus subtrees.</li>
+        <li>Terms: root, parent, child, sibling, leaf (external), internal, edge, path, ancestor, descendant, subtree.</li>
+        <li><b>Degree</b> of a node is its number of children; of a tree, the maximum over nodes. <b>Depth</b> is edges from the root (root = 0). <b>Height</b> is the longest path down to a leaf (leaf = 0).</li>
+        <li>Acyclic and connected, with <b>n − 1 edges</b>: add one and you get a cycle, remove one and you get a forest.</li>
+        <li>A forest is disjoint trees; removing the root yields one. In an ordered tree, the order of children matters.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Binary trees and BSTs</h5>
+      <p class="when">Tree</p>
+      <ul>
+        <li>At most two children, distinguished as <b>left</b> and <b>right</b>. The definition is recursive, so the functions are too.</li>
+        <li><b>Inorder</b>: left, root, right. The notes' example gives D B E A C F.</li>
+        <li>Any tree becomes binary with <b>first child → left, next sibling → right</b>.</li>
+        <li>In a <b>BST</b>, smaller keys go left and the rest right, so a new node always lands as a leaf. The recursive insert <b>returns the subtree root</b>, which the caller assigns.</li>
+        <li><code>tree_t</code> wraps the root; each tree function calls a static recursive function on nodes. Deinit frees both subtrees before the root.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Deque and composition</h5>
+      <p class="when">Deque</p>
+      <ul>
+        <li>Double-ended queue (pronounced "deck"): add and remove at <b>both</b> ends. A DLL keeps all four operations cheap.</li>
+        <li>Don't edit a working structure; <b>extend</b> it. C has no inheritance, so use <b>composition</b>: a stack <i>contains</i> a <code>dll_t</code> and delegates each call.</li>
+        <li>In C++, stack and queue are adaptors built this way on top of deque, list or vector.</li>
+        <li>High cohesion, low coupling: the container never looks inside its component.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="u2-sheet">
+  <div class="sec-head"><h3>Cheatsheet &amp; code</h3><span class="tag">in your naming</span></div>
+
+  <h4 class="sub">Cost of each operation</h4>
+  <div class="tbl"><table>
+    <tr><th>Structure</th><th>Insert / enqueue</th><th>Delete / dequeue</th><th>Note</th></tr>
+    <tr><td>Singly list, known position</td><td class="few">a few</td><td class="few">a few (need predecessor)</td><td>Finding the position is ∝ n</td></tr>
+    <tr><td>DLL</td><td class="few">a few</td><td class="few">a few, given the node</td><td>Search still ∝ n</td></tr>
+    <tr><td>Queue: list with front+rear</td><td class="few">a few</td><td class="few">a few</td><td>Links run front → rear</td></tr>
+    <tr><td>Queue: circular array</td><td class="few">a few</td><td class="few">a few</td><td>Capacity MAXSIZE − 1</td></tr>
+    <tr><td>PQ: unordered list / array</td><td class="few">a few</td><td class="lin">∝ n (scan, array also shifts)</td><td></td></tr>
+    <tr><td>PQ: ordered list</td><td class="lin">∝ n (find spot)</td><td class="few">a few (front)</td><td></td></tr>
+    <tr><td>PQ: ordered array</td><td class="lin">∝ n (shift right)</td><td class="few">a few (end)</td><td>Highest kept at the end</td></tr>
+    <tr><td>PQ: binary heap</td><td>∝ log₂ n</td><td>∝ log₂ n</td><td>Later in the course</td></tr>
+  </table></div>
+
+  <h4 class="sub">Empty and full tests</h4>
+  <div class="tbl"><table>
+    <tr><th>Implementation</th><th>Empty</th><th>Full</th></tr>
+    <tr><td>Stack, array (top = −1)</td><td><code>top == -1</code></td><td><code>top == MAXSIZE - 1</code></td></tr>
+    <tr><td>Stack / queue, list</td><td><code>top == NULL</code> · <code>front == NULL</code></td><td>malloc fails (probe, then free)</td></tr>
+    <tr><td>List with header</td><td><code>head-&gt;next == NULL</code></td><td>—</td></tr>
+    <tr><td>DLL</td><td><code>head == NULL</code> (and tail)</td><td>—</td></tr>
+    <tr><td>Circular list</td><td><code>tail == NULL</code></td><td>—</td></tr>
+    <tr><td>Circular array queue (notes)</td><td><code>front == rear</code>, before moving front</td><td><code>front == rear</code>, after moving rear</td></tr>
+    <tr><td>Circular array queue (quiz Q21)</td><td><code>front == rear</code></td><td><code>(rear + 1) % N == front</code></td></tr>
+    <tr><td>Two stacks in one array</td><td><code>top1 == -1</code>, <code>top2 == N</code></td><td><code>top1 + 1 == top2</code></td></tr>
+    <tr><td>PQ, array with count</td><td><code>n == 0</code></td><td><code>n == MAXSIZE</code></td></tr>
+  </table></div>
+  <p class="note">The notes' array queue keeps <code>front</code> one slot behind the first element. Quiz Q21 keeps <code>front</code> on the first element and <code>rear</code> on the next free slot. Both sacrifice one slot, so capacity is N − 1 either way.</p>
+
+  <p class="file">circular list — the core of your cll.c</p>
+  <pre class="m">void insert(clist_t *p, int key) {       <span class="c">// your cll.c</span>
+    node_t *temp = (node_t *)malloc(sizeof(node_t));
+    ...
+    if (p-&gt;tail == NULL) {
+        temp-&gt;next = temp;                 <span class="c">// one node points to itself</span>
+        p-&gt;tail = temp;
+    } else {
+        temp-&gt;next = p-&gt;tail-&gt;next;        <span class="c">// new node -&gt; old first</span>
+        p-&gt;tail-&gt;next = temp;              <span class="c">// old last -&gt; new node</span>
+        p-&gt;tail = temp;                    <span class="c">// new node is the last</span>
+    }
+}
+
+void display_list(clist_t *p) {
+    if (p-&gt;tail == NULL) {                 <span class="c">// guard BEFORE the do-while</span>
+        printf("List is empty\n");
+        return;
+    }
+    node_t *start = p-&gt;tail-&gt;next;
+    node_t *temp = start;
+    do {                                   <span class="c">// bottom-tested: runs once at start</span>
+        printf("%d ", temp-&gt;key);
+        temp = temp-&gt;next;
+    } while (temp != start);
+    printf("\n");
+}</pre>
+  <p class="file">doubly linked list</p>
+  <pre class="m">typedef struct node {
+    int key;
+    struct node *prev;
+    struct node *next;
+} node_t;
+
+typedef struct dll {
+    node_t *head;
+    node_t *tail;
+} dll_t;
+
+<span class="c">// insert temp before cur, where cur is a middle node: 4 links change</span>
+temp-&gt;next = cur;
+temp-&gt;prev = cur-&gt;prev;
+cur-&gt;prev-&gt;next = temp;          <span class="c">// must happen before cur-&gt;prev changes</span>
+cur-&gt;prev = temp;
+
+<span class="c">// erase cur: covers first, last, middle and only node</span>
+void erase(dll_t *p, node_t *cur) {
+    if (cur-&gt;prev == NULL) {
+        p-&gt;head = cur-&gt;next;     <span class="c">// was the first node</span>
+    } else {
+        cur-&gt;prev-&gt;next = cur-&gt;next;
+    }
+    if (cur-&gt;next == NULL) {
+        p-&gt;tail = cur-&gt;prev;     <span class="c">// was the last node</span>
+    } else {
+        cur-&gt;next-&gt;prev = cur-&gt;prev;
+    }
+    free(cur);
+}</pre>
+  <p class="file">queue on a linked list</p>
+  <pre class="m">typedef struct queue {
+    node_t *front;               <span class="c">// links run front -&gt; rear</span>
+    node_t *rear;
+} queue_t;
+
+void enqueue(queue_t *p, int key) {
+    node_t *temp = make_node(key);
+    temp-&gt;next = NULL;
+    if (p-&gt;rear == NULL) {
+        p-&gt;front = temp;         <span class="c">// empty: new node is front too</span>
+    } else {
+        p-&gt;rear-&gt;next = temp;
+    }
+    p-&gt;rear = temp;
+}
+
+int dequeue(queue_t *p) {
+    if (is_empty(p)) {
+        printf("Queue empty\n");
+        return 0;
+    }
+    node_t *temp = p-&gt;front;
+    int key = temp-&gt;key;
+    p-&gt;front = temp-&gt;next;
+    if (p-&gt;front == NULL) {
+        p-&gt;rear = NULL;          <span class="c">// removed the only node</span>
+    }
+    free(temp);
+    return key;
+}
+
+int is_empty(queue_t *p) {
+    return p-&gt;front == NULL;
+}</pre>
+  <p class="file">queue on a circular array, following the notes' convention</p>
+  <pre class="m">#define MAXSIZE 5
+
+typedef struct queue {
+    int key[MAXSIZE];
+    int front;                   <span class="c">// one slot BEHIND the first element</span>
+    int rear;                    <span class="c">// index of the last element</span>
+} queue_t;
+
+void init_queue(queue_t *p) {
+    p-&gt;front = p-&gt;rear = 0;      <span class="c">// any valid index works</span>
+}
+
+int is_empty(queue_t *p) {       <span class="c">// test before moving front</span>
+    return p-&gt;front == p-&gt;rear;
+}
+
+void enqueue(queue_t *p, int key) {
+    int next = (p-&gt;rear + 1) % MAXSIZE;
+    if (next == p-&gt;front) {      <span class="c">// rear would catch front: full</span>
+        printf("Queue full\n");
+        return;
+    }
+    p-&gt;rear = next;
+    p-&gt;key[p-&gt;rear] = key;
+}
+
+int dequeue(queue_t *p) {
+    if (is_empty(p)) {
+        printf("Queue empty\n");
+        return 0;
+    }
+    p-&gt;front = (p-&gt;front + 1) % MAXSIZE;
+    return p-&gt;key[p-&gt;front];
+}</pre>
+  <p class="file">priority queue: the component and the array container</p>
+  <pre class="m">typedef struct job {
+    int job_no;
+    int priority;                <span class="c">// higher value = higher priority</span>
+} job_t;
+
+typedef struct pqueue {          <span class="c">// array versions</span>
+    job_t key[MAXSIZE];
+    int n;                       <span class="c">// count, instead of front/rear</span>
+} pqueue_t;</pre>
+  <pre class="m"><span class="c">// unordered array: enqueue is  p-&gt;key[p-&gt;n++] = job;</span>
+job_t dequeue(pqueue_t *p) {
+    int max_pos = 0;
+    for (int i = 1; i &lt; p-&gt;n; i++) {
+        if (p-&gt;key[i].priority &gt; p-&gt;key[max_pos].priority) {   <span class="c">// strict &gt; keeps FIFO</span>
+            max_pos = i;
+        }
+    }
+    job_t job = p-&gt;key[max_pos];
+    for (int i = max_pos; i &lt; p-&gt;n - 1; i++) {
+        p-&gt;key[i] = p-&gt;key[i + 1];     <span class="c">// close the gap</span>
+    }
+    p-&gt;n--;
+    return job;
+}</pre>
+  <pre class="m"><span class="c">// ordered array: highest priority lives at the END</span>
+void enqueue(pqueue_t *p, job_t job) {
+    int i = p-&gt;n - 1;
+    while (i &gt;= 0 &amp;&amp; p-&gt;key[i].priority &gt;= job.priority) {  <span class="c">// &gt;= : land LEFT of equals</span>
+        p-&gt;key[i + 1] = p-&gt;key[i];     <span class="c">// shift right to make room</span>
+        i--;
+    }
+    p-&gt;key[i + 1] = job;
+    p-&gt;n++;
+}
+
+job_t dequeue(pqueue_t *p) {
+    return p-&gt;key[--p-&gt;n];             <span class="c">// always the last one</span>
+}</pre>
+  <p class="file">binary search tree</p>
+  <pre class="m">typedef struct node {
+    int key;
+    struct node *left;
+    struct node *right;
+} node_t;
+
+typedef struct tree {
+    node_t *root;                <span class="c">// the tree wraps the recursive node</span>
+} tree_t;
+
+static node_t *insert_rec(node_t *root, node_t *temp) {
+    if (root == NULL) {
+        return temp;             <span class="c">// new node always lands as a leaf</span>
+    }
+    if (temp-&gt;key &lt; root-&gt;key) {
+        root-&gt;left = insert_rec(root-&gt;left, temp);
+    } else {
+        root-&gt;right = insert_rec(root-&gt;right, temp);
+    }
+    return root;
+}
+
+void insert(tree_t *p, int key) {
+    p-&gt;root = insert_rec(p-&gt;root, make_node(key));
+}
+
+static void display_rec(node_t *root) {     <span class="c">// inorder: left, root, right</span>
+    if (root != NULL) {
+        display_rec(root-&gt;left);
+        printf("%d ", root-&gt;key);
+        display_rec(root-&gt;right);
+    }
+}
+
+static void deinit_rec(node_t *root) {      <span class="c">// both subtrees first, then root</span>
+    if (root != NULL) {
+        deinit_rec(root-&gt;left);
+        deinit_rec(root-&gt;right);
+        free(root);
+    }
+}
+
+static int count_leaves(node_t *root) {
+    if (root == NULL) {
+        return 0;
+    }
+    if (root-&gt;left == NULL &amp;&amp; root-&gt;right == NULL) {
+        return 1;
+    }
+    return count_leaves(root-&gt;left) + count_leaves(root-&gt;right);
+}</pre>
+  <p class="file">stack by composition over a deque</p>
+  <pre class="m">typedef struct stack {
+    dll_t list;                  <span class="c">// composition: a stack HAS a deque</span>
+} stack_t;
+
+void init_stack(stack_t *p) {
+    init_list(&amp;p-&gt;list);         <span class="c">// every call is delegated</span>
+}
+
+void push(stack_t *p, int key) {
+    insert_front(&amp;p-&gt;list, key);
+}
+
+int pop(stack_t *p) {
+    return erase_front(&amp;p-&gt;list);
+}</pre>
+</section>
+
+<!-- ======================= PROJECT ======================= -->
+<div class="unitbar" id="projbar">
+  <h2>Your project</h2>
+  <p>Josephus problem on a circular linked list · cll.h, cll.c, client.c, makefile</p>
+</div>
+
+<section id="proj">
+  <div class="sec-head"><h3>Josephus on cll</h3><span class="tag">compiles clean with -Wall</span></div>
+  <p class="lead">Built and run as uploaded. For n = 7, k = 3 it removes 3 6 2 7 5 1 and reports survivor 4, matching the table in the Unit 2 notes. k = 1 and n = 1 also behave.</p>
+
+  <div class="tbl"><table>
+    <tr><th>File</th><th>Role</th><th>What it shows</th></tr>
+    <tr><td>cll.h</td><td>Interface</td><td>Include guard, <code>node_t</code> and <code>clist_t</code> typedefs, six prototypes. The client sees nothing else.</td></tr>
+    <tr><td>cll.c</td><td>Implementation</td><td>The circular list, held by its <b>tail</b>. Your naming: <code>p</code>, <code>temp</code>, <code>cur</code>, <code>prev</code>, <code>key</code>, <code>next</code>.</td></tr>
+    <tr><td>client.c</td><td>Client</td><td>Builds 1..n, then runs n − 1 rounds of <code>find</code> + <code>erase</code>. Uses only the interface, apart from reading <code>list.tail</code>.</td></tr>
+    <tr><td>makefile</td><td>Build</td><td>client ← client.o + cll.o. Each .o depends on its .c and cll.h. <code>clean</code> removes the build.</td></tr>
+  </table></div>
+
+  <div class="cards">
+    <div class="card">
+      <h5>Why hold the tail</h5>
+      <ul>
+        <li><code>tail-&gt;next</code> is the first node, so inserting at the end takes a few operations with no walk.</li>
+        <li><code>prev = list.tail</code> is, by construction, the predecessor of person 1, which is what counting needs.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Why erase takes prev</h5>
+      <ul>
+        <li>Singly linked, so deleting a node needs its predecessor. <code>erase(p, prev)</code> removes <code>prev-&gt;next</code>, the notes' "delete the node following the current one".</li>
+        <li>It moves <code>tail</code> back when the tail itself is erased, and grounds it when the last node goes.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Why find walks k − 1</h5>
+      <ul>
+        <li>Starting from the victim's predecessor and walking k − 1 steps lands on the <b>next</b> victim's predecessor.</li>
+        <li>After an erase, <code>prev</code> is still valid (only its successor was freed), so the loop continues from it.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Why deinit breaks the ring</h5>
+      <ul>
+        <li><code>tail-&gt;next = NULL</code> turns the circle into an ordinary list, so the familiar save-next-then-free loop terminates.</li>
+        <li>display_list checks for empty <i>before</i> its do-while, the guard quiz Unit 2 Q7 asks about.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="file">client.c — the removal loop</p>
+  <pre class="m">node_t *prev = list.tail;              <span class="c">// the node BEFORE the first person</span>
+for (i = 1; i &lt; n; i++) {              <span class="c">// n - 1 removals</span>
+    prev = find(prev, k);              <span class="c">// k - 1 steps: predecessor of victim</span>
+    key = erase(&amp;list, prev);          <span class="c">// unlink prev-&gt;next, fix tail if needed</span>
+    printf("%d ", key);
+}
+printf("Survivor: %d\n", list.tail-&gt;key);</pre>
+</section>
+
+<!-- ======================= QUIZ ======================= -->
+<div class="unitbar" id="quiz1">
+  <h2>Unit 1 — quiz</h2>
+  <p>100 questions · DSA_Unit_1_MCQs_Questions_Only_Answers_at_End</p>
+</div>
+<section id="q1a"></section>
+<section id="q1b"></section>
+<section id="q1c"></section>
+
+<div class="unitbar" id="quiz2">
+  <h2>Unit 2 — quiz</h2>
+  <p>70 questions · DSA_Unit_2_MCQs_Questions_Only_Answers_at_End (the sheet's final 30 were not yet uploaded)</p>
+</div>
+<section id="q2a"></section>
+<section id="q2b"></section>
+<section id="q2c"></section>
+
+<footer>
+  <p>Built from the Unit 1 and Unit 2 combined notes, the two MCQ practice sheets, and your Josephus project. Code in the reference sections is the course code rewritten in your project's naming, and the snippets were compiled and run to check them.</p>
+  <p>Six answers in the compiled keys disagree with a trace of the code or rules (Unit 1 A-24, B-7, C-5, C-12; Unit 2 Q19, Q62). Those questions use the traced answer and say so under the explanation. Unit 2 Q5 and Q66 are missing parts in the source, so they are shown but not scored. Your answers are saved in this browser.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+var QUIZ = [{"sec": "q1a", "n": 1, "stem": "What will be printed?", "code": "int *p = malloc(10 * sizeof(int));\nprintf(\"%d\", sizeof(p));", "opts": ["sizeof an int", "sizeof a pointer", "size of an array of 10 integer", "10"], "ans": 1, "exp": "`p` is a pointer variable, so `sizeof(p)` is the size of a pointer. It knows nothing about the block malloc returned.", "note": null}, {"sec": "q1a", "n": 2, "stem": "What is the difference between `int *p[5];` and `int (*p)[5]`?", "code": null, "opts": ["They are identical", "`int *p[5];` is an array of 5 pointers to int; `int (*p)[5];` is a pointer to an array of 5 ints", "`int *p[5];` is a pointer to an array of 5 ints; `int (*p)[5];` is an array of 5 pointers", "Both are syntax errors"], "ans": 1, "exp": "`[]` binds tighter than `*`, so `p[5]` is an array whose elements are `int *`. The parentheses force `p` to be a pointer first, pointing to an `int[5]`.", "note": null}, {"sec": "q1a", "n": 3, "stem": "What will happen if you increment a pointer to a structure?", "code": null, "opts": ["It moves by 1 byte", "It moves by the size of the structure", "It moves by the size of an integer", "Compilation error"], "ans": 1, "exp": "Pointer arithmetic is scaled by the size of the pointed-to type, padding included.", "note": null}, {"sec": "q1a", "n": 4, "stem": "What will be the output?", "code": "void fun(int *p){ int x = 20; p = &x; }\nint main(){ int x = 10; fun(&x); printf(\"%d\", x); }", "opts": ["10", "20", "Garbage", "Error"], "ans": 0, "exp": "`p` is a copy of `&x`. Re-pointing the copy at a local changes nothing in `main`, and nothing is ever written through it.", "note": null}, {"sec": "q1a", "n": 5, "stem": "Consider the following C program. What is the result of the pointer subtraction?", "code": "#include <stdio.h>\n#include <stddef.h>\nint main() {\n    int a[3] = {1, 2, 3};\n    int b[3] = {4, 5, 6};\n    ptrdiff_t diff = &a[2] - &b[0];\n    return 0;\n}", "opts": ["Undefined behavior", "Implementation-defined fixed offset", "-3", "3"], "ans": 0, "exp": "Pointer difference is only defined when both pointers point into the same array. `a` and `b` are different arrays.", "note": null}, {"sec": "q1a", "n": 6, "stem": "Assume integer takes 4 bytes of memory and this is a 64-bit machine. What is the output?", "code": "int main()\n{\n    int a[5] = {1,2,3}, *p = a;\n    printf(\"%d and %d\", sizeof(a), sizeof(p));\n}", "opts": ["12 and 12", "20 and 8", "20 and 20", "None of the above"], "ans": 1, "exp": "`a` is a 5-element array whatever its initializer, so 5 × 4 = 20. `p` is a pointer: 8 bytes on a 64-bit machine.", "note": null}, {"sec": "q1a", "n": 7, "stem": "What value is returned by `f(3)`?", "code": "int f(int x) { if (x == 0) return 0; return x + f(x - 1); }", "opts": ["3", "5", "6", "9"], "ans": 2, "exp": "3 + 2 + 1 + 0 = 6.", "note": null}, {"sec": "q1a", "n": 8, "stem": "Which expression gives the value 15?", "code": "int a[] = {5, 10, 15, 20};\nint *p = a;\np = p + 2;", "opts": ["`*p`", "`*(p + 1)`", "`*(p - 1)`", "`*a + 2`"], "ans": 0, "exp": "After `p = p + 2`, `p` points at `a[2]`, which is 15. (`*a + 2` is 5 + 2 = 7.)", "note": null}, {"sec": "q1a", "n": 9, "stem": "What is the output of function `fun()`?", "code": "void fun(){\n    int a[] = {5, 10, 15, 20, 35};\n    int *p = &a[1];\n    int *q = &a[4];\n    printf(\"%ld\", q - p);\n}", "opts": ["3", "25", "15", "Undefined behaviour"], "ans": 0, "exp": "Subtracting pointers into the same array gives the number of elements between them: index 4 − index 1 = 3.", "note": null}, {"sec": "q1a", "n": 10, "stem": "What does `sizeof(arr)` evaluate to inside the function `func`?", "code": "#include <stdio.h>\nvoid func(int arr[10]) {\n    printf(\"%zu\", sizeof(arr));\n}", "opts": ["1", "10", "10*sizeof(int)", "sizeof(int*)"], "ans": 3, "exp": "An array parameter is never an array. `int arr[10]` in a parameter list means `int *arr`.", "note": null}, {"sec": "q1a", "n": 11, "stem": "What happens when a variable is passed to a function by value?", "code": null, "opts": ["The original variable is modified directly", "A copy of the variable's value is passed, so changes inside the function do not affect the original", "The function cannot use the variable at all", "It always causes a compilation error"], "ans": 1, "exp": "C only has pass by value: the argument is copied into the parameter and never copied back.", "note": null}, {"sec": "q1a", "n": 12, "stem": "A programmer wants a function to modify the contents of a structure variable declared in the calling function. Which of the following statements is most accurate?", "code": null, "opts": ["Passing the structure directly to the function guarantees that any modifications made inside the function will be reflected in the caller because structures are composite data types.", "Passing a structure directly to a function creates a copy of the structure; therefore, modifications inside the function affect only the copy unless the structure's address is passed.", "Passing a structure directly to a function is illegal in C because only pointers to structures can be passed as arguments.", "Passing a structure directly to a function causes the compiler to automatically convert the structure into a pointer to avoid copying overhead."], "ans": 1, "exp": "Structures do not decay like arrays. A struct argument is copied memberwise, so pass `&s` when the callee must change it.", "note": null}, {"sec": "q1a", "n": 13, "stem": "Which of the following statements is true about the return type of functions in C?", "code": null, "opts": ["Functions can return any type, including arrays and functions", "Functions can return any type except arrays and functions", "Functions cannot return structures", "The default return type of a function is void"], "ans": 1, "exp": "A function can return a struct or a pointer, but not an array or a function. The old implicit default was `int`, not `void`.", "note": null}, {"sec": "q1a", "n": 14, "stem": "What will be the output?", "code": "struct Test { int x; };\nvoid fun(struct Test t) { t.x = 50; }\nint main() { struct Test t = {20}; fun(t); printf(\"%d\", t.x); }", "opts": ["20", "50", "Garbage", "Compilation Error"], "ans": 0, "exp": "`fun` receives a copy of `t`. Setting `t.x = 50` changes only the copy.", "note": null}, {"sec": "q1a", "n": 15, "stem": "What is the 'base case' in a recursive function?", "code": null, "opts": ["The first call made to the function", "The condition that stops further recursive calls", "A syntax error in recursion", "The loop counter used in recursion"], "ans": 1, "exp": "The notes call it the escape hatch: the simple case solved without recursing.", "note": null}, {"sec": "q1a", "n": 16, "stem": "What is the value of `*x.b`?", "code": "struct what { int a; int *b; };\nstruct what x;\nint z = 200;\nx.a = 100;\nx.b = &z;\nz = 300;", "opts": ["100", "200", "300", "undefined"], "ans": 2, "exp": "`x.b` holds the address of `z`. Dereferencing reads `z` now, and `z` has become 300.", "note": null}, {"sec": "q1a", "n": 17, "stem": "Consider the following code. What is true after `free(p)`?", "code": "int *p = malloc(3 * sizeof(int));\np[0] = 10; p[1] = 20; p[2] = 30;\nint *q = p + 1;\nfree(p);", "opts": ["Before free(p), both p and q point to the first element of the allocated block; after free(p), only p becomes invalid.", "Before free(p), p points to p[0] and q points to p[1]; after free(p), both p and q are dangling pointers.", "Before free(p), q points to a separate memory block; after free(p), q remains valid because only the memory pointed to by p is released.", "free(p) releases only the first integer, so q continues to point to a valid allocated integer containing 20."], "ans": 1, "exp": "`free` releases the whole block using malloc's bookkeeping. Every pointer into that block is now dangling.", "note": null}, {"sec": "q1a", "n": 18, "stem": "What is the value of `fun(8)`?", "code": "int fun(int n){ if (n == 1) return 1; return n + fun(n / 2); }", "opts": ["11", "14", "15", "16"], "ans": 2, "exp": "8 + 4 + 2 + fun(1) = 8 + 4 + 2 + 1 = 15.", "note": null}, {"sec": "q1a", "n": 19, "stem": "What will be the output of the given code?", "code": "void fun(int a[]){ a++; printf(\"%d\", a[0]); }\nint main(){ int arr[] = {5,10,15}; fun(arr); }", "opts": ["5", "10", "15", "Compilation Error"], "ans": 1, "exp": "Inside `fun`, `a` is a pointer, so `a++` is legal and moves it to `arr[1]`, which is 10.", "note": null}, {"sec": "q1a", "n": 20, "stem": "What is the value of `*y.b`?", "code": "int z = 10;\nstruct what { int a; int *b; };\nstruct what x = {20, &z};\nstruct what y = x;\n*x.b = 30;", "opts": ["10", "20", "30", "Compilation Error"], "ans": 2, "exp": "Struct assignment is a memberwise (shallow) copy: `y.b` and `x.b` both hold `&z`. Writing through one changes what the other sees.", "note": null}, {"sec": "q1a", "n": 21, "stem": "Consider the following code. What is the output?", "code": "int a[] = {10, 20, 30, 40};\nint *p = a;\nprintf(\"%d %d %d\\n\", *p, *(p + 2), p[3]);", "opts": ["10 32 30", "10 30 40", "10 30 30", "10 40 30"], "ans": 1, "exp": "`*p` is a[0] = 10, `*(p + 2)` is a[2] = 30, `p[3]` is a[3] = 40.", "note": null}, {"sec": "q1a", "n": 22, "stem": "Consider the following C program. What happens when `*p` is evaluated after `f` returns?", "code": "#include <stdio.h>\n#include <stdlib.h>\nint *f(){ int x=10; return &x; }\nint main(){ int *p; p=f(); printf(\"\\n %d\", *p); }", "opts": ["10", "Syntax Error", "Dangling pointer", "None of the above"], "ans": 2, "exp": "`x` lived in f's stack frame, which is gone once `f` returns. `p` has access but no location, and dereferencing it is undefined.", "note": null}, {"sec": "q1a", "n": 23, "stem": "What is the correct declaration for a pointer to a function that takes an int and returns a float?", "code": null, "opts": ["`float *fp(int);`", "`float (*fp)(int);`", "`(float*) fp(int);`", "`float fp(*int);`"], "ans": 1, "exp": "Option A declares a function returning `float *`. The parentheses around `*fp` make `fp` the pointer.", "note": null}, {"sec": "q1a", "n": 24, "stem": "Consider the following code. What is the output?", "code": "#include <stdio.h>\nvoid modify(int *p){ *(p + 1) = *(p + 1) + *p; }\nint main(){\n    int a[] = {5, 10, 15};\n    modify(a);\n    printf(\"%d %d %d\", a[0], a[1], a[2]);\n    return 0;\n}", "opts": ["5 10 15", "5 15 15", "5 20 15", "10 15 20"], "ans": 1, "exp": "`*(p + 1) = *(p + 1) + *p` sets a[1] = 10 + 5 = 15. Nothing else changes, so the output is 5 15 15.", "note": "The compiled key says C (5 20 15). Tracing the one assignment gives 15, so this quiz marks B."}, {"sec": "q1a", "n": 25, "stem": "Besides the sum of individual member sizes, what affects the total size of a structure?", "code": null, "opts": ["The number of functions in the program", "Structure padding and memory alignment", "The number of pointers to the structure created", "The number of variables of structure created"], "ans": 1, "exp": "Fields are aligned to their type's boundary, and the gaps are padding. `#pragma pack(1)` removes it at the cost of speed.", "note": null}, {"sec": "q1a", "n": 26, "stem": "What happens if we do `p == a`?", "code": "int a[] = {1, 2, 3};\nint *p = a;", "opts": ["Syntax error", "1", "0", "runtime error"], "ans": 1, "exp": "`p` was initialized with the array's value (its first element's address), so the comparison is true: 1.", "note": null}, {"sec": "q1a", "n": 27, "stem": "What will be the output of this program?", "code": "#include<stdio.h>\n#include<stdlib.h>\nint main() {\n    int *p, *q;\n    p = (int *) malloc(sizeof(int));\n    q = p;\n    *p = 10;\n    free(q);\n    printf(\"\\n %d\", *q);\n}", "opts": ["Undefined behavior as q is a dangling pointer.", "10", "some address", "Null"], "ans": 0, "exp": "`free(q)` releases the block `p` and `q` share. Reading `*q` afterwards is undefined.", "note": null}, {"sec": "q1a", "n": 28, "stem": "What is the output of the following program?", "code": "int main()\n{\n    int a[5] = {1,2,3}, x, y;\n    x = (*a)++;\n    y = ++*a;\n    printf(\"\\n x=%d and y=%d\", x, y);\n}", "opts": ["x = 1 and y = 2", "x = 1 and y = 1", "x = 1 and y = 3", "x = 2 and y = 3"], "ans": 2, "exp": "`(*a)++` yields the old value 1 and makes a[0] = 2. `++*a` makes a[0] = 3 and yields 3.", "note": null}, {"sec": "q1a", "n": 29, "stem": "Which statement correctly changes the number of pages to 300?", "code": "struct Book { int pages; float price; };\nstruct Book b = {250, 450.50};", "opts": ["`Book.pages = 300;`", "`b->pages = 300;`", "`b.pages = 300;`", "`*b.pages = 300;`"], "ans": 2, "exp": "`b` is a structure variable, not a pointer, so use the dot operator. `Book` is a tag, not a variable.", "note": null}, {"sec": "q1a", "n": 30, "stem": "What happens if fewer values are provided during array initialization? `int a[5] = {1, 2};`", "code": null, "opts": ["Compilation error", "Remaining elements are initialized to 0", "Remaining elements contain garbage values", "Array size becomes 2"], "ans": 1, "exp": "A partially initialized array has the rest of its elements set to 0.", "note": null}, {"sec": "q1b", "n": 1, "stem": "Two stacks, S1 and S2, are initially empty. Perform the following operations. What is the final content of S2 from TOP to BOTTOM?", "code": "S1.push(10)\nS1.push(20)\nS1.push(30)\nS2.push(S1.pop())\nS2.push(S1.pop())\nS1.push(40)\nS2.push(S1.pop())", "opts": ["10, 20, 30", "20, 30, 40", "40, 20, 30", "30, 20, 40"], "ans": 2, "exp": "S2 receives 30, then 20, then 40 (pushed after 40 enters S1). Reading top to bottom: 40, 20, 30.", "note": null}, {"sec": "q1b", "n": 2, "stem": "Consider the following stack operations. What are the values of x, y, and z?", "code": "push(5);\npush(10);\npush(15);\nint x = pop();\nif (x > 10)\n    push(x + 5);\nelse\n    push(x - 5);\npush(20);\nint y = pop();\nint z = pop();", "opts": ["x = 15, y = 20, z = 20", "x = 15, y = 20, z = 10", "x = 10, y = 20, z = 15", "x = 15, y = 10, z = 20"], "ans": 0, "exp": "x = 15. Since 15 > 10, 20 is pushed, then another 20. The two pops return 20 and 20.", "note": null}, {"sec": "q1b", "n": 3, "stem": "List with a Header Node: A singly linked list uses a header (dummy) node that does not contain a user element. What is the major advantage of this design?", "code": null, "opts": ["It eliminates the need for pointers between nodes.", "It guarantees that insertion and deletion require a few operations independent of the number of elements in the list.", "It simplifies boundary cases such as insertion/deletion at the first actual element.", "It allows the list to contain unlimited elements."], "ans": 2, "exp": "With a header, `head` never changes, so the empty-list and insert-at-beginning cases disappear from the code.", "note": null}, {"sec": "q1b", "n": 4, "stem": "We separate the interface from the implementation. Why should the user not access the implementation?", "code": null, "opts": ["This is for security reason", "This is to make the user's life easier", "The implementation may be changed; then the user will be affected", "This is just a convention"], "ans": 2, "exp": "The interface is sacred; the implementation may change. A client that reaches inside breaks when it does.", "note": null}, {"sec": "q1b", "n": 5, "stem": "Consider: `struct node *p = head;` (there is a header node). If initially head points to the header node and the list is HEADER -> 10 -> 20 -> 30 -> NULL, where does p point after execution?", "code": "p = p->next;\np = p->next;", "opts": ["HEADER", "10", "20", "30"], "ans": 2, "exp": "Start at HEADER. The first step lands on 10, the second on 20.", "note": null}, {"sec": "q1b", "n": 6, "stem": "Given the following recursive function, what does the function do?", "code": "struct node {\n    int key_;\n    struct node* next_;\n};\ntypedef struct node node_t;\n// pres points to the first node in a list if the list is not empty;\n// otherwise it is NULL.\nvoid what(node_t* pres)\n{\n    if(pres == NULL)\n        return 0;\n    else\n        return 2 + what(pres->next_->next_);\n}", "opts": ["gives the correct count of number of nodes in the list", "gives the correct count if the number of nodes is even, else one less", "may end up dereferencing a dangling pointer", "none of these"], "ans": 3, "exp": "For an odd-length list it reaches the last node and evaluates `NULL->next_`: a NULL dereference, not a dangling one. It also returns a value from a `void` function.", "note": "The compiled key uses D as the best technical answer; none of the listed behaviours is exactly right."}, {"sec": "q1b", "n": 7, "stem": "If `top_` indicates the index in the array where an element can be pushed, which of the following is the right code for push? Assume that the stack is not full.", "code": "struct stack\n{\n    char ch_[100];\n    int top_;\n};\ntypedef struct stack stack_t;", "opts": ["`ptr_stack->ch_[++ptr_stack->top_] = ch;`", "`ptr_stack->ch_[ptr_stack->top_++] = ch;`", "`ptr_stack->ch_[ptr_stack->top_] = ch;`", "`ptr_stack->ch_[ptr_stack->++top_] = ch;`"], "ans": 1, "exp": "If `top_` is already the free slot, write there first and then advance it: post-increment. Pre-increment (A) is correct only when `top_` is the index of the current top element (initialized to −1).", "note": "The compiled key says A, which matches the notes' top_ = −1 convention but not the convention stated in this question. This quiz marks B."}, {"sec": "q1b", "n": 8, "stem": "Consider the following list-freeing function. Why must `r = q->next_` be executed before `free(q)`?", "code": "void freelist(node_t *q)\n{\n    node_t *r;\n    while(q != NULL)\n    {\n        r = q->next_;\n        free(q);\n        q = r;\n    }\n}", "opts": ["free() changes the value of q to NULL", "After free(q), accessing q->next_ is invalid", "q->next_ can only be accessed through r", "free() automatically frees the next node"], "ans": 1, "exp": "Once the node is freed, reading its link is a dangling access. Save the link first, then free.", "note": null}, {"sec": "q1b", "n": 9, "stem": "What is the postfix expression for the following: `a - b + c`", "code": null, "opts": ["a - b - c", "a b c - +", "a b + c -", "a b - c +"], "ans": 3, "exp": "`-` and `+` share a precedence level and are left associative: (a − b) + c becomes a b − c +.", "note": null}, {"sec": "q1b", "n": 10, "stem": "What is the purpose of this loop?", "code": "p = head;\nwhile(p->next != NULL && p->next->data < item)\n    p = p->next;", "opts": ["Find the last node", "Find the position for insertion", "Delete a node", "Reverse the list"], "ans": 1, "exp": "It stops at the last node whose successor is not smaller than `item`, which is the predecessor for an ordered insert.", "note": null}, {"sec": "q1b", "n": 11, "stem": "Suppose a List ADT is implemented using an array in one program and a linked list in another program. Which statement is correct?", "code": null, "opts": ["They are two different ADTs", "Only the array implementation is valid", "Both can implement the same List ADT", "A List ADT cannot have multiple implementations"], "ans": 2, "exp": "An ADT fixes the interface, not the implementation.", "note": null}, {"sec": "q1b", "n": 12, "stem": "Which statement best describes a List as an Abstract Data Type (ADT)?", "code": null, "opts": ["It specifies that elements must be stored in contiguous memory locations.", "It defines the operations and their behavior without specifying the implementation.", "It requires every element to have a unique key.", "It can only be implemented using arrays."], "ans": 1, "exp": "What, not how.", "note": null}, {"sec": "q1b", "n": 13, "stem": "Evaluate this postfix expression: `8 2 / 3 - 4 2 * +`", "code": null, "opts": ["9", "11", "13", "15"], "ans": 0, "exp": "8/2 = 4; 4 − 3 = 1; 4 × 2 = 8; 1 + 8 = 9.", "note": null}, {"sec": "q1b", "n": 14, "stem": "Consider a singly linked list with a header node. The header node does not contain an actual list element. The structure is HEADER -> 10 -> 20 -> 30 -> NULL. Which statement is correct?", "code": null, "opts": ["The header node must always contain the first data element.", "The header node simplifies insertion and deletion at the beginning of the list.", "The header node increases the number of data elements by one.", "The header node must always be the last node."], "ans": 1, "exp": "The first real element always has a predecessor (the header), so inserting or deleting there needs no special case.", "note": null}, {"sec": "q1b", "n": 15, "stem": "Consider: 10 -> 20 -> 30 -> 40 -> NULL. What is the resulting list reachable from head?", "code": "struct node *p = head;\nstruct node *q = p->next->next;\np->next = q;", "opts": ["10 -> 20 -> 30 -> 40", "10 -> 30 -> 40", "20 -> 30 -> 40", "10 -> 40"], "ans": 1, "exp": "`q` is the node holding 30, and 10 is re-linked to it. The 20 node is bypassed (and leaked).", "note": null}, {"sec": "q1b", "n": 16, "stem": "Consider: `A * (B + C) / D`. The postfix expression is:", "code": null, "opts": ["ABC+*D/", "AB+C*D/", "ABC*+D/", "A*BC+D/"], "ans": 0, "exp": "The parentheses give B C +. Then A × (…) gives A B C + *, and ÷ D appends D /.", "note": null}, {"sec": "q1b", "n": 17, "stem": "After inserting 10, 20, 30 at the beginning, the list is head -> [HEADER] -> [10] -> [20] -> [30] -> NULL. Which statement is always correct, including when the list is empty?", "code": null, "opts": ["head == NULL indicates an empty list", "head->next == NULL indicates an empty list", "head->next->next == NULL indicates an empty list", "head->data == -1 indicates an empty list"], "ans": 1, "exp": "With a header, `head` is never NULL. The list is empty when the header's link is grounded.", "note": null}, {"sec": "q1b", "n": 18, "stem": "Suppose the input sequence is 1 2 3 and a stack is used. Either the element can be pushed or output directly. At the end, all the elements in the stack are popped out. Which of the following cannot be obtained as the output sequence?", "code": null, "opts": ["1 2 3", "2 1 3", "3 2 1", "3 1 2"], "ans": 3, "exp": "To output 3 first, 1 and 2 must be on the stack with 2 on top. The next output is then 2, never 1.", "note": null}, {"sec": "q1b", "n": 19, "stem": "Consider a Stack ADT supporting push(x), pop(), and peek(). Two implementations are provided: one using an array and another using a linked list. Which statement is most accurate?", "code": null, "opts": ["Programs using the Stack ADT must be rewritten whenever the implementation changes.", "The client program should depend on the internal representation to achieve better performance.", "Both implementations are valid if they provide the same externally observable stack behavior, even though their internal representations differ.", "A Stack ADT cannot be implemented using different data structures because its operations are implementation-dependent."], "ans": 2, "exp": "Same observable behaviour, different internals: exactly what the ADT allows.", "note": null}, {"sec": "q1b", "n": 20, "stem": "In an ascending ordered linked list having n nodes, while searching for key X,", "code": null, "opts": ["the number of comparisons will be always n", "the number of comparisons will always be less than n", "the comparison could stop as soon as the key of the node in the list is more than X", "the comparison could stop as soon as the key of the node in the list is less than X"], "ans": 2, "exp": "Once keys pass X in an ascending list, X cannot appear later.", "note": null}, {"sec": "q1b", "n": 21, "stem": "If a header node is used, an empty linked list can be represented as:", "code": null, "opts": ["head == NULL", "head->next == NULL", "head->next->next == NULL", "head == tail"], "ans": 1, "exp": "The header exists even when the list is empty; its link is grounded.", "note": null}, {"sec": "q1b", "n": 22, "stem": "This is a function to check whether a given list is ordered based on `key_` in ascending order. Fill up the blank.", "code": "int is_ordered(list_t *ptr_list)\n{\n    node_t* pres = ptr_list->head_;\n    int is_valid = 1;\n    while(is_valid && pres != NULL && pres->next_ != NULL)\n    {\n        is_valid = ______ ;\n        pres = pres->next_;\n    }\n    return is_valid;\n}", "opts": ["`pres->key_ <= pres->next_->key_`", "`pres->key_ > pres->next_->key_`", "`pres->next_->key_ <= pres->next_->next_->key_`", "`pres->next_->key_ > pres->next_->next_->key_`"], "ans": 0, "exp": "Compare each node with its successor. The loop condition already guarantees `pres->next_` exists; C and D can dereference NULL.", "note": null}, {"sec": "q1b", "n": 23, "stem": "An ordered list contains: 10 -> 20 -> 35 -> 50 -> 80. A new element 40 must be inserted while preserving the ordering. Which sequence of operations is logically necessary in a linked implementation?", "code": null, "opts": ["Insert at the beginning, then sort the entire list.", "Traverse until the first node containing a value greater than 40, then insert before it.", "Insert after 80, then move the node backward until it reaches its position.", "Replace 35 with 40 and append 35 at the end."], "ans": 1, "exp": "Walk with prev/pres until pres holds 50, then link 40 between 35 and 50.", "note": null}, {"sec": "q1b", "n": 24, "stem": "Which of the following best describes an Abstract Data Type (ADT)?", "code": null, "opts": ["A specific memory layout used to store data", "A programming language construct used to define variables", "A list of what operations can be performed", "A list of how operations can be performed"], "ans": 2, "exp": "An ADT says what can be done, never how.", "note": null}, {"sec": "q1b", "n": 25, "stem": "A list with a header node is represented as HEADER -> 20 -> 30 -> 40 -> NULL. To insert 10 at the beginning, which code is correct?", "code": null, "opts": ["`new->next = header; header = new;`", "`new->next = header->next; header->next = new;`", "`header->next = new; new->next = NULL;`", "`new = header->next; header->next = new;`"], "ans": 1, "exp": "Link the new node to the old first node first, then point the header at it. The order matters.", "note": null}, {"sec": "q1b", "n": 26, "stem": "Consider an ordered linked list: 20 -> 30 -> 40 -> 50. A new node containing 10 has to be inserted. Which pointer must be updated?", "code": null, "opts": ["Only head", "Only head->next", "Only the last node", "No pointer"], "ans": 0, "exp": "There is no header, so the new first node must become `head` (with its own link set to the old head).", "note": null}, {"sec": "q1b", "n": 27, "stem": "Suppose a Stack ADT is implemented using an array. Which of the following is false? If the implementation is changed to a linked list,", "code": null, "opts": ["the client should modify his code", "the client might have to recompile the code", "the function signatures of the stack should not be changed", "the component need not be changed"], "ans": 0, "exp": "The client never modifies code when only the implementation changes. Recompiling may be needed because the struct lives in the header.", "note": null}, {"sec": "q1b", "n": 28, "stem": "Consider the following code for deleting a node from a singly linked list. If key is present in the first node, what happens?", "code": "void delete(node_t **head, int key)\n{\n    node_t *p = *head;\n    node_t *q = NULL;\n    while (p != NULL && p->data != key) {\n        q = p;\n        p = p->next;\n    }\n    if (p == NULL)\n        return;\n    q->next = p->next;\n    free(p);\n}", "opts": ["The first node is deleted correctly and head automatically points to the second node.", "q->next causes undefined behavior because q is NULL", "free(p) deletes the first node, but head still safely points to the second node.", "The function enters an infinite loop."], "ans": 1, "exp": "The loop never runs, so `q` is still NULL when `q->next` is written. The missing case is `*head = p->next`.", "note": null}, {"sec": "q1b", "n": 29, "stem": "Consider the list: 10 -> 20 -> 30 -> 40 -> NULL. Where does p point after the loop?", "code": "struct node *p = head;\nwhile (p->next->next != NULL)\n    p = p->next;", "opts": ["10", "20", "30", "40"], "ans": 2, "exp": "The loop stops on the node whose next's next is NULL: the second-to-last node, 30.", "note": null}, {"sec": "q1b", "n": 30, "stem": "What is the postfix expression for the following: `a = b = c`", "code": null, "opts": ["a = b = c", "a b c = =", "a b = c =", "b c = a ="], "ans": 1, "exp": "Assignment is right associative: a = (b = c) becomes a b c = =.", "note": null}, {"sec": "q1c", "n": 1, "stem": "To convert from infix to postfix, we require a stack of _____ and evaluate an expression in postfix, we require a stack of _____.", "code": null, "opts": ["operator, operand", "operand, operator", "operator, operator", "operand, operand"], "ans": 0, "exp": "Conversion holds pending operators; evaluation holds operands waiting for their operator.", "note": null}, {"sec": "q1c", "n": 2, "stem": "Which of the following sequences of stack operations produces the output sequence 3, 2, 1 when the input sequence is 1, 2, 3?", "code": null, "opts": ["Push 1, Push 2, Push 3, Pop, Pop, Pop", "Push 1, Push 2, Pop, Push 3, Pop, Pop", "Push 1, Pop, Push 2, Pop, Push 3, Pop", "Push 1, Push 3, Pop, Push 2, Pop, Pop"], "ans": 0, "exp": "Push everything, then pop everything: the order reverses. (B gives 2 3 1; C gives 1 2 3; D breaks the input order.)", "note": null}, {"sec": "q1c", "n": 3, "stem": "In a skiplist, what is the main advantage of having multiple levels?", "code": null, "opts": ["Faster search operations", "Reduced memory usage", "Easier deletion", "Randomized balancing"], "ans": 0, "exp": "Upper levels are express lanes that skip over runs of nodes. They cost extra memory.", "note": null}, {"sec": "q1c", "n": 4, "stem": "An empty stack receives the input sequence 1, 2, 3, 4. Which of the following cannot be produced as the output sequence using only Push and Pop operations?", "code": null, "opts": ["4, 3, 2, 1", "2, 1, 4, 3", "2, 3, 4, 1", "3, 1, 4, 2"], "ans": 3, "exp": "After 3 is popped, 1 and 2 are on the stack with 2 on top, so 1 cannot come out before 2.", "note": null}, {"sec": "q1c", "n": 5, "stem": "Consider the expression: `((A+B) * (C-D)) / (E-(F+G))`. If the expression is scanned left to right, what is the maximum number of opening parentheses simultaneously present in the stack?", "code": null, "opts": ["2", "3", "4", "5"], "ans": 0, "exp": "Depth goes 1, 2 (at `((`), 1, 2 (at `(C-D`), 1, 0, then 1, 2 (at `(F+G`), 1, 0. It never exceeds 2.", "note": "The compiled key says B (3). Counting the nesting depth gives a maximum of 2, so this quiz marks A."}, {"sec": "q1c", "n": 6, "stem": "A multilist is best described as:", "code": null, "opts": ["A linked list containing only one pointer per node", "A linked structure in which a node can belong to more than one list", "A circular linked list with multiple heads", "A doubly linked list with a sentinel node"], "ans": 1, "exp": "One physical node, several logical lists.", "note": null}, {"sec": "q1c", "n": 7, "stem": "What is the advantage of this design?", "code": "struct student {\n    char name[20];\n    struct student* sectionNext;\n    struct student* electiveNext;\n};", "opts": ["Allows traversal by multiple criteria (section/elective)", "Saves memory compared to single list", "Prevents duplicate entries automatically", "Eliminates need for pointers"], "ans": 0, "exp": "Each student node sits on a section chain and an elective chain at once.", "note": null}, {"sec": "q1c", "n": 8, "stem": "An array of size 10 is used to implement two stacks growing from opposite ends. Initially top1 = -1 and top2 = 10. When is the array full?", "code": null, "opts": ["top1 == top2", "top1 + 1 == top2", "top1 == 10", "top2 == -1"], "ans": 1, "exp": "The two tops are adjacent: no free slot between them.", "note": null}, {"sec": "q1c", "n": 9, "stem": "A node in a multilist can contain:", "code": null, "opts": ["Only one pointer", "Multiple pointers", "No pointer", "Only an array index"], "ans": 1, "exp": "One link per list the node belongs to.", "note": null}, {"sec": "q1c", "n": 10, "stem": "Suppose a sparse matrix is represented using a multilist. To visit all non-zero elements in a particular column, which pointer should be followed repeatedly?", "code": null, "opts": ["Right pointer", "Previous pointer", "Down pointer", "Header pointer"], "ans": 2, "exp": "Right walks a row; down walks a column.", "note": null}, {"sec": "q1c", "n": 11, "stem": "op1, op2 are two operators. What is the postfix expression for the infix expression given below: `a op1 b op2 c`", "code": null, "opts": ["a b c op2 op1 if op1 and op2 have the same precedence and are right associative", "a b c op2 op1 if op1 and op2 have the same precedence and are left associative", "a b op1 c op2 if op1 and op2 have the same precedence and are right associative", "a b op2 c op1 if op1 and op2 have the same precedence and are left associative"], "ans": 0, "exp": "Right associative means a op1 (b op2 c), so op2 is applied first: a b c op2 op1.", "note": null}, {"sec": "q1c", "n": 12, "stem": "While scanning: `{ A [ B ( C ) ] D ( E [ F ] ) }` Immediately after reading D, what is the exact content of the stack from bottom -> top?", "code": null, "opts": ["{[", "{[(", "{([", "{"], "ans": 3, "exp": "`(` is popped by `)`, then `[` by `]`. When D is read, only `{` is left.", "note": "The compiled key says A. Tracing the pushes and pops leaves only `{`, so this quiz marks D."}, {"sec": "q1c", "n": 13, "stem": "In matching of parentheses, if the stack is not empty when the input expression is completely processed, it implies", "code": null, "opts": ["there are more left parentheses than the right", "there are more right parentheses than the left", "anyway, parentheses are well balanced", "there can be no proper conclusion"], "ans": 0, "exp": "Every leftover marker is an unclosed opener.", "note": null}, {"sec": "q1c", "n": 14, "stem": "Convert the following infix expression to postfix: `A + B * (C ^ D - E) ^ (F + G * H) - I`. Assume ^ has the highest precedence and is right-associative.", "code": null, "opts": ["ABCD^E-FGH*+^*+I-", "ABCD^E-FGH*+^*I-+", "AB*CD^E-FG+H*^+I-", "ABCD^E-FGH*+^+*I-"], "ans": 0, "exp": "(C^D−E) → CD^E−; (F+G*H) → FGH*+; the ^ between them → …^; then B*, then A+, then −I at the end.", "note": null}, {"sec": "q1c", "n": 15, "stem": "At the end of processing of the expression,", "code": null, "opts": ["stack should have one and only one value", "stack should be empty", "stack may have more than one value; value at the top of the stack is the result", "stack may have more than value; value at the bottom of the stack is the result"], "ans": 0, "exp": "In postfix evaluation a valid expression leaves exactly one value: the result. More means too few operators.", "note": null}, {"sec": "q1c", "n": 16, "stem": "Which of the following is true of a skiplist?", "code": null, "opts": ["traversal - visiting all the elements - becomes faster", "elements should be arranged in order", "adding elements affects only the lower level", "Each level supports random access"], "ans": 1, "exp": "Skipping only makes sense on a sorted list. Full traversal still walks level 0 one node at a time.", "note": null}, {"sec": "q1c", "n": 17, "stem": "Input sequence: 1, 2, 3, 4, 5 is pushed into a stack in this order. Which output sequence cannot be generated using only stack operations?", "code": null, "opts": ["2 1 4 3 5", "3 2 1 5 4", "3 1 2 5 4", "4 3 5 2 1"], "ans": 2, "exp": "After 3 comes out, 2 sits on top of 1, so 1 cannot be next.", "note": null}, {"sec": "q1c", "n": 18, "stem": "Assume the stack must match (), [], and {} correctly. Which expression contains the first mismatch when scanned from left to right?", "code": null, "opts": ["{[()]}[({})]", "[{()}]({[]})", "{[(])}", "([{}]){[()]}"], "ans": 2, "exp": "In `{[(])}`, the `]` arrives while `(` is on top.", "note": null}, {"sec": "q1c", "n": 19, "stem": "Consider the postfix expression: `5 6 2 + * 12 4 / -` What is its value?", "code": null, "opts": ["37", "25", "45", "55"], "ans": 0, "exp": "6 + 2 = 8; 5 × 8 = 40; 12 / 4 = 3; 40 − 3 = 37.", "note": null}, {"sec": "q1c", "n": 20, "stem": "Convert: which infix expression will result in this postfix expression? `AB+C*`", "code": null, "opts": ["A+B*C", "(A+B)*C", "A+(B*C)", "AB+(C*)"], "ans": 1, "exp": "The + is applied before the *, so it needed parentheses.", "note": null}, {"sec": "q1c", "n": 21, "stem": "What happens when a closing parenthesis ) is encountered during infix-to-postfix conversion?", "code": null, "opts": ["Operators are popped to output until a matching ( is found and discarded", "The ) itself is pushed onto the stack", "All operands are removed from the output", "Nothing happens until the end of the expression"], "ans": 0, "exp": "Neither parenthesis appears in postfix.", "note": null}, {"sec": "q1c", "n": 22, "stem": "In the array implementation of a Stack ADT, the structure contains a char array and an integer `top_`. If the init_stack function initializes `top_` to -1, what does `top_` represent during subsequent stack operations?", "code": null, "opts": ["The number of elements currently in the stack.", "The index of the position where the next element can be added.", "The index of the last element added (the current top element).", "The maximum capacity of the stack array."], "ans": 2, "exp": "−1 is 'no top element yet', which fixes the meaning for every other function.", "note": null}, {"sec": "q1c", "n": 23, "stem": "In the algorithm for matching brackets of any kind, what happens if we use only one marker to push into the stack, no matter which type of bracket is encountered?", "code": null, "opts": ["()[]{} will not be considered well formed", "([{}]) will not be considered well formed", "([)] will be considered well formed", "none of these"], "ans": 2, "exp": "With one marker, only the counts and order are checked, never the bracket types.", "note": null}, {"sec": "q1c", "n": 24, "stem": "Which of the following is the defining characteristic of a multi-list data structure?", "code": null, "opts": ["Each node belongs to exactly one logical list, but the list contains multiple data types.", "Nodes can participate in multiple logical sequences simultaneously by containing multiple pointers", "It is simply a two-dimensional array of standard linked lists.", "It restricts traversal to only one direction across multiple arrays."], "ans": 1, "exp": "Several pointers per node, one per list.", "note": null}, {"sec": "q1c", "n": 25, "stem": "A standard infix-to-postfix converter treats exponentiation (^) as right-associative, but a buggy converter treats it as left-associative when deciding whether to pop operators of equal precedence. If we evaluate the expression `2 ^ 3 ^ 2 * 2 + 1`: What is the output value of the buggy evaluation? What is the output value of the correct evaluation?", "code": null, "opts": ["Buggy evaluation = 65; Correct evaluation = 513", "Buggy evaluation = 1025; Correct evaluation = 129", "Buggy evaluation = 129; Correct evaluation = 1025", "Buggy evaluation = 257; Correct evaluation = 1025"], "ans": 2, "exp": "Correct: 2^(3^2) = 512, × 2 = 1024, + 1 = 1025. Buggy: (2^3)^2 = 64, × 2 = 128, + 1 = 129.", "note": null}, {"sec": "q1c", "n": 26, "stem": "What causes a stack-based checker to immediately report an error before reaching the end of the string?", "code": null, "opts": ["The stack has more than 5 elements", "An opening bracket is pushed onto the stack", "A closing bracket appears when the stack is empty", "Two opening brackets appear in a row"], "ans": 2, "exp": "A closer with nothing open is fatal right away. (A type mismatch would be too, but it isn't listed.)", "note": null}, {"sec": "q1c", "n": 27, "stem": "In a stack-based parentheses matching algorithm, which of the following expressions would cause pop on an empty stack?", "code": null, "opts": ["(A+B)", "((A+B))", "(A+B))", "((A+B)"], "ans": 2, "exp": "The second `)` finds the stack already empty.", "note": null}, {"sec": "q1c", "n": 28, "stem": "Which data structure is used to convert an infix expression to postfix?", "code": null, "opts": ["stack of operands", "stack of operators", "queue of operands", "queue of operators"], "ans": 1, "exp": "Operands go straight to the output; only operators wait.", "note": null}, {"sec": "q1c", "n": 29, "stem": "Convert the given infix to postfix: `2 ^ 3 ^ 2 * 2 + 1`", "code": null, "opts": ["2 3 2 ^ ^ 2 * 1 +", "2 3 ^ 2 ^ 2 * 1 +", "2 3 2 2 ^ ^ * 1 +", "2 3 2 2 1 ^ ^ * +"], "ans": 0, "exp": "Right-associative ^ gives 2 3 2 ^ ^, then * 2 and + 1.", "note": null}, {"sec": "q1c", "n": 30, "stem": "During a search in a skip list, when the current node's next node contains a key greater than the search key, the algorithm generally:", "code": null, "opts": ["Moves up one level.", "Moves backward.", "Moves down one level.", "Restarts from the head."], "ans": 2, "exp": "Overshooting at this level means dropping down and continuing from the same node.", "note": null}, {"sec": "q1c", "n": 31, "stem": "A stack is used to validate: `{[(A+B) * (C-D)] + E}`. During processing, which condition guarantees that the expression is syntactically balanced?", "code": null, "opts": ["Stack must never become empty before the final symbol.", "Every closing delimiter must match the stack top, and the stack must be empty after processing all symbols.", "Number of opening delimiters must equal number of closing delimiters.", "Every opening delimiter must be followed immediately by its corresponding closing delimiter."], "ans": 1, "exp": "Both halves are needed: matched types as you go, and nothing left over.", "note": null}, {"sec": "q1c", "n": 32, "stem": "When checking (), [], and {}, what should be pushed onto the stack when an opening bracket is encountered?", "code": null, "opts": ["Always the parenthesis (", "Always the same marker", "different markers, one for each type of bracket", "nothing should be pushed"], "ans": 2, "exp": "The notes push the matching closer itself, so the check becomes `pop() == ch`.", "note": null}, {"sec": "q1c", "n": 33, "stem": "In the middle of processing of an expression with brackets, what does stack empty imply? What does stack has elements imply?", "code": null, "opts": ["expression balanced so far; expression has more left brackets than the right", "expression is not well balanced; expression has more left brackets than the right", "expression balanced so far; expression has more right brackets than the left", "expression is not well balanced; expression has more right brackets than the left"], "ans": 0, "exp": "Empty means everything opened so far is closed. Non-empty means some openers are still pending.", "note": null}, {"sec": "q1c", "n": 34, "stem": "Which of the following is not a good candidate for multilist?", "code": null, "opts": ["list students based on sections or based on elective selected", "list of words and for each word, the page number on which it appears in a book (index)", "list of cities and for each city, a list of places to visit", "list of subjects a student has taken in an exam and the grades in each subject"], "ans": 1, "exp": "The key picks the book index: it maps each word to page numbers and is only ever read one way, so no node needs to sit on two lists.", "note": "Arguable. C has the same one-directional shape; D is the notes' own student–course example, which is a genuine multilist."}, {"sec": "q1c", "n": 35, "stem": "Corrupted expression: `5 1 2 + 4 * + 3`. What's the final stack state, and what does it indicate?", "code": null, "opts": ["[17, 3]", "[17] valid", "Underflow at +", "[14,3,5]"], "ans": 0, "exp": "1 + 2 = 3; × 4 = 12; 5 + 12 = 17; then 3 is pushed with no operator. Two values left means the expression is invalid.", "note": null}, {"sec": "q1c", "n": 36, "stem": "Evaluate `6 3 2 4 + - *`.", "code": null, "opts": ["-18", "18", "-6", "Stack underflow"], "ans": 0, "exp": "2 + 4 = 6; 3 − 6 = −3; 6 × −3 = −18.", "note": null}, {"sec": "q1c", "n": 37, "stem": "When an operator is applied during postfix evaluation, what's the correct operand order?", "code": null, "opts": ["Operands aren't used in any specific order", "Order doesn't matter", "The first-popped operand always goes first", "The second-popped operand goes first"], "ans": 3, "exp": "The first pop is the right operand. For `a b -` you compute second − first.", "note": null}, {"sec": "q1c", "n": 38, "stem": "A stack is used to check whether the brackets in an expression are balanced. After scanning the entire expression, the algorithm finds that the stack is not empty. What does this indicate?", "code": null, "opts": ["The expression contains extra closing brackets.", "The expression contains one or more opening brackets that do not have matching closing brackets.", "The expression is balanced, but the stack was not cleared.", "The expression contains invalid operators."], "ans": 1, "exp": "Leftovers are unclosed openers.", "note": null}, {"sec": "q1c", "n": 39, "stem": "The major advantage of a multilist representation is:", "code": null, "opts": ["It eliminates pointers", "It allows multiple ways of traversing/accessing the same data", "It always requires less memory than arrays", "It sorts the data automatically"], "ans": 1, "exp": "One copy of the data, many views, so there are no duplicates to keep in sync.", "note": null}, {"sec": "q1c", "n": 40, "stem": "During stack-based parentheses checking, at what point can the expression be identified as invalid?", "code": null, "opts": ["When the stack first becomes empty", "When a ) is encountered while the stack is empty", "Only after all characters are processed", "none of these"], "ans": 1, "exp": "That is the one error the checker can report immediately.", "note": null}, {"sec": "q2a", "n": 1, "stem": "Which operation is more efficient in a doubly linked list compared to a singly linked list?", "code": null, "opts": ["Traversal from head to tail", "Insertion at the end", "Deletion of a given node", "Searching for a key"], "ans": 2, "exp": "Given only a pointer to the node, a DLL reaches its predecessor through `prev`. A singly linked list has to walk from the head to find it.", "note": null}, {"sec": "q2a", "n": 2, "stem": "head is a pointer to one of the nodes in the circular list. If `head != NULL`, how many nodes are printed?", "code": "p = head;\nwhile (p != head) {\n    printf(\"%d \", p->data);\n    p = p->next;\n}", "opts": ["0", "1", "Number of nodes", "Infinite"], "ans": 0, "exp": "`p` starts equal to `head`, so a top-tested loop never runs. That is why circular lists use do-while.", "note": null}, {"sec": "q2a", "n": 3, "stem": "Which condition can be used to detect completion of traversal in a circular linked list?", "code": null, "opts": ["ptr == NULL", "ptr == head after at least one traversal", "ptr->next == NULL", "ptr->prev == NULL"], "ans": 1, "exp": "Nothing in a circular list is NULL; you stop when you are back at the start.", "note": null}, {"sec": "q2a", "n": 4, "stem": "This code is used to traverse a circular linked list where head points to one of the nodes in the circular list. What happens?", "code": "p = head;\nwhile (p != NULL) {\n    printf(\"%d \", p->data);\n    p = p->next;\n}", "opts": ["All nodes are printed exactly once", "Only the first node is printed", "The loop becomes infinite", "Segmentation fault occurs immediately"], "ans": 2, "exp": "No link is ever NULL, so the loop goes round forever.", "note": null}, {"sec": "q2a", "n": 5, "stem": "p points to a node in DLL. If `p->prev_` is NULL, it implies", "code": null, "opts": ["list has only one node"], "ans": null, "exp": "The only thing `p->prev_ == NULL` tells you is that p is the first node (it is what `head_` points to). The list may have one node or many.", "note": "The source sheet lost options B–D, and its key answer (C) points at an option that is missing. Not scored."}, {"sec": "q2a", "n": 6, "stem": "There is no header or tailer node in the list. How to check whether the list is empty?", "code": "struct dll { node_t* head_; node_t* tail_; };\ntypedef struct dll dll_t;", "opts": ["both head_ and tail_ should be NULL.", "head_ should be NULL and tail_ may not be NULL", "tail_ should be NULL and head_ may not be", "none of these"], "ans": 0, "exp": "In a correct DLL they are grounded together: both NULL exactly when the list is empty.", "note": null}, {"sec": "q2a", "n": 7, "stem": "What will happen if `cl->head` is NULL?", "code": "void traverse(clist_t* cl) {\n    node_t* temp = cl->head;\n    do {\n        printf(\"%d \", temp->key);\n        temp = temp->next;\n    } while (temp != cl->head);\n}", "opts": ["Prints nothing and exits safely", "Infinite loop", "undefined behaviour", "Prints garbage values"], "ans": 2, "exp": "The do-while body runs once and evaluates `temp->key` with `temp == NULL`. Check for empty before the loop.", "note": null}, {"sec": "q2a", "n": 8, "stem": "What is the effect of new code added?", "code": "struct node { int key_; struct node *next_; };\ntypedef struct node node_t;\nstruct clist { node_t* head_; };\ntypedef struct clist clist_t;\nvoid add(clist_t *ptr_clist, int val) {\n    node_t* temp = create_node(val);\n    if (ptr_clist->head_ == NULL) {\n        ptr_clist->head_ = temp;\n        temp->next_ = temp;\n    } else {\n        temp->next_ = ptr_clist->head_->next_;\n        ptr_clist->head_->next_ = temp;\n    }\n    // new code\n    ptr_clist->head_ = ptr_clist->head_->next_;\n}", "opts": ["insertion happens before the node to which head_ points to", "insertion happens after the node to which head_ points to", "function will crash while adding to an empty circular list", "the node to which head_ points to gets deleted"], "ans": 1, "exp": "The node is linked in after the old `head_`, then `head_` advances onto it. For an empty list `head_->next_` is the node itself, so nothing crashes.", "note": null}, {"sec": "q2a", "n": 9, "stem": "temp points a node in the middle of a doubly linked list. What is the effect of this code?", "code": "struct node { int key_; struct node* prev_; struct node* next_; };\ntypedef struct node node_t;\n\ntemp->next_->prev_ = temp;", "opts": ["node to which temp points to gets deleted", "node next to the one to which temp points to gets deleted", "node prev to the one to which temp points to gets deleted", "does not change anything in the list"], "ans": 3, "exp": "In a consistent DLL, `temp->next_->prev_` already equals `temp`. The assignment rewrites the same value.", "note": null}, {"sec": "q2a", "n": 10, "stem": "Which statement is true for a circular singly linked list?", "code": null, "opts": ["The last node points to NULL", "The last node points back to the first node", "Every node has two links"], "ans": 1, "exp": "That is the whole definition.", "note": null}, {"sec": "q2a", "n": 11, "stem": "Which application commonly uses circular linked lists?", "code": null, "opts": ["Round-robin scheduling", "Binary search", "Recursion", "Binary tree traversal"], "ans": 0, "exp": "Each process gets a turn, then the pointer moves on and wraps around.", "note": null}, {"sec": "q2a", "n": 12, "stem": "A circular linked list has exactly one node. If head points to this node, which condition is true?", "code": null, "opts": ["head == NULL", "head->next == NULL", "head->next == head", "head->next->next == NULL"], "ans": 2, "exp": "The single node links to itself.", "note": null}, {"sec": "q2a", "n": 13, "stem": "A circular linked list is: 5 -> 10 -> 15 -> 20 -> 35 -> back_to_first_node. If p initially points to node 20, what is the value of `p->next->next->data`?", "code": null, "opts": ["5", "10", "15", "20"], "ans": 0, "exp": "20 → 35 → 5.", "note": null}, {"sec": "q2a", "n": 14, "stem": "Comment.", "code": "while (temp->next != NULL) temp = temp->next;\ntemp->prev->next = NULL;\nfree(temp);", "opts": ["always removes the last node correctly in the DLL", "always removes the first node correctly in the DLL", "would have undefined behaviour if the DLL has one node", "Would result in memory leak"], "ans": 2, "exp": "With one node, `temp->prev` is NULL and `temp->prev->next` dereferences it. The code also never updates head/tail.", "note": null}, {"sec": "q2a", "n": 15, "stem": "A doubly linked list contains: 5 <-> 10 <-> 15 <-> 20. A new node containing 12 is inserted before the node containing 15. Which of the following correctly updates the pointers? p points to the node containing 15.", "code": null, "opts": ["`new->next = p; new->prev = p->prev; p->prev = new;`", "`new->next = p; new->prev = p->prev; p->prev->next = new; p->prev = new;`", "`new->prev = p; new->next = p->next; p->next = new;`"], "ans": 1, "exp": "Four links change. `p->prev->next` must be set before `p->prev` is overwritten.", "note": null}, {"sec": "q2a", "n": 16, "stem": "A pointer called current points to a node in a non-empty circular list. What would this code do?", "code": "node_t* p = current;\nnode_t* q = p;\ndo {\n    p = p->next_;\n    q = q->next_->next_;\n} while (q != current);", "opts": ["p would point to a node half a way across from current in the circular list", "q would point to a node half a way across from current in the circular list", "both p and q will be same as current when the loop is exited", "the nodes may be traversed twice if the number of nodes is odd"], "ans": 3, "exp": "q moves two steps per iteration. With n odd, q only returns to `current` after going round twice (and p ends back at `current`). With n even, p stops halfway.", "note": null}, {"sec": "q2a", "n": 17, "stem": "There is no header or tailer node in the list. `head_ == tail_` implies", "code": "struct dll { node_t* head_; node_t* tail_; };\ntypedef struct dll dll_t;", "opts": ["either list is empty or list has one node", "that list is definitely empty", "that list has only one node", "none of these"], "ans": 0, "exp": "Both NULL means empty; both pointing to the same node means one node.", "note": null}, {"sec": "q2a", "n": 18, "stem": "A doubly linked list contains n nodes. A pointer p points directly to the node in the middle of the list containing value X. What operation can be performed without a loop?", "code": null, "opts": ["deleting this node requires a loop", "adding this value to the data in the next node requires a loop", "inserting a node before p requires a loop", "adding this value to every node in the list requires a loop"], "ans": 3, "exp": "Deleting p, inserting before it and touching `p->next` are all a few pointer operations. Only 'every node' needs a traversal.", "note": null}, {"sec": "q2a", "n": 19, "stem": "A pointer p initially points to the node containing 30. The following operations are performed. What will be the resulting doubly linked list?", "code": "// 10 <-> 20 <-> 30 <-> 40 <-> 50\np = p->next;\np->prev->next = p->next;\np->next->prev = p->prev;", "opts": ["10 <-> 20 <-> 30 <-> 40 <-> 50", "10 <-> 20 <-> 40 <-> 50", "10 <-> 20 <-> 30 <-> 50", "10 <-> 30 <-> 40 <-> 50"], "ans": 2, "exp": "The first line moves p onto 40. The next two lines unlink p's node, so 40 is removed: 10 20 30 50.", "note": "The compiled key says B. It overlooks the first line moving p to 40, so this quiz marks C."}, {"sec": "q2a", "n": 20, "stem": "When we delete an element from a doubly linked list", "code": null, "opts": ["head and tail will never change", "head could change, tail will never change", "tail could change, head will never change", "none of these"], "ans": 3, "exp": "Deleting the first node changes head, deleting the last changes tail, and deleting the only node changes both.", "note": null}, {"sec": "q2b", "n": 21, "stem": "A queue is implemented using a circular list using an array of size 5. The queue uses the convention: front points to the first element; rear points to the position where the next element will be inserted. The queue is empty when front == rear. The queue is full when (rear + 1) % 5 == front. Initially, front = rear = 0. The following operations are performed: ENQUEUE(10), ENQUEUE(20), ENQUEUE(30), DEQUEUE(), ENQUEUE(40), ENQUEUE(50). Which of the following is TRUE?", "code": null, "opts": ["The queue contains 10, 20, 30, 40, 50", "The queue contains 20, 30, 40, 50 and the queue is full", "The queue contains 20, 30, 40 and one insertion is still possible", "The queue becomes full immediately after ENQUEUE(40)"], "ans": 1, "exp": "After the operations front = 1 and rear = 0 (wrapped). (0 + 1) % 5 = 1 = front, so it is full with 4 items: capacity is 5 − 1.", "note": null}, {"sec": "q2b", "n": 22, "stem": "dequeue operation", "code": null, "opts": ["always changes the rear", "might change the rear", "never changes the rear", "none of these"], "ans": 1, "exp": "In the list version, removing the only node must ground the rear as well.", "note": null}, {"sec": "q2b", "n": 23, "stem": "A queue implemented using a circular list in an array of size 5 uses `int Q[5]; int front = 0, rear = 0;` with the convention that the queue is empty when front == rear, and one slot is always kept empty. What is the maximum number of elements that can be stored?", "code": null, "opts": ["5", "4", "3", "Depends on the initial value of front"], "ans": 1, "exp": "One slot is sacrificed so the same test can mean empty or full: 5 − 1 = 4.", "note": null}, {"sec": "q2b", "n": 24, "stem": "In a simple array-based queue without circular reuse, the queue has: front = 2, rear = 5 and the array size is 6. After two dequeues, which problem can occur even though unused locations exist at the beginning of the array?", "code": null, "opts": ["next element will be enqueued at index 0", "on next enqueue, queue will signal full", "on next dequeue, queue will signal empty", "next enqueue will depend on the value of front"], "ans": 1, "exp": "rear is already at the last index. Without wrap-around the freed slots at the front can't be reused.", "note": null}, {"sec": "q2b", "n": 25, "stem": "If both the head (front) and the tail (rear) pointers of a linked-list queue are equal, what does this mathematically imply about the state of the queue?", "code": null, "opts": ["The queue is definitely empty.", "The queue definitely has exactly one node.", "It implies either an empty queue or a one-node queue.", "The queue is full."], "ans": 2, "exp": "Both NULL, or both at the single node.", "note": null}, {"sec": "q2b", "n": 26, "stem": "Consider the following condition in a queue implemented using a circular list. The modulo operation is primarily used to:", "code": "temp = (ptr_queue->rear_ + 1) % MAXSIZE;\nptr_queue->rear_ = temp;\nif (!is_full(ptr_queue)) ptr_queue->key_[temp] = key;", "opts": ["Detect an empty queue", "Detect a full queue", "Wrap the rear index around the array", "Shift all queue elements"], "ans": 2, "exp": "`% MAXSIZE` turns MAXSIZE back into 0.", "note": null}, {"sec": "q2b", "n": 27, "stem": "Consider a queue implemented using circular list in an array of size 5. Initially: front = 0, rear = 4. One element is deleted from the queue. Which statement is correct?", "code": null, "opts": ["Queue remains full", "Queue becomes empty", "The position at index 0 can be reused", "No further insertion is possible"], "ans": 2, "exp": "Deleting frees the front slot, and the wrap-around lets rear reach it.", "note": null}, {"sec": "q2b", "n": 28, "stem": "In the array-based implementation of a queue, what could the `front_` and `rear_` indices be set to upon initialization?", "code": null, "opts": ["Always -1", "Always 0", "Any valid index in the array", "MAXSIZE"], "ans": 2, "exp": "The notes' convention only needs front == rear at the start. 0 is just a convenient choice.", "note": null}, {"sec": "q2b", "n": 29, "stem": "What problem occurs when the queue contains exactly one element?", "code": "void dequeue() {\n    Node *p = front;\n    front = front->next;\n    free(p);\n}", "opts": ["front becomes NULL but rear remains invalid", "when front becomes NULL, rear automatically becomes NULL.", "free(p) is not right; it should be free(Front);", "front->next is dereferencing a dangling pointer"], "ans": 0, "exp": "After freeing the last node, rear still points to it. The fix is `if (front == NULL) rear = NULL;`.", "note": null}, {"sec": "q2b", "n": 30, "stem": "Consider a circular queue with `#define MAXSIZE 5`, `front_ = 3; rear_ = 4;`. The next enqueue operation computes: `temp = (++rear_) % MAXSIZE;` What is the value of temp?", "code": null, "opts": ["5", "4", "0", "1"], "ans": 2, "exp": "++rear_ is 5, and 5 % 5 = 0.", "note": null}, {"sec": "q2b", "n": 31, "stem": "Consider a linear queue implemented using an array of size 5 - not a circular list implementation, with: front = 0, rear = 4. The queue contains five elements. Now, two Dequeue() operations are performed. What happens when an attempt is made to perform Enqueue(60) using the standard linear-queue condition: `if (rear == MAX - 1) printf(\"Overflow\");`", "code": null, "opts": ["60 is inserted at index 0", "60 is inserted at index 2", "Overflow occurs even though there are two unused positions", "The queue automatically shifts all elements to the left"], "ans": 2, "exp": "The linear test only looks at rear. This is the false-full problem the circular version fixes.", "note": null}, {"sec": "q2b", "n": 32, "stem": "A printer receives print jobs in the following order: Job A -> Job B -> Job C -> Job D. Each job is processed completely before the next job is selected. Which data structure is suitable for this task?", "code": null, "opts": ["queue", "priority queue", "stack", "circular list with time slicing"], "ans": 0, "exp": "First come, first served: FIFO.", "note": null}, {"sec": "q2b", "n": 33, "stem": "A queue is used to manage customers at a single-counter bank, strictly following FIFO. A new policy allows a manager to pull out and serve any customer from the middle of the line immediately, then the line continues as before. What does this scenario violate?", "code": null, "opts": ["The rule that a queue cannot be implemented using arrays", "The requirement that a queue must have a fixed capacity", "The fundamental FIFO property that defines a queue", "The rule that a queue must always be empty before insertion"], "ans": 2, "exp": "A queue removes only at the front.", "note": null}, {"sec": "q2b", "n": 34, "stem": "Assume that both front and rear refer to filled positions in the array implementation of the queue. Consider an array implementation of a queue with front = 2 and rear = 5 and array size is 10. How many elements are currently present?", "code": null, "opts": ["2", "3", "4", "5"], "ans": 2, "exp": "Both ends are filled: indices 2, 3, 4, 5, so rear − front + 1 = 4.", "note": null}, {"sec": "q2b", "n": 35, "stem": "A linear queue is implemented using an array Q[0...4]. Initially, front = rear = -1. The following operations are performed: Enqueue(10); Enqueue(20); Enqueue(30); Dequeue(); Enqueue(40); Enqueue(50); Which of the following is the correct final state?", "code": null, "opts": ["Q = [20, 30, 40, 50, _], front = 1, rear = 4", "Q = [_, 20, 30, 40, 50], front = 1, rear = 4", "Q = [20, 30, 40, 50, _], front = 0, rear = 3", "Overflow occurs during Enqueue(50)"], "ans": 1, "exp": "Nothing shifts in a linear queue. 10 leaves index 0 (front = 1), and 40 and 50 fill indices 3 and 4.", "note": null}, {"sec": "q2b", "n": 36, "stem": "In a queue implemented using a circular list in an array of size N, the next position of rear is calculated as:", "code": null, "opts": ["rear + 1", "rear - 1", "(rear + 1) % N", "(rear - 1) % N"], "ans": 2, "exp": "Advance and wrap.", "note": null}, {"sec": "q2b", "n": 37, "stem": "Consider the following operations on an initially empty queue. What is the final element in the queue?", "code": "enqueue(10)\nenqueue(20)\ndequeue()\nenqueue(30)\ndequeue()", "opts": ["10", "20", "30", "Queue is empty"], "ans": 2, "exp": "10 leaves first, then 20. Only 30 remains.", "note": null}, {"sec": "q2b", "n": 38, "stem": "A queue is implemented using two stacks, S1 and S2. Enqueue always pushes onto S1. Dequeue first checks if S2 is empty - if so, it pops all elements from S1 and pushes them onto S2, then pops from S2. If S2 is not empty, it pops directly from S2. Given the operations: Enqueue(1), Enqueue(2), Dequeue(), Enqueue(3), Dequeue(), Dequeue(), Enqueue(4), Dequeue() - what is the sequence of values returned by the four Dequeue() calls, in order?", "code": null, "opts": ["1, 2, 3, 4", "4, 3, 2, 1", "1, 3, 2, 4", "2, 1, 4, 3"], "ans": 0, "exp": "The transfer into S2 reverses the order once, restoring FIFO. Any correct queue returns 1, 2, 3, 4 here.", "note": null}, {"sec": "q2b", "n": 39, "stem": "A queue performs: enqueue(10), enqueue(20), enqueue(30), dequeue(), dequeue(). What is now at the front of the queue?", "code": null, "opts": ["10", "20", "30", "Queue is empty"], "ans": 2, "exp": "10 and 20 are gone.", "note": null}, {"sec": "q2b", "n": 40, "stem": "Queue Using a Linked List: During an enqueue or dequeue operation on a linked-list queue, under what specific conditions do both the front and rear pointers need to be modified?", "code": null, "opts": ["During every enqueue and dequeue operation.", "Only when the queue reaches its maximum capacity constraint.", "When enqueueing the very first node (modify front), or when dequeueing the only remaining node (modify rear) in the queue.", "When calling free() on the front of a non-empty queue with multiple nodes."], "ans": 2, "exp": "These are the two boundary cases in the notes' enque/deque.", "note": null}, {"sec": "q2b", "n": 41, "stem": "A queue is implemented using a singly linked list with pointers front and rear. Which operations can both be performed in time independent of the number of elements in the queue?", "code": null, "opts": ["enqueue only", "dequeue only", "enqueue and dequeue", "Neither"], "ans": 2, "exp": "Links point from front towards rear (design 2), so both ends take a few operations.", "note": null}, {"sec": "q2b", "n": 42, "stem": "In a linked queue, when the last remaining element is deleted, how should the fields be reset.", "code": null, "opts": ["front = rear = NULL", "front = rear = 0", "rear = NULL and no change to front", "front = NULL and no change to rear"], "ans": 0, "exp": "Both ends are grounded.", "note": null}, {"sec": "q2b", "n": 43, "stem": "In a list implementation of a queue,", "code": null, "opts": ["it is possible that the front is NULL and the rear is not", "it is possible that the rear is NULL and the front is not", "rear = front definitely implies that the queue is empty", "none of these"], "ans": 3, "exp": "A correct implementation grounds both together (so A and B can't happen), and front == rear can also mean one node.", "note": null}, {"sec": "q2b", "n": 44, "stem": "Consider: `pq->rear++; pq->data[pq->rear] = key;` This code is most likely part of:", "code": null, "opts": ["Dequeue", "Enqueue", "Peek", "Initialization"], "ans": 1, "exp": "It advances rear and stores a key.", "note": null}, {"sec": "q2b", "n": 45, "stem": "A printer receives print jobs in the following order: Job A -> Job B -> Job C -> Job D. The jobs are processed in the order in which they arrive. Which is the best data structure to hold these jobs?", "code": null, "opts": ["queue", "stack", "priority queue", "circular list with time slicing"], "ans": 0, "exp": "Arrival order is FIFO.", "note": null}, {"sec": "q2c", "n": 46, "stem": "A hospital emergency department uses a priority queue to manage patients. A smaller priority number indicates a more critical patient. The queue is implemented using a sorted singly linked list, with the highest-priority patient maintained at the front. Initially: Front -> [P1,2] -> [P2,5] -> [P3,7] -> [P4,9] -> NULL. The following patients arrive in this order: P5 with priority 1, P6 with priority 6, P7 with priority 10. The system then performs two DEQUEUE operations. Which patients are served?", "code": null, "opts": ["P5, P1", "P7, P4", "P1, P2", "data insufficient to answer the question"], "ans": 0, "exp": "Sorted: P5(1), P1(2), P2(5), P6(6), P3(7), P4(9), P7(10). The front two are served.", "note": null}, {"sec": "q2c", "n": 47, "stem": "For an unordered-array implementation of a priority queue, which of the operations requires time proportional to the number of elements in the priority queue?", "code": null, "opts": ["isEmpty()", "initialize()", "dequeue()", "enqueue()"], "ans": 2, "exp": "Find the maximum by a full scan, then shift left to close the gap.", "note": null}, {"sec": "q2c", "n": 48, "stem": "Consider a priority queue where higher value means higher priority. P = 2, Q = 5, R = 1, S = 4. What is the order of dequeuing?", "code": null, "opts": ["P, Q, R, S", "R, P, S, Q", "Q, S, P, R", "S, Q, P, R"], "ans": 2, "exp": "5, 4, 2, 1.", "note": null}, {"sec": "q2c", "n": 49, "stem": "Suppose smaller priority numbers indicate higher priority. J1 = 4, J2 = 2, J3 = 1, J4 = 3. Which job will be processed first?", "code": null, "opts": ["J1", "J2", "J3", "J4"], "ans": 2, "exp": "Priority 1 is the smallest number.", "note": null}, {"sec": "q2c", "n": 50, "stem": "A CPU maintains jobs using a priority queue implemented as an unsorted array. A larger number means higher priority. Initially: J1 20, J2 50, J3 10, J4 40, J5 30. The CPU performs: 1. Insert J6 with priority 60. 2. Execute (delete) the highest-priority job. A student claims: \"Since J6 has the highest priority and is inserted last, deleting the highest-priority job requires a few operations not proportional to the number of elements in the priority queue.\" For n jobs, which is the correct conclusion?", "code": null, "opts": ["The student is correct; deletion is always a few operations", "Insertion is a few operations and deletion is a few operations", "Insertion is a few operations and deletion requires number of operations proportional to the number of elements in the priority queue", "Both operations require time proportional to log(n) to base 2 where n is the number of elements in the priority queue."], "ans": 2, "exp": "The data structure doesn't know J6 is the maximum until it scans everything.", "note": null}, {"sec": "q2c", "n": 51, "stem": "In an unordered-list implementation of a priority queue, where can a newly inserted element generally be placed?", "code": null, "opts": ["Only at the beginning", "Only at the end", "At any convenient position, with a few operations", "Only in sorted order"], "ans": 2, "exp": "Order is ignored on insert. The notes add at the rear so that ties stay FIFO.", "note": null}, {"sec": "q2c", "n": 52, "stem": "A job scheduler uses a priority queue where a job's priority is dynamically recalculated as (original priority - waiting time), and lower values are served first. Job X enters with priority 10, Job Y enters with priority 6, and Job Z enters with priority 8. After both X and Z have waited 5 time units in the queue (while Y has waited 0, having just entered), which job is served next?", "code": null, "opts": ["Job Y, since it has the lowest original priority value among all three jobs", "Job Z, since its effective priority becomes 3, the lowest among the three", "Job X and Job Z tie exactly, so the scheduler must reject the request", "Job X, since its effective priority becomes 5, the lowest among the three"], "ans": 1, "exp": "X = 10 − 5 = 5, Y = 6, Z = 8 − 5 = 3. The lowest value is Z.", "note": null}, {"sec": "q2c", "n": 53, "stem": "A student implements a priority queue as an unordered list, inserting every new element at the end of the list without comparing it to existing elements. A classmate argues this design is \"broken\" because the list looks disorganized. Why is this design still a valid priority queue implementation?", "code": null, "opts": ["Priority queues never need comparisons at any stage of their operation", "The list automatically becomes sorted the moment a removal operation is called", "It is not a valid implementation, since a priority queue must always stay sorted", "Ordering is enforced only during removal, when the highest-priority element is located and extracted"], "ans": 3, "exp": "The ADT only promises what dequeue returns. Where the ordering work happens is an implementation choice.", "note": null}, {"sec": "q2c", "n": 54, "stem": "An airline boards passengers using a priority queue based on ticket class (Business > Premium > Economy), with FIFO order within the same class. A Business passenger checks in, then two Economy passengers, then another Business passenger. Which passenger boards second?", "code": null, "opts": ["The first Business passenger who checked in", "The second Business passenger who checked in", "The first Economy passenger who checked in", "The second Economy passenger who checked in"], "ans": 1, "exp": "Both Business passengers go before any Economy passenger.", "note": null}, {"sec": "q2c", "n": 55, "stem": "A hospital emergency system assigns priority as follows: Critical -> 1, Serious -> 2, Normal -> 3. Patients arrive in the order: P1(Normal), P2(Critical), P3(Serious), P4(Critical). If smaller priority number means higher priority and patients with the same priority are served FIFO, what is the service order?", "code": null, "opts": ["P1, P2, P3, P4", "P2, P4, P3, P1", "P4, P2, P3, P1", "P2, P3, P4, P1"], "ans": 1, "exp": "Critical in arrival order (P2, P4), then Serious (P3), then Normal (P1).", "note": null}, {"sec": "q2c", "n": 56, "stem": "Consider the following function for an unordered priority queue. What is the purpose of this code?", "code": "node *temp = head;\nnode *max = head;\nwhile(temp != NULL) {\n    if(temp->priority > max->priority) max = temp;\n    temp = temp->next;\n}", "opts": ["Insert a node", "Find the highest-priority node", "Delete the first node", "Reverse the list"], "ans": 1, "exp": "A linear max-search. Strict `>` keeps the earliest node among equal priorities.", "note": null}, {"sec": "q2c", "n": 57, "stem": "Elements: A = 3, B = 1, C = 2. Assuming smaller number means higher priority, which element should be deleted first?", "code": null, "opts": ["A", "B", "C", "All at the same time"], "ans": 1, "exp": "1 is the highest priority here.", "note": null}, {"sec": "q2c", "n": 58, "stem": "How does a Priority Queue fundamentally determine which component to remove first during a dequeue operation?", "code": null, "opts": ["It always removes the component that was added first (FIFO).", "It removes the component with the highest priority first.", "It always removes the component that was added last (LIFO).", "It alternates between the highest and lowest values."], "ans": 1, "exp": "Priority first; FIFO only breaks ties.", "note": null}, {"sec": "q2c", "n": 59, "stem": "A hospital ER uses a priority queue where lower numbers = higher priority (1 = critical). Patients arrive with priorities 3, 1, 4, 1, 2 in that order. Ties are broken by arrival order (stable). In what order are they treated?", "code": null, "opts": ["Priority 1 (1st arrival), priority 1 (2nd), priority 2, priority 3, priority 4", "Priority 4, priority 3, priority 2, priority 1, priority 1", "Priority 3, priority 1, priority 4, priority 1, priority 2"], "ans": 0, "exp": "Sort ascending and keep the two 1s in arrival order.", "note": null}, {"sec": "q2c", "n": 60, "stem": "Using an unordered list Priority Queue (lower value = higher priority), the following elements (priority, label) are inserted in this order: (5,A), (2,B), (8,C), (2,D). Ties in priority are broken by insertion order (FIFO). If removeMin() is called twice, which two labels are removed, in order?", "code": null, "opts": ["A, then C", "B, then D", "D, then B", "B, then A"], "ans": 1, "exp": "Both have priority 2; B arrived first.", "note": null}, {"sec": "q2c", "n": 61, "stem": "If the jobs have the same priority, the one which joined the queue earlier is expected to be dequeued first. Which job should be dequeued in the priority queue implemented using an unordered list with both head and tail?", "code": null, "opts": ["The one nearest to the front with the highest priority", "The one farthest from the front with the highest priority", "Any node in the priority queue with the highest priority", "question is wrong; no two jobs can have the same priority"], "ans": 0, "exp": "New jobs join at the tail, so among equal priorities the one nearest the front is the oldest.", "note": null}, {"sec": "q2c", "n": 62, "stem": "In an ordered array implementation of the priority queue, deque is at the end of the array and not the beginning for reasons of efficiency. If jobs have the same priority, deque the jobs in FIFO order. Where should the job be enqueued?", "code": null, "opts": ["at the end of the array; requires only a few operations", "at the beginning of the array; may require shifting of jobs", "to the right of jobs with the same priority", "to the left of jobs with the same priority"], "ans": 3, "exp": "Dequeue takes from the right end, so older equal-priority jobs must sit to the right of newer ones. The notes' loop shifts while `priority >= new priority`, which lands the new job to their left.", "note": "The compiled key says C. That would serve the newest of equal jobs first (LIFO), contradicting the question's FIFO rule and the notes' `>=` loop, so this quiz marks D."}, {"sec": "q2c", "n": 63, "stem": "If two elements in a priority queue have the same priority, which principle is commonly used?", "code": null, "opts": ["LIFO", "FIFO", "Random", "Reverse ordering"], "ans": 1, "exp": "Arrival order breaks ties.", "note": null}, {"sec": "q2c", "n": 64, "stem": "When implementing a priority queue using an unordered list, which operation is considered NOT efficient, and why?", "code": null, "opts": ["Enqueue is not efficient because it requires traversing the list to find the absolute end.", "Dequeue is not efficient because the number of operations in the worst case is proportional to the number of elements in the priority queue.", "Initialize is not efficient because it must allocate memory for all possible priorities upfront.", "Check for empty is not efficient because it must scan all elements to verify priority constraints."], "ans": 1, "exp": "With a rear pointer, enqueue is a few operations. Dequeue has to scan for the maximum.", "note": null}, {"sec": "q2c", "n": 65, "stem": "In a priority queue with higher the value, higher the priority, the following 4 jobs have been serviced in this order: A D B C. Each of them has a distinct priority and the highest priority value is 4 and the least is 1. What would be the priorities of these jobs?", "code": null, "opts": ["A = 4, B = 2, C = 1, D = 3", "A = 1, B = 3, C = 4, D = 2", "A = 1, B = 2, C = 3, D = 4", "cannot decide based on the input provided"], "ans": 0, "exp": "Service order is descending priority: A 4, D 3, B 2, C 1.", "note": null}, {"sec": "q2c", "n": 66, "stem": "An unordered-array priority queue stores jobs with ids: [12, 5, 20, 8, 15] and the corresponding priorities are: [not visible in the uploaded source]. If the leftmost highest-priority element is removed, which element is deleted?", "code": null, "opts": ["12", "5", "8", "20"], "ans": null, "exp": "Without the priorities there is no way to say. The method: scan left to right with strict `>`, so the first maximum wins.", "note": "The priority row is missing from the source sheet, and the key marks it N/A. Not scored."}, {"sec": "q2c", "n": 67, "stem": "Which representation maintains elements according to priority so that deletion of the highest-priority element can be done efficiently from one end?", "code": null, "opts": ["Unordered list", "Ordered list", "Unordered array", "Simple FIFO queue"], "ans": 1, "exp": "In an ordered list the highest priority sits at the front.", "note": null}, {"sec": "q2c", "n": 68, "stem": "Which of the following is correct?", "code": null, "opts": ["only enqueue requires number of operations proportional to the number of nodes in the priority queue", "only dequeue requires number of operations proportional to the number of nodes in the priority queue", "both require a few operations independent of number of nodes in the priority queue", "both require number of operations proportional to the number of nodes in the priority queue"], "ans": 1, "exp": "This is true of the unordered implementations. For ordered ones it would be A.", "note": "The source gives no implementation for this question. The key assumes an unordered list/array."}, {"sec": "q2c", "n": 69, "stem": "A priority queue contains A = 2, B = 4, C = 1, D = 4, where larger priority value means higher priority. The elements are inserted in the order A, B, C, D. If the priority queue follows FIFO for elements having the same priority, what is the order in which the elements are deleted?", "code": null, "opts": ["B, D, A, C", "D, B, A, C", "B, A, D, C", "D, A, B, C"], "ans": 0, "exp": "The 4s in arrival order (B, D), then 2, then 1.", "note": null}, {"sec": "q2c", "n": 70, "stem": "In an unordered list implementation of a priority queue, a new element is generally:", "code": null, "opts": ["Inserted according to priority", "Inserted at any convenient position without maintaining priority order", "Always inserted at the front", "Always inserted at the rear"], "ans": 1, "exp": "Unordered means insertion ignores priority.", "note": null}];
+</script>
+<script>
+(function () {
+  var SECS = [
+    { id: 'q1a', title: 'L4 revision: C fundamentals' },
+    { id: 'q1b', title: 'L8: Stack and list' },
+    { id: 'q1c', title: 'L13: Skiplist and multilist' },
+    { id: 'q2a', title: 'Doubly and circular linked lists' },
+    { id: 'q2b', title: 'Queue' },
+    { id: 'q2c', title: 'Priority queue' }
+  ];
+  var LETTERS = 'ABCD';
+  var STORE = 'dsa-guide-quiz-v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fmt(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
+  function key(q) { return q.sec + '-' + q.n; }
+
+  var nodes = {};
+
+  SECS.forEach(function (sec) {
+    var host = document.getElementById(sec.id);
+    var qs = QUIZ.filter(function (q) { return q.sec === sec.id; });
+    var head = document.createElement('div');
+    head.className = 'sec-head';
+    head.innerHTML = '<h3>' + esc(sec.title) + '</h3><span class="tag" data-tag="' + sec.id + '"></span>';
+    host.appendChild(head);
+
+    qs.forEach(function (q) {
+      var art = document.createElement('article');
+      art.className = 'mcq';
+      art.id = key(q);
+      var flag = q.ans === null ? '<span class="flag">not scored</span>' : (q.note ? '<span class="flag">key corrected</span>' : '');
+      if (q.ans !== null && q.note && !/compiled key says/.test(q.note)) flag = '<span class="flag">see note</span>';
+      var html = '<p class="stem"><span class="qid">Q' + q.n + '</span>' + fmt(q.stem) + flag + '</p>';
+      if (q.code) html += '<pre class="m">' + esc(q.code) + '</pre>';
+      html += '<div class="opts">';
+      q.opts.forEach(function (o, i) {
+        html += '<button type="button" class="opt" data-i="' + i + '"><span class="l">' + LETTERS[i] + '</span><span>' + fmt(o) + '</span></button>';
+      });
+      html += '</div>';
+      if (q.ans === null) html += '<button type="button" class="btn reveal">Show explanation</button>';
+      html += '<div class="exp hidden"></div>';
+      art.innerHTML = html;
+      host.appendChild(art);
+      nodes[key(q)] = { q: q, el: art };
+
+      art.addEventListener('click', function (ev) {
+        var b = ev.target.closest('.opt, .reveal');
+        if (!b || state[key(q)] !== undefined) return;
+        if (q.ans === null) { state[key(q)] = -1; }
+        else if (b.classList.contains('opt')) { state[key(q)] = +b.getAttribute('data-i'); }
+        else return;
+        save(); paint(key(q)); tally();
+      });
+    });
+  });
+
+  function paint(k) {
+    var n = nodes[k], q = n.q, el = n.el, pick = state[k];
+    var opts = el.querySelectorAll('.opt');
+    var exp = el.querySelector('.exp');
+    var rv = el.querySelector('.reveal');
+    el.classList.remove('done', 'right', 'wrong');
+    Array.prototype.forEach.call(opts, function (o) { o.classList.remove('is-right', 'is-wrong'); o.removeAttribute('aria-pressed'); });
+    if (pick === undefined) { exp.classList.add('hidden'); exp.innerHTML = ''; if (rv) rv.classList.remove('hidden'); return; }
+    el.classList.add('done');
+    if (rv) rv.classList.add('hidden');
+    var verdict;
+    if (q.ans === null) { verdict = 'Explanation'; }
+    else {
+      opts[q.ans].classList.add('is-right');
+      if (pick >= 0) {
+        opts[pick].setAttribute('aria-pressed', 'true');
+        if (pick === q.ans) { el.classList.add('right'); verdict = 'Correct'; }
+        else { opts[pick].classList.add('is-wrong'); el.classList.add('wrong'); verdict = 'Answer ' + LETTERS[q.ans]; }
+      } else { verdict = 'Answer ' + LETTERS[q.ans]; }
+    }
+    exp.innerHTML = '<b>' + verdict + '</b>' + fmt(q.exp) + (q.note ? '<p class="note">' + fmt(q.note) + '</p>' : '');
+    exp.classList.remove('hidden');
+  }
+
+  var count = document.getElementById('count');
+  function tally() {
+    var tot = { a: 0, r: 0, s: 0 };
+    SECS.forEach(function (sec) {
+      var a = 0, r = 0, s = 0;
+      QUIZ.forEach(function (q) {
+        if (q.sec !== sec.id || q.ans === null) return;
+        s++;
+        var p = state[key(q)];
+        if (p !== undefined && p >= 0) { a++; if (p === q.ans) r++; }
+      });
+      tot.a += a; tot.r += r; tot.s += s;
+      var txt = r + ' / ' + s + ' correct' + (a ? ' · ' + a + ' tried' : '');
+      document.querySelector('[data-tag="' + sec.id + '"]').textContent = txt;
+      var sc = document.querySelector('[data-sc="' + sec.id + '"]');
+      if (sc) sc.textContent = r + '/' + s;
+    });
+    count.textContent = tot.r + ' correct of ' + tot.a + ' tried · ' + tot.s + ' scored';
+  }
+
+  Object.keys(nodes).forEach(paint);
+  tally();
+
+  document.getElementById('revealAll').addEventListener('click', function () {
+    Object.keys(nodes).forEach(function (k) {
+      if (state[k] === undefined && !nodes[k].el.classList.contains('hidden')) { state[k] = -1; paint(k); }
+    });
+    save(); tally();
+  });
+  document.getElementById('resetAll').addEventListener('click', function () {
+    state = {}; save();
+    Object.keys(nodes).forEach(paint); tally();
+  });
+
+  var find = document.getElementById('find');
+  var quizSecs = SECS.map(function (s) { return document.getElementById(s.id); });
+  find.addEventListener('input', function () {
+    var term = find.value.trim().toLowerCase();
+    Object.keys(nodes).forEach(function (k) {
+      var el = nodes[k].el;
+      el.classList.toggle('hidden', !!term && el.textContent.toLowerCase().indexOf(term) === -1);
+    });
+    quizSecs.forEach(function (s) {
+      var any = s.querySelector('.mcq:not(.hidden)');
+      s.classList.toggle('hidden', !any);
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var id = e.target.id;
+        links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + id); });
+      });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    sections.forEach(function (s) { io.observe(s); });
+  }
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,990 @@
+# DSA ESA past papers, transcribed by tools/esax.py from materials/DSA/PYQs (figures cropped into img/). Not solved.
+
+=== esa-2024-may-1-1 | May 2024 · set 1 | UE22CS252A · Data Structures and its Applications · 2022 batch papers
+@ 1.a | 6 | Write a program to find the length of a doubly linked list. Ex : 1<->3 <->2<->8<- >7<->6 should print 6. If the list is empty, print 0. Handle the boundary conditions. Assume the following structure definition: struct Node
+             {
+             int data;
+             struct Node* prev;
+             struct Node* next;
+             };
+@ 1.b | 8 | Write a C function to convert an infix expression to prefix using stack
+@ 1.c | 6 | Write a function to insert a node from the front of a circular list struct node
+             {
+                 int data;
+                 struct node *next;
+             }
+             void front_insert(struct node **p, int x)
+             {
++ //TO DO
+             }
+@ 1.d | 5 | With steps, convert infix to postfix and prefix form:
++ A-B/(C*D^E)
+@ 2.a | 8 | . A circular Queue is implemented using an array and is defined as follows typedef struct Queue
+             {
+             int front, rear,capacity;
+             int *array;
+             }Queue;
++ Provide C code for the following functions
+             int Isfull(Queue *PQ) // PQ is pointer to Queue type variable
+             int sempty(Queue *PQ)
+             int Insert(Queue *PQ, int ele)// successful insertion return 1 and 0 otherwise
+             int Delete( Queue *PQ)// return the deleted element and -1 for unsuccessful
++ deletion
+@ 2.b | 6 | Construct a Binary Search Tree for the following 16,17,12,19,13,15,21,14,8,11,22.
++ Traverse in inorder & postorder
+@ 2.c | 7 | Write a Program to create an expression tree.
+@ 2.d | 4 | Mention the AVL tree traversal mechanism
+@ 3.a | 9 | With step construct a B-Tree of order 4 for the following : 23,45,78,67,45,22,18.
+@ 3.b | 8 | With steps, construct a maximum heap for the following list using top down approach: 1 , 5, 4, 2, 3, 7, 9, 8.
+@ 3.c | 8 | Write a C program to implement DFS for a digraph using Adjacency List
+@ 4.a | 5 | i)Explain the different ways of representing a graph with a suitable example.---- ----------------> 2Marks ii)How does the BFS graph traversal work? Explain with a simple example -------------- -------> 4Marks
+@ 4.b | 10 | 1. Construct a trie for the following patterns: --------6M implicity, sample, horror, simple, aging, aggressive, manner, absolute, aparently, manage, system, present.
++ 2. Mention any 4 applications of Trie Trees?---4M
+@ 4.c | 5 | Write a function to insert element into hash.
+@ 4.d | 5 | Consider the following :
++ input = 19,26, 13, 68,18 hash functiom h(k)= k mode 6 By applying separate chaining, draw hash table.
+
+=== esa-2023-dec-1-2 | Dec 2023 · set 1 | UE22CS252A · Data Structures and its Applications · 2022 batch papers
+@ 1.a | 4 | Convert the given infix expression ((A+B)-C*(D/E))+F to postfix and prefix expressions, and then evaluate the expressions using the provided values:
++ Given values: A=8, B=3, C=4, D=18, E=6, F=7
+@ 1.b | 6 | Design a singly linked list that can store elements in either ascending or descending order based on user preference. Implement a function,
+              void   ordered_ins( int x ) { }     , which inserts a given element into the linked
++ list while maintaining the specified order.
+@ 1.c | 4 | What does the following code snippet do? Explain the functionality implemented in the given code.
++ Consider the following Node structure for doubly linked list
+              struct Node {
+                  char data;
+                  struct Node* next;
+                  struct Node* prev;
+              };
+              int isWHATTT(struct Node* head)
+              {
+                  struct Node *start = head, *end = head;
+                      while (end->next != NULL)
+                    {         end = end->next;      }
+                  while (start != end && start->prev != end)
+                    {
+                      if (start->data != end->data) {
+                          return 0;
+                      }
+                      start = start->next;
+                      end = end->prev;
+                  }
+                  return 1;
+              }
+@ 1.d | 6 | Complete the following code to PUSH the elements onto the STACK and POP the elementsfrom the STACK. Check the boundary conditions as well.
+              void push(int s[],int *t, int x)
+              {
++ //TO DO
+              }
+              int pop(int s[],int *t)
+              {
++ //TO DO
+              }
+@ 1.e | 5 | Explain the following each with an example.
++ 1. Dynamic Memory Allocation 2. Applications of STACKS.
+@ 2.a | 9 | Explain the concept of a circular queue. What problem does it solve, and how does it overcome the limitations of a regular linear queue? Implement a circular queue and perform the following operations efficiently:
++ • Enqueue multiple elements in a loop.
++ • Dequeue elements until the queue is empty.
++ • Display the elements of the circular queue at any point during the operations.
+@ 2.b | 6 | Consider the following sequence of elements.
++ Given sequence: [8, 3, 10, 1, 6, 14, 4, 7, 13] Construct a binary search tree and traverse the same in PREORDER and POSTORDER techniques.
+@ 2.c | 4 | Convert the following Forest to a Binary Tree.
+! img/esa-2022-2-2c-1.png
+@ 2.d | 6 | Write recursive functions to perform the following operations on a binary search tree.
++ i. Find the number of nodes in a BST.
++ ii. Search for an element in a BST.
++ ( Note: write only the functions).
+              void no_of_nodes(TREE *root)
+              {
++ //TO DO
+              }
+              void bstsearch(TREE *root,int key)
+              {
++ //TO DO
+              }
+@ 3.a | 5 | You are tasked with implementing a function to create an expression tree from a given postfix expression. The expression may consist of variables (single lowercase letters) and binary operators ('+', '-', '*', '/'). The goal is to construct a binary tree that represents the hierarchical structure of the expression.
++ Write a C function named create_exptree that takes a postfix expression as input and returns the root of the expression tree. The function should adhere to the following specifications:
+              struct Node* createExpressionTree(char exp[]);
++ postfixExpression: A null-terminated string representing a postfix expression. The expression contains single lowercase letters representing variables and binary operators ('+', '-', '*', '/').
++ TREE* create_exptree(TREE *root, char exp[])
+              { TREE *temp,*new;
+                char ch;
+                int i=0;
+                  while(exp[i]!='\0')
+                  {
+                  ch=exp[i];
+                  new=(TREE *)(malloc(sizeof(TREE)));
+                  new->info=ch;
+                  new->left=NULL;
+                  new->right=NULL;
++ // TODO
+                  }
+                  return new;
+              }
+@ 3.b | 8 | Explain the following with an example:
++ 1. Representation of Graphs 2. Priority Queues using Heaps.
+@ 3.c | 6 | Create an AVL (Adelson-Velsky and Landis) Tree from a given sequence of elements.
++ [10, 5, 15, 2, 7, 12, 20].
++ Perform the following operations on the tree step by step an balance the tree to create an AVL tree.
++ 1. Insert 9, 30 and 45.
++ 2. Now insert 18 and 16 respectively.
++ Write the final balanced AVL tree.
+@ 3.d | 6 | Consider an undirected graph as shown below.
++ Traverse the graph using Depth-First Search (DFS) and Breadth-First Search (BFS) algorithms. Let the start vertex be 4.
++ What data structure is used in either of the algorithms?
+! img/esa-2022-2-3d-1.png
+@ 4.a | 6 | Assume initially empty B-tree.
++ Perform the following operations in the given order.
++ i. Construct a B-Tree of order 3 for the following elements entered in the order as given below : 78, 52, 81, 40, 33, 90, 85, 20 and 38. ii. Insert 100 , 120 and 140 into the tree.
++ iii. Delete 90 from the tree.
++ Write the final B tree of order 3.
+@ 4.b | 5 | Build a max heap for the following list of elements:
++ 12, 35, 87, 26, 9, 28, 7.
++ Perform the following operations:
++ Delete the maximum element one after the other and now show the maxheap .
+@ 4.c | 4 | Construct a trie tree for the following strings:
++ That, There, This, Does, Did.
+@ 4.d | 10 | Draw the 11-entry hash that results from using the hash function h(i) = 2i mod 11 to hash keys 12, 44, 13, 88, 23, 94, 11, 39, 20, 16, 5. Show the hash table when collisions are handled by using (i) Separate Chaining (ii) Linear Probing.
++ Where’ i’ is the key element used in the hash function.
+
+=== esa-2023-dec-1-3 | Dec 2023 · set 1 | UE22CS252A · Data Structures and its Applications · 2022 batch papers
+@ 1.a | 5 | Write a program to find the length of a doubly linked list. Ex : 1<->3 <- >2<->8<->7<->6 should print 6. If the list is empty, print 0. Handle the boundary conditions. Assume the following structure definition: struct Node
+              {
+                  int data;
+                  struct Node* prev;
+                  struct Node* next;
+              };
+@ 1.b | 5 | Specify the Structure of a node for a sparse matrix represented using Multilists (linked list-based representation). -------------->3 Marks For a given sparse Matrix, represent/draw a multi-list ------------------->2 Maks 2 0 0 0 4 0 0 3 0 0 0 0 8 0 0 1 0 0 6 0
+@ 1.c | 5 | Write a method to print individual digits of a number separated by a hyphen. Eg. 17852 should print 1-7-8-5-2. You are required to use a stack with the standard stack operations - push, pop, top, isEmpty, size Note: No need to give the implementation for push() pop() is empty () etc..
+              void digit_seperate(int decimal)
+              {
++ // TODO
+              }
+@ 1.d | 5 | With relevant steps, evaluate the following postfix expressions, 1. 2 3 * 2 1- + 5 3 * + 2. 6 4 + 2 5 - + 3 2 * -
+@ 1.e | 5 | You are given two singly linked lists, you are required to insert nodes of the second list into the first list at alternate positions of the first list. For example, if the first list is 5->7->17->13->11 and the second is 12->10- >2->4->6, then the first list should become 5->12->7->10->17->2->13->4- >11->6 and the second list should become empty.
++ Note: The nodes of the second list should only be inserted when there are positions available. For example, if the first list is 1->2->3 and the second list is 4->5->6->7->8, then first list should become 1->4->2->5->3->6 and second list to 7->8.
++ consider the following structure:
++ struct Node
+              {
+                  int data;
+                  struct node *next;
+              };
++ No need to write the main(), createnode() & Display(). Specify the assumptions made.
+@ 2.a | 4 | A Queue of integers is defined as follows typedef struct Queue
+              {
+              int *Q;
+              int front;
+              int rear;
+              int size;
+              } Queue;
++ Write a recursive C function to reverse the given Queue without using another queue or any other data structure.
+              void reverse (Queue *ptrq).
+              {
++ //TODO
+              }
+@ 2.b | 5 | Implement enqueue and dequeue operations of a circular queue using an array Q of size N. Assume f is in front of the queue initialized to -1 and r is the rear initialized to -1
+@ 2.c | 6 | Construct a Binary Search Tree for the following: ---------------------2M 67,90,34,89,23,66,99,12,63,10,85,30 Perform the preorder & postorder traversal for the same(before deletion) ------------------------------2M Delete 34 and redraw the tree---------------------------------2M
+@ 2.d | 6 | i) Consider the following node and queue structure:
++ typedef struct node
+              {
+              int info;
+              int priority;
+              struct node *next;
+              } NODE;
++ typedef struct queue
+              {
+              NODE *front;
+              } QUEUE;
++ Implement a dequeue operation for ascending priority queue using a linked list. --------------------------------------> 3 Marks
+              int dequeue(QUEUE *pq);
+              {
++ //TODO
+              }
++ II) With relevant steps, construct a MIN HEAP using a top-down approach
+              for the following:     45, 78, 24, 90, 65, 72, 34,12,67,40.        ------------------------ 3
++ Marks
+@ 2.e | 4 | What does the following code do for the binary search tree?
++ struct node
+              {
+                int data;
+                struct node *left;
+                struct node *right;
+              };
++ a. int what(struct node *t)
+               {
+                  if(t==NULL)
+                   return 0;
+                 if((t->left==NULL)&&(t->right==NULL))
+                   return 1;
+                 int l=what(t->left);
+                 int r=what(t->right);
+                 return(l+r);
+               }
++ b. int what(struct node *t)
+                {
+                  while(t->left!=NULL)
+                   t=t->left;
+                  return(t->data);
+                }
+@ 3.a | 8 | With relavent steps, construct an AVL Tree :            78,90,88,65,23,17,15.        ----
++ --------------------- 4 Marks Re-draw the tree after splaying 23 ----------------------------4 Marks
+@ 3.b | 6 | i)Explain the different ways of representing a graph with a suitable example.--------------------> 2Marks ii)How does the BFS graph traversal work? Explain with a simple example - --------------------> 4Marks
+@ 3.c | 6 | Write a program that can find the number of connected components in a graph using depth-first search (DFS). Use the Adjacency Matrix representation of the graph.
+@ 3.d | 5 | Construct a B-Tree of order 3 for the following elements:
++ 10 9 8 7 6 5 4 3 2 1
+@ 4.a | 5 | Write a function to search a word in a trie. Return 1 if the word is found, 0 otherwise.Consider the following node definition struct trienode
+              {
+                 struct trienode* child[26];
+                 int endofword;
+              };
+@ 4.b | 6 | Construct a suffix trie tree for the word “ REVERSIBLE”. Also, write a compressed tree for the same.
+@ 4.c | 8 | Draw the 11-entry hash that results from using the hash function h(i) = (2i+5) mod 11 to hash keys - 12, 44, 13, 88, 23, 94, 11, 39, 20, 16, 5. Show the hash table when collisions are handled by using (i) Chaining (ii) Linear Probing.
+@ 4.d | 6 | Write a C Program to create a hashtable and insert the values into a hash table and avoid collision using a quadratic probing technique. Consider the hash function key%n.
+
+=== esa-2023-dec-2-4 | Dec 2023 · set 2 | UE22CS252A · Data Structures and its Applications · 2022 batch papers
+@ 1.a | 8 | Provide structure definition for node of a circular singly linked list and write a C function to perform ordered insertion in a circular singly linked list (2M+6M) M:Marks
+@ 1.b | 8 | Write a C function to convert an infix expression to prefix expression using stack (Do not give code for stack functions)
+@ 1.c | 9 | A polynomial consists of a set of terms, where each term consists of coefficient and exponent. Assume this polynomial is stored in a singly linked list (without header node) for which we maintain pointer to the first node, each node corresponds to a specific term of the polynomial (Assume terms are stored in descending order of exponents).
++ i) Write structure definition for a node of polynomial-------------(2M) ii) Assume two input polynomials are stored in the linked lists pointed by node pointers PolyA and PolyB, write a C function to add these two polynomials to generate linked list resPoly which represents resultant polynomial ---------------(7M)
+@ 2.a | 8 | A circular Queue is implemented using an array and is defined as follows typedef struct Queue
+             {int front, rear,capacity;
+             int *array;
+             }Queue;
++ Provide C code for the following functions
+             int Isfull(Queue *PQ) // PQ is pointer to Queue type variable
++ (1M)
+             int isempty(Queue
++ *PQ) (1M)
+             int Insert(Queue *PQ, int ele)// successful insertion return 1 and 0
++ otherwise (3M)
+             int Delete( Queue *PQ)// return the deleted element and -1 for
++ unsuccessful deletion (3M)
+@ 2.b | 8 | Provide structure definition for node of a binary tree represented using linked representation.------------------2M Write an iterative C function to traverse a Binary tree (Linked Representation) using Postorder traversal technique. Do not give function definitions for any auxiliary data structure required.-----------6M
+@ 2.c | 9 | Assume a binary search tree is created using linked representation and populated with the integer keys. Fill in the code for the following functions 1. bstnode* findmin(bstnode * root)// accepts the address of root node of binary search tree and returns the address of the node with the minimum value (3M) 2. This function should create a sorted singly linked list from the data present in binary search tree sllnode* create_ssll_from_BST(bstnode *root)// accepts the address of root node of binary search tree and returns pointer to first node of created linked list (6M) (Note: provide code for additional functions required if any)
+@ 3.a | 8 | Given a threaded binary tree where the NULL left and NULL right pointers of a node are made to point to the inorder predecessor and successor respectively, write a iterative function to traverse the tree in inorder. If this function is used to traverse a threaded binary search tree, what can you say about the traversal sequence (6M+2M)
+@ 3.b | 8 | Construct an AVL Tree from the key values 12, 8, 9, 20, 10, 15, 3, 11, 5. List any one key which when inserted in the resultant tree will result in Left Left balance violation. (7M+1M)
+@ 3.c | 9 | Write a C function to create a min heap (array representation) form the given set of integer keys using bottom up heap construction. (6M) Using this procedure construct a heap for the keys: 9, 3, 7, 4, 5, 6, 1, 2 (3M)
+@ 4.a | 8 | Draw the hash table that results after inserting the keys 33, 10, 9, 13, 12, 45, 26 under the following conditions: The size of the hash table is 12. Open addressing and double hashing is used to resolve collisions. The hash function used is H(k) = k mod 12 The second hash function is: H (k) = 7 – (k 2 mod 7) (6M) What is the advantage of using double hashing over linear probing (2M)
+@ 4.b | 8 | Give structure definition for a node of a Trie Tree. (2M) Write C function to print all the words of specific length stored in a Trie Tree (6M)
+@ 4.c | 9 | For the given graph, provide adjacency matrix and adjacency list representation. (3M) Write a C function to determine the vertices reachable form a given source vertex in a graph (Adjacency List Representation) using BFS. Do not give code for auxiliary data structure used. (6M)
+! img/esa-2022-4-4c-1.png
+
+=== esa-2024-jul-1-5 | Jul 2024 · set 1 | UE22CS252A · Data Structures and its Applications · 2022 batch papers
+@ 1.a | 8 | Assume the node of a singly linked list is defined as
+              struct Node {
+                  int data;
+                  struct Node* next;
+              };
+              typedef struct Node Node;
++ Given two singly linked lists representing integer numbers each node represents a digit Write a C function to add the integers represented by these two lists and store the sum in a new linked list and return it Function Prototype: Node* addTwoLists(Node* first, Node* second Input:
++ List1: 5->6->3 // represents number 563 List2: 8->4->2 // represents number 842 final list 1->4->0->5
+@ 1.b | 8 | Write structure definition for a node of a doubly linked list. 2M Write a C functions to 1. Insert a node at the end of circular doubly linked list. 3M 2. check if the given doubly linked list is circular or not? 3M
+@ 1.c | 9 | Write C function to convert an expression from infix to postfix form using stack data structure (do not provide code for stack operations (Push, Pop, isempty, isfull ) --------------------5M Trace the function to convert the given expression from infix to postfix -------------------4M 1. ((a+b)*c – (d-e) / (f+g))
+@ 2.a | 9 | What is a circular queue? Implement enqueue and dequeue operations of a circular queue using an array Q of size N. Assume f is in front of the queue initialized to -1 and r is the rear initialized to -1. Mention any two applications of the circular queue. (1M+3M+3M+2M)
+@ 2.b | 8 | What is a binary tree? Define the following for a binary tree. (i) Depth of a node (ii) Height of a node (iii) Inorder traversal Determine Depth and height of each of the node in the following binary tree also provide the sequence in which the nodes will be visited using inorder traversal
+! img/esa-2022-5-2b-1.png
+@ 2.c | 8 | Create a binary search tree for the following numbers. 20,30,10,18, 25,40,15,12,14,13,5 Show the tree after deletion of 10. 6M+2M
+@ 3.a | 8 | Write a C function to create an expression tree from a postfix expression given as input---------------------8M
+@ 3.b | 8 | Given an undirected graph represented as adjacency matrix, write a function using DFS (Depth First Search) to find the number of connected components and label the nodes belonging to each component with label ids starting from 1. (8M) Example the following graph has 3 components, id for vertices {0,1,2,3} is 1, {4,5,6 } is 2 and {7,8} is 3
+! img/esa-2022-5-3b-1.png
+@ 3.c | 9 | What is an AVL Tree.
++ Construct an AVL tree for the given keys 73,11,56,97,88,45,55,61 Redraw tree after deleting 88
+@ 4.a | 9 | Mention different collision handling techniques used in the construction of hash tables--------3M Write a C function for open address hashing using quadratic probing for collision resolution. --------6M
+@ 4.b | 8 | What is a prefix trie? Write a C function to print all the words stored in a prefix trie. -------------2M+6M
+@ 4.c | 8 | Let us consider a simple hash function as “key mod 7” and a sequence of keys as 50, 700, 76, 85, 92, 73, 101. Give the hash table contents resulting from Linear Probing and quadratic probing.
+
+=== esa-2024-jul-1-6 | Jul 2024 · set 1 | UE22CS252A · Data Structures and its Applications · 2022 batch papers
+@ 1.a | 7 | Explain how malloc() and calloc() functions work in C with syntax . Highlight the differences between the two with examples.
+@ 1.b | 8 | Write a program to count the number of nodes in a circular doubly linked list.
++ Input: 3<->6<->9<->12<->(back to 3) Output: 4
+@ 1.c | 5 | Define a sparse matrix. Why is a multilist representation preferred over a 2D array in such cases?
+@ 1.d | 5 | Define a stack. What are the key stack operations? Explain how stack follows LIFO (Last In First Out) with an example.
+@ 2.a | 8 | A deque (double-ended queue) is implemented using the following structure:
+             typedef struct DNode {
+                 int data;
+                 struct DNode* prev;
+                 struct DNode* next;
+             } DNode;
++ Write two separate functions in C:
++ 1. void insertFront(DNode **front, DNode **rear, int value) 2. void insertRear(DNode **front, DNode **rear, int value) Note: Just write the functions
+@ 2.b | 7 | What is a Priority Queue? List the key operations of a priority queue. How does it ensure priority-based ordering?
+@ 2.c | 6 | List and explain the three standard traversal methods for binary trees (in-order, pre-order, post-order). What is the order of visiting nodes in each case?
+@ 2.d | 4 | What does the following codes do?
++ 1. int mystery(struct NNode* root)
+             {
+                 if(root == NULL)
+                     return 0;
+                 if(root->firstChild == NULL)
+                     return 1 + mystery(root->nextSibling);
+                 return mystery(root->firstChild) + mystery root->nextSibling);
+             }
++ 1. int mystery(struct node* root, int min, int max)
+             {
+                 if (root == NULL) return 1;
+                 if (root->data < min || root->data > max) return 0;
++ return mystery(root->left, min, root->data - 1) &&
+                        mystery(root->right, root->data + 1, max);
+             }
+@ 3.a | 8 | Write an algorithm to insert a node into an AVL tree . Show how rotations are used to restore balance, with a dry run for inserting: 10, 20, 30.
+@ 3.b | 6 | Construct a binary expression tree for the postfix expression: a b + c d e + * *
+@ 3.c | 5 | Differentiate between min-heap and max-heap with respect to: · Structure · Insertion · Deletion · Use cases
+@ 3.d | 6 | Write a C function to find out whether there is a path between any two vertices in a graph
+@ 4.a | 6 | Define a B-Tree. Explain the rules for insertion with an example.
+@ 4.b | 8 | Construct a Trie for the following list of words:
++ ["the", "there", "their", "a", "any", "answer", "an"]
+@ 4.c | 6 | Given hash function: h(i) = i mod 10, insert the following keys using linear probing :
++ 89, 18, 49, 58, 69, 79, 90
+@ 4.d | 5 | Explain linear probing, quadratic probing, and double hashing.
+
+=== esa-2024-jul-1-7 | Jul 2024 · set 1 | UE22CS252A · Data Structures and its Applications · 2022 batch papers
+@ 1.a | 6 | Write a C program that:
++ Creates a structure Book with fields id, title, and price.
++ Uses calloc() to allocate memory for an array of 5 books.
++ Accepts user input to fill all fields and prints them.
++ Demonstrate why calloc() is used instead of malloc() in this context.
+@ 1.b | 6 | Write a C code to create a multi-linked list representation of a sparse matrix.
++ Each non-zero element should be stored in a node with pointers to: The next element in the same row .
++ The next element in the same column .
++ Implement a function to:
++ Traverse and print the non-zero elements row-wise.
++ Hint: Use a node structure with row, col, value, right, and down pointers.
+@ 1.c | 7 | Write a C function to convert an infix expression to a postfix expression using a stack implemented with arrays . Your function code should handle:
++ Operands (single-letter variables) Operators: +, -, *, /, ^ Parentheses: ( and ) Demonstrate the conversion for the input: A + B * (C ^ D - E) ^ (F + G * H) - I
+@ 1.d | 6 | Explain the Tower of Hanoi problem.
++ Write a recursive C function to solve it for n disks and print the steps. Trace the function calls for n = 3 and show how recursion uses the call stack to execute steps.
+@ 2.a | 6 | Implement a priority queue using an array of structures in C. Each element should have:
++ A data field (int) A priority field (int, lower number = higher priority) Write functions to:
++ Insert a new element in correct position Delete the highest-priority element Display queue
+@ 2.b | 6 | In a group of 11 people standing in a circle, every 5th person is eliminated until only one person remains.
++ (a) Write a C function code using a circular linked list to solve the Josephus problem for given values of n and k.
++ (b) Using your program, determine the safe position for:
++ n = 11 (number of people) k = 5 (eliminate every 5th person) (c) Clearly show the order of elimination and the final safe position.
+@ 2.c | 6 | You are given the following N-ary tree, i) Convert this N-ary tree to its binary tree equivalent using the left- child right-sibling representation .
++ Draw the resulting binary tree.
++ (ii) Explain briefly the main advantage of this binary tree representation of an N-ary tree.
++ A / ∣ \ B C D / \ \ E F G
+@ 2.d | 7 | Given this BST constructed by inserting in order:
++ 25, 15, 50, 10, 22, 35, 70 (i) Write the Preorder , Inorder , and Postorder traversal sequences. (ii) Delete node 15 from the BST and redraw the tree. Indicate which deletion case you applied and why.?
+@ 3.a | 5 | 1.Given the postfix expression: A B + C D E + * * ,Construct the binary expression tree corresponding to this postfix expression. 2.Explain the main advantage of a threaded binary search tree (TBST) over a regular binary search tree.
+@ 3.b | 5 | Given the following elements: 45, 20, 15, 30, 10 (i) Build a Min Heap using array representation by inserting elements one by one.
++ Show the state of the array after all insertions . (ii) Identify the element that would be deleted first if this Min Heap was used to implement a priority queue .
++ (iii) Mention and briefly explain one application each of: A binary heap in operating systems A tree in compilers
+@ 3.c | 8 | Insert the elements 6, 7, 9, 3, 2, 5, 8 into an initially empty AVL tree.
++ (i) Show the tree after each insertion , indicating the shape, balance factors, and clearly marking any rotation(s) applied (specify type: LL, RR, LR, or RL).
++ (ii) Draw the final AVL tree , annotated with node heights and balance factors.
++ (iii) Briefly explain why each rotation was necessary at its respective step.
+@ 3.d | 7 | Given a graph with 5 vertices and the following edges:
++ 1–2, 1–4, 2–3, 3–4, 4–5 (i) Represent the graph using both:
++ Adjacency Matrix Adjacency List (ii) Write a C function for BFS traversal using adjecency list. (iii)Perform both Depth-First Search (DFS) and Breadth-First Search (BFS) starting from vertex 1.
+@ 4.a | 5 | i) Explain how B-Trees are used in database indexing .
+             (ii)  Show how a     B-Tree of order 4       changes with these insertions: 15, 5, 25,
++ 35, 10, 20, 30, Show splits and final structure.
+@ 4.b | 5 | You are given the following words: "car", "cat", "dog", "dart" (i) Construct a Trie for these words. Show the trie structure clearly. (ii) Perform the following operations and explain each step: Search for "cat" Insert "care" Delete "car" (only if it's a terminal word, not part of another word)
+@ 4.c | 9 | Given a hash table of size 11, and keys: 21, 33, 12, 44, 23, 9
+             Use the    hash function      : h1(k) = k % 11
+             Use   double hashing        with secondary hash: h2(k) = 7 - (k % 7)
++ (i) Insert the keys using double hashing . Show probe sequences and final table.
++ (ii) Explain how double hashing reduces primary and secondary clustering compared to linear probing.
+@ 4.d | 6 | You are given a TRIE Tree storing the following words: "go", "gone", "good", "god", "goal" (i) Construct the TRIE and mark terminal nodes.
++ (ii) Implement a prefix-based word prediction for the prefix "go". List all possible completions.
++ (iii) Suggest how such a structure helps implement search bars and text suggestion in mobile apps.
+
+=== esa-2024-jul-0-8 | Jul 2024 | Data Structures and its Applications · 2022 batch papers
+@ 1.a | 6 | Give 3 reasons for preferring an array over a list. Similarly, give 3 reasons why a list is preferred over an array.
++ Write a Code to insert a node at a specified position of a singly linked list. Handle all boundary Conditions Node definition:
++ struct node
+              {
+                  int data;
+                  struct node *next;
+              };
+@ 1.b | 6 | Write a function to sort the linked list.
+              Ex : 4 → 2 → 1 →   5. After sorting: 1   →  2 → 4 → 5.
++ struct node
+              {
+              int data;
+              struct node *next;
+              };
+              void sort(struct node **h)
+              {
++ // TO DO
+              }
++ Do not write the main function
+@ 1.c | 7 | Given an integer doubly linked list, with Head and Tail pointers, print the list so that alternate elements from the beginning and end of the list are printed. 12345 should print 15243 and 123456 should print 162534. Your method should handle border conditions.
++ typedef struct dnode
+              {
+              int data;
+              struct dnode *prev;
++ struct dnode *next
+              } DNODE;
+              void AlternatePrint(DNODE *Head,, DNODE *Tail);
+              {
++ //TODO
+              }
+@ 1.d | 6 | With Steps, convert the following infix expression to its equivalent postfix and prefix expressions. Write the equivalent binary expression tree.
++ A * ( B + D) / E – F * (G + H / K)
+@ 2.a | 8 | Write a program to convert infix to postfix expression Note : Do not write Code for main, push, pop, isfull , isempty & peek function
+@ 2.b | 4 | List two applications of stacks and two applications of queues.
+@ 2.c | 10 | Draw a Binary Search Tree with these numbers showing the intermediate trees.
++ 44, 17, 88, 32, 28, 65, 54, 29, 82, 76, 97 --->4Marks Also Give the preorder, inorder & postorder Traversal -> 2 marks each
+@ 2.d | 3 | Write a code to insert an element into heap tree
+@ 3.a | 8 | What are the different types of rotations performed on an AVL tree- Explain with simple example Construct an AVL tree for the following elements: 10, 11, 13, 8, 7, 9, 12
+@ 3.b | 6 | Write the BFS and DFS traversal for the following graph. Consider starting vertex is 1 for both the traversals. Use lexicographic orderin
+! img/esa-2022-8-3b-1.png
+@ 3.c | 6 | aGiven a threaded binary tree where the NULL left and right pointers of a node are made to point to the inorder predecessor and successor respectively, write an iterative function to traverse the tree in order. If this function traverses a threaded binary search tree, what can you say about the traversal sequence?
++ struct tnode
+              {
+               int data;
+               struct tnode *left;
+               struct tnode *right;
+               bool lthread; //false if points to child node
+               bool rthread; // false if points to child node
+              };
+@ 3.d | 5 | Define the terminologies with simple example:
++ a. Cycle in a graph b. Path
+@ 4.a | 7 | Write a C function for close address hashing using separate chaining for collision resolution.
+@ 4.b | 8 | Consider a hash table size is 11 and the following keys are mapped into the table. 10, 35, 54, 67, 70, 82, 3, 29, 24, 20 Consider the hash function key % tableSize is used.
++ i) Show the contents of the hash table when the collision is resolved using linear probing.
++ ii) Show the contents of the hash table when the collision is resolved using quadratic probing.
+@ 4.c | 5 | Write a note on trie data structure? What are the applications of a trie?
++ Construct a trie tree for the words in lexicographic order - ant, boy, money, bat, application, apple, symbol, monkey, apps
+@ 4.d | 5 | Construct a suffix tree and compressed tree for the word "banana"
+
+=== esa-2024-jul-0-9 | Jul 2024 | Data Structures and its Applications · 2022 batch papers
+@ 1.a | 6 | a) Define a Singly linked List b) Write down any two advantages of Singly linked list over arrays.
+@ 1.b | 8 | Write a function to implement the following for a singly linked list a) Insert a node at the end of the list b) Count the number of nodes using recursion.
+@ 1.c | 8 | Define Stack as a data structure. Write the push, pop and display operations of a stack implemented as an array.
+@ 1.d | 3 | Convert the following infix expression to postfix and prefix (A+B) ∗ (C−D)/E
+@ 2.a | 3 | Define Queue as a Data Structure.
+@ 2.b | 8 | Implement the following operations on a circular queue a) Insert b) Delete c) Display
+@ 2.c | 8 | What is a binary Tree ? Draw a binary search tree by inserting the following numbers 10,8,11,2,1,6,14,13,16,4,3, and 5
+@ 2.d | 6 | Write functions to implement the following operations of binary Tree a) Preorder Traversal b) Finding the height of the tree
+@ 3.a | 8 | What is an AVL Tree ? Explain the different rotations done to transorm a unbalanced Binary search tree to a balanced one.
+@ 3.b | 8 | Construct an AVL tree for the list 5, 6, 8, 3, 2, 4, 7 by successive insertions
+@ 3.c | 6 | Explain any two representations of Graphs
+@ 3.d | 3 | Write a function to implement the DFS traversal of a graph represented as adjacency matrix
+@ 4.a | 8 | Create a B Tree of order 3 by inserting the following elements in the sequence:
++ 1, 5, 4, 2, 3, 7, 9, 8. Recreate the tree after deleting 4.
+@ 4.b | 6 | What does it mean for a directed graph to be strongly connected or weakly connected? Write a function using DFS to check if a directed graph represented as adjacency matrix is strongly connected.
+@ 4.c | 8 | Write a function to insert a key in a Trie. Assume the following structure of a Trie node.
++ struct trienode
+              {
+                struct trienode *child[255];
+                int endofword;
+              }
+@ 4.d | 3 | Explain the following a)Quadratic Probing b) Double Hashing
+
+=== esa-2024-may-0-10 | May 2024 | Data Structures and its Applications · 2022 batch papers
+@ 1.a | 6 | struct node
+             {
+                 int key;
+                 struct node *link;
+             };
+             typedef struct node node_t;
++ struct list
+             {
+                 node_t *head;
+             };
+             typedef struct list list_t;
++ Using the above structure declarations and given two singly lists in the ascending order, write a function to return the number of nodes that have the same keys across both the lists.
+             int to_check(list_t *, list_t *)   : // function prototype to check if two lists are equal,
++ return 1 if equal and 0 if not equal
+@ 1.b | 8 | Given the following structure declarations struct node
+             {
+               int key;
+               struct node *next;
+               struct node *prev;
+               };
+               typedef struct node node_t;
++ struct dlist
+               {
+                   node_t* head;
+               };
+              typedef struct dlist dlist_t;
++ Wrie a function to delete the first occurance of a node given its value in a doubly linked list.
+             void delete_node(dlist_t*, int)       :delete the first occurance of a node given its
++ value
+@ 1.c | 8 | Implement stack of integers in C by using an array int S{STACKSIZE]. Where S[0] is used to contain the index of the top element of the stack. S[1] through S[STACKSIZE-1] contain the elements of the stack. Write the functions for push, pop. Also check for stack overflow and underflow.
+             void push(int *S, int key) // implements push
+             int pop(int *S) // implements pop
+@ 1.d | 3 | Convert the following infix expression to post fix and prefix A + ((( B - C) * ( D - E ) + F ) / G ) $ ( H - J) Note : $ is the exponent operator
+@ 2.a | 8 | Given a Circular Queue of size MAX _ SIZE , having n integers, Write a functions to insert an element into the queue and delete element from the queue. The following is the structure declaration and the function prototype to be used struct queue
+             {
+                 int *cq;
+                 int f,r,size;
+             };
+             typedef struct queue queue_t;
+             int qinsert(queue_t*,int); // inserts an integer
+              int qdelete(queue_t*); // deletes from the queue
+@ 2.b | 6 | Write a recursive function rsearch(tnode_t *root, int key) to search for a key element in a binary search tree. use the following structure declarations. struct tnode
+             {
+               int data;
+               struct tnode *left;
+               struct tnode *right;
+             };
+             typedef struct tnode tnode_t;
++ struct tree
+             {
+                 tnode_t *root;
+             };
+             typedef struct tree tree_t;
+@ 2.c | 3 | Write the inorder and post order traversal for the following binary tree
+! img/esa-2022-10-2c-1.png
+@ 2.d | 8 | Create a binary search tree for the following numbers.
++ 20, 30, 10, 18, 25, 40, 15, 12, 14, 13, 5 construct the tree after deletion of 10.
+@ 3.a | 8 | Write a function to create a maximum heap using bottom up approach. Create a maximum heap using bottom up approach for the following set of elements 1,2,7,3,6,5,4,8,10
+@ 3.b | 8 | What is an AVL Tree? Insert the following keys in the order shown, to build them into an AVL Tree A ,Z, B, Y, C, X, D, W,E
+@ 3.c | 6 | Given an undirected graph represented as adjacency matrix, write a function using DFS to find the number of connected components. You need to write the DFS function For example , There are three connected components in the above graph.
+! img/esa-2022-10-3c-1.png
+@ 3.d | 3 | Starting from vertex 0 , list the vertices by the applying the Depth first search and Breadth First Search
+! img/esa-2022-10-3d-1.png
+@ 4.a | 8 | Construct a 11-entry hash table using the hash function h(i) = (2i+5) mod 11 to hash keys 12, 44, 13, 88, 23, 94, 11, 39, 20, 16, 5 .
++ Show the hash table after collisions are handled by using (i) Separate Chaining (ii) Linear Probing.
+@ 4.b | 6 | Write a function to insert words consisting of characters of lower case into a trie. Consider the following structure of the trie node struct trienode
+             {
+                struct trienode *child[26];
+                int endofword;
+             }
++ Function prototype : insert(struct trienode *root, char *key).
+@ 4.c | 8 | Create a B tree of order 5 by inserting the following keys in sequence : a, g, f, b, k, d, h, m, j, e, s, i, r, x, c, l, n, t, u, p. Draw the resultant tree after deleting the root element.
+@ 4.d | 3 | What does it mean for a directed graph to be strongly connected or weakly connected?
+
+=== esa-2024-jul-1-11 | Jul 2024 · set 1 | UE23CS252A · Data Structures and its Applications · 2023 batch papers
+@ 1.a | 5 | Differentiate between static and dynamic memory allocation in C. Illustrate your answer with appropriate examples.
+@ 1.b | 3 | Design a structure in C for a doubly circular linked list node. Explain the significance of each component in your structure.
+@ 1.c | 4 | What is a skip list? Discuss its advantages over traditional linked lists and balanced trees. Provide a brief overview of its average-case time complexities for search, insertion, and deletion operations.
+@ 1.d | 8 | Implement a stack using a singly linked list in C. Your implementation should include functions for push, pop, and display operations. and Explain how stacks are utilized in function execution and recursion(Use the Tower of Hanoi problem as an example to support your explanation).
+@ 1.e | 5 | Convert the following infix expression to postfix : (A + B) * (C - D) / E Additionally, describe the algorithm used for infix to postfix conversion.
+@ 2.a | 6 | Design and implement a circular queue using an array.
++ Your implementation should support the following operations: enqueue() dequeue() display() Write a main function to demonstrate the operations by performing: enqueue(10), enqueue(20), enqueue(30), dequeue(), enqueue(40), display()
+@ 2.b | 6 | Solve the Josephus Problem using a circular linked list or circular queue.
++ Given n = 7 persons standing in a circle and k = 3 (every 3rd person is eliminated), write a function to determine the position of the last remaining person.
+@ 2.c | 6 | Given the following traversal orders of a Binary Search Tree (BST): Inorder Traversal: 20, 30, 40, 50, 60, 70, 80 Preorder Traversal: 50, 30, 20, 40, 70, 60, 80 1. Construct the BST from the above traversal and Write the Postorder traversal of the constructed BST.
++ 2. Write a recursive function to print the Postorder traversal. 3. Write a recursive function to calculate and print the height of the BST.
+@ 2.d | 7 | Given a forest of trees, write an algorithm (or explain with a diagram) to convert the forest into a binary tree.
++ Also, answer the following:
++ a) Define a forest and explain its properties.
++ b) Convert the following forest to a binary tree :
++ 1. A / ∣ \ B C D 2. E / F 3. G / \ H I
+@ 3.a | 6 | Explain what a Threaded binary search tree is and its key advantage . Given a threaded BST in-order traversal linking null pointers via threads, write a function void insertRight(Node* S, int key) to insert a new node with key = key as the right child of node S while keeping threads intact . Discuss one scenario where a threaded BST is more efficient than an ordinary BST, and one scenario where it is less suitable.
+@ 3.b | 7 | Define a binary heap and explain the properties .
++ Show step-by-step how to insert the following sequence into a max-heap using array:
++ 20, 5, 15, 22, 9, 30 (Explain sift‑up after each insert).
++ Demonstrate deletion of the root (max element), with sift-down, updating the array accordingly
+@ 3.c | 6 | Insert the sequence of keys:         30, 20, 40, 10, 25, 35, 50, 5, 15,27       into an
++ initially empty AVL tree.
++ 1. Show the tree after inserting each key, Clearly indicate balance factors before and after each rotation.
++ 2. Identify each rotation used (LL, RR, LR, RL) .
++ 3. Why is AVL better for worst-case lookup time?And When does splay outperform AVL?
+@ 3.d | 6 | Let V = {1, 2, 3, 4, 5} and edges = {(1,2), (1,3), (2,4), (2,5), (3,5)}, Represent this undirected graph with an adjacency matrix and adjacency list.
+             Using   BFS   and   DFS   starting from node 1, list the order of visited nodes. If
++ node 1 needs to broadcast a packet, which traversal (BFS or DFS) would you choose and why? Explain how your choice impacts delay/hops.
+@ 4.a | 5 | Given the following set of words: ["apple", "app", "banana", "band", "bat"] Construct a Trie by inserting the given words. Illustrate the Trie structure after all insertions.
++ Search for the word "bat" in the constructed Trie. Indicate whether the word exists and explain the traversal process.
++ Check if the prefix "ban" exists in the Trie. List all words in the Trie that start with this prefix.
++ Delete the word "band" from the Trie. Illustrate the Trie structure after the deletion.
+@ 4.b | 7 | Consider a hash table of size 11. You are given the following keys to insert: 23, 45, 12, 56, 78, 89, 34. Use the following hash functions: h1(x)=xmod 11 h2(x)=1+(xmod 10) 1. Insert the keys into the hash table using Double Hashing for collision handling.
++ 2. Show the final hash table after all insertions.
++ 3. Discuss the advantages of double hashing over linear probing.
+@ 4.c | 7 | Given the string "banana$", construct a Suffix Tree for this string. 1. Draw the Suffix Tree for the string "banana$" 2. List all the suffixes represented by the leaves of the tree. 3. Explain how the Suffix Tree can be used to find the longest repeated substring.
+@ 4.d | 6 | Consider a hash table of size 5. You are given the following URL paths to decode:
++ "/home" "/about" "/contact" "/home" "/services" Use the hash function: h(x)=length of xmod 5
+                1. Insert the URL paths into the hash table using             Separate Chaining         for
++ collision handling.
++ 2. Show the final hash table after all insertions.
++ 3. Explain how hashing aids in efficient URL decoding and retrieval.
+
+=== esa-2025-dec-1-12 | Dec 2025 · set 1 | UE23CS252A · Data Structures and its Applications · 2023 batch papers
+@ 1.a | 5 | A list has n-1 node whose data elements have values from 1 to n in an increasing order with one value missing. Find the missing value. NODE is a structure of singly linked list.Node structure definition is as follows:
+             typedef struct node {
+             int data;// value stored in the node
+             struct node *next;// pointer to next node
+             } NODE;
+             int missing_element(NODE * list)
+             {
++ //TODO
+             }
++ Ex:1->2->3->5->6//here missing element is 4.
+@ 1.b | 5 | Convert the following infix expression into postfix notation. Show all stack operations and intermediate steps clearly.
++ (A+B) ∗ ((C−D)+E)/(F+G ∗ (H−I^j))
+@ 1.c | 5 | Write a recursive C function to count the number of nodes in a circular linked list where address of the first node in the linked list is given. Node structure definition is as follows:
++ typedef struct node
+             {
+             int data;
+             struct node *next;
+             }Node;
+@ 1.d | 5 | Write a function to insert a node after a given key value in a doubly linked list.
++ If key not found, print a message.
++ Assume the structure:
++ typedef struct node
+             {
+             int data;
+             struct node *prev, *next;
+             } Node;
+@ 1.e | 5 | What is a Skip List? Explain how it improves search time compared to a normal linked list.
+@ 2.a | 7 | What is a Min-Priority queue? Write a function in C to enqueue an element into a Max Priority queue. Consider an array implementation where the elements are stored in ascending order.
++ Node structure definition is as follows:
++ typedef struct queue
+             {
+                       int info;
+                       int priority;
+             }QUEUE;
+             void enqueue(QUEUE pq[],int data,int priority,int *count)//count is a
++ pointer to number of elements present in the array.
+@ 2.b | 5 | Explain the following concepts with respect to a binary tree, using suitable examples 1. Internal node 2. Forest 3. Full binary tree 4. Depth of the tree
+@ 2.c | 6 | Implement Enqueue and Dequeue operations of a DEQUEUE using an array of size N. Assume front is the index to the front end of Queue and rear is the index where next element gets inserted into queue. Consider an array implementation of DEQUEUE .
++ Node structure definition is as follows:
++ typedef struct node
+             {
+                 int data;
+                 struct node *next;
+                 struct node *prev;
+             }Node;
++ typedef struct dq
+             {
+                 Node *front;
+                 Node *rear;
+             }Dq;
+             void insertrear(Dq *obj,int n);// where n is an integer number to be
++ inserted from rear end
+             void delrear(Dq *obj);
+@ 2.d | 5 | Construct a binary tree using the following traversals:
++ Inorder: D B E A F C Postorder: D E B F C A Draw the tree and verify using Preorder traversal.
+@ 2.e | 2 | List any two applications of stack and Queue
+@ 3.a | 5 | Construct an AVL tree by inserting the following sequence of keys in the given order:
++ 70,50,30,90,80,130,120 Show all necessary rotations (if any) and draw the final AVL tree.
+@ 3.b | 5 | Construct an expression tree for the infix expression:
++ (A+B) ∗ (C−D/E) Draw the resulting tree and write its preorder, inorder, and postorder traversals.
+@ 3.c | 5 | Consider the following max heap i)Draw the resultant heap after inserting 110 ii) Draw the resultant heap after deleting the maximum from the original max heap shown above(after inserting 110)
+! img/esa-2023-12-3c-1.png
+@ 3.d | 5 | Given a threaded binary tree where NULL left and right pointers of a node are made to point to the inorder predecessor and successor respectively, write a iterative function to traverse the tree in inorder.
+@ 3.e | 5 | Insert the keys 5, 3, 7, 2, 4, 6, 8 into an initially empty splay tree and show the step-by-step splaying after each insertion with diagrams.
+@ 4.a | 7 | What are the applications of Trie tree? Write a C function to delete a word from Trie Tree . Node definition is as follows struct trienode
+             {
+             struct trienode *child[26];
+             int endofword;
+             };
+@ 4.b | 5 | Construct a suffix trie for the word APPLE and show its suffix tree.
+@ 4.c | 8 | Draw the 11 -entry Hash table that results from using the hash function h(i)=(2i+5)mod 11 to hash the keys 12,44,13,88,23,94,11,39,20,16,5 . Show the hash table contents when collision are handled by using 1)Separate Chaning 2) Quadratic probing
+@ 4.d | 5 | Define Hashing? Explain how collision resolution is handled by Rehashing.
+
+=== esa-2025-may-1-13 | May 2025 · set 1 | UE23CS252A · Data Structures and its Applications · 2023 batch papers
+@ 1.a | 6 | Define a stack and a singly linked list . Illustrate their structures with neat diagrams, and explain one real-life application example for each.
+@ 1.b | 6 | Explain the memory allocation and deallocation functions used in C. Also, state the advantages of using dynamic memory allocation in data structures.
+@ 1.c | 6 | Write the functions required to insert a node at the beginning and delete a node from the end in a circular linked list.
+@ 1.d | 7 | Evaluate the     postfix expression 6 2 3 * + 5 -          using a stack method in
++ tabular form.
+@ 2.a | 6 | Explain any five basic terminologies used in Trees with examples. Also, write the functions to perform an in-order traversal of a Binary Tree.
+@ 2.b | 6 | Explain the types of CPU Scheduling Algorithms that use Queues . Describe the steps involved in the Round Robin Scheduling algorithm.
+@ 2.c | 6 | Explain the different types of binary tree traversals (Pre-order, In- order, and Post-order) with suitable examples. Also, write a function to perform a Post-order traversal recursively.
+@ 2.d | 7 | You are given a set of tasks with their priorities and arrival times. Implement a priority queue using an array to process these tasks based on their priority. The task with the highest priority (numerically highest value) should be processed first. Illustrate your solution by providing a sample set of tasks with priorities and arrival times (shown in the table below), and demonstrate how the priority queue operates for task processing.
+               Task        Arrival Time   Priority
++ T1 2 5 T2 4 3 T3 6 8 T4 8 2 T5 10 7
+@ 3.a | 6 | Define a Binary Search Tree (BST). Explain its properties and provide an example. Also, mention two common operations performed on a BST.
+@ 3.b | 6 | Define a Heap Tree. List and explain any two types of Heap Trees along with their properties. Also, provide a simple example of a Min-Heap.
+@ 3.c | 6 | What is an Expression Tree? Explain its structure with a suitable example and show how the expression can be evaluated using post-order traversal.
+@ 3.d | 7 | Explain the representation of graphs using arrays and linked lists. Also, mention the advantages and disadvantages of each representation.
+@ 4.a | 6 | Define hashing. Explain any two collision resolution techniques with suitable examples for each.
+@ 4.b | 6 | What is a Trie Tree? Explain the insert operation using the example string set: ["cat", "cap", "can"].
+@ 4.c | 6 | Explain how Depth First Search (DFS) can be used to find all paths from a source node to a destination node in a graph. Mention the key steps or functions involved in the process.
+@ 4.d | 7 | Given the keys:      42, 23, 34, 52, 33, 13     and a hash table of size       7 , insert
+             them using     Quadratic Probing        . Use the hash function        h(key) = key % 7     .
++ Show the final hash table and trace the steps for each insertion.
+
+=== esa-2025-dec-0-14 | Dec 2025 | UE24CS252A · Data Structures and its Applications · 2024 batch papers
+@ 1.a | 6 | Consider the following definition for the node of a circular singly linked list
+             struct csll_node {
+                 int key;
+                 struct csll_node *link;
+             };
+             typedef struct csll_node csll_node_t;
++ You are given two circular singly linked lists whose nodes are arranged in ascending order .
++ Write a C function to check whether the two circular singly linked lists are exactly equal .
++ Two lists are considered equal if:
++ They contain the same number of nodes, and Corresponding nodes (in circular order) have the same key values. The function should return:
++ 1 if both lists are equal 0 otherwise Function prototype:
+             int to_check(csll_node_t *head1, csll_node_t *head2); //(start nodes
++ pointed by head1, head2 respectively for the two lists)
+@ 1.b | 7 | Consider the following structure definition for a node of a doubly linked list :
+             struct dnode {
+                 int data;
+                 struct dnode *prev;
+                 struct dnode *next;
+             };
+             typedef struct dnode dnode_t;
++ Write a C function to insert a new node with a given key at a specified position in a doubly linked list.
++ The first node of the list is at position 1.
++ If pos == 1, the node must be inserted at the beginning.
++ If pos is equal to (length of list + 1), insert at the end.
++ If pos is less than 1 or greater than (length + 1), the function must not insert and should display an appropriate error message.
++ Assume head is a pointer to the first node in the list.
++ Function to complete
+             void ins_at_pos(int x, int pos, NODE **pstart)
+             {
++ //pstart : pointer to head pointer //TO DO
+             }
+@ 1.c | 6 | Stack of floating point numbers is defined as follows
+             #define MAX 50
+             typedef struct stack {
+                 float data[MAX];
+                 int top; // index position of topmost element in the stack
+             } stack;
++ Write a C function to evaluate a prefix expression using a stack of floats.
+             float evaluatePrefix(char expr[])
+             {
++ // TODO
+             }
++ • The function evaluatePrefix() should take a prefix expression (string) as input and return its evaluated floating point result . • Assume the stack functions push(), pop(), init(), and empty() are already implemented (assume suitable parameters for these functions).
+              push: insert;       pop: delete ;            init: initialize;             empty: check if
++ stack is empty • All operands in the given expression are single-digit integers . • Valid operators are: +, -, *, /.
+@ 1.d | 6 | 1. What is multilist (1M) 2. Provide structure definition for header node and entry node of a sparse matrix represented using a multilist (5M)
+@ 2.a | 6 | Assume a queue of integers is implemented using an array and defined as follows:
++ struct Queue
+             {
+                 int front;       // index of the front element
+                 int rear;        // index of the last element inserted
+                 int capacity;    // maximum number of elements
+                 int* array;      // dynamically allocated array to store queue elements
+             };
+             typedef struct Queue Queue;
++ Provide C code for the following operations
+                1. void enqueue(Queue* q, int item); — Insert an element at the rear;
++ check for overflow.
+                2. int dequeue(Queue* q); — Remove and return the front element;
++ check for underflow.
++ 3. int findMax(Queue* q); — Return the maximum element; assume the queue has at least one element.
+@ 2.b | 6 | Convert the given general tree into a binary tree (4M) and write inorder traversal for the resulting binary tree (2M)
+! img/esa-2024-14-2b-1.png
+@ 2.c | 7 | Assume the following binary tree node structure:
+             typedef struct node {
+                 int data;
+                 struct node *left;
+                 struct node *right;
+             } node_t;
++ Write a C function to perform an iterative inorder traversal of a binary tree using stack.
+             void iterativeInorder(node_t *root)
+             {
++ //TODO
+             }
++ Stack implementation is as follows
+             #define MAX 100
+             typedef struct stack {
+                 node_t* data[MAX];
+                 int top;
+             } stack_t;
++ // Stack utility functions
+             void init(stack_t *s) { s->top = -1; }
+             int empty(stack_t *s) { return s->top == -1; }
+             void push(stack_t *s, node_t *ptr) { s->data[++(s->top)] = ptr; }
+             node_t* pop(stack_t *s) { return s->data[(s->top)--]; }
+@ 2.d | 6 | Consider a priority queue implemented using a singly linked list, where each node contains a data value and a priority. The queue is sorted in descending order of priority (higher priority first).
++ You are provided with the following node structure:
+             struct Node {
+                 int data;
+                 int priority;
+                 struct Node* next;
+             };
++ Write a C function push() to insert a new element into the priority queue such that the queue remains sorted in descending order of priority. The element should be placed at the correct position according to its priority, with higher priority elements appearing before lower priority elements.
+             void push(struct Node** head, int data, int priority)
+             {
++ //TODO
+             }
+@ 3.a | 8 | Mention the different rotation performed on AVL Tree. --------------------- --------------------> 2 Marks Construct an AVL Tree from the key values 12, 8, 9, 20, 10, 15, 3, 11, 5. ------ -------------------------------> 6 Marks
+@ 3.b | 8 | Explain the differences between a normal binary tree and a threaded binary tree.---------------------------> 2Marks Write a C function to delete a node from a Binary Search Tree (BST), handling all possible cases and edge conditions. The node structure is defined as:
++ struct node
+             {
+             int data;
+             struct node *left;
+             struct node *right;
+             };
++ Complete the following function so that it deletes the node with the given key and returns the updated root of the BST:
++ struct node *delete(struct node **t, int key)
+             {
++ // TODO } ---------------------------------------------------------------------------------> 6 Marks Note:
++ Do not include code for the main() function, tree creation/construction functions, or display functions.
+@ 3.c | 4 | Write the DFS and the BFS for the following di-graph: Assume 0 as source vertex. Consider lexicographic ordering Note : Assume the adjacency Matrix representation
+! img/esa-2024-14-3c-1.png
+@ 3.d | 5 | Write a function to find the number of connected components in a graph using DFS. Use adjacency Matrix representation of graph.
+@ 4.a | 6 | (i) Mention any 2 applications of Trie. ---------------------------------------------> 2 Marks (ii) A smartphone stores the names of contacts in a trie to enable fast prefix-based search and predictive typing.
++ The trie node structure is:
+             struct trienode {
+                 struct trienode *child[26];
+                 int endofword;
+             };
++ Write a C function to insert a contact name (lowercase string) into the trie using the specified prototype.
+             void insert(TRIE *root,char *pattern)
+             {
++ //To-Do } ----------------------------------------> 4 Marks
+@ 4.b | 5 | Write a C function to create a hash table and handle collisions using open hashing (separate chaining). You do not need to write the main() function or any display function.
++ Assume the hash function is defined as: h(k)=k%size
+@ 4.c | 8 | Draw the hash table that results when the keys M,I,S,S,I,S,S,I,P,P,I are inserted in order into initially empty hash table of size 11 using hash function hashvalue= index(character)mod tablesize collisions should be handled using Linear probing:
++ Assume the hashvalues for the character as follows:
++ Character : A B C D E F G H ..... X Y Z
+             Index     :    1  2   3   4  5  6   7   8  .... 24 25 26
+@ 4.d | 6 | Differentiate between prefix trie & Suffix trie. -------------------------------> 2 Marks Construct a suffix tree for the word "minimize" -------------------------------> 4 Marks
+
+=== esa-2025-dec-1-15 | Dec 2025 · set 1 | UE24CS252A · Data Structures and its Applications · 2024 batch papers
+@ 1.a | 4 | Bring out any four differences between static linked lists and dynamic linked lists.
+@ 1.b | 6 | Write a function to find out and print the number of times a given integer appears in a singly linked list. Your function needs to handle all possible error conditions.
++ You can assume the following:
++ Each node in the singly linked list is represented by the following structure:
++ typedef struct node
+             {
+                       int data;
+                       struct node *next;
+             } NODE;
++ The template for the function should be as follows:
+             int CountandPrint (NODE *pHead, int num);
++ Where pHead points to the first node in the list num is what you need to look for in the linked list in terms of number of occurrences.
++ The function should return the number of times “num” appears in the list or -1 in case of any errors.
+@ 1.c | 6 | A music player can use a circular linked list to store songs in a playlist. When the last song finishes, the player automatically loops back to the first song, allowing continuous playback.
++ Write a program in C to print the titles of all songs from the given playlist, using singly linked list implementation of circular lists.
++ You can assume the following:
++ Each song is represented by the following structure:
++ typedef struct node
+             {
+                       char title [50];          // Title of the song
+                       struct node *next;
+             } NODE;
++ The function template should be:
+             void PrintAllSongs (NODE *pHead);
++ where pHead is a pointer to any song in the given playlist.
++ The function should handle all possible error conditions by displaying relevant error messages.
+@ 1.d | 5 | Explain the different steps involved in searching for an element in a skip list.
+@ 1.e | 4 | List any two advantages and two disadvantages of Doubly Linked List over Singly Linked List
+@ 2.a | 4 | Define the following terms with respect to a binary tree.
++ Full Binary Tree Complete Binary Tree Perfect Binary Tree Balanced Binary Tree
+@ 2.b | 8 | Write a function in C to insert a new element at the front side of a double ended queue, implemented using circular arrays.
++ The function template should be:
+             void insertFront (int *qArray, int *front, int *rear, int maxSize, int
+             data);
++ where qArray is the array which holds all the elements, front is pointing to the first element in the queue, rear is pointing to the last element in the queue, maxSize is the maximum size of the array and data is the element being inserted.
++ The function should print out relevant error messages for all possible errors.
++ Assume that you have two functions made available to you to check whether the queue is full or empty as follows:
+             bool isEmpty(int front);        // returns true if the queue is empty, false
++ otherwise
+             bool isFull(int front, int rear, int maxsize) ;      // returns true if the queue is
++ full, false otherwise
+@ 2.c | 7 | Briefly explain what the Josephus problem is and the pseudo code for solving the problem using circular list.
+@ 2.d | 6 | What are the three rules to convert a Generic (N-ary) Tree to a Binary Tree? Explain by applying those rules in converting the tree shown in the figure below to a binary tree. Use a number of diagrams to depict output at the end of each intermediate stage.
+! img/esa-2024-15-2d-1.png
+@ 3.a | 7 | Assume the following node structure of a Binary Search Tree (BST):
+             typedef struct node {
+                 int data;
+                 struct node *left, *right;
+             } bst_node;
++ Write recursive C functions for the following operations on a BST: 1. Find Height of the BST ------------2M (Assume height of empty tree is -1) 2. Count the number of leaf nodes-------------2M 3. Inorder traversal------3M
+@ 3.b | 6 | Given the following set of keys stored in an array:
++ 45, 20, 15, 30, 10, 12, 25 a) Construct a Max Heap using the Bottom-Up Heap Construction method .
++ Show all the intermediate steps b) Delete the maximum element Apply heapify to restore the Max Heap property and redraw the final heap after deletion.
+@ 3.c | 6 | Consider the following structure definition of a node in an in-threaded Binary Search Tree:
+             struct node {
+                 int data;
+                 struct node *left;
+                 struct node *right;
+                 bool lthread;
+                 bool rthread;
+             };
++ The fields lthread and rthread indicate whether the corresponding pointers (left and right) are threads (true) or child links (false). Write a C function to insert a key x into an in-threaded binary search tree.
++ struct node* insert(struct node *root, int x)
+             {
++ //TODO
+             }
+@ 3.d | 6 | Explain the difference between Depth-First Search (DFS) and Breadth- First Search (BFS) traversals of a graph. 2M For each of the following applications, state which traversal technique (DFS or BFS) is more suitable and justify briefly: 4M 1. Finding the shortest path between two nodes in an unweighted graph 2. Backtracking problems
+@ 4.a | 7 | (see figure)
+! img/esa-2024-15-4a-q1.png
+@ 4.b | 6 | Consider a Trie that stores words consisting of only lowercase English letters (a–z). The Trie node structure is:
+             struct trienode {
+                 struct trienode *child[26];  // Pointers to child nodes for each alphabet
+                 int endofword;               // 1 if node represents end of a word, 0
++ otherwise
+             };
++ Write a recursive C function to display all words of a given length stored in the Trie.
+             void display_length(struct trienode *root, char word[], int count, int
+             targetLength);
++ Parameters:
++ root → pointer to the current Trie node word[] → array to store the current word while traversing count → current count of characters in the word (start with 0) targetLength → the required word length Requirements:
++ 1. Only display words whose length equals targetLength.
++ 2. Assume the Trie is already constructed.
++ 3. Use recursion to traverse the Trie.
+@ 4.c | 6 | A hashtable entry is defined as follows
+             typedef struct node {
+               int data;
+               int flag; // 0: empty, 1: occupied
+             } NODE;
++ Assume hash table of SIZE 10 is created and initialized as follows
+              # define SIZE 10
+             void initializeHashTable(NODE *hashTable) {
+               for (int i = 0; i < SIZE; i++) {
+                 hashTable[i].data = 0;
+                 hashTable[i].flag = 0;
+               }
+             }
++ Write a C function to insert keys into this hashtable and avoid collision using quadratic probing technique. Consider the hash function key%n. (Note: if the key already exists in the table function should avoid insertion and display appropriate message)
+@ 4.d | 6 | A graph is defined as follows
+             #define MAX 100
+             typedef struct {
+                 int vertex;
+                 int adjMatrix[MAX][MAX];
+             } GRAPH;
++ In order to check if an undirected graph represented as adjacency matrix (as defined above) is connected or not using DFS provide the code for the following functions
+             void dfs_visit(int vertex, GRAPH *g, int *visited, int *count) // visits
++ graph using dfs
+             {
++ // TO DO
+             }
++ bool dfs_is_connected(GRAPH *g)// returns true if the graph is connected using dfs_visit as helper function
+             {
++ // TO DO
+             }
++ Parameters:
++ vertex → current node g → graph pointer visited → visited array count → number of nodes visited
+
+=== esa-2025-dec-1-16 | Dec 2025 · set 1 | UE24CS252A · 2024 batch papers
+@ 1.a | 7 | Write a function in C to insert a node given the successor node info an element to be inserted in a doubly linked list. Use the prototype as given below.
++ DNODE* succnodeinfoins(DNODE *dlist, int x, int succ)
+             {
+             }
++ // here list is starting address of the DLL. succ : successor node information. X : value in the node
+@ 1.b | 9 | Write only the functions in C to do the following operations on singly linked list.
++ 1. Insert node at the front of the list 2. Delete the node from the end of the list.
++ 3. To find the sum of all the nodes in the list.
+@ 1.c | 6 | Convert the following infix expression to Postfix and Prefix expressions.
++ i. P ∗ (Q+R)−(S/T)+U ii. ((X+Y)/Z) ∗ (W−(P+Q)) iii. ((A ∗ (B+C))−D)/(E+F ∗ G))
+@ 1.d | 3 | Mention at least 3 applications of stack.
+@ 2.a | 8 | Write only the following functions in C that are used to implement a linear queue using arrays 1. Enque operation 2. Deque operation Check for the boundary conditions queue_full and queue_empty. Write functions for the same.
+@ 2.b | 6 | Define the following and determine the same with respect to the given Trees.
++ a. Complete Binary Tree b. Strictly Binary Tree c. Height of a Tree
+! img/esa-2024-16-2b-1.png
+! img/esa-2024-16-2b-2.png
+@ 2.c | 5 | Construct a binary search tree for the following data.
++ 47, 12, 75, 88, 90, 73, 57, 1, 85, 50, 62 Traverse the tree using Postorder and Preorder Tree traversal techniques.
+@ 2.d | 6 | Write the following functions to implement a DEQUE (Doubly Ended Queue) using singly linked list.
++ a. Insert at the beginning b. Deletion at the end.
+@ 3.a | 8 | Write a function to create a min Heap. Recreate heap after deletion of the smallest element.
++ Function Prototype:
+             int min_delete(int *h, int *n)           // h is the array representing heap and n is
++ the number of elements.
+             void heapify(int *j ,int n       )  // h is the array representing heap and n is
++ index of the last element.
++ NOTE: Do not write the adjust function. It can be heapified using heapify itself after deletion.
+@ 3.b | 6 | Create an AVL Tree for the following keys: EAT, APPLE, DOG, BAT, COT and CAT. Determine the balancing factor after every operation(insert / delete).
+@ 3.c | 6 | Write only the functions to implement the following traversals on a binary search tree implemented as an array.
++ 1. preorder traversal 2. postorder Traversal 3. Find the smallest element in the tree
+@ 3.d | 5 | What are the data structures used in DFS and BFS algorithm?
++ Consider the following directed graph represented using adjacency matrix.
++ Traverse the graph using DFS and BFS techniques. Let the start vertex be A .
++ Ensure that the neighbors of each vertex are visited in alphabetical order .
+! img/esa-2024-16-3d-1.png
+@ 4.a | 7 | Show the contents of the hash table that results when you insert items with keys P R O B I N G in that order into an empty table N=5. Use separate chaining and Linear Probing to resolve collision. Use hash function h(K)= K*(K+3) mod 5.
++ For example: A is 1, B is 2, C is 3 so on and so forth.
++ Therefore, h(A) = 1*(1+3) mod 5 = 4. Where A is the first alphabet. h(Z) = 26*(26+3) mod 5 = 4.
+@ 4.b | 6 | Define a suitable structure for a Trie node.
++ Given a dictionary of words stored in a Trie , construct a trie tree for all the words mentioned below in lexicographic order . THEY, THERE, THIS, THAT, DOES, DID, DO.
+@ 4.c | 6 | Consider the following key elements.
+             Keys :  {  18, 41, 22, 44 }.     Apply double hashing         and create the hash table
+             and store the keys in the        hashtable of size 12      . Show the hash table after
++ the insertion operations.
++ Let h1(key) = key mod 13 be hash function1.
++ Let h2(key) = 7 – key mod 7 be hash function2.
+@ 4.d | 6 | Explain the following collision resolution techniques used in hashing : a) Separate Chaining b) Linear Probing c) Quadratic Probing

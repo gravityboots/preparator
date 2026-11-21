@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear Algebra Prep Book — Units 1 &amp; 2 · UE25MA242A</title>
+<style>
+:root{
+  --bg:#0E1113; --panel:#161A1D; --panel-2:#1B2125; --line:#242C31; --line-soft:#1E252A;
+  --ink:#D9E0E4; --ink-dim:#93A2AA; --ink-faint:#6C7C85;
+  --green:#4FA97B; --green-deep:#2C6B4B; --green-wash:rgba(79,169,123,.10);
+  --blue:#6FA8DC; --blue-deep:#2F5D85; --blue-wash:rgba(111,168,220,.10);
+  --amber:#C9A227;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration-color:rgba(111,168,220,.4);text-underline-offset:2px}
+a:hover{text-decoration-color:var(--blue)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:2px}
+
+.shell{display:grid;grid-template-columns:238px minmax(0,1fr);gap:48px;max-width:1200px;margin:0 auto;padding:0 24px 120px}
+.rail{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:36px 0 40px;border-right:1px solid var(--line-soft)}
+.rail h2{font:500 12px/1.3 var(--sans);letter-spacing:.05em;color:var(--ink-faint);margin:0 0 10px}
+.rail a{display:block;padding:5px 14px 5px 12px;color:var(--ink-dim);text-decoration:none;font-size:14px;border-left:2px solid transparent;margin-left:-2px}
+.rail a:hover{color:var(--ink);border-left-color:var(--green-deep)}
+.rail a.on{color:var(--green);border-left-color:var(--green)}
+.rail .grp{margin-bottom:22px}
+main{padding-top:36px;min-width:0}
+
+.hero{padding:40px 0 34px;border-bottom:1px solid var(--line)}
+.hero .course{font-family:var(--mono);font-size:12.5px;color:var(--green);letter-spacing:.04em;margin:0 0 14px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5vw,50px);line-height:1.06;margin:0 0 18px;color:#EAF1F4}
+.hero p{max-width:62ch;color:var(--ink-dim);margin:0 0 24px}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:10px;overflow:hidden;margin-top:26px}
+.split div{background:var(--panel);padding:16px 18px}
+.split b{display:block;font-family:var(--mono);font-size:12px;color:var(--green);margin-bottom:5px}
+.split span{font-size:14px;color:var(--ink-dim)}
+
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 4px;position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 78%,transparent);padding:14px 0 12px}
+.tools input{flex:1 1 220px;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:9px 13px;border-radius:7px;font:inherit;font-size:14.5px}
+.tools input::placeholder{color:var(--ink-faint)}
+.tools input:focus{border-color:var(--green-deep);outline:none;box-shadow:0 0 0 3px var(--green-wash)}
+.btn{background:var(--panel);border:1px solid var(--line);color:var(--ink-dim);padding:9px 14px;border-radius:7px;font:inherit;font-size:14px;cursor:pointer}
+.btn:hover{color:var(--ink);border-color:var(--green-deep)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--ink-faint)}
+
+.unitbar{margin:56px 0 0;padding:16px 20px;border-radius:10px;background:linear-gradient(90deg,var(--green-wash),transparent 65%);border-left:3px solid var(--green)}
+.unitbar h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:0;color:#EAF1F4}
+.unitbar p{margin:4px 0 0;font-size:14px;color:var(--ink-dim)}
+
+section{padding-top:48px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:24px}
+.sec-head h3{font-family:var(--serif);font-weight:400;font-size:25px;margin:0;color:#EAF1F4}
+.sec-head .tag{font-family:var(--mono);font-size:12px;color:var(--ink-faint);margin-left:auto;white-space:nowrap}
+h4.sub{font-weight:600;font-size:15px;color:var(--green);margin:32px 0 12px}
+p{margin:0 0 14px}
+.lead{color:var(--ink-dim);max-width:72ch}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:10px;overflow:hidden}
+.card{background:var(--panel);padding:20px}
+.card h5{margin:0 0 3px;font-family:var(--serif);font-weight:400;font-size:18px;color:#E6EDF0}
+.card .when{font-family:var(--mono);font-size:11.5px;color:var(--green);margin:0 0 10px}
+.card ul{margin:0;padding-left:17px;font-size:14px;color:var(--ink-dim)}
+.card li{margin-bottom:6px}
+.card b{color:var(--ink);font-weight:600}
+
+.fx{background:var(--panel);border:1px solid var(--line);border-left:2px solid var(--blue);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 0;font-family:var(--mono);font-size:14px;color:var(--ink);overflow-x:auto;line-height:1.75}
+.fx .lbl{display:block;font-family:var(--sans);font-size:12.5px;color:var(--blue);margin-bottom:6px}
+pre.m{font-family:var(--mono);font-size:13.5px;line-height:1.55;background:var(--panel-2);border:1px solid var(--line-soft);border-radius:7px;padding:12px 14px;margin:12px 0;overflow-x:auto;color:#C7D4DA;white-space:pre}
+code{font-family:var(--mono);font-size:.92em;background:var(--panel-2);border:1px solid var(--line-soft);padding:1px 5px;border-radius:4px;color:#CBD8DE}
+.fx code{background:none;border:none;padding:0}
+
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{color:var(--green);font-weight:600;font-size:13px;border-bottom:1px solid var(--line)}
+td:first-child{font-family:var(--mono);font-size:13px;color:var(--ink);white-space:nowrap}
+
+.q{border:1px solid var(--line-soft);border-radius:9px;margin-bottom:10px;background:var(--panel);overflow:hidden}
+.q[open]{border-color:var(--line);background:var(--panel-2)}
+.q > summary{list-style:none;cursor:pointer;padding:14px 18px 14px 46px;position:relative;font-size:15px;color:var(--ink)}
+.q > summary::-webkit-details-marker{display:none}
+.q > summary::before{content:"";position:absolute;left:20px;top:21px;width:7px;height:7px;border-right:1.5px solid var(--green);border-bottom:1.5px solid var(--green);transform:rotate(-45deg);transition:transform .16s ease}
+.q[open] > summary::before{transform:rotate(45deg);top:19px}
+.q > summary:hover{background:rgba(79,169,123,.05)}
+.q .qid{font-family:var(--mono);font-size:12px;color:var(--green);margin-right:9px}
+.q .hw{font-family:var(--mono);font-size:10.5px;color:var(--amber);border:1px solid rgba(201,162,39,.35);border-radius:3px;padding:1px 5px;margin-left:8px;vertical-align:1px}
+.body{padding:4px 22px 20px 46px;border-top:1px solid var(--line-soft);margin-top:2px}
+.body p{font-size:14.8px;color:var(--ink-dim)}
+.body p strong{color:var(--ink);font-weight:600}
+.body ol,.body ul{font-size:14.8px;color:var(--ink-dim);padding-left:20px;margin:10px 0}
+.body li{margin-bottom:6px}
+.ans{margin-top:14px;padding:11px 15px;border-radius:7px;background:var(--green-wash);border:1px solid rgba(79,169,123,.28);font-size:15px;color:#CFE8DA}
+.ans b{color:var(--green);font-weight:600;margin-right:6px}
+.note{font-size:13.6px;color:var(--ink-faint);border-left:2px solid var(--blue-deep);padding-left:12px;margin:12px 0}
+.todo{margin-top:12px;padding:10px 14px;border-radius:7px;border:1px dashed rgba(201,162,39,.38);background:rgba(201,162,39,.06);font-size:14px;color:#D9C98A}
+.hidden{display:none !important}
+
+footer{margin-top:80px;padding-top:24px;border-top:1px solid var(--line);color:var(--ink-faint);font-size:13.5px}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr;gap:0;padding:0 18px 80px}
+  .rail{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line-soft);padding:20px 0}
+  .rail nav{display:flex;flex-wrap:wrap;gap:6px}
+  .rail a{border-left:none;padding:5px 10px;border:1px solid var(--line-soft);border-radius:20px;font-size:13px;margin:0}
+  .rail a:hover,.rail a.on{border-color:var(--green-deep)}
+  .body{padding-left:22px}
+  .q > summary{padding-left:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<aside class="rail">
+  <div class="grp">
+    <h2>Unit 1 — reference</h2>
+    <nav>
+      <a href="#u1-take">Key takeaways</a>
+      <a href="#u1-sheet">Cheatsheet</a>
+    </nav>
+  </div>
+  <div class="grp">
+    <h2>Unit 2 — reference</h2>
+    <nav>
+      <a href="#u2-take">Key takeaways</a>
+      <a href="#u2-sheet">Cheatsheet</a>
+    </nav>
+  </div>
+  <div class="grp">
+    <h2>Unit 1 — classwork</h2>
+    <nav>
+      <a href="#cw1-pictures">Row &amp; column pictures</a>
+      <a href="#cw1-rank">Rank &amp; RREF</a>
+      <a href="#cw1-gauss">Elimination &amp; consistency</a>
+      <a href="#cw1-lu">Elimination matrices, LU</a>
+      <a href="#cw1-inverse">Inverses</a>
+      <a href="#cw1-spaces">Vector spaces</a>
+      <a href="#cw1-indep">Independence &amp; span</a>
+      <a href="#cw1-four">Four subspaces</a>
+      <a href="#cw1-lt">Linear transformations</a>
+    </nav>
+  </div>
+  <div class="grp">
+    <h2>Unit 2 — classwork</h2>
+    <nav>
+      <a href="#cw2-dot">Dot product &amp; orthogonality</a>
+      <a href="#cw2-proj">Orthogonal projections</a>
+      <a href="#cw2-ls">Least squares</a>
+      <a href="#cw2-gs">Gram–Schmidt</a>
+      <a href="#cw2-eig">Eigenvalues</a>
+      <a href="#cw2-pd">Quadratic forms &amp; definiteness</a>
+      <a href="#cw2-svd">SVD</a>
+    </nav>
+  </div>
+</aside>
+
+<main>
+
+<header class="hero">
+  <p class="course">UE25MA242A · Mathematical Foundation for AI and Data Science</p>
+  <h1>Two units, one prep book:<br>the theory, then every classwork problem.</h1>
+  <p>Session takeaways and formula sheets first, so you can revise cold. Then the full classwork set for both units — each question opens to its worked solution where one exists in the official key.</p>
+  <div class="split">
+    <div><b>Unit 1</b><span>Linear systems and structural foundations — elimination, rank, LU, inverses, subspaces, transformations.</span></div>
+    <div><b>Unit 2</b><span>Vector operations and matrix decomposition — orthogonality, projection, Gram–Schmidt, eigenvalues, definiteness, SVD.</span></div>
+  </div>
+</header>
+
+<div class="tools">
+  <input id="find" type="search" placeholder="Filter problems — try LU, nullspace, projection, eigenvalue, definite…" aria-label="Filter problems">
+  <button class="btn" id="openAll" type="button">Open all</button>
+  <button class="btn" id="shutAll" type="button">Close all</button>
+  <span class="count" id="count"></span>
+</div>
+
+<div class="unitbar" id="unit1">
+  <h2>Unit 1 — reference</h2>
+  <p>Linear Systems and Structural Foundations · Sessions 1–11</p>
+</div>
+
+<section id="u1-take">
+  <div class="sec-head"><h3>Key takeaways</h3><span class="tag">from the session notes</span></div>
+  <p class="lead">One card per session, in the order the course teaches them. Everything here is lifted from the end-of-session takeaway lists in the combined notes.</p>
+
+  <div class="cards">
+    <div class="card">
+      <h5>Systems of linear equations</h5>
+      <p class="when">Session 1</p>
+      <ul>
+        <li>n equations in n unknowns is <b>Ax = b</b>. Elimination, not determinants, is the practical algorithm — about n³/3 operations.</li>
+        <li><b>Row picture:</b> each equation is a plane of dimension n − 1; the solution is where all n planes meet.</li>
+        <li><b>Column picture:</b> the solution is the set of multipliers that combine the columns of A into b.</li>
+        <li><b>Nonsingular:</b> exactly one solution — the planes meet in a single point and the columns are independent.</li>
+        <li><b>Singular:</b> no solution or infinitely many. Rows are dependent if and only if the columns are dependent.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Gaussian elimination</h5>
+      <p class="when">Session 2</p>
+      <ul>
+        <li>Forward elimination to a triangular system, then back-substitution from the bottom up.</li>
+        <li>Multiplier ℓᵢₖ = (entry to be eliminated) ÷ (pivot), and rowᵢ ← rowᵢ − ℓᵢₖ rowₖ. Pivots are never zero, because we divide by them.</li>
+        <li>Carry b as an extra column so both sides receive the same operations.</li>
+        <li>Where the pivots appear depends only on A, not on b. The right-hand side only decides, in the singular case, between no solution and infinitely many.</li>
+        <li>Breakdown is <b>temporary</b> (cured by a row exchange, matrix still nonsingular) or <b>permanent</b> (matrix singular).</li>
+        <li>Cost (n³ − n)/3 ≈ n³/3 on the left, about n² on the right. Doubling n multiplies the work by 8.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Rank and consistency</h5>
+      <p class="when">Session 3</p>
+      <ul>
+        <li>Rank = non-zero rows in echelon form = number of pivots = maximum number of independent rows, which equals the maximum number of independent columns.</li>
+        <li>Compute it by elimination, not by minors. Row operations leave the rank unchanged.</li>
+        <li>r(A) = r[A : b] means solvable; r(A) ≠ r[A : b] means no solution.</li>
+        <li>Among consistent systems, r = n gives one solution and r &lt; n gives an (n − r)-parameter infinity. There is never any other possibility.</li>
+        <li>For square A: r(A) = n ⇔ |A| ≠ 0 ⇔ nonsingular ⇔ A⁻¹ exists ⇔ full set of pivots.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>LU decomposition</h5>
+      <p class="when">Session 4</p>
+      <ul>
+        <li>A = LU stores elimination. L holds the multipliers below its unit diagonal; U holds the pivots on its diagonal. No extra arithmetic is needed.</li>
+        <li>Inverses come in the opposite order: GFEA = U becomes A = E⁻¹F⁻¹G⁻¹U, which is exactly what makes the multipliers fall into position in L.</li>
+        <li>A = LDU evens out the diagonals by pulling the pivots into D. Both LU and LDU are uniquely determined by A.</li>
+        <li>One system becomes two: solve Lc = b forward, then Ux = c backward. Factor once (n³/3), solve many times (n² each).</li>
+        <li>PA = LU handles zero pivots. A nonsingular matrix always admits such a P; a singular one never does.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Inverse by Gauss–Jordan</h5>
+      <p class="when">Session 5</p>
+      <ul>
+        <li>A⁻¹ is defined by AA⁻¹ = A⁻¹A = I, it is unique, and a one-sided inverse of a square matrix is automatically two-sided.</li>
+        <li>Inverses reverse order: (AB)⁻¹ = B⁻¹A⁻¹, and if A = LU then A⁻¹ = U⁻¹L⁻¹.</li>
+        <li>Gauss–Jordan: row-reduce [A : I] to [U : L⁻¹] and then to [I : A⁻¹], clearing above the pivots and finally dividing by them.</li>
+        <li>Invertible ⇔ nonsingular ⇔ n pivots ⇔ det A ≠ 0 ⇔ Ax = 0 only for x = 0.</li>
+        <li>Computing A⁻¹ costs n³ — three times a factorization. Solve with L and U instead.</li>
+        <li>Transposes also reverse order: (AB)ᵀ = BᵀAᵀ and (A⁻¹)ᵀ = (Aᵀ)⁻¹. Symmetric A gives LDU = LDLᵀ and the work halves.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Vector spaces and subspaces</h5>
+      <p class="when">Session 6</p>
+      <ul>
+        <li>A vector space is closed under addition and scalar multiplication and satisfies the eight properties. Rⁿ is the model, but matrices, sequences and functions qualify too.</li>
+        <li>A subspace needs only three checks: it contains 0, and is closed under addition and under scalar multiplication.</li>
+        <li>Every subspace passes through the origin. The subspaces of R³ are {0}, lines and planes through the origin, and R³ — nothing else.</li>
+        <li><b>C(A)</b> ⊂ Rᵐ answers existence; Ax = b is solvable exactly when b lies in it. <b>N(A)</b> ⊂ Rⁿ answers uniqueness; the solution is unique exactly when N(A) = {0}.</li>
+        <li>Free variables generate the nullspace: set one to 1 and the rest to 0 for each special solution.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>The four fundamental subspaces</h5>
+      <p class="when">Sessions 7–8</p>
+      <ul>
+        <li>Four subspaces, two host spaces. C(Aᵀ) and N(A) sit in Rⁿ; C(A) and N(Aᵀ) sit in Rᵐ. Dimensions r, n − r, r and m − r.</li>
+        <li>Row rank = column rank, and both equal the number of pivots.</li>
+        <li>Rank–nullity: r + (n − r) = n for A, and r + (m − r) = m for Aᵀ.</li>
+        <li>One elimination gives all four bases — but the column space basis must be taken <b>from A</b>, since C(A) and C(U) are different spaces.</li>
+        <li>Full row rank means existence (a right-inverse); full column rank means uniqueness (a left-inverse). Only a square matrix can have both.</li>
+        <li>Rank-1 matrices are uvᵀ, column times row — the building blocks of the SVD.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Independence, basis, dimension</h5>
+      <p class="when">Session 9</p>
+      <ul>
+        <li>Independent means only the trivial combination gives zero. Put the vectors in the columns of A and check that N(A) = {0}.</li>
+        <li>More vectors than components forces dependence: any n vectors in Rᵐ with n &gt; m are dependent.</li>
+        <li>Spanning is about reaching everything; independence is about wasting nothing. A basis does both.</li>
+        <li>Every basis of a space has the same number of vectors — that number is the dimension.</li>
+        <li>Independent sets extend to a basis; spanning sets reduce to one.</li>
+        <li>Elimination supplies the bases: pivot columns of A for C(A), non-zero rows of U for the row space, special solutions for N(A).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Linear transformations</h5>
+      <p class="when">Sessions 10–11</p>
+      <ul>
+        <li>Linear when T(cx + dy) = cT(x) + dT(y). This forces T(0) = 0, so no linear transformation can move the origin.</li>
+        <li>Linearity is settled on a basis: the images of the basis vectors are the columns of the matrix.</li>
+        <li>Every linear transformation is a matrix once bases are chosen — one basis if the space maps to itself, two if it maps elsewhere.</li>
+        <li>Vectors need not be columns. Differentiation, integration and multiplication by a fixed polynomial are all linear, and each has a matrix.</li>
+        <li>Composition is multiplication: [AB] = [A][B].</li>
+        <li>Rotations satisfy Q(θ)Q(φ) = Q(θ+φ), projections P² = P, reflections H² = I and H = 2P − I.</li>
+        <li>The matrix depends on the basis; the transformation does not. Changing basis replaces A by S⁻¹AS.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="u1-sheet">
+  <div class="sec-head"><h3>Cheatsheet</h3><span class="tag">Unit 1 formulas &amp; methods</span></div>
+
+  <h4 class="sub">Elimination</h4>
+  <div class="fx">
+    <span class="lbl">The loop</span>
+    multiplier  ℓᵢₖ = (entry to kill) ÷ (pivot)<br>
+    row op      Rᵢ → Rᵢ − ℓᵢₖ Rₖ<br>
+    pivot       first non-zero entry of a non-zero row of U<br>
+    det A       = product of the pivots × (−1) per row exchange<br>
+    cost        ≈ n³/3 on A, ≈ n² on each b
+  </div>
+
+  <h4 class="sub">Rank and the consistency test</h4>
+  <table>
+    <thead><tr><th>Condition</th><th>Verdict</th><th>Solutions</th></tr></thead>
+    <tbody>
+      <tr><td>r(A) = r[A : b] = n</td><td>Consistent</td><td>Exactly one; A nonsingular, |A| ≠ 0.</td></tr>
+      <tr><td>r(A) = r[A : b] = r &lt; n</td><td>Consistent</td><td>Infinitely many, with n − r free parameters.</td></tr>
+      <tr><td>r(A) ≠ r[A : b]</td><td>Inconsistent</td><td>None — echelon form has a row 0 = c, c ≠ 0.</td></tr>
+    </tbody>
+  </table>
+
+  <h4 class="sub">Factorizations</h4>
+  <table>
+    <thead><tr><th>Form</th><th>What the factors hold</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td>A = LU</td><td>L: multipliers under a unit diagonal. U: pivots on the diagonal.</td><td>No row exchanges needed.</td></tr>
+      <tr><td>A = LDU</td><td>D = diag(pivots); U divided row-wise by its pivots, so both L and U have unit diagonals.</td><td>Symmetric statement; unique.</td></tr>
+      <tr><td>PA = LU</td><td>P is I with rows exchanged; multipliers relocate to match.</td><td>A zero or tiny pivot appears.</td></tr>
+      <tr><td>A = LDLᵀ</td><td>The third factor is just Lᵀ.</td><td>A symmetric — halves the work.</td></tr>
+    </tbody>
+  </table>
+  <div class="fx">
+    <span class="lbl">Solving with the factors</span>
+    Ax = b  →  Lc = b (forward)  →  Ux = c (backward)<br>
+    Elimination matrix: to do Rᵢ → Rᵢ − ℓRⱼ, put <b>−ℓ</b> in slot (i, j) of I.<br>
+    E₃₂E₃₁E₂₁A = U  ⟹  A = LU with L = E₂₁⁻¹E₃₁⁻¹E₃₂⁻¹ · P⁻¹ = Pᵀ
+  </div>
+
+  <h4 class="sub">Inverses and transposes</h4>
+  <div class="fx">
+    (AB)⁻¹ = B⁻¹A⁻¹ · (AB)ᵀ = BᵀAᵀ · (A⁻¹)ᵀ = (Aᵀ)⁻¹ · A = LU ⟹ A⁻¹ = U⁻¹L⁻¹<br>
+    2×2:  [a b ; c d]⁻¹ = 1/(ad − bc) · [d −b ; −c a]<br>
+    Gauss–Jordan:  [A : I] → [U : L⁻¹] → [I : A⁻¹]<br>
+    Rectangular, full rank:  right inverse Aᵀ(AAᵀ)⁻¹ (r = m) · left inverse (AᵀA)⁻¹Aᵀ (r = n)
+  </div>
+
+  <h4 class="sub">Subspaces</h4>
+  <table>
+    <thead><tr><th>Subspace</th><th>Lives in</th><th>Dim</th><th>Basis from elimination</th></tr></thead>
+    <tbody>
+      <tr><td>C(A) column space</td><td>Rᵐ</td><td>r</td><td>Pivot columns <b>of A</b></td></tr>
+      <tr><td>C(Aᵀ) row space</td><td>Rⁿ</td><td>r</td><td>Non-zero rows of U (or RREF)</td></tr>
+      <tr><td>N(A) nullspace</td><td>Rⁿ</td><td>n − r</td><td>Special solutions of Ax = 0</td></tr>
+      <tr><td>N(Aᵀ) left nullspace</td><td>Rᵐ</td><td>m − r</td><td>Row combinations of A that give 0</td></tr>
+    </tbody>
+  </table>
+  <ul class="lead">
+    <li>Subspace test: 0 ∈ W, closed under addition, closed under scalar multiplication. A set missing the origin is never a subspace.</li>
+    <li>N(A): name the free variables (non-pivot columns); set one to 1 and the rest to 0 for each special solution.</li>
+    <li>b ∈ C(A) ⟺ Ax = b solvable ⟺ r(A) = r[A : b].</li>
+    <li>Independence test: vectors in the columns, reduce, no free variables. k vectors in Rⁿ with k &gt; n are always dependent.</li>
+  </ul>
+
+  <h4 class="sub">Linear transformations</h4>
+  <div class="fx">
+    <span class="lbl">Test and matrix</span>
+    Linear ⟺ T(cx + dy) = cT(x) + dT(y). If T(0) ≠ 0, stop — not linear.<br>
+    Standard matrix: column j is T(eⱼ).<br>
+    General bases: express each T(vⱼ) in the codomain basis; those coordinate columns form M<sub>T</sub>.<br>
+    Range = C(A), kernel = N(A), rank + nullity = n.
+  </div>
+  <table>
+    <thead><tr><th>Map</th><th>Matrix</th></tr></thead>
+    <tbody>
+      <tr><td>Rotation by θ</td><td>[cos θ −sin θ ; sin θ cos θ]</td></tr>
+      <tr><td>Projection onto line at θ</td><td>[cos²θ  cosθ sinθ ; cosθ sinθ  sin²θ]</td></tr>
+      <tr><td>Reflection in line at θ</td><td>[2cos²θ−1  2cosθ sinθ ; 2cosθ sinθ  2sin²θ−1]</td></tr>
+      <tr><td>Reflect in x-axis / y-axis / origin</td><td>[1 0 ; 0 −1] · [−1 0 ; 0 1] · [−1 0 ; 0 −1]</td></tr>
+      <tr><td>Differentiation on P<sub>n</sub></td><td>1, 2, …, n on the superdiagonal; last row zero</td></tr>
+      <tr><td>Multiply by (at + b) : P₃ → P₄</td><td>b on the diagonal, a on the subdiagonal (5 × 4)</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Order matters in composition. "Rotate then project" is PQ; "project then rotate" is QP — they are different matrices.</p>
+</section>
+
+<div class="unitbar" id="unit2">
+  <h2>Unit 2 — reference</h2>
+  <p>Vector Operations and Matrix Decomposition · Sessions 1–10</p>
+</div>
+
+<section id="u2-take">
+  <div class="sec-head"><h3>Key takeaways</h3><span class="tag">from the session notes</span></div>
+  <p class="lead">Unit 2 takes the four subspaces and adds angles to them, then rebuilds every matrix out of directions it does not turn.</p>
+
+  <div class="cards">
+    <div class="card">
+      <h5>Dot product, norms, orthogonality</h5>
+      <p class="when">Session 1</p>
+      <ul>
+        <li>Length comes from the inner product: ‖x‖² = xᵀx. The Euclidean norm is the default because it alone measures angles; L₁ and L∞ measure size differently.</li>
+        <li><b>xᵀy = 0</b> is the whole test for perpendicularity, in any dimension, and its sign says which side of 90° the angle falls on.</li>
+        <li>Mutually orthogonal non-zero vectors are independent, though independent vectors need not be orthogonal.</li>
+        <li>Subspaces are orthogonal only if <em>every</em> vector of one is perpendicular to every vector of the other — two walls of a room are not, because the corner line lies in both.</li>
+        <li>Row space ⊥ nullspace, column space ⊥ left nullspace. Each pair are orthogonal complements, so every x splits as xᵣ + xₙ.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>The Gram–Schmidt process</h5>
+      <p class="when">Session 2</p>
+      <ul>
+        <li>Orthonormal means perpendicular and unit length: qᵢᵀqⱼ = 0 off the diagonal, 1 on it. Stacked as columns this reads <b>QᵀQ = I</b>.</li>
+        <li>For a square Q the transpose is the inverse. Rotations, reflections and permutation matrices are all orthogonal.</li>
+        <li>Orthogonal matrices preserve lengths and angles, so they never amplify roundoff.</li>
+        <li>In an orthonormal basis every coefficient is an inner product: b = Σ (qᵢᵀb)qᵢ, or x = Qᵀb — no elimination required.</li>
+        <li>Gram–Schmidt subtracts from each new vector its components along the directions already fixed, then normalises.</li>
+        <li>A = QR records the process and turns least squares into the back-substitution Rx̂ = Qᵀb, avoiding AᵀA entirely.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Projections and least squares</h5>
+      <p class="when">Session 3</p>
+      <ul>
+        <li>A distance problem is an orthogonality problem: the closest point p is the one for which the error b − p is perpendicular to the subspace.</li>
+        <li>cos θ = aᵀb/(‖a‖‖b‖), and |cos θ| ≤ 1 gives Schwarz: |aᵀb| ≤ ‖a‖‖b‖, with equality only for parallel vectors.</li>
+        <li>Onto a line: x̂ = aᵀb/aᵀa and P = aaᵀ/aᵀa — a column times a row, of rank one.</li>
+        <li>Onto a subspace: solve the normal equations <b>AᵀAx̂ = Aᵀb</b>, obtained by multiplying the unsolvable Ax = b by Aᵀ.</li>
+        <li>AᵀA has the same nullspace as A, so it is invertible exactly when the columns of A are independent.</li>
+        <li>Every projection satisfies P² = P and Pᵀ = P, and conversely. I − P projects onto the orthogonal complement.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Eigenvalues and eigenvectors</h5>
+      <p class="when">Session 4</p>
+      <ul>
+        <li>Ax = λx asks for the directions a matrix does not turn; λ is the stretch factor.</li>
+        <li>Rewrite as (A − λI)x = 0. A non-zero eigenvector exists only when A − λI is singular, so <b>det(A − λI) = 0</b>.</li>
+        <li>Three steps: characteristic polynomial, its n roots, then solve (A − λI)x = 0 for each root.</li>
+        <li>Always check Σλ = trace and Πλ = det. A zero eigenvalue means a singular matrix.</li>
+        <li>Eigenvalues sit on the diagonal only for triangular matrices. Pivots, diagonal entries and eigenvalues are otherwise three different things.</li>
+        <li><b>Cayley–Hamilton:</b> every matrix satisfies its own characteristic equation — this reduces high powers and yields A⁻¹ directly.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Diagonalization</h5>
+      <p class="when">Session 5</p>
+      <ul>
+        <li>Eigenvectors in the columns of S, eigenvalues on the diagonal of Λ. Then AS = SΛ, so S⁻¹AS = Λ and A = SΛS⁻¹.</li>
+        <li>Diagonalization needs n independent eigenvectors — nothing more, nothing less. Distinct eigenvalues guarantee this; repeated ones may or may not.</li>
+        <li>Diagonalizable and invertible are different properties. [3 1 ; 0 3] is invertible but defective; a projection is singular but diagonalizes perfectly.</li>
+        <li>Algebraic multiplicity counts roots, geometric multiplicity counts eigenvectors. Trouble is exactly when the second falls short of the first.</li>
+        <li>Powers are the payoff: Aᵏ = SΛᵏS⁻¹.</li>
+        <li>Real matrices may need complex eigenvalues — a rotation has λ = ±i.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Covariance and positive definiteness</h5>
+      <p class="when">Session 6</p>
+      <ul>
+        <li>A stationary point is a minimum when the quadratic part xᵀAx is positive definite.</li>
+        <li>In two variables the complete test is a &gt; 0 and ac &gt; b². Positive coefficients alone are never enough.</li>
+        <li>Completing the square turns the form into a weighted sum of squares whose weights are the pivots — positive pivots and positive definiteness are the same statement.</li>
+        <li>Every form has a symmetric matrix: halve the cross coefficients, and replace an unsymmetric A by (A + Aᵀ)/2.</li>
+        <li>AᵀA is positive semidefinite for every A, because xᵀAᵀAx = ‖Ax‖², and positive definite exactly when the columns of A are independent.</li>
+        <li>The covariance matrix S = YᵀY/(n − 1) inherits both properties; a zero eigenvalue means a redundant feature.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Definiteness tests and SVD</h5>
+      <p class="when">Session 7</p>
+      <ul>
+        <li>Four equivalent tests: the definition, positive eigenvalues, positive leading determinants, positive pivots. The determinant test must use <em>every</em> upper-left submatrix, not just A.</li>
+        <li>Elimination and completing the square are the same operation. A = LDLᵀ turns xᵀAx into a sum of squares with the pivots outside and the multipliers inside.</li>
+        <li>A fifth test is A = RᵀR with independent columns in R. Cholesky (R = √D Lᵀ) and the eigenvalue route (R = √Λ Qᵀ) both produce one; R is never unique.</li>
+        <li>Allowing two different orthogonal matrices gives <b>A = UΣVᵀ</b> for every matrix, square or not. U holds eigenvectors of AAᵀ, V of AᵀA, and the singular values are square roots of their shared non-zero eigenvalues.</li>
+        <li>The whole factorization is the statement Avⱼ = σⱼuⱼ.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>SVD, continued</h5>
+      <p class="when">Session 8</p>
+      <ul>
+        <li>The full form carries bases for all four fundamental subspaces; the reduced form keeps only the r informative directions and is what gets stored.</li>
+        <li>A = σ₁u₁v₁ᵀ + … + σᵣuᵣvᵣᵀ writes any matrix as a sum of r rank-one pieces ordered by importance. Truncating gives the best low-rank approximation.</li>
+        <li>Singular values are stable where pivots are not. Counting those above a tolerance gives the effective rank; σₘₐₓ/σₘᵢₙ is the condition number.</li>
+        <li>Polar form A = QS: an orthogonal rotation times a symmetric positive semidefinite stretch, with S² = AᵀA.</li>
+        <li>A⁺ = VΣ⁺Uᵀ inverts A between row space and column space and kills the other two subspaces; it returns the shortest least-squares solution.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>PCA and feature extraction</h5>
+      <p class="when">Session 9</p>
+      <ul>
+        <li>PCA builds new features that are uncorrelated by construction and ordered by variance. Each component is the variance-maximising direction orthogonal to all previous ones.</li>
+        <li>Substituting X̃ = UΣVᵀ into the covariance matrix cancels V and leaves U[ΣΣᵀ/(n − 1)]Uᵀ — so PCA <b>is</b> the SVD of the centred data, with variances σᵢ²/(n − 1).</li>
+        <li>Working from the SVD avoids forming the covariance matrix, which squares the condition number.</li>
+        <li>Fix the layout first: features in rows means centring rows and reading directions from U; samples in rows means centring columns and reading them from V.</li>
+        <li>Keep the smallest k reaching the chosen share of total variance. Standardise first when features carry different units.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Dimensionality reduction</h5>
+      <p class="when">Session 10</p>
+      <ul>
+        <li>Real data occupies far fewer dimensions than it is recorded in. Reduction finds that smaller description, cutting storage and relieving overfitting.</li>
+        <li>Truncating the SVD gives the best rank-k approximation, and the error is exactly the discarded singular values — Σσᵢ² for i &gt; k in total, σₖ₊₁ in the worst case.</li>
+        <li>Storing Aₖ costs k(m + n + 1) numbers, so truncation pays whenever k &lt; mn/(m + n + 1).</li>
+        <li>When PPᵀ is too large, work with PᵀP: the non-zero eigenvalues agree, and v = Pu converts an eigenvector of the small matrix into one of the large.</li>
+        <li>Selection keeps meaning, extraction keeps variance; PCA ignores labels, LDA uses them. Filtering an image is not reduction — the dimension is unchanged.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="u2-sheet">
+  <div class="sec-head"><h3>Cheatsheet</h3><span class="tag">Unit 2 formulas &amp; methods</span></div>
+
+  <h4 class="sub">Inner product, length, angle</h4>
+  <div class="fx">
+    x·y = xᵀy = Σ xᵢyᵢ &nbsp;·&nbsp; ‖x‖ = √(xᵀx) &nbsp;·&nbsp; x ⊥ y ⟺ xᵀy = 0<br>
+    cos θ = xᵀy / (‖x‖‖y‖) &nbsp;·&nbsp; Schwarz |xᵀy| ≤ ‖x‖‖y‖ &nbsp;·&nbsp; triangle ‖x+y‖ ≤ ‖x‖+‖y‖<br>
+    xᵀy &gt; 0 acute · = 0 right · &lt; 0 obtuse<br>
+    Orthogonal complements:  C(Aᵀ) ⊥ N(A) in Rⁿ,  C(A) ⊥ N(Aᵀ) in Rᵐ
+  </div>
+
+  <h4 class="sub">Projection</h4>
+  <div class="fx">
+    <span class="lbl">Onto a line through a</span>
+    x̂ = aᵀb / aᵀa &nbsp;·&nbsp; p = x̂ a &nbsp;·&nbsp; P = a aᵀ / aᵀa &nbsp;(rank 1, symmetric, P² = P)
+  </div>
+  <div class="fx">
+    <span class="lbl">Onto the column space of A</span>
+    normal equations  AᵀA x̂ = Aᵀb &nbsp;⟹&nbsp; x̂ = (AᵀA)⁻¹Aᵀb<br>
+    p = A x̂ &nbsp;·&nbsp; P = A(AᵀA)⁻¹Aᵀ &nbsp;·&nbsp; error e = b − p ∈ N(Aᵀ)<br>
+    onto the orthogonal complement:  I − P &nbsp;·&nbsp; onto a plane with normal n:  I − nnᵀ/nᵀn<br>
+    orthogonal basis shortcut:  p = Σ (bᵀqᵢ)qᵢ &nbsp;(no matrix inverse needed)<br>
+    weighted least squares:  AᵀW A x<sub>w</sub> = AᵀW b
+  </div>
+
+  <h4 class="sub">Gram–Schmidt and QR</h4>
+  <div class="fx">
+    q₁ = a₁/‖a₁‖<br>
+    B<sub>k</sub> = a<sub>k</sub> − Σ<sub>i&lt;k</sub> (a<sub>k</sub>ᵀqᵢ)qᵢ ,&nbsp; q<sub>k</sub> = B<sub>k</sub>/‖B<sub>k</sub>‖<br>
+    A = QR with Rᵢⱼ = aⱼᵀqᵢ (upper triangular); A is m×n, Q is m×n, R is n×n<br>
+    Least squares via QR:  R x̂ = Qᵀb
+  </div>
+  <p class="note">If the vectors are dependent, some B<sub>k</sub> comes out as 0 — that is the process telling you the set was not a basis.</p>
+
+  <h4 class="sub">Eigenvalues</h4>
+  <div class="fx">
+    Ax = λx ⟺ (A − λI)x = 0 ⟺ det(A − λI) = 0<br>
+    Σλ = trace A &nbsp;·&nbsp; Πλ = det A &nbsp;·&nbsp; triangular ⟹ λ = diagonal entries<br>
+    shift:  A + cI has the same eigenvectors, eigenvalues λ + c<br>
+    powers: λ(Aᵏ) = λᵏ &nbsp;·&nbsp; inverse: λ(A⁻¹) = 1/λ &nbsp;·&nbsp; transpose: same λ<br>
+    Cayley–Hamilton: p(A) = 0, so A⁻¹ and high powers follow from the characteristic polynomial
+  </div>
+
+  <h4 class="sub">Diagonalization</h4>
+  <div class="fx">
+    A = SΛS⁻¹ with S = [x₁ … xₙ], Λ = diag(λ₁ … λₙ) &nbsp;⟹&nbsp; Aᵏ = SΛᵏS⁻¹<br>
+    Possible ⟺ n independent eigenvectors. Symmetric A: S can be orthogonal, A = QΛQᵀ<br>
+    Build A from given λ's and x's:  A = SΛS⁻¹
+  </div>
+
+  <h4 class="sub">Quadratic forms and definiteness</h4>
+  <div class="fx">
+    <span class="lbl">f(x) = xᵀAx with A symmetric — halve each cross coefficient</span>
+    positive definite ⟺ xᵀAx &gt; 0 for all x ≠ 0<br>
+    ⟺ all eigenvalues &gt; 0 &nbsp;⟺&nbsp; all leading principal minors D₁ … Dₙ &gt; 0 &nbsp;⟺&nbsp; all pivots &gt; 0<br>
+    2×2:  a &gt; 0 and ac − b² &gt; 0<br>
+    semidefinite: ≥ 0 with at least one zero · indefinite: both signs present<br>
+    A PD ⟹ A⁻¹ PD · −A is negative definite · AᵀA is PSD always, PD when A has independent columns
+  </div>
+  <table>
+    <thead><tr><th>Quantity</th><th>Formula</th></tr></thead>
+    <tbody>
+      <tr><td>Variance</td><td>Var(X) = Σ(xᵢ − μ)²/(n − 1) for a sample, /n for a population</td></tr>
+      <tr><td>Covariance</td><td>Cov(X, Y) = Σ(xᵢ − μ<sub>X</sub>)(yᵢ − μ<sub>Y</sub>)/(n − 1)</td></tr>
+      <tr><td>Covariance matrix</td><td>Σ = YᵀY/(n − 1); symmetric, positive semidefinite, n × n</td></tr>
+      <tr><td>Correlation</td><td>ρ = Cov(X, Y)/(σ<sub>X</sub>σ<sub>Y</sub>)</td></tr>
+    </tbody>
+  </table>
+
+  <h4 class="sub">Singular value decomposition</h4>
+  <div class="fx">
+    <span class="lbl">A = UΣVᵀ, valid for every m × n matrix</span>
+    1. AᵀA (n×n symmetric PSD) → eigenvalues λᵢ = σᵢ², orthonormal eigenvectors vᵢ → V<br>
+    2. uᵢ = A vᵢ / σᵢ for σᵢ ≠ 0; complete U with an orthonormal basis of N(Aᵀ)<br>
+    3. Σ is m × n, diagonal, σ₁ ≥ σ₂ ≥ … ≥ 0<br>
+    rank A = number of non-zero σᵢ &nbsp;·&nbsp; A = Σ σᵢuᵢvᵢᵀ (sum of rank-one pieces)
+  </div>
+  <table>
+    <thead><tr><th>Subspace</th><th>Orthonormal basis</th></tr></thead>
+    <tbody>
+      <tr><td>C(A)</td><td>first r columns of U</td></tr>
+      <tr><td>N(Aᵀ)</td><td>last m − r columns of U</td></tr>
+      <tr><td>C(Aᵀ)</td><td>first r columns of V</td></tr>
+      <tr><td>N(A)</td><td>last n − r columns of V</td></tr>
+    </tbody>
+  </table>
+  <p class="note">For a small matrix it is often quicker to diagonalise <em>AAᵀ</em> when m &lt; n, and <em>AᵀA</em> when n &lt; m — the non-zero eigenvalues are the same either way.</p>
+
+  <h4 class="sub">PCA</h4>
+  <div class="fx">
+    1. centre the data (subtract each feature's mean); standardise if units differ<br>
+    2. Σ = X̃ᵀX̃/(n − 1), or take the SVD X̃ = UΣVᵀ directly<br>
+    3. principal directions = eigenvectors of the covariance matrix = singular vectors<br>
+    4. variance along component i = λᵢ = σᵢ²/(n − 1); total variance = Σλᵢ = trace Σ<br>
+    5. keep the smallest k with Σᵢ≤ₖ λᵢ / Σλᵢ ≥ your threshold (90%, 95%)
+  </div>
+</section>
+
+<div class="unitbar" id="cw1">
+  <h2>Unit 1 — classwork problems</h2>
+  <p>Questions 1–31, split into 45 parts, with the worked solutions from the official key. Items marked HW are the homework parts.</p>
+</div>
+
+<section id="cw1-pictures">
+  <div class="sec-head"><h3>Row &amp; column pictures</h3><span class="tag">Q1</span></div>
+
+  <details class="q"><summary><span class="qid">1a</span>Draw the row picture and the column picture, and solve: x − y = 2, 2x + y = 7.</summary>
+  <div class="body">
+    <p><strong>Row picture.</strong> Each equation is a line; the solution is the point where they cross. Adding the two equations:</p>
+    <pre class="m">(x - y) + (2x + y) = 2 + 7  =>  3x = 9  =>  x = 3,  y = x - 2 = 1</pre>
+    <p>The line x − y = 2 passes through (2, 0) and (0, −2); 2x + y = 7 passes through (3.5, 0) and (0, 7). They meet at (3, 1).</p>
+    <p><strong>Column picture.</strong> The system is one vector equation:</p>
+    <pre class="m">x [1]  +  y [-1]  =  [2]        3[1] + 1[-1] = [3-1] = [2]  ✓
+  [2]       [ 1]     [7]         [2]    [ 1]   [6+1]   [7]</pre>
+    <div class="ans"><b>Answer</b> (x, y) = (3, 1).</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">1b</span>x − y = −1, 2x + y = 4 <span class="hw">HW</span></summary>
+  <div class="body">
+    <p>Adding the equations gives 3x = 3, so x = 1 and y = x + 1 = 2.</p>
+    <pre class="m">x [1]  +  y [-1]  =  [-1]        1[1] + 2[-1] = [1-2] = [-1]  ✓
+  [2]       [ 1]     [ 4]         [2]    [ 1]   [2+2]   [ 4]</pre>
+    <div class="ans"><b>Answer</b> (x, y) = (1, 2).</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">1c</span>2x + y = 5, x − y = 7</summary>
+  <div class="body">
+    <p>Adding the two equations eliminates y directly: 3x = 12, so x = 4, and then y = x − 7 = −3.</p>
+    <p>Row picture: two lines crossing at (4, −3). Column picture: 4(2, 1) + (−3)(1, −1) = (8 − 3, 4 + 3) = (5, 7). ✓</p>
+    <div class="ans"><b>Answer</b> (x, y) = (4, −3).</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">1d</span>x + 2y = 2, 2x + 4y = 6</summary>
+  <div class="body">
+    <p>The left side of the second equation is exactly twice the first, but 6 ≠ 2(2) = 4.</p>
+    <pre class="m">R2 - 2R1  gives  0 = 2   — impossible</pre>
+    <p><strong>Row picture:</strong> two parallel lines, never meeting. <strong>Column picture:</strong> the columns (1, 2) and (2, 4) lie on one line through the origin, and b = (2, 6) is off that line, so no combination reaches it.</p>
+    <div class="ans"><b>Answer</b> No solution — the system is inconsistent (singular).</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">1e</span>x + 2y = 3, 2x + 4y = 6 <span class="hw">HW</span></summary>
+  <div class="body">
+    <p>Here the second equation is exactly twice the first, on both sides, so R₂ − 2R₁ gives 0 = 0.</p>
+    <p><strong>Row picture:</strong> the two lines coincide. <strong>Column picture:</strong> the columns again lie on one line, but this time b = (3, 6) lies on it too, so infinitely many combinations work.</p>
+    <div class="ans"><b>Answer</b> Infinitely many solutions: (x, y) = (3 − 2k, k) for every k.</div>
+  </div></details>
+</section>
+
+<section id="cw1-rank">
+  <div class="sec-head"><h3>Rank &amp; row reduced echelon form</h3><span class="tag">Q2–Q3</span></div>
+
+  <details class="q"><summary><span class="qid">2</span>Find the rank of (i) [1 2 1 ; 3 5 4 ; 2 4 2], (ii) the 4 × 3 matrix [1 2 1 ; 2 4 2 ; 3 5 4 ; 4 8 4], (iii) [1 2 3 ; 2 5 4 ; 3 1 2].</summary>
+  <div class="body">
+    <p><strong>(i)</strong> R₂ → R₂ − 3R₁, R₃ → R₃ − 2R₁:</p>
+    <pre class="m">[ 1  2  1 ]
+[ 0 -1  1 ]      two non-zero rows
+[ 0  0  0 ]</pre>
+    <p><strong>(ii)</strong> R₂ − 2R₁, R₃ − 3R₁, R₄ − 4R₁:</p>
+    <pre class="m">[ 1  2  1 ]
+[ 0  0  0 ]      again two non-zero rows
+[ 0 -1  1 ]
+[ 0  0  0 ]</pre>
+    <p><strong>(iii)</strong> R₂ − 2R₁, R₃ − 3R₁, then R₃ + 5R₂:</p>
+    <pre class="m">[ 1  2   3  ]
+[ 0  1  -2  ]     three non-zero rows
+[ 0  0  -17 ]</pre>
+    <div class="ans"><b>Answer</b> ρ(A) = 2, 2 and 3. The third matrix is nonsingular.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">3</span>Reduce to row reduced echelon form: (i) [1 1 2 3 ; 2 3 5 8 ; 1 2 3 5], (ii) [1 2 1 ; 2 4 3 ; 3 6 4].</summary>
+  <div class="body">
+    <p><strong>(i)</strong> R₂ − 2R₁ and R₃ − R₁ both give (0, 1, 1, 2); then R₃ − R₂ clears the last row, and R₁ − R₂ clears above the second pivot.</p>
+    <pre class="m">[ 1 1 2 3 ]        [ 1 0 1 1 ]
+[ 0 1 1 2 ]   ->   [ 0 1 1 2 ]  = RREF     rank 2
+[ 0 0 0 0 ]        [ 0 0 0 0 ]</pre>
+    <p><strong>(ii)</strong> R₂ − 2R₁ gives (0, 0, 1) and R₃ − 3R₁ gives (0, 0, 1); then R₃ − R₂ and R₁ − R₂.</p>
+    <pre class="m">[ 1 2 0 ]
+[ 0 0 1 ]  = RREF     rank 2, pivots in columns 1 and 3</pre>
+    <div class="ans"><b>Answer</b> As above; both matrices have rank 2, with x₃ (resp. x₂) as the free variable.</div>
+  </div></details>
+</section>
+
+<section id="cw1-gauss">
+  <div class="sec-head"><h3>Gauss elimination &amp; consistency</h3><span class="tag">Q4–Q7</span></div>
+
+  <details class="q"><summary><span class="qid">4a</span>Test for consistency and solve: x + 2y − z = 6, 2x + y + z = 3, x − y + z = −2.</summary>
+  <div class="body">
+    <pre class="m">[ 1  2 -1 |  6 ]  R2-2R1   [ 1  2 -1 |  6 ]  R3-R2   [ 1  2 -1 |  6 ]
+[ 2  1  1 |  3 ]  R3- R1   [ 0 -3  3 | -9 ]  ----->  [ 0 -3  3 | -9 ]
+[ 1 -1  1 | -2 ]  ----->   [ 0 -3  2 | -8 ]          [ 0  0 -1 |  1 ]</pre>
+    <p>Three pivots, so r(A) = r[A : b] = 3 = n — consistent with a unique solution. Back-substituting: −z = 1 gives z = −1; −3y − 3 = −9 gives y = 2; x + 4 + 1 = 6 gives x = 1.</p>
+    <div class="ans"><b>Answer</b> (x, y, z) = (1, 2, −1).</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">4b</span>x + 2y − 3z = 1, y − 2z = 2, 2y − 4z = 4.</summary>
+  <div class="body">
+    <pre class="m">[ 1 2 -3 | 1 ]  R3-2R2   [ 1 2 -3 | 1 ]
+[ 0 1 -2 | 2 ]  ------>  [ 0 1 -2 | 2 ]
+[ 0 2 -4 | 4 ]           [ 0 0  0 | 0 ]</pre>
+    <p>Only 2 pivots for 3 unknowns, and the last row is 0 = 0 — consistent with one free variable. Let z = k: then y = 2 + 2k, and x = 1 − 2y + 3z = 1 − 2(2 + 2k) + 3k = −3 − k.</p>
+    <div class="ans"><b>Answer</b> (x, y, z) = (−3 − k, 2 + 2k, k) for every real k.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">4c</span>x + 2y − 4z = −4, 2x + 5y − 9z = −10, 3x − 2y + 3z = 11.</summary>
+  <div class="body">
+    <pre class="m">[ 1  2 -4 |  -4 ]  R2-2R1   [ 1  2 -4 | -4 ]  R3+8R2   [ 1 2 -4 | -4 ]
+[ 2  5 -9 | -10 ]  R3-3R1   [ 0  1 -1 | -2 ]  ------>  [ 0 1 -1 | -2 ]
+[ 3 -2  3 |  11 ]  ----->   [ 0 -8 15 | 23 ]           [ 0 0  7 |  7 ]</pre>
+    <p>Three non-zero pivots (determinant 7 ≠ 0). Back-substitution: 7z = 7 gives z = 1; y − 1 = −2 gives y = −1; x − 2 − 4 = −4 gives x = 2.</p>
+    <div class="ans"><b>Answer</b> (x, y, z) = (2, −1, 1) — a unique solution.</div>
+    <p class="note">The printed key marks this one "No solution". Elimination gives a non-zero pivot in every row, so the system is in fact consistent with a unique solution; the key appears to contain a typo.</p>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">4d</span>2x + y − z = 4, x + y + z = 4, x − y + z = 2 <span class="hw">HW</span></summary>
+  <div class="body">
+    <p>Reorder so the first row has a leading 1, then eliminate.</p>
+    <pre class="m">[ 1  1  1 | 4 ]  R2-2R1   [ 1  1  1 |  4 ]  R3-2R2   [ 1  1  1 |  4 ]
+[ 2  1 -1 | 4 ]  R3- R1   [ 0 -1 -3 | -4 ]  ------>  [ 0 -1 -3 | -4 ]
+[ 1 -1  1 | 2 ]  ----->   [ 0 -2  0 | -2 ]           [ 0  0  6 |  6 ]</pre>
+    <p>6z = 6 gives z = 1; −y − 3 = −4 gives y = 1; x + 1 + 1 = 4 gives x = 2.</p>
+    <div class="ans"><b>Answer</b> (x, y, z) = (2, 1, 1).</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">5</span>ax + 2y = 0, 2x + ay = 0 certainly have the solution x = y = 0. For which a is there a whole line of solutions?</summary>
+  <div class="body">
+    <p>A homogeneous system always has the trivial solution. Non-trivial solutions — a whole line of them — exist exactly when the coefficient matrix is singular:</p>
+    <pre class="m">| a 2 |
+| 2 a |  =  a² - 4 = 0   =>   a = ±2</pre>
+    <p>Check a = 2: both equations reduce to x + y = 0, a line. Check a = −2: both reduce to x − y = 0, again a line.</p>
+    <div class="ans"><b>Answer</b> a = 2 or a = −2.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">6</span>For x + y + z = 5, ax + y + az = 3, (1 + a)x + 2y + 3z = b, find a and b giving (a) a unique solution, (b) infinitely many, (c) no solution.</summary>
+  <div class="body">
+    <pre class="m">R2 - aR1,  R3 - (1+a)R1:
+
+[ 1   1    1  |    5    ]        [ 1   1   1  |   5    ]
+[ 0  1-a   0  |  3 - 5a ]  R3-R2 [ 0  1-a  0  | 3 - 5a ]
+[ 0  1-a  2-a | b-5-5a  ]  ----> [ 0   0  2-a |  b - 8  ]</pre>
+    <ul>
+      <li><strong>(a) Unique:</strong> both 1 − a ≠ 0 and 2 − a ≠ 0, i.e. a ≠ 1 and a ≠ 2, with b anything.</li>
+      <li><strong>(b) Infinitely many:</strong> a = 2 and b − 8 = 0, so b = 8.</li>
+      <li><strong>(c) No solution:</strong> a = 2 and b ≠ 8.</li>
+    </ul>
+    <div class="ans"><b>Answer</b> (a) a ≠ 2 (and a ≠ 1), any b · (b) a = 2, b = 8 · (c) a = 2, b ≠ 8.</div>
+    <p class="note">Elimination also shows a = 1 makes the coefficient matrix singular, and in fact makes the first two equations directly contradictory — no solution for any b. The printed key does not mention this case.</p>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">7</span>For x + y + az = 2b, x + 3y + (2 + 2a)z = 7b, 3x + y + (3 + 3a)z = 11b, find a and b giving (a) the trivial solution, (b) a unique non-trivial solution, (c) no solution, (d) infinitely many. <span class="hw">HW</span></summary>
+  <div class="body">
+    <pre class="m">R2 - R1,  R3 - 3R1,  then R3 + R2:
+
+[ 1  1    a   |  2b ]
+[ 0  2  2 + a |  5b ]          coefficient determinant = 2(a + 5)
+[ 0  0  5 + a | 10b ]          singular only at a = -5</pre>
+    <p>For a = −5 the last two rows read 2y − 3z = 5b and −2y + 3z = 5b; adding them gives 0 = 10b, so consistency forces b = 0.</p>
+    <ul>
+      <li><strong>(a) Trivial solution only:</strong> a ≠ −5 and b = 0.</li>
+      <li><strong>(b) Unique non-trivial:</strong> a ≠ −5 and b ≠ 0.</li>
+      <li><strong>(c) No solution:</strong> a = −5, b ≠ 0.</li>
+      <li><strong>(d) Infinitely many:</strong> a = −5, b = 0.</li>
+    </ul>
+    <div class="ans"><b>Answer</b> As above. The dividing value is always a = −5; b only decides between the last two cases.</div>
+    <p class="note">This elimination gives the consistency threshold b = 0 at a = −5, not b = 4/9 as printed in the key.</p>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">7b</span>For x + 2y + z = 3, ax + 5y = 10, 2x + 7y + az = b: find a giving a unique solution, and the (a, b) pairs giving infinitely many. <span class="hw">HW</span></summary>
+  <div class="body">
+    <pre class="m">| 1 2 1 |
+| a 5 0 |  = -2a² + 12a - 10 = -2(a - 1)(a - 5)
+| 2 7 a |</pre>
+    <p>The matrix is singular exactly at a = 1 and a = 5. Back-substitution at those values shows consistency requires b = 13 when a = 1, and b = 9 when a = 5.</p>
+    <div class="ans"><b>Answer</b> (a) Unique for a ≠ 1 and a ≠ 5. (b) Infinitely many for (a, b) = (1, 13) or (5, 9).</div>
+    <p class="note">The determinant as printed factors as −2(a − 1)(a − 5), so the singular values are 1 and 5 — not a = −3 as the key states, and the consistent pairs follow as (1, 13) and (5, 9).</p>
+  </div></details>
+</section>
+
+<section id="cw1-lu">
+  <div class="sec-head"><h3>Elimination matrices &amp; LU</h3><span class="tag">Q8–Q9</span></div>
+
+  <details class="q"><summary><span class="qid">8</span>Which three matrices E₂₁, E₃₁, E₃₂ put A = [1 1 0 ; 4 6 1 ; −2 2 0] into triangular form U?</summary>
+  <div class="body">
+    <p>Record each multiplier and place its negative in the matching slot of I.</p>
+    <pre class="m">eliminate (2,1):  ℓ21 = 4       E21 = [ 1 0 0 ; -4 1 0 ;  0  0 1 ]
+eliminate (3,1):  ℓ31 = -2      E31 = [ 1 0 0 ;  0 1 0 ;  2  0 1 ]
+
+after E31·E21·A :  row 2 = (0, 2, 1),  row 3 = (0, 4, 0)
+
+eliminate (3,2):  ℓ32 = 2       E32 = [ 1 0 0 ;  0 1 0 ;  0 -2 1 ]</pre>
+    <pre class="m">U = E32 E31 E21 A = [ 1 1  0 ]
+                    [ 0 2  1 ]
+                    [ 0 0 -2 ]</pre>
+    <div class="ans"><b>Answer</b> The three E's above; pivots 1, 2, −2, so det A = −4. (L = [1 0 0 ; 4 1 0 ; −2 2 1].)</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">9i</span>Find the LU and LDU factorization of A = [3 1 2 ; 2 −3 −1 ; 1 2 1].</summary>
+  <div class="body">
+    <pre class="m">ℓ21 = 2/3 : R2 - (2/3)R1 = (0, -11/3, -7/3)
+ℓ31 = 1/3 : R3 - (1/3)R1 = (0,   5/3,  1/3)
+ℓ32 = -5/11 : R3 + (5/11)R2 = (0, 0, -8/11)</pre>
+    <pre class="m">L = [  1     0    0 ]      U = [ 3    1      2   ]
+    [ 2/3    1    0 ]          [ 0 -11/3  -7/3  ]
+    [ 1/3 -5/11   1 ]          [ 0    0   -8/11 ]</pre>
+    <p>For LDU pull the pivots out of U into D and divide each row of U by its own pivot:</p>
+    <pre class="m">D = diag(3, -11/3, -8/11)      Ū = [ 1  1/3  2/3  ]
+                                   [ 0   1   7/11 ]
+                                   [ 0   0    1   ]</pre>
+    <div class="ans"><b>Answer</b> A = LU and A = LDŪ with the factors above.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">9ii</span>LU / LDU for the 4 × 4 matrix A = [1 2 1 2 ; 2 4 2 1 ; 1 3 2 1 ; 1 3 4 1]. <span class="hw">HW</span></summary>
+  <div class="body">
+    <p>Eliminating column 1 with R₁ gives R₂ → (0, 0, 0, −3), R₃ → (0, 1, 1, −1), R₄ → (0, 1, 3, −1). The new (2, 2) entry is <strong>zero</strong>, so a row exchange is required — A itself has no LU factorization. Swapping R₂ ↔ R₃ and continuing gives PA = LU:</p>
+    <pre class="m">U = [ 1 2 1  2 ]      L = [ 1 0 0 0 ]      D = diag(1, 1, 2, -3)
+    [ 0 1 1 -1 ]          [ 1 1 0 0 ]
+    [ 0 0 2  0 ]          [ 1 1 1 0 ]      Ū = [ 1 2 1  2 ]
+    [ 0 0 0 -3 ]          [ 2 0 0 1 ]           [ 0 1 1 -1 ]
+                                                [ 0 0 1  0 ]
+                                                [ 0 0 0  1 ]</pre>
+    <div class="ans"><b>Answer</b> A needs a permutation: PA = LU = LDŪ with the factors above, pivots 1, 1, 2, −3.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">9iii</span>LU / LDU for the rectangular matrix A = [1 2 0 2 ; 1 3 2 −1 ; 2 3 4 0].</summary>
+  <div class="body">
+    <pre class="m">R2 - R1  = (0,  1, 2, -3)
+R3 - 2R1 = (0, -1, 4, -4)
+R3 + R2  = (0,  0, 6, -7)</pre>
+    <pre class="m">L = [ 1  0 0 ]      U = [ 1 2 0  2 ]
+    [ 1  1 0 ]          [ 0 1 2 -3 ]
+    [ 2 -1 1 ]          [ 0 0 6 -7 ]
+
+D = diag(1, 1, 6)   Ū = [ 1 2 0  2  ]
+                        [ 0 1 2 -3  ]
+                        [ 0 0 1 -7/6 ]</pre>
+    <div class="ans"><b>Answer</b> A = LU = LDŪ as above. L is square 3 × 3 while U keeps the 3 × 4 shape of A.</div>
+  </div></details>
+</section>
+
+<section id="cw1-inverse">
+  <div class="sec-head"><h3>Inverses by Gauss–Jordan</h3><span class="tag">Q10</span></div>
+
+  <details class="q"><summary><span class="qid">10i</span>Find A⁻¹ by Gauss–Jordan for A = [2 2 1 ; 2 1 −1 ; 1 1 2].</summary>
+  <div class="body">
+    <p>Reduce [A : I], scaling the pivot row each time and clearing both above and below.</p>
+    <pre class="m">R1 → ½R1,  R2 → R2 - 2R1,  R3 → R3 - R1:
+
+[ 1  1  1/2 |  1/2  0  0 ]
+[ 0 -1  -2  |  -1   1  0 ]
+[ 0  0  3/2 | -1/2  0  1 ]
+
+R2 → -R2, R1 → R1 - R2, R3 → (2/3)R3, then clear column 3 upward:
+
+[ 1 0 0 | -1    1     1   ]
+[ 0 1 0 |  5/3 -1  -4/3   ]
+[ 0 0 1 | -1/3  0    2/3  ]</pre>
+    <div class="ans"><b>Answer</b> A⁻¹ = [−1 1 1 ; 5/3 −1 −4/3 ; −1/3 0 2/3].</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">10ii</span>Find A⁻¹ by Gauss–Jordan for the tridiagonal A = [2 −1 0 ; −1 2 −1 ; 0 −1 2]. <span class="hw">HW</span></summary>
+  <div class="body">
+    <p>The same procedure — normalise each pivot row, then eliminate above and below it in turn. The pivots are 2, 3/2, 4/3, so det A = 4.</p>
+    <pre class="m">A⁻¹ = (1/4) [ 3 2 1 ]
+            [ 2 4 2 ]
+            [ 1 2 3 ]</pre>
+    <p>Two things to notice: A is symmetric, so A⁻¹ is symmetric too; and although A is tridiagonal, its inverse is completely full — which is why large banded systems are solved with L and U rather than inverted.</p>
+    <div class="ans"><b>Answer</b> A⁻¹ = ¼[3 2 1 ; 2 4 2 ; 1 2 3].</div>
+  </div></details>
+</section>
+
+<section id="cw1-spaces">
+  <div class="sec-head"><h3>Vector spaces &amp; subspaces</h3><span class="tag">Q11–Q14</span></div>
+
+  <details class="q"><summary><span class="qid">11</span>Which of these sets, under standard addition and scalar multiplication, is NOT a vector space? (A) polynomials of degree exactly 2 (B) polynomials of degree at most 2 (C) continuous functions on [0, 1] (D) all 2 × 2 matrices</summary>
+  <div class="body">
+    <p>A vector space must be closed under addition and scalar multiplication and must contain the zero vector.</p>
+    <p>The set of polynomials of <strong>degree exactly 2</strong> fails both tests: the sum of two degree-2 polynomials can cancel the leading terms, e.g. x² + (−x²) = 0, giving degree less than 2; and the zero polynomial is not in the set at all.</p>
+    <p>Options B, C and D all satisfy every axiom.</p>
+    <div class="ans"><b>Answer</b> (A) — polynomials of degree exactly 2.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">12</span>Which condition is SUFFICIENT to guarantee that a subset W of V is a subspace? (A) non-empty, closed under addition only (B) non-empty, closed under scalar multiplication only (C) contains 0 and is closed under addition and scalar multiplication (D) same dimension as V</summary>
+  <div class="body">
+    <p>The Subspace Test requires exactly three things: 0 ∈ W, closure under addition, closure under scalar multiplication. Non-emptiness together with the two closure conditions already forces 0 ∈ W (take the scalar 0).</p>
+    <p>(A) fails without scalar closure, (B) fails without additive closure, and (D) is irrelevant — a proper subspace can have lower dimension than V.</p>
+    <div class="ans"><b>Answer</b> (C).</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">13</span>What is S = {(x, y, z) ∈ R³ : x + 2y − z = 0}?</summary>
+  <div class="body">
+    <p>S is defined by a single <em>homogeneous</em> linear equation, which geometrically is a plane through the origin. It contains (0, 0, 0), and both addition and scalar multiplication preserve the equation, so it is a 2-dimensional subspace of R³.</p>
+    <p>A non-homogeneous equation like x + 2y − z = 5 would give a plane <em>not</em> through the origin, which is not a subspace.</p>
+    <div class="ans"><b>Answer</b> (B) — a plane through the origin in R³, hence a subspace.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">14</span>If W is a subspace of R⁴ with dim(W) = 4, then W must be…</summary>
+  <div class="body">
+    <p>A subspace of Rⁿ with dimension n must be all of Rⁿ. Since dim(W) = 4, W contains 4 linearly independent vectors, which form a basis for R⁴, so W = R⁴.</p>
+    <div class="ans"><b>Answer</b> (B) — W equals R⁴ itself. A subspace can only equal the whole space when their dimensions match.</div>
+  </div></details>
+</section>
+
+<section id="cw1-indep">
+  <div class="sec-head"><h3>Independence &amp; span</h3><span class="tag">Q15–Q19</span></div>
+
+  <details class="q"><summary><span class="qid">15</span>Determine whether v₁ = (1, 2, 1), v₂ = (2, 1, 0), v₃ = (0, 3, 2) are linearly independent.</summary>
+  <div class="body">
+    <p>Try to write v₃ as a combination of the first two:</p>
+    <pre class="m">2v1 - v2 = (2, 4, 2) - (2, 1, 0) = (0, 3, 2) = v3</pre>
+    <p>So 2v₁ − v₂ − v₃ = 0 — a non-trivial combination giving the zero vector.</p>
+    <div class="ans"><b>Answer</b> Linearly <b>dependent</b>, with v₃ = 2v₁ − v₂.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">16</span>Determine whether v₁ = (1, 3, 2), v₂ = (2, 1, 4), v₃ = (3, 2, 6) are linearly dependent.</summary>
+  <div class="body">
+    <pre class="m">| 1 3 2 |
+| 2 1 4 | = 1(6 - 8) - 3(12 - 12) + 2(4 - 3) = -2 - 0 + 2 = 0
+| 3 2 6 |</pre>
+    <p>Determinant zero ⟹ dependent. Solving c₁v₁ + c₂v₂ + c₃v₃ = 0: from the first component c₁ = −2c₂ − 3c₃, and substituting into the second gives −5c₂ − 7c₃ = 0. Taking c₃ = 5 gives c₂ = −7, c₁ = −1, and indeed −v₁ − 7v₂ + 5v₃ = 0.</p>
+    <div class="ans"><b>Answer</b> Dependent, with the relation 5v₃ = v₁ + 7v₂.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">17</span>Determine whether v₁ = (1, −3, 2), v₂ = (2, 1, −3), v₃ = (−3, 2, 1) are independent, and find the relation. <span class="hw">HW</span></summary>
+  <div class="body">
+    <p>Add all three directly:</p>
+    <pre class="m">v1 + v2 + v3 = (1 + 2 - 3, -3 + 1 + 2, 2 - 3 + 1) = (0, 0, 0)</pre>
+    <p>The coefficients 1, 1, 1 are not all zero, so this is a non-trivial combination.</p>
+    <div class="ans"><b>Answer</b> Dependent, with v₁ + v₂ + v₃ = 0.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">18</span>Show that {u + v, u − v, u − 2v + w} is linearly independent. <span class="hw">HW</span></summary>
+  <div class="body">
+    <p>Assume u, v, w are themselves independent (the standard setting for this exercise). Suppose</p>
+    <pre class="m">a(u + v) + b(u - v) + c(u - 2v + w) = 0
+
+collect:  (a + b + c)u + (a - b - 2c)v + c w = 0</pre>
+    <p>Since {u, v, w} is independent, each coefficient must vanish: a + b + c = 0, a − b − 2c = 0, c = 0. From c = 0 the first two become a + b = 0 and a − b = 0, forcing a = b = 0.</p>
+    <div class="ans"><b>Answer</b> Only the trivial combination works, so the set is linearly independent.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">19</span>Do the vectors (2, 2, 3), (−1, −2, 1), (0, 1, 0) span R³?</summary>
+  <div class="body">
+    <p>Three vectors span R³ exactly when they are independent, i.e. when their determinant is non-zero. Expanding along the third row (only the middle entry is non-zero):</p>
+    <pre class="m">| 2  2 3 |
+|-1 -2 1 |  =  -1 · | 2 3 |  =  -1(2·1 - 3·(-1))  =  -5
+| 0  1 0 |          |-1 1 |</pre>
+    <div class="ans"><b>Answer</b> Yes — the determinant is −5 ≠ 0, so the three vectors are independent and span R³.</div>
+  </div></details>
+</section>
+
+<section id="cw1-four">
+  <div class="sec-head"><h3>Four subspaces &amp; bases</h3><span class="tag">Q20–Q21</span></div>
+
+  <details class="q"><summary><span class="qid">20i</span>Find bases and dimensions of the four subspaces of A = [1 1 −1 1 ; 1 −1 2 −1 ; 3 1 0 1], and verify rank–nullity.</summary>
+  <div class="body">
+    <pre class="m">R2 - R1  = (0, -2, 3, -2)
+R3 - 3R1 = (0, -2, 3, -2)
+R3 - R2  = (0,  0, 0,  0)
+
+U = [ 1  1 -1  1 ]      rank r = 2      RREF = [ 1 0  1/2  0 ]
+    [ 0 -2  3 -2 ]                             [ 0 1 -3/2  1 ]
+    [ 0  0  0  0 ]                             [ 0 0   0   0 ]</pre>
+    <ul>
+      <li><strong>C(A)</strong> — pivot columns 1 and 2 <em>of A</em>: {(1, 1, 3), (1, −1, 1)}, dim 2.</li>
+      <li><strong>C(Aᵀ)</strong> — non-zero rows of the RREF: {(1, 0, ½, 0), (0, 1, −3/2, 1)}, dim 2.</li>
+      <li><strong>N(A)</strong> — free variables x₃, x₄, with x₁ = −½x₃ and x₂ = (3/2)x₃ − x₄: {(−½, 3/2, 1, 0), (0, −1, 0, 1)}, dim 2.</li>
+      <li><strong>N(Aᵀ)</strong> — the row combination that gave zero was −2R₁ − R₂ + R₃ = 0: {(−2, −1, 1)}, dim 1.</li>
+    </ul>
+    <div class="ans"><b>Answer</b> Dimensions 2, 2, 2, 1. Check: 2 + 2 = 4 = n ✓ and 2 + 1 = 3 = m ✓</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">20ii</span>Four subspaces of A = [4 2 4 ; 2 4 8 ; 2 2 2].</summary>
+  <div class="body">
+    <pre class="m">R2 - ½R1 = (0, 3, 6)
+R3 - ½R1 = (0, 1, 0)
+R3 - ⅓R2 = (0, 0, -2)
+
+U = [ 4 2  4 ]      three non-zero pivots  =>  rank 3, full rank
+    [ 0 3  6 ]
+    [ 0 0 -2 ]</pre>
+    <p>Since r = m = n = 3, A is invertible and the picture collapses:</p>
+    <ul>
+      <li>C(A) = R³, basis {(4, 2, 2), (2, 4, 2), (4, 8, 2)} (the columns of A), dim 3.</li>
+      <li>C(Aᵀ) = R³, basis the rows of A, dim 3.</li>
+      <li>N(A) = {0}, dim 0. N(Aᵀ) = {0}, dim 0.</li>
+    </ul>
+    <div class="ans"><b>Answer</b> Rank 3; both nullspaces trivial. Check: 3 + 0 = 3 ✓ both ways.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">20iii</span>Four subspaces of A = [1 2 3 4 ; 3 7 10 11 ; 2 4 7 7]. <span class="hw">HW</span></summary>
+  <div class="body">
+    <pre class="m">R2 - 3R1 = (0, 1, 1, -1)
+R3 - 2R1 = (0, 0, 1, -1)
+
+U = [ 1 2 3  4 ]   rank 3     RREF = [ 1 0 0  7 ]
+    [ 0 1 1 -1 ]                     [ 0 1 0  0 ]
+    [ 0 0 1 -1 ]                     [ 0 0 1 -1 ]</pre>
+    <ul>
+      <li>C(A): pivot columns 1, 2, 3 of A — {(1, 3, 2), (2, 7, 4), (3, 10, 7)}, dim 3.</li>
+      <li>C(Aᵀ): {(1, 0, 0, 7), (0, 1, 0, 0), (0, 0, 1, −1)}, dim 3.</li>
+      <li>N(A): free x₄ = t gives x₁ = −7t, x₂ = 0, x₃ = t — basis {(−7, 0, 1, 1)}, dim 1.</li>
+      <li>N(Aᵀ): rank 3 = m, so {0}, dim 0.</li>
+    </ul>
+    <div class="ans"><b>Answer</b> Dimensions 3, 3, 1, 0. Check: 3 + 1 = 4 = n ✓ and 3 + 0 = 3 = m ✓</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">20iv</span>Four subspaces of A = [1 0 2 1 ; 0 1 1 0 ; 1 0 2 1]. <span class="hw">HW</span></summary>
+  <div class="body">
+    <p>Row 3 is a copy of row 1, so R₃ − R₁ = 0 and the matrix is already reduced:</p>
+    <pre class="m">R = [ 1 0 2 1 ]      rank r = 2
+    [ 0 1 1 0 ]
+    [ 0 0 0 0 ]</pre>
+    <ul>
+      <li>C(A): pivot columns 1, 2 of A — {(1, 0, 1), (0, 1, 0)}, dim 2.</li>
+      <li>C(Aᵀ): {(1, 0, 2, 1), (0, 1, 1, 0)}, dim 2.</li>
+      <li>N(A): free x₃ = s, x₄ = t give x₁ = −2s − t, x₂ = −s — basis {(−2, −1, 1, 0), (−1, 0, 0, 1)}, dim 2.</li>
+      <li>N(Aᵀ): from R₃ − R₁ = 0 — basis {(−1, 0, 1)}, dim 1.</li>
+    </ul>
+    <div class="ans"><b>Answer</b> Dimensions 2, 2, 2, 1. Check: 2 + 2 = 4 = n ✓ and 2 + 1 = 3 = m ✓</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">21</span>Find a basis of the plane 2x − y + z − 3t = 0.</summary>
+  <div class="body">
+    <p>One equation in R⁴, so the solution space has dimension 4 − 1 = 3. Solve for the pivot variable x in terms of the free variables y, z, t:</p>
+    <pre class="m">x = (y - z + 3t)/2</pre>
+    <p>Set each free variable to 1 in turn (others 0):</p>
+    <pre class="m">y = 1 :  ( 1/2, 1, 0, 0)
+z = 1 :  (-1/2, 0, 1, 0)
+t = 1 :  ( 3/2, 0, 0, 1)</pre>
+    <div class="ans"><b>Answer</b> Basis {(½, 1, 0, 0), (−½, 0, 1, 0), (3/2, 0, 0, 1)}, dimension 3.</div>
+  </div></details>
+</section>
+
+<section id="cw1-lt">
+  <div class="sec-head"><h3>Linear transformations</h3><span class="tag">Q22–Q31</span></div>
+
+  <details class="q"><summary><span class="qid">22</span>Which of these transformations are not linear? (a) T(x,y,z) = (x + y + z, 2x − 3y + 4z) (b) T(x,y) = (x + 3, 2y, x + y) (c) T(x,y) = (xy, x)</summary>
+  <div class="body">
+    <ul>
+      <li><strong>(a) Linear.</strong> Every output component is a homogeneous linear combination of the inputs, so T(cx + dy) = cT(x) + dT(y).</li>
+      <li><strong>(b) Not linear.</strong> T(0, 0) = (3, 0, 0) ≠ 0. The constant +3 shifts the origin, and no linear map can do that.</li>
+      <li><strong>(c) Not linear.</strong> The product xy is not linear: T(kv) = (k²xy, kx) ≠ kT(v).</li>
+    </ul>
+    <div class="ans"><b>Answer</b> (b) fails because T(0) ≠ 0; (c) fails because T(kv) ≠ kT(v). Only (a) is linear.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">23</span>Which of these are not linear? (a) x + 2y + z − 3 = 0 (b) x + 5y − 2z = 2t (c) x + 2y + z = 0 (d) −5x − y − 3z = 0</summary>
+  <div class="body">
+    <p>A defining relation gives a linear map only when it is <strong>homogeneous</strong> — every term of first degree in the variables, with no constant.</p>
+    <p>(a) carries the constant −3, so substituting x = y = z = 0 does not satisfy it: T(0) ≠ 0.</p>
+    <p>(c) and (d) are homogeneous, and (b) is homogeneous once t is counted as a variable.</p>
+    <div class="ans"><b>Answer</b> (a) — because T(0) is not equal to zero.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">24</span>Find the matrix of the differentiation operator on polynomials of degree at most 4, with respect to the standard basis.</summary>
+  <div class="body">
+    <p>Standard basis of P₄: {1, x, x², x³, x⁴}, dimension 5. Differentiate each and write the result as a coordinate column.</p>
+    <pre class="m">d/dx (1) = 0        d/dx (x)  = 1        d/dx (x²) = 2x
+d/dx (x³) = 3x²     d/dx (x⁴) = 4x³</pre>
+    <pre class="m">A_diff = [ 0 1 0 0 0 ]
+         [ 0 0 2 0 0 ]
+         [ 0 0 0 3 0 ]
+         [ 0 0 0 0 4 ]
+         [ 0 0 0 0 0 ]</pre>
+    <p>The bottom row of zeros reflects that differentiation always lands in P₃ ⊂ P₄ — the x⁴-coefficient of the output is always 0.</p>
+    <div class="ans"><b>Answer</b> The 5 × 5 matrix above, with 1, 2, 3, 4 on the superdiagonal.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">25</span>Find the matrix of the integration operator on polynomials of degree at most 3, with respect to the standard basis. <span class="hw">HW</span></summary>
+  <div class="body">
+    <p>Domain P₃ has basis {1, x, x², x³} (dimension 4); the output lands in P₄ (dimension 5), so the matrix is 5 × 4.</p>
+    <pre class="m">∫1 dx = x      ∫x dx = x²/2      ∫x² dx = x³/3      ∫x³ dx = x⁴/4</pre>
+    <pre class="m">A_int = [ 0   0   0   0  ]
+        [ 1   0   0   0  ]
+        [ 0  1/2  0   0  ]
+        [ 0   0  1/3  0  ]
+        [ 0   0   0  1/4 ]</pre>
+    <div class="ans"><b>Answer</b> The 5 × 4 matrix above — the transpose-like mirror of the differentiation matrix, with reciprocals on the subdiagonal.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">26</span>From P₃ to P₄, find the matrix representing multiplication by 3t + 5.</summary>
+  <div class="body">
+    <p>Domain basis {1, t, t², t³}; codomain basis {1, t, t², t³, t⁴}. Multiply each basis vector:</p>
+    <pre class="m">T(1)  = 3t + 5     = 5(1) + 3(t)
+T(t)  = 3t² + 5t   = 5(t) + 3(t²)
+T(t²) = 3t³ + 5t²  = 5(t²) + 3(t³)
+T(t³) = 3t⁴ + 5t³  = 5(t³) + 3(t⁴)</pre>
+    <pre class="m">A = [ 5 0 0 0 ]
+    [ 3 5 0 0 ]
+    [ 0 3 5 0 ]
+    [ 0 0 3 5 ]
+    [ 0 0 0 3 ]</pre>
+    <div class="ans"><b>Answer</b> The 5 × 4 bidiagonal matrix above: 5 on the diagonal, 3 just below it.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">27</span>Find the matrix of T(x, y, z) = (2x − y, 3y + z) with respect to the standard bases, and find the range and kernel.</summary>
+  <div class="body">
+    <p>Apply T to the standard basis of R³ and use the images as columns:</p>
+    <pre class="m">T(1,0,0) = (2, 0)    T(0,1,0) = (-1, 3)    T(0,0,1) = (0, 1)
+
+T = [ 2 -1 0 ]
+    [ 0  3 1 ]</pre>
+    <p><strong>Range.</strong> The two rows are independent, so rank(T) = 2; the codomain is R², so the range fills it.</p>
+    <p><strong>Kernel.</strong> Solve T(x, y, z) = (0, 0): 2x − y = 0 gives y = 2x, and 3y + z = 0 gives z = −3y = −6x.</p>
+    <pre class="m">kernel = { x(1, 2, -6) }  — a line through the origin in R³</pre>
+    <div class="ans"><b>Answer</b> T = [2 −1 0 ; 0 3 1]; Range = R², Kernel = span{(1, 2, −6)}. Rank 2 + nullity 1 = 3 ✓</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">28</span>Find the matrix of T(x, y, z) = (2y + z, x − 4y, 3x) with respect to the standard basis, and find the range and kernel. <span class="hw">HW</span></summary>
+  <div class="body">
+    <pre class="m">T(1,0,0) = (0, 1, 3)    T(0,1,0) = (2, -4, 0)    T(0,0,1) = (1, 0, 0)
+
+T = [ 0  2 1 ]
+    [ 1 -4 0 ]
+    [ 3  0 0 ]</pre>
+    <p>Expanding the determinant along the first row: det T = 0 − 2(0) + 1(0 + 12) = 12 ≠ 0, so T has full rank 3 and is invertible.</p>
+    <div class="ans"><b>Answer</b> The matrix above; Range = R³ and Kernel = {(0, 0, 0)}.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">29</span>Find the matrix that rotates every vector in R² through 90° in the positive sense and then projects the result onto the x-axis.</summary>
+  <div class="body">
+    <pre class="m">rotation by 90°:   Q = [ 0 -1 ]        projection onto x-axis:  P = [ 1 0 ]
+                       [ 1  0 ]                                      [ 0 0 ]</pre>
+    <p>The rotation happens first, so it must sit on the right: the combined operator is A = PQ.</p>
+    <pre class="m">A = P Q = [ 1 0 ] [ 0 -1 ]  =  [ 0 -1 ]
+          [ 0 0 ] [ 1  0 ]     [ 0  0 ]</pre>
+    <div class="ans"><b>Answer</b> A = [0 −1 ; 0 0].</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">30</span>Find the matrix that first projects every vector in R² onto the x-axis and then rotates it by 90°. <span class="hw">HW</span></summary>
+  <div class="body">
+    <p>Same P and Q, but now the projection acts first, so A = QP.</p>
+    <pre class="m">A = Q P = [ 0 -1 ] [ 1 0 ]  =  [ 0 0 ]
+          [ 1  0 ] [ 0 0 ]     [ 1 0 ]</pre>
+    <div class="ans"><b>Answer</b> A = [0 0 ; 1 0]. Compare with Q29: PQ ≠ QP, so the order of the two operations genuinely matters.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">31</span>Find the matrix that reflects every vector in R² across the y-axis, and hence find the image of (4, −3).</summary>
+  <div class="body">
+    <p>Reflection about the y-axis sends (x, y) ↦ (−x, y). Applying it to the basis vectors:</p>
+    <pre class="m">H(1,0) = (-1, 0)     H(0,1) = (0, 1)      H = [ -1 0 ]
+                                               [  0 1 ]</pre>
+    <pre class="m">H [  4 ]  =  [ -1 0 ] [  4 ]  =  [ -4 ]
+  [ -3 ]     [  0 1 ] [ -3 ]     [ -3 ]</pre>
+    <div class="ans"><b>Answer</b> H = [−1 0 ; 0 1], and the image of (4, −3) is (−4, −3).</div>
+  </div></details>
+</section>
+
+<div class="unitbar" id="cw2">
+  <h2>Unit 2 — classwork problems</h2>
+  <p>39 questions across seven topics. Solutions are the official worked key; six definiteness problems have no key yet and are marked.</p>
+</div>
+
+<section id="cw2-dot">
+  <div class="sec-head"><h3>Dot product, norms &amp; orthogonality</h3><span class="tag">6 questions</span></div>
+
+  <details class="q"><summary><span class="qid">1.1</span>Find the lengths and the inner product of x = (1, 4, 0, 2) and y = (2, −2, 1, 3).</summary>
+  <div class="body">
+    <pre class="m">x · y = (1)(2) + (4)(-2) + (0)(1) + (2)(3) = 2 - 8 + 0 + 6 = 0
+
+‖x‖ = √(1² + 4² + 0² + 2²) = √21
+‖y‖ = √(2² + (-2)² + 1² + 3²) = √18 = 3√2</pre>
+    <div class="ans"><b>Answer</b> x·y = 0, ‖x‖ = √21, ‖y‖ = 3√2. Since the inner product vanishes, x and y are in fact <b>orthogonal</b>.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">1.2</span>Show that v₁ = (1, 2, −1) and v₂ = (2, −1, 0) are orthogonal.</summary>
+  <div class="body">
+    <p>Two vectors are orthogonal if and only if their dot product is zero.</p>
+    <pre class="m">v1 · v2 = (1)(2) + (2)(-1) + (-1)(0) = 2 - 2 + 0 = 0</pre>
+    <div class="ans"><b>Answer</b> v₁ ⊥ v₂.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">1.3</span>Find a vector in R³ orthogonal to both (1, 1, 0) and (1, 0, 1).</summary>
+  <div class="body">
+    <p>Let v = (x, y, z) and impose both conditions:</p>
+    <pre class="m">v · a = x + y = 0   =>  y = -x
+v · b = x + z = 0   =>  z = -x
+
+take x = 1:   v = (1, -1, -1)</pre>
+    <p>Check: v·a = 1 − 1 + 0 = 0 and v·b = 1 + 0 − 1 = 0. ✓ (Any scalar multiple also works — this is the cross product direction.)</p>
+    <div class="ans"><b>Answer</b> v = (1, −1, −1).</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">1.4</span>For A = [1 2 1 ; 2 4 3 ; 3 6 4], find a vector x orthogonal to the row space, y orthogonal to the column space, and z orthogonal to the nullspace.</summary>
+  <div class="body">
+    <p>Each answer is one of the four subspaces, by the orthogonality pairing.</p>
+    <pre class="m">R2 - 2R1, R3 - 3R1, then R3 - R2:
+
+[ 1 2 1 ]        rank 2;  column 2 = 2 × column 1
+[ 0 0 1 ]
+[ 0 0 0 ]</pre>
+    <p><strong>x ⊥ row space ⟹ x ∈ N(A):</strong> x₁ + 2x₂ + x₃ = 0 with x₃ = 0 gives x₁ = −2x₂.</p>
+    <pre class="m">x = (-2, 1, 0)</pre>
+    <p><strong>y ⊥ column space ⟹ y ∈ N(Aᵀ):</strong> using columns (1, 2, 3) and (1, 3, 4),</p>
+    <pre class="m">y1 + 2y2 + 3y3 = 0,  y1 + 3y2 + 4y3 = 0
+subtract:  y2 + y3 = 0  =>  y2 = -y3, then y1 = -y3
+take y3 = 1:   y = (-1, -1, 1)</pre>
+    <p><strong>z ⊥ nullspace ⟹ z in the row space:</strong> any row of A will do.</p>
+    <div class="ans"><b>Answer</b> x = (−2, 1, 0), y = (−1, −1, 1), z = (1, 2, 1).</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">1.5</span>For A = [1 0 2 ; 1 1 4], find a basis for the orthogonal complement of the row space, then split x = (3, 3, 3) into a row-space part xᵣ and a nullspace part xₙ.</summary>
+  <div class="body">
+    <pre class="m">R2 - R1:   [ 1 0 2 ]      row space basis {(1, 0, 2), (0, 1, 2)}
+           [ 0 1 2 ]</pre>
+    <p>The orthogonal complement of the row space is N(A). Solving Ax = 0: x₁ + 2x₃ = 0 and x₂ + 2x₃ = 0, so x₁ = x₂ = −2x₃.</p>
+    <pre class="m">basis for N(A) = { (-2, -2, 1) }</pre>
+    <p>Now project x onto n = (−2, −2, 1):</p>
+    <pre class="m">x · n = -6 - 6 + 3 = -9 ,   n · n = 4 + 4 + 1 = 9
+xn = (-9/9)(-2, -2, 1) = (2, 2, -1)
+xr = x - xn = (1, 1, 4)</pre>
+    <p>Check: xᵣ = 1·(1, 0, 2) + 1·(0, 1, 2) is indeed in the row space, and xᵣ·xₙ = 2 + 2 − 4 = 0. ✓</p>
+    <div class="ans"><b>Answer</b> Complement basis {(−2, −2, 1)}; xᵣ = (1, 1, 4) and xₙ = (2, 2, −1).</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">1.6</span>For the plane P : x + 2y − z = 0 in R³, find a perpendicular vector. Which matrix has P as its nullspace, and which has P as its row space?</summary>
+  <div class="body">
+    <p>The coefficient vector of the plane equation is its normal:</p>
+    <pre class="m">n = (1, 2, -1)</pre>
+    <p><strong>P as nullspace:</strong> a 1 × 3 matrix whose single row is the normal, since Mx = 0 is exactly the plane equation.</p>
+    <pre class="m">M = [ 1  2  -1 ]</pre>
+    <p><strong>P as row space:</strong> two independent vectors lying <em>in</em> the plane — both must satisfy x + 2y − z = 0.</p>
+    <pre class="m">N = [ 2 -1 0 ]      (2 - 2 - 0 = 0 ✓)
+    [ 1  0 1 ]      (1 + 0 - 1 = 0 ✓)</pre>
+    <div class="ans"><b>Answer</b> n = (1, 2, −1); M = [1 2 −1] has P as nullspace; N = [2 −1 0 ; 1 0 1] has P as row space.</div>
+  </div></details>
+</section>
+
+<section id="cw2-proj">
+  <div class="sec-head"><h3>Orthogonal projections</h3><span class="tag">4 questions</span></div>
+
+  <details class="q"><summary><span class="qid">2.1</span>Project b = (1, 2, 7) onto the column space of A spanned by (1, 1, −2) and (1, −1, 4). Split b = p + q with p in C(A) and q in the left nullspace.</summary>
+  <div class="body">
+    <pre class="m">AᵀA = [  6  -8 ]        Aᵀb = [ -11 ]        det = 108 - 64 = 44
+      [ -8  18 ]              [  27 ]</pre>
+    <pre class="m">x̂1 = ((-11)(18) - (-8)(27)) / 44 = 18/44 = 9/22
+x̂2 = ((6)(27) - (-8)(-11)) / 44 = 74/44 = 37/22</pre>
+    <pre class="m">p = (9/22)(1, 1, -2) + (37/22)(1, -1, 4) = ( 23/11, -14/11, 65/11 )
+q = b - p                                  = (-12/11,  36/11, 12/11 )</pre>
+    <p>Check q ⊥ both columns: (1,1,−2)·q = (−12 + 36 − 24)/11 = 0 ✓ and (1,−1,4)·q = (−12 − 36 + 48)/11 = 0 ✓</p>
+    <div class="ans"><b>Answer</b> p = (23, −14, 65)/11 in C(A), q = (−12, 36, 12)/11 in N(Aᵀ).</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">2.2</span>Find the matrix that projects every point in the plane onto the line x + 2y = 0.</summary>
+  <div class="body">
+    <p>The line x = −2y has direction vector a = (2, −1) (or (−2, 1) — the sign does not matter for a projection).</p>
+    <pre class="m">P = a aᵀ / aᵀa = (1/5) [  4  -2 ]
+                       [ -2   1 ]</pre>
+    <p>Sanity check: P is symmetric, P² = P, and trace P = 1 — right for a projection onto a line.</p>
+    <div class="ans"><b>Answer</b> P = ⅕[4 −2 ; −2 1].</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">2.3</span>What multiple of a = (1, 1, 1) is closest to b = (2, 4, 4)? Find also the point on the line through b closest to a.</summary>
+  <div class="body">
+    <p><strong>Closest multiple of a:</strong></p>
+    <pre class="m">x̂ = a·b / a·a = 10/3     =>     p = (10/3)(1, 1, 1)</pre>
+    <p><strong>Closest point on the line through b:</strong> swap the roles and project a onto b.</p>
+    <pre class="m">ŷ = a·b / b·b = 10/36 = 5/18   =>   p = (5/18)(2, 4, 4) = (5/9, 10/9, 10/9)</pre>
+    <div class="ans"><b>Answer</b> (10/3)(1, 1, 1) = (10/3, 10/3, 10/3), and (5/9, 10/9, 10/9).</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">2.4</span>What matrix P projects every point in R³ onto the line of intersection of the planes x + y + t = 0 and x − t = 0?</summary>
+  <div class="body">
+    <p>Work in coordinates (x, y, t). The second plane gives x = t; substituting into the first, t + y + t = 0, so y = −2t. Every point on the line is a multiple of</p>
+    <pre class="m">a = (1, -2, 1)      aᵀa = 1 + 4 + 1 = 6</pre>
+    <pre class="m">P = a aᵀ / aᵀa = (1/6) [  1 -2  1 ]
+                       [ -2  4 -2 ]
+                       [  1 -2  1 ]</pre>
+    <div class="ans"><b>Answer</b> P = ⅙[1 −2 1 ; −2 4 −2 ; 1 −2 1] — symmetric, rank 1, trace 1.</div>
+  </div></details>
+</section>
+
+<section id="cw2-ls">
+  <div class="sec-head"><h3>Least squares approximation</h3><span class="tag">6 questions</span></div>
+
+  <details class="q"><summary><span class="qid">3.1</span>Solve Ax = b by least squares and find p = Ax̂ for A = [1 0 ; 0 1 ; 1 1] and b = (1, 2, 0)ᵀ. Verify that b − p is perpendicular to the columns of A.</summary>
+  <div class="body">
+    <p>Three equations, two unknowns: x₁ = 1, x₂ = 2, x₁ + x₂ = 0. The first two force x₁ + x₂ = 3 ≠ 0, so no exact solution exists — hence least squares.</p>
+    <pre class="m">AᵀA = [ 2 1 ]        Aᵀb = [ 1 ]        det = 3
+      [ 1 2 ]              [ 2 ]
+
+2x̂1 +  x̂2 = 1
+ x̂1 + 2x̂2 = 2      =>   x̂ = (0, 1)</pre>
+    <pre class="m">p = A x̂ = (0, 1, 1)        e = b - p = (1, 1, -1)</pre>
+    <p>Check: col₁·e = 1 + 0 − 1 = 0 and col₂·e = 0 + 1 − 1 = 0, so Aᵀe = 0 exactly as the normal equations require.</p>
+    <div class="ans"><b>Answer</b> x̂ = (0, 1), p = (0, 1, 1), e = (1, 1, −1) with e ⊥ C(A).</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">3.2</span>The values b₁ = 1 and b₂ = 7 at times t₁ = 1 and t₂ = 2 are fitted by a line b = Dt through the origin. Solve D = 1 and 2D = 7 by least squares and sketch the best line.</summary>
+  <div class="body">
+    <p>The two equations demand D = 1 and D = 3.5 — overdetermined with a single unknown.</p>
+    <pre class="m">A = [ 1 ]      b = [ 1 ]
+    [ 2 ]          [ 7 ]
+
+AᵀA = 1² + 2² = 5        Aᵀb = (1)(1) + (2)(7) = 15
+5D = 15   =>   D = 3</pre>
+    <p>The same answer comes from minimising E(D) = (D − 1)² + (2D − 7)² directly: dE/dD = 10D − 30 = 0.</p>
+    <p><strong>Sketch.</strong> The data points are (1, 1) and (2, 7); the line b = 3t passes through the origin and through (1, 3) and (2, 6). It hits neither point, with residuals 1 − 3 = −2 and 7 − 6 = +1, and total squared error 4 + 1 = 5.</p>
+    <div class="ans"><b>Answer</b> D = 3, best line b = 3t.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">3.3</span>Find the projection of b = (1, 2, 7) onto the column space of A = [1 1 ; 1 −1 ; −2 4]. Split b = p + q. Which fundamental subspace contains q?</summary>
+  <div class="body">
+    <p>Same columns and same b as question 2.1, so the computation carries over:</p>
+    <pre class="m">AᵀA = [ 6 -8 ]     Aᵀb = [ -11 ]     det = 44     x̂ = (9/22, 37/22)
+      [-8 18 ]           [  27 ]
+
+p = ( 23/11, -14/11, 65/11 )      q = b - p = (-12/11, 36/11, 12/11)</pre>
+    <p>By construction q is orthogonal to every column of A, which is the statement Aᵀq = 0:</p>
+    <pre class="m">Aᵀ q = (1/11) [ -12 + 36 - 24 ]  =  [ 0 ]
+              [ -12 - 36 + 48 ]     [ 0 ]</pre>
+    <div class="ans"><b>Answer</b> p = (23, −14, 65)/11, q = (−12, 36, 12)/11, and q lies in the <b>left nullspace N(Aᵀ)</b> — the orthogonal complement of C(A) in R³.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">3.4</span>a₁ = (1, 1, 0) and a₂ = (1, 1, 1) span a plane in R³. Find the projection matrix P onto the plane, and a nonzero vector b that is projected to zero.</summary>
+  <div class="body">
+    <pre class="m">A = [ 1 1 ]      AᵀA = [ 2 2 ]      det = 2      (AᵀA)⁻¹ = ½ [  3 -2 ]
+    [ 1 1 ]            [ 2 3 ]                                [ -2  2 ]
+    [ 0 1 ]</pre>
+    <pre class="m">A(AᵀA)⁻¹ = [ 0.5  0 ]          P = A(AᵀA)⁻¹Aᵀ = [ 0.5 0.5 0 ]
+           [ 0.5  0 ]                              [ 0.5 0.5 0 ]
+           [ -1   1 ]                              [  0   0  1 ]</pre>
+    <p>Sanity checks: P = Pᵀ, P² = P, and Pa₁ = a₁, Pa₂ = a₂ since both already lie in the plane.</p>
+    <p><strong>Vector projected to zero:</strong> anything orthogonal to both a₁ and a₂, i.e. in N(Aᵀ). Solving b₁ + b₂ = 0 and b₁ + b₂ + b₃ = 0 gives b₃ = 0 and b₂ = −b₁.</p>
+    <div class="ans"><b>Answer</b> P = [0.5 0.5 0 ; 0.5 0.5 0 ; 0 0 1], and b = (1, −1, 0) satisfies Pb = 0.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">3.5</span>Find the projection matrix P onto the space spanned by a₁ = (1, 0, 1) and a₂ = (1, 1, 1).</summary>
+  <div class="body">
+    <pre class="m">A = [ 1 1 ]      AᵀA = [ 2 2 ]      det = 2      (AᵀA)⁻¹ = ½ [  3 -2 ]
+    [ 0 1 ]            [ 2 3 ]                                [ -2  2 ]
+    [ 1 1 ]</pre>
+    <pre class="m">A(AᵀA)⁻¹ = [ 0.5  0 ]          P = [ 0.5  0  0.5 ]
+           [ -1   1 ]              [  0   1   0  ]
+           [ 0.5  0 ]              [ 0.5  0  0.5 ]</pre>
+    <p>Check: P is symmetric, and Pa₁ = a₁, Pa₂ = a₂ — projecting a vector already in the subspace leaves it unchanged.</p>
+    <div class="ans"><b>Answer</b> P = [0.5 0 0.5 ; 0 1 0 ; 0.5 0 0.5].</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">3.6</span>Find the weighted least-squares solution x_w to Ax = b for A = [1 0 ; 1 1 ; 1 0], b = (2, 1, 1)ᵀ and W = diag(2, 1, 1).</summary>
+  <div class="body">
+    <p>Ordinary least squares weights every residual equally; here W says to trust the first equation twice as much, so we minimise (Ax − b)ᵀW(Ax − b) and the normal equations become AᵀWA x_w = AᵀW b.</p>
+    <pre class="m">WA = [ 2 0 ]        AᵀWA = [ 4 1 ]        Wb = (4, 1, 1)   =>   AᵀWb = [ 6 ]
+     [ 1 1 ]               [ 1 1 ]                                     [ 1 ]
+     [ 1 0 ]</pre>
+    <pre class="m">4 x1 + x2 = 6
+  x1 + x2 = 1      subtract:  3x1 = 5  =>  x1 = 5/3,  x2 = 1 - 5/3 = -2/3</pre>
+    <div class="ans"><b>Answer</b> x_w = (5/3, −2/3). The extra weight pulls the fit towards the first equation at the cost of slightly larger residuals in the other two.</div>
+  </div></details>
+</section>
+
+<section id="cw2-gs">
+  <div class="sec-head"><h3>Gram–Schmidt orthogonalization</h3><span class="tag">7 questions</span></div>
+
+  <details class="q"><summary><span class="qid">4.1</span>Project b = (0, 3, 0) onto each of the orthonormal vectors a₁ = (1/√26)(1, 3, −4) and a₂ = (1/√5)(2, −1, 0), then find its projection p onto their plane.</summary>
+  <div class="body">
+    <p>With an orthonormal set the coefficients are just inner products — no matrix inverse is needed.</p>
+    <pre class="m">b · a1 = 9/√26    =>   p1 = (9/26)(1, 3, -4)
+b · a2 = -3/√5    =>   p2 = (-3/5)(2, -1, 0) = (-6/5, 3/5, 0)</pre>
+    <pre class="m">p = p1 + p2 = ( 9/26 - 6/5 ,  27/26 + 3/5 ,  -36/26 )
+            = ( -111/130 , 213/130 , -18/13 )</pre>
+    <div class="ans"><b>Answer</b> p₁ = (9/26)(1, 3, −4), p₂ = (−6/5, 3/5, 0), and p = (−111/130, 213/130, −18/13).</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">4.2</span>From a = (1, 1, 0), b = (1, 0, 1) and c = (0, 1, 1), find orthonormal vectors q₁, q₂, q₃.</summary>
+  <div class="body">
+    <pre class="m">q1 = a/‖a‖ = (1/√2)(1, 1, 0)
+
+B = b - (b·q1)q1 = (1, 0, 1) - ½(1, 1, 0) = (½, -½, 1)
+q2 = (1/√6)(1, -1, 2)
+
+C = c - (c·q1)q1 - (c·q2)q2 = (-2/3, 2/3, 2/3)
+q3 = (1/√3)(-1, 1, 1)</pre>
+    <div class="ans"><b>Answer</b> q₁ = (1/√2)(1, 1, 0), q₂ = (1/√6)(1, −1, 2), q₃ = (1/√3)(−1, 1, 1).</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">4.3</span>Find a third column making Q = [1/√3 1/√14 ; 1/√3 2/√14 ; 1/√3 −3/√14] orthogonal. How much freedom does this leave? Verify the rows become orthonormal too.</summary>
+  <div class="body">
+    <p>The third column must be a unit vector orthogonal to both existing columns q₁ = (1/√3)(1,1,1) and q₂ = (1/√14)(1, 2, −3).</p>
+    <pre class="m">x + y + z = 0
+x + 2y - 3z = 0      subtract:  y = 4z,  then x = -5z
+
+take z = 1:  (-5, 4, 1),  length √42      =>   q3 = (1/√42)(-5, 4, 1)</pre>
+    <p><strong>Freedom:</strong> only the overall sign — q₃ could equally be (1/√42)(5, −4, −1). The direction is forced.</p>
+    <p><strong>Rows.</strong> Q is square with orthonormal columns, so QᵀQ = I, hence Q⁻¹ = Qᵀ and therefore QQᵀ = I as well — which says precisely that the rows are orthonormal too.</p>
+    <div class="ans"><b>Answer</b> q₃ = ±(1/√42)(−5, 4, 1); one sign of freedom; rows orthonormal automatically because QᵀQ = I forces QQᵀ = I for a square Q.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">4.4</span>Find an orthonormal set q₁, q₂, q₃ with q₁, q₂ spanning C(A) for A = [1 1 ; 2 −1 ; 2 4]. Which fundamental subspace contains q₃? What is the least-squares solution of Ax = b for b = (1, 2, 7)ᵀ?</summary>
+  <div class="body">
+    <pre class="m">‖a1‖ = 3            =>   q1 = (1/3)(1, 2, 2)
+a2 · q1 = 7/3       =>   B = a2 - (7/3)q1 = (2/9, -23/9, 22/9)
+                         q2 = (1/√113)(2, -23, 22)</pre>
+    <p><strong>q₃</strong> must be orthogonal to the whole column space, i.e. lie in N(Aᵀ). Solve Aᵀx = 0:</p>
+    <pre class="m">x + 2y + 2z = 0
+x -  y + 4z = 0     =>  y = (2/3)z,  x = -(10/3)z
+
+take z = 3:  (-10, 2, 3), length √113   =>   q3 = (1/√113)(-10, 2, 3)</pre>
+    <p><strong>Least squares:</strong></p>
+    <pre class="m">AᵀA = [ 9  7 ]     Aᵀb = [ 19 ]     det = 113
+      [ 7 18 ]           [ 27 ]
+
+x̂ = (153/113, 110/113)</pre>
+    <div class="ans"><b>Answer</b> q₁ = ⅓(1, 2, 2), q₂ = (1/√113)(2, −23, 22), q₃ = (1/√113)(−10, 2, 3) ∈ <b>N(Aᵀ)</b>, and x̂ = (153/113, 110/113).</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">4.5</span>Express the Gram–Schmidt orthogonalization of a₁ = (1, 2, 2), a₂ = (1, 3, 1) as A = QR. For n vectors with m components, state the shapes of A, Q and R.</summary>
+  <div class="body">
+    <pre class="m">‖a1‖ = 3          =>   q1 = (1/3)(1, 2, 2)
+a2 · q1 = 3       =>   B = a2 - 3q1 = (0, 1, -1),   q2 = (1/√2)(0, 1, -1)</pre>
+    <pre class="m">Q = [ 1/3    0   ]        R = [ 3  3  ]
+    [ 2/3   1/√2 ]            [ 0  √2 ]
+    [ 2/3  -1/√2 ]</pre>
+    <p>Check: a₁ = 3q₁ and a₂ = 3q₁ + √2 q₂ = (1, 3, 1) ✓. R is upper triangular with Rᵢⱼ = aⱼ·qᵢ.</p>
+    <div class="ans"><b>Answer</b> A = QR as above. In general A is m × n, Q is m × n with orthonormal columns, and R is n × n upper triangular.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">4.6</span>Find orthogonal vectors A, B, C by Gram–Schmidt from a = (1, −1, 0, 0), b = (0, 1, −1, 0), c = (0, 0, 1, −1). Show they are a basis for the vectors perpendicular to d = (1, 1, 1, 1).</summary>
+  <div class="body">
+    <p>Keep the vectors unnormalised and scale away fractions as you go.</p>
+    <pre class="m">A = a = (1, -1, 0, 0)
+
+b·A = -1,  A·A = 2   =>   B = b + ½A = (½, ½, -1, 0) ∝ (1, 1, -2, 0)
+
+c·A = 0,  c·B = -2,  B·B = 6   =>   C = c + ⅓B = (⅓, ⅓, ⅓, -1) ∝ (1, 1, 1, -3)</pre>
+    <p>Each is perpendicular to d = (1, 1, 1, 1): A·d = 0, B·d = 1 + 1 − 2 + 0 = 0, C·d = 1 + 1 + 1 − 3 = 0 ✓. Three mutually orthogonal non-zero vectors in the 3-dimensional space d<sup>⊥</sup> form a basis for it.</p>
+    <div class="ans"><b>Answer</b> A = (1, −1, 0, 0), B = (1, 1, −2, 0), C = (1, 1, 1, −3) — mutually orthogonal and all perpendicular to d.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">4.7</span>Find an orthogonal and then an orthonormal basis for U ⊂ R⁴ spanned by v₁ = (1, 1, 1, 1), v₂ = (1, 2, 4, 5), v₃ = (1, −3, −4, −2).</summary>
+  <div class="body">
+    <pre class="m">w1 = v1 = (1, 1, 1, 1)
+
+v2·w1 = 12,  w1·w1 = 4     =>   w2 = v2 - 3w1 = (-2, -1, 1, 2)
+
+v3·w1 = -8,  v3·w2 = -7,  w2·w2 = 10
+w3 = v3 + 2w1 + (7/10)w2 = (1.6, -1.7, -1.3, 1.4) ∝ (16, -17, -13, 14)</pre>
+    <p>Norms: ‖w₁‖ = 2, ‖w₂‖ = √10, ‖w₃‖ = √910.</p>
+    <pre class="m">q1 = ½(1, 1, 1, 1)
+q2 = (1/√10)(-2, -1, 1, 2)
+q3 = (1/√910)(16, -17, -13, 14)</pre>
+    <div class="ans"><b>Answer</b> Orthogonal basis {w₁, w₂, w₃} and the orthonormal set {q₁, q₂, q₃} above.</div>
+  </div></details>
+</section>
+
+<section id="cw2-eig">
+  <div class="sec-head"><h3>Eigenvalues &amp; eigenvectors</h3><span class="tag">4 questions</span></div>
+
+  <details class="q"><summary><span class="qid">5.1</span>Let A be shifted to A − 7I. Determine the eigenvalues and eigenvectors, and explain how they relate to those of A.</summary>
+  <div class="body">
+    <p>Start from Ax = λx and subtract 7x from both sides:</p>
+    <pre class="m">(A - 7I)x = Ax - 7x = λx - 7x = (λ - 7)x</pre>
+    <p>So x is still an eigenvector, now with eigenvalue λ − 7.</p>
+    <div class="ans"><b>Answer</b> A − 7I has exactly the <b>same eigenvectors</b> as A, with every eigenvalue shifted down by 7. The same holds for any shift A − cI.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">5.2</span>Find the eigenvalues and eigenvectors of A = [3 4 2 ; 0 1 2 ; 0 0 2] and B = [2 0 0 ; 0 2 0 ; 0 0 2]. Check Σλ = trace and Πλ = det.</summary>
+  <div class="body">
+    <p><strong>A</strong> is upper triangular, so its eigenvalues are the diagonal entries: λ = 3, 1, 2.</p>
+    <pre class="m">λ = 3 :  (A - 3I)x = 0  =>  x = (1, 0, 0)
+λ = 1 :  (A -  I)x = 0  =>  x = (-2, 1, 0)
+λ = 2 :  (A - 2I)x = 0  =>  x = (-10, 2, 1)
+
+trace A = 3 + 1 + 2 = 6 = Σλ ✓        det A = 6 = 3·1·2 = Πλ ✓</pre>
+    <p><strong>B = 2I</strong> has λ = 2 with multiplicity 3, and <em>every</em> non-zero vector of R³ is an eigenvector, since Bx = 2x for all x.</p>
+    <pre class="m">trace B = 6 = 2 + 2 + 2 ✓        det B = 8 = 2·2·2 ✓</pre>
+    <div class="ans"><b>Answer</b> A: λ = 3, 1, 2 with eigenvectors (1,0,0), (−2,1,0), (−10,2,1). B: λ = 2 (triple), eigenvectors all of R³.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">5.3</span>Find the eigenvalues and eigenvectors of A and A + I, and verify the relationship between them.</summary>
+  <div class="body">
+    <p class="note">No specific matrix was embedded in the classwork file for this item — only the instruction text. The illustration below uses A from question 5.2; substitute your own matrix if the class used a different one.</p>
+    <p>Using A = [3 4 2 ; 0 1 2 ; 0 0 2] with eigenvalues 3, 1, 2 and eigenvectors (1,0,0), (−2,1,0), (−10,2,1):</p>
+    <pre class="m">(A + I)x = Ax + x = λx + x = (λ + 1)x
+
+λ'1 = 4,   λ'2 = 2,   λ'3 = 3    — same eigenvectors as A</pre>
+    <div class="ans"><b>Answer</b> A and A + cI always share identical eigenvectors; the eigenvalues shift by exactly c. Here they become 4, 2, 3.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">5.4</span>Find the eigenvalues of A = [1 2 3 ; 0 4 5 ; 0 0 6], B = [0 0 1 ; 0 2 0 ; 3 0 0] and C = [2 2 2 ; 2 2 2 ; 2 2 2].</summary>
+  <div class="body">
+    <p><strong>A</strong> is upper triangular, so read the diagonal: <strong>λ = 1, 4, 6</strong>.</p>
+    <p><strong>B</strong> — expand det(B − λI) along the second row:</p>
+    <pre class="m">det(B - λI) = (2 - λ) det [ -λ  1 ]  =  (2 - λ)(λ² - 3)
+                          [  3 -λ ]
+
+λ = 2, √3, -√3</pre>
+    <p><strong>C</strong> has rank 1 (all rows identical), so two eigenvalues are 0 — the nullspace is every vector whose components sum to zero. By the trace:</p>
+    <pre class="m">trace C = 6 = 0 + 0 + λ3   =>   λ3 = 6,  eigenvector (1, 1, 1)</pre>
+    <div class="ans"><b>Answer</b> A: 1, 4, 6 · B: 2, √3, −√3 · C: 6, 0, 0.</div>
+  </div></details>
+</section>
+
+<section id="cw2-pd">
+  <div class="sec-head"><h3>Symmetric matrices, quadratic forms &amp; definiteness</h3><span class="tag">8 questions</span></div>
+
+  <details class="q"><summary><span class="qid">6.1</span>Decide for or against positive definiteness and write out f = xᵀAx: (a) [1 3 ; 3 5] (b) [1 −1 ; −1 1] (c) [2 3 ; 3 5] (d) [−1 2 ; 2 −8]</summary>
+  <div class="body">
+    <p>For a 2 × 2 symmetric matrix the complete test is a &gt; 0 <em>and</em> ac − b² &gt; 0, and the form is f(x, y) = ax² + 2bxy + cy².</p>
+    <div class="todo"><b>No worked solution in the provided key.</b> Ask me and I'll compute the minors, classify each one and write out the four quadratic forms.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">6.2</span>If A = [a b ; b c] is positive definite, test A⁻¹ = [p q ; q r] for positive definiteness.</summary>
+  <div class="body">
+    <div class="todo"><b>No worked solution in the provided key.</b> The route is: A⁻¹ = (1/(ac − b²))[c −b ; −b a], then check its own leading minors. Ask me for the full argument.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">6.3</span>Which of A₂ = [−1 −2 ; −2 −5], A₃ = [1 10 ; 10 100], A₄ = [1 10 ; 10 101] has two positive eigenvalues?</summary>
+  <div class="body">
+    <div class="todo"><b>No worked solution in the provided key.</b> Two positive eigenvalues ⟺ trace &gt; 0 and determinant &gt; 0. Ask me to work through the three cases.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">6.4</span>Test whether AᵀA is positive definite for A = [1 1 ; 1 2 ; 2 1] and for A = [1 1 2 ; 1 2 1].</summary>
+  <div class="body">
+    <div class="todo"><b>No worked solution in the provided key.</b> The principle is that AᵀA is positive definite exactly when A has independent columns, positive semidefinite otherwise. Ask me for the minors.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">6.5</span>Decide for or against positive definiteness of A = [2 −1 −1 ; −1 2 −1 ; −1 −1 2], B = [2 −1 −1 ; −1 2 1 ; −1 1 2], and C = [0 1 2 ; 1 0 1 ; 2 1 0]².</summary>
+  <div class="body">
+    <div class="todo"><b>No worked solution in the provided key.</b> Ask me and I'll run Sylvester's criterion on all three (note C is a square of a symmetric matrix, so it is automatically at least semidefinite).</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">6.6</span>For what range of a and b are A = [a 2 2 ; 2 a 2 ; 2 2 a] and B = [1 2 4 ; 2 b 8 ; 4 8 7] positive definite?</summary>
+  <div class="body">
+    <div class="todo"><b>No worked solution in the provided key.</b> For A the answer follows from D₃ = (a − 2)²(a + 4); ask me for the full derivation and for B.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">6.7</span>Classify A = [1 2 3 ; 2 5 4 ; 3 4 9], B = [1 2 0 0 ; 2 6 −2 0 ; 0 −2 5 −2 ; 0 0 −2 3], C = −B and D = A⁻¹ as positive definite, negative definite, semidefinite or indefinite.</summary>
+  <div class="body">
+    <p><strong>Matrix A</strong> — leading principal minors:</p>
+    <pre class="m">D1 = 1 > 0
+D2 = | 1 2 | = 5 - 4 = 1 > 0
+     | 2 5 |
+D3 = det A = 1(45 - 16) - 2(18 - 12) + 3(8 - 15) = 29 - 12 - 21 = -4 < 0</pre>
+    <p>Two positive minors then a negative one ⟹ <strong>indefinite</strong>.</p>
+    <p><strong>Matrix B</strong>:</p>
+    <pre class="m">D1 = 1 > 0
+D2 = 6 - 4 = 2 > 0
+D3 = 1(30 - 4) - 2(10 - 0) = 26 - 20 = 6 > 0
+D4 = det B = 3·D3 + 2·(-2(6 - 4)) = 18 - 8 = 10 > 0</pre>
+    <p>All four strictly positive ⟹ <strong>positive definite</strong>.</p>
+    <p><strong>C = −B.</strong> Since B is positive definite, all its eigenvalues are strictly positive, so −B has strictly negative eigenvalues: <strong>negative definite</strong>.</p>
+    <p><strong>D = A⁻¹.</strong> The eigenvalues of A⁻¹ are the reciprocals of those of A. A has both signs present, so A⁻¹ does too: <strong>indefinite</strong>.</p>
+    <div class="ans"><b>Answer</b> A indefinite · B positive definite · C negative definite · D indefinite.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">6.8</span>For which s and t are A = [s −4 −4 ; −4 s −4 ; −4 −4 s] and B = [t 3 0 ; 3 t 4 ; 0 4 t] positive definite?</summary>
+  <div class="body">
+    <p><strong>Matrix A</strong> by Sylvester's criterion:</p>
+    <pre class="m">D1 = s > 0
+D2 = s² - 16 > 0       =>  s > 4  (given s > 0)
+D3 = det A = s(s² - 16) + 4(-4s - 16) - 4(16 + 4s) = (s + 4)²(s - 8) > 0</pre>
+    <p>Since (s + 4)² is never negative, the condition reduces to s − 8 &gt; 0.</p>
+    <p><strong>Matrix B</strong>:</p>
+    <pre class="m">D1 = t > 0
+D2 = t² - 9 > 0        =>  t > 3
+D3 = det B = t(t² - 16) - 3(3t) = t(t² - 25) > 0   =>  t > 5</pre>
+    <div class="ans"><b>Answer</b> A is positive definite for <b>s &gt; 8</b>; B is positive definite for <b>t &gt; 5</b>.</div>
+  </div></details>
+</section>
+
+<section id="cw2-svd">
+  <div class="sec-head"><h3>Singular value decomposition</h3><span class="tag">4 questions</span></div>
+
+  <details class="q"><summary><span class="qid">7.1</span>Compute AAᵀ, its eigenvalues σ₁², 0 and unit eigenvectors, for A = [1 4 ; 2 8]. Verify Av₁ = σ₁u₁ and give orthonormal bases for all four fundamental subspaces.</summary>
+  <div class="body">
+    <pre class="m">AAᵀ = [ 1 4 ] [ 1 2 ]  =  [ 17 34 ]
+      [ 2 8 ] [ 4 8 ]     [ 34 68 ]
+
+det(AAᵀ - λI) = λ² - 85λ = 0   =>   λ1 = 85, λ2 = 0   =>   σ1 = √85, σ2 = 0</pre>
+    <pre class="m">u1 = (1/√5)( 1, 2)        u2 = (1/√5)(-2, 1)
+
+AᵀA = [ 5  20 ]     v1 = (1/√17)( 1, 4)     v2 = (1/√17)(-4, 1)
+      [ 20 80 ]</pre>
+    <p><strong>Verification:</strong></p>
+    <pre class="m">A v1 = (1/√17) [ 1 4 ][ 1 ] = (1/√17)[ 17 ] = √85 · (1/√5)[ 1 ] = σ1 u1  ✓
+               [ 2 8 ][ 4 ]           [ 34 ]              [ 2 ]</pre>
+    <p>The matrix has rank 1, so exactly one non-zero singular value:</p>
+    <ul>
+      <li>C(A) = span{u₁} = (1/√5)(1, 2)</li>
+      <li>N(Aᵀ) = span{u₂} = (1/√5)(−2, 1)</li>
+      <li>C(Aᵀ) = span{v₁} = (1/√17)(1, 4)</li>
+      <li>N(A) = span{v₂} = (1/√17)(−4, 1)</li>
+    </ul>
+    <div class="ans"><b>Answer</b> σ₁ = √85, σ₂ = 0; U, V and the four subspace bases as above.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">7.2</span>Compute AᵀA and AAᵀ with their eigenvalues and unit eigenvectors for A = [1 1 0 ; 0 1 1], then multiply UΣVᵀ to recover A.</summary>
+  <div class="body">
+    <p>A is 2 × 3, so AAᵀ is the smaller (2 × 2) matrix — start there.</p>
+    <pre class="m">AAᵀ = [ 2 1 ]        det(AAᵀ - λI) = (2 - λ)² - 1 = 0   =>   λ = 3, 1
+      [ 1 2 ]        σ1 = √3,  σ2 = 1
+
+U = (1/√2) [ 1  1 ]
+           [ 1 -1 ]</pre>
+    <p>Then vᵢ = Aᵀuᵢ/σᵢ, and v₃ completes the orthonormal basis of R³ (it spans N(A)):</p>
+    <pre class="m">v1 = (1/√6)(1, 2, 1)     v2 = (1/√2)(1, 0, -1)     v3 = (1/√3)(1, -1, 1) ∈ N(A)</pre>
+    <pre class="m">A = U Σ Vᵀ = (1/√2)[ 1  1 ] [ √3 0 0 ] [ 1/√6  2/√6  1/√6 ]  =  [ 1 1 0 ]
+                   [ 1 -1 ] [  0 1 0 ] [ 1/√2   0   -1/√2 ]     [ 0 1 1 ]</pre>
+    <div class="ans"><b>Answer</b> σ₁ = √3, σ₂ = 1; U, Σ (2 × 3) and V (3 × 3) as above, and the product recovers A exactly.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">7.3</span>Find the SVD of the Fibonacci matrix A = [1 1 ; 1 0] from the eigenvectors of AᵀA and Avᵢ = σᵢuᵢ.</summary>
+  <div class="body">
+    <pre class="m">AᵀA = [ 2 1 ]        det(AᵀA - λI) = λ² - 3λ + 1 = 0
+      [ 1 1 ]
+
+λ1 = (3 + √5)/2 ,   λ2 = (3 - √5)/2</pre>
+    <pre class="m">σ1 = (1 + √5)/2 = φ   (the golden ratio)
+σ2 = (√5 - 1)/2 = 1/φ</pre>
+    <p>The eigenvectors of AᵀA give</p>
+    <pre class="m">v1 = (1/√(1 + (φ-1)²)) ( 1, φ - 1 )
+v2 = (1/√(1 + (φ-1)²)) ( 1 - φ, 1 )</pre>
+    <p>and uᵢ = Avᵢ/σᵢ works out to u₁ = v₁ and u₂ = −v₂.</p>
+    <pre class="m">Σ = [ φ   0  ]
+    [ 0  1/φ ]</pre>
+    <div class="ans"><b>Answer</b> Singular values φ ≈ 1.618 and 1/φ ≈ 0.618, with U, V as above. Note σ₁σ₂ = 1 = |det A|.</div>
+  </div></details>
+
+  <details class="q"><summary><span class="qid">7.4</span>Construct the rank-1 matrix with Av = 12u for v = ½(1, 1, 1, 1) and u = ⅓(2, 2, 1). Its only singular value is σ₁ = ___.</summary>
+  <div class="body">
+    <p>A rank-1 matrix is exactly one outer product, A = σ₁uvᵀ, and the statement Av = 12u identifies σ₁ = 12 immediately.</p>
+    <pre class="m">A = 12 · (1/3)(2, 2, 1)ᵀ · (1/2)(1, 1, 1, 1)
+  = 2 (2, 2, 1)ᵀ (1, 1, 1, 1)
+
+  = [ 4 4 4 4 ]
+    [ 4 4 4 4 ]
+    [ 2 2 2 2 ]</pre>
+    <div class="ans"><b>Answer</b> A = [4 4 4 4 ; 4 4 4 4 ; 2 2 2 2], and σ₁ = 12.</div>
+  </div></details>
+</section>
+
+<footer>
+  <p>Built from the UE25MA242A combined session notes for Units 1 and 2, the Unit 1 and Unit 2 classwork problem sheets, and their official solution keys. Where a printed key and the arithmetic disagreed, the worked solution here follows the arithmetic and says so in a note.</p>
+  <p>Six definiteness problems (6.1–6.6) have no solution in the key yet — they are marked, with the questions kept intact.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function () {
+  var qs = Array.prototype.slice.call(document.querySelectorAll('details.q'));
+  var find = document.getElementById('find');
+  var count = document.getElementById('count');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
+
+  function setCount(n) { count.textContent = n + (n === 1 ? ' problem' : ' problems'); }
+  setCount(qs.length);
+
+  function filter() {
+    var term = find.value.trim().toLowerCase();
+    var shown = 0;
+    qs.forEach(function (q) {
+      var hit = !term || q.textContent.toLowerCase().indexOf(term) !== -1;
+      q.classList.toggle('hidden', !hit);
+      if (hit) shown++;
+    });
+    sections.forEach(function (s) {
+      var inSec = s.querySelectorAll('details.q');
+      if (!inSec.length) return;
+      var any = Array.prototype.some.call(inSec, function (q) { return !q.classList.contains('hidden'); });
+      s.classList.toggle('hidden', !any);
+    });
+    setCount(shown);
+  }
+  find.addEventListener('input', filter);
+
+  document.getElementById('openAll').addEventListener('click', function () {
+    qs.forEach(function (q) { if (!q.classList.contains('hidden')) q.open = true; });
+  });
+  document.getElementById('shutAll').addEventListener('click', function () {
+    qs.forEach(function (q) { q.open = false; });
+  });
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var id = e.target.id;
+        links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + id); });
+      });
+    }, { rootMargin: '-10% 0px -80% 0px' });
+    sections.forEach(function (s) { if (s.id) io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
