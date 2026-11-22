@@ -1,11 +1,12 @@
 """Turn the built two-unit books into the site's pages and render the page shell.
 
 Each book in .build/books/<id>.html is cut by its unit bars:
-  start / unitN / uN / practice  → unit pages (start = "both units", shown on both unit pages of the book)
+  start / unitN / uN / practice  → unit pages. A unit page = Content (its unit's sections) + Extras (that unit's share of
+                                   the book's "start" sections, its practice numericals and cheatsheet; see EXTRAS in books.py)
   cwN                            → the subject's CWP page (MFDS)
   quiz* / qN*                    → dropped here (their questions live in content/<subj>/quiz/ and the quiz pages)
 """
-import re, os, html, json
+import re, os, html, json, copy
 from bs4 import BeautifulSoup
 import common as C
 from common import FONTS
@@ -72,11 +73,18 @@ def bucket_of(bar_id, first_unit):
     if m: return ('unit', int(m.group(1)))
     m = re.match(r'^cw(\d)$', bar_id)
     if m: return ('cwp', int(m.group(1)))
-    if bar_id == 'practice': return ('unit', first_unit)
+    if bar_id == 'practice': return ('extra', first_unit)
     if bar_id.startswith('quiz'): return ('quiz', None)
     raise SystemExit('unknown unit bar #%s' % bar_id)
 
 LEGACY_CUT = ('// ---------- quiz ----------', '// ---------- filter, open/close ----------')
+# A unit page carries only its own unit's calculators, so the legacy wiring must skip calculators that aren't on it.
+LEGACY_FIX = (
+    ("function watch(ids, fn) { ids.forEach(",                                   # CN 1–2: one watch() per calculator
+     "function watch(ids, fn) { if (!ids.every(function (id) { return $(id); })) return; ids.forEach("),
+    ("var tab = document.getElementById('ptab');",                               # OS 1–2: scheduling calculator (Unit 1)
+     "var tab = document.getElementById('ptab'); if (!tab) return;"),
+)
 
 def legacy_scripts(soup):
     """Inline scripts of an original hand-made book that drive its calculators, minus its quiz data, quiz and filter code."""
@@ -88,10 +96,11 @@ def legacy_scripts(soup):
         if "getElementById('revealAll')" in t and 'SECS' in t: continue          # dsa12: quiz engine only
         cut = min([t.index(m) for m in LEGACY_CUT if m in t] or [None]) if any(m in t for m in LEGACY_CUT) else None
         if cut is not None: t = t[:cut] + '})();\n'
+        for a, b in LEGACY_FIX: t = t.replace(a, b)
         out.append('<script>%s</script>' % t)
     return out
 
-def split_book(path, first_unit):
+def split_book(path, first_unit, spec=None):
     """→ dict: course, placeholder, foot, styles(list of css text), legacy(bool), js(list), parts{key:[html…]}, rail{key:[(group,[links])]}, split{unit:blurb}"""
     s = BeautifulSoup(open(path, encoding='utf8').read(), 'html.parser')
     main = s.find('main')
@@ -109,13 +118,14 @@ def split_book(path, first_unit):
             cur = bucket_of(el['id'], first_unit); parts.setdefault(cur, []).append(el); continue
         if el.name in ('header', 'footer') or (el.name == 'div' and 'tools' in el.get('class', [])): continue
         key = cur
-        if cur[0] == 'unit' and el.get('id'):
+        if cur[0] in ('unit', 'extra') and el.get('id'):
             m = re.search(r'(?:^|-)u(\d)(?:-|$)', el['id'])
-            if m: key = ('unit', int(m.group(1)))
+            if m: key = (cur[0], int(m.group(1)))
+            if key[0] == 'unit' and (spec or {}).get('extra_ids') and re.match(spec['extra_ids'], el['id']): key = ('extra', key[1])
         parts.setdefault(key, []).append(el)
         if el.get('id'): place[el['id']] = key
     # rail: groups and links, each link assigned to the bucket of its target section
-    rail = {}
+    rail, labels = {}, {}
     for g in s.select('.rail .grp'):
         name = g.find('h2').get_text(' ', strip=True)
         for a in g.find_all('a'):
@@ -124,6 +134,7 @@ def split_book(path, first_unit):
             key = place.get(sec['id']) if sec is not None and sec.get('id') else None
             if key is None: continue
             for sp in a.select('.sc'): sp.decompose()
+            labels.setdefault(tid, a.decode_contents().strip())
             lst = rail.setdefault(key, [])
             if not lst or lst[-1][0] != name: lst.append((name, []))
             lst[-1][1].append('<a href="#%s">%s</a>' % (tid, a.decode_contents().strip()))
@@ -131,7 +142,81 @@ def split_book(path, first_unit):
     return dict(course=hero_.select_one('.course').decode_contents(), title=s.title.get_text(), legacy=legacy,
                 placeholder=(s.select_one('#find') or {}).get('placeholder', 'Filter…'),
                 foot=(main.find('footer', recursive=False) or s.new_tag('p')).decode_contents(),
-                styles=styles, js=js, legacy_js=legacy_scripts(s) if legacy else [], parts=parts, rail=rail, blurbs=blurbs)
+                styles=styles, js=js, legacy_js=legacy_scripts(s) if legacy else [], parts=parts, rail=rail, blurbs=blurbs,
+                labels=labels, spec=spec or {})
+
+# ---------------------------------------------------------------- extras
+
+def item_key(el):
+    if el.get('data-v'): return 'v:%s%s' % (el['data-v'], ':' + el['data-a'] if el.get('data-a') else '')
+    if 'fx' in el.get('class', []):
+        t = el.find(recursive=False); return 'f:' + (t.get_text(' ', strip=True) if t else '')
+    if el.get('id'): return '#' + el['id']
+    return '.' + el['class'][0] if el.get('class') else ''
+
+def unit_of(key, rules):
+    if key in rules: return rules[key]
+    if key.startswith('v:') and key.count(':') == 2 and key.rsplit(':', 1)[0] in rules: return rules[key.rsplit(':', 1)[0]]
+    if key.startswith('f:'):
+        for k, u in rules.items():
+            if k.startswith('f:') and key.startswith(k): return u
+    return None
+
+def keyed(el):
+    """items that must be assigned a unit explicitly (a widget or a formula row)"""
+    return bool(el.get('data-v')) or 'fx' in el.get('class', [])
+
+def split_section(sec, u, rules, where):
+    """copy of a shared section holding only unit u's items (None if it has none). Intro items (heading, a lead before the
+    first unit item) stay; an "h4 Unit N: …" subheading assigns what follows to unit N."""
+    out = copy.copy(sec); kids = [c for c in out.find_all(recursive=False)]
+    cur, mine = None, 0
+    for c in kids:
+        if 'sec-head' in c.get('class', []): continue
+        m = re.match(r'Unit (\d)\b', c.get_text(' ', strip=True)) if c.name == 'h4' else None
+        k = item_key(c); v = unit_of(k, rules)
+        if m: cur = int(m.group(1)); v = cur
+        elif v is None and any(unit_of(item_key(g), rules) is not None for g in c.find_all(recursive=False)):
+            for g in c.find_all(recursive=False):                    # a container of assigned items (CN 1–2 calculators)
+                gv = unit_of(item_key(g), rules)
+                if gv is None and keyed(g): raise SystemExit('extras: no unit for %s in #%s (%s)' % (item_key(g), sec.get('id'), where))
+                if gv not in (None, u): g.decompose()
+                elif gv == u: mine += 1
+            if not c.find_all(recursive=False): c.decompose()
+            continue
+        elif v is None and keyed(c): raise SystemExit('extras: no unit for %s in #%s (%s)' % (k, sec.get('id'), where))
+        elif v is not None: cur = v
+        else: v = cur                                                  # follows the last unit item (None: intro, kept)
+        if v is None: continue
+        if v != u: c.decompose()
+        else: mine += 1
+    return out if mine else None
+
+def unit_extras(B, u, content):
+    """→ list of extras sections for unit u (copies; elements named in spec['move'] are pulled out of `content`)"""
+    spec, out = B['spec'], []
+    for sec in B['parts'].get(('both', None), []):
+        if sec.name != 'section': continue
+        rules = spec.get(sec.get('id'), {})
+        part = split_section(sec, u, {k: v for k, v in rules.items() if k not in ('title', 'lead')}, '%s unit %d' % (B['title'], u))
+        moved = [(i, t) for i, (mu, t) in spec.get('move', {}).items() if mu == u and t == sec.get('id')]
+        if part is None and moved: part = copy.copy(sec); [c.decompose() for c in part.find_all(recursive=False) if 'sec-head' not in c.get('class', [])]
+        if part is None: continue
+        for i, _ in moved:
+            el = next((x for e in content for x in ([e] if e.get('id') == i else e.find_all(id=i))), None)
+            if el is None: raise SystemExit('extras: #%s not found in unit %d' % (i, u))
+            part.append(el.extract())
+        if rules.get('title'): part.select_one('.sec-head h3').string = rules['title']
+        if u in rules.get('lead', {}):
+            lead = part.find('p', class_='lead', recursive=False)
+            if lead is None: lead = BeautifulSoup('<p class="lead"></p>', 'html.parser').p; part.select_one('.sec-head').insert_after(lead)
+            lead.string = rules['lead'][u]
+        tag = part.select_one('.sec-head .tag')
+        if tag and tag.string and 'both units' in tag.string: tag.string = tag.string.replace('both units', 'Unit %d' % u)
+        out.append(part)
+    out += B['parts'].get(('extra', u), [])
+    order = lambda e: 0 if e.get('id') == 'facts' else 1 if e.get('id') in ('formulas',) or (e.get('id') or '').endswith('-sheet') else 2 if (e.get('id') or '').startswith('n-') else 3
+    return sorted([e for e in out if not (e.name == 'div' and 'unitbar' in e.get('class', []))], key=order)
 
 def rail_html(groups, rename=None):
     out = []

@@ -13,7 +13,8 @@ def fmt(s):
 def attr(s): return html.escape(s,quote=True)
 def vizdiv(spec,wide=False):
     name,_,arg=spec.strip().partition(' ')
-    return '<div class="viz%s" data-v="%s"%s%s></div>'%(' wide' if wide else '',name,' id="v-%s"'%name if wide else '',' data-a="%s"'%attr(arg) if arg else '')
+    vid='v-'+name+('-'+re.sub(r'[^a-z0-9]+','-',arg.lower()).strip('-') if arg else '')   # unique when a widget repeats with other args
+    return '<div class="viz%s" data-v="%s"%s%s></div>'%(' wide' if wide else '',name,' id="%s"'%vid if wide else '',' data-a="%s"'%attr(arg) if arg else '')
 def build(src,out):
     L=open(src,encoding='utf8').read().split('\n')
     meta={}; body=[]; rail=[]; quiz=[]; i=0

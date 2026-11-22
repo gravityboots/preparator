@@ -137,7 +137,9 @@ FOOT: Built from the OS Unit 3 and Unit 4 combined notes (UE25CS242A). The simul
 ~ pagerep
 ~ seg
 ~ alloc
+~ falloc
 ~ disk
+~ raid
 === unit3 | Unit 3 | Memory management · Dr. Anitha K, Prof. Pavan A C, Prof. Neha Sharma
 ## u3-main | Main memory: hardware and binding | registers, binding, MMU, linking
 @ Fetch–execute and memory | background | The CPU only ever sees a stream of addresses; memory doesn't know what generated them.

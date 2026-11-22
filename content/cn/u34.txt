@@ -127,7 +127,8 @@ $ Oversubscription | (servers × server link rate) ÷ (uplinks × uplink rate)
 $ Bellman-Ford | D_(x)(y) = min_(v) { c(x, v) + D_(v)(y) }
 $ CRC | append r zeros to D, divide by G with XOR, remainder = R (r bits) ;; send D followed by R
 $ Ethernet backoff | K ∈ {0 … 2^(m) − 1}, m = min(n, 10) ;; wait = K × 512 bit times
-$ Reliability | MAC 48 bits · IPv4 32 bits · IPv6 128 bits · VLAN ID 12 bits · port 16 bits
+$ Address and port sizes | IPv4 address 32 bits · port 16 bits
+$ Link-layer and IPv6 sizes | MAC 48 bits · IPv6 128 bits · VLAN ID 12 bits
 
 ## calc | Calculators | check your own numericals
 > Type your own numbers. Each one shows the working.
@@ -139,6 +140,7 @@ $ Reliability | MAC 48 bits · IPv4 32 bits · IPv6 128 bits · VLAN ID 12 bits 
 ~ dijkstra
 ~ crc
 ~ parity2d
+~ backoff
 === unit3 | Unit 3 | Transport-layer congestion control and the network-layer data plane
 ## u3-cong | Principles of congestion control | costs, approaches, ECN
 @ Congestion vs flow control | two different problems | Congestion: too many sources sending too fast for the network. Flow control: one sender too fast for one receiver.

@@ -14,7 +14,7 @@ import dsl, patch, mfds, dsacode, favicon, pages as site, quiz, esa
 from bs4 import BeautifulSoup
 
 CFG = runpy.run_path(os.path.join(CONTENT, 'books.py'))
-BOOKS, SUBJECTS = CFG['BOOKS'], CFG['SUBJECTS']
+BOOKS, SUBJECTS, EXTRAS = CFG['BOOKS'], CFG['SUBJECTS'], CFG.get('EXTRAS', {})
 BYID = {b['id']: b for b in BOOKS}
 DIST = P('dist')
 
@@ -47,13 +47,21 @@ def subject_pages(S, books):
         if els and els[0].name == 'div' and 'unitbar' in els[0].get('class', []) and re.match(r'^(unit|u)%d$' % u, els[0].get('id', '')):
             ub = els.pop(0); p = ub.find('p')                      # the unit's own bar repeats the hero; keep its byline
             by = p.decode_contents() if p else ''
-        groups = list(B['rail'].get(('unit', u), []))
-        both = B['parts'].get(('both', None), [])
-        if both:
-            bar = both[0]
-            if bar.h2: bar.h2.string = 'Both units'
-            els += both
-            groups += [('Both units', [l for _, ls in B['rail'].get(('both', None), []) for l in ls])]
+        extras = site.unit_extras(B, u, els)
+        here = ids_in(els)
+        content = []                                                   # the unit's rail links that still point into its content
+        for _, links in B['rail'].get(('unit', u), []):
+            for l in links:
+                if re.search(r'href="#([^"]+)"', l).group(1) in here and l not in content: content.append(l)
+        groups = [('Content', content)]
+        if extras:
+            names = [B['labels'].get(e['id']) or e.select_one('.sec-head h3').get_text(' ', strip=True) for e in extras]
+            names = [e.select_one('.sec-head h3').get_text(' ', strip=True) if e.get('id') in B['spec'] and B['spec'][e['id']].get('title') else n
+                     for e, n in zip(extras, names)]
+            bar = BeautifulSoup('<div class="unitbar" id="extras"><h2>Extras</h2><p></p></div>', 'html.parser').div
+            bar.p.string = ' · '.join(BeautifulSoup(n, 'html.parser').get_text() for n in names)
+            els += [bar] + extras
+            groups.append(('Extras', ['<a href="#%s">%s</a>' % (e['id'], n) for e, n in zip(extras, names)]))
         h = site.hero(B['course'], html.escape(S['units'][u - 1]), B['blurbs'].get(u, ''), 'Unit %d' % u, by)
         pages['u%d' % u] = (B, els, groups, h)
     cw = [(u, books[(u - 1) // 2]) for u in (1, 2, 3, 4) if ('cwp', u) in books[(u - 1) // 2]['parts']]
@@ -67,7 +75,7 @@ def subject_pages(S, books):
     return pages
 
 def render_subject(S):
-    books = [site.split_book(os.path.join(WORK, 'books', bid + '.html'), 1 + 2 * i) for i, bid in enumerate(S['books'])]
+    books = [site.split_book(os.path.join(WORK, 'books', bid + '.html'), 1 + 2 * i, EXTRAS.get(bid)) for i, bid in enumerate(S['books'])]
     pages = subject_pages(S, books)
     where = {}
     for p, (B, els, _, _) in pages.items():

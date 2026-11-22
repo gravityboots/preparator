@@ -26,6 +26,7 @@ build's intermediate step and get cut into per-unit pages.
 ```
 build.sh                 bash build.sh → dist/ (needs python3 + beautifulsoup4 only)
 content/books.py         BOOKS (the ten two-unit books and how each is built) + SUBJECTS (dropdowns, unit names, extras)
+                         + EXTRAS (which unit each item of a book's shared "start" sections belongs to)
 content/<subj>/u34.txt   DSL books (os, dsa, cn, dlcd u12+u34, mfds u12+u34)
 content/<subj>/u12.legacy.html + u12.py   OS/DSA/CN 1–2: the owner's original book + patch spec (ones, viz, BOOK=dict(...))
 content/dsa/code12.txt, code34.txt        DSA "Codes & algorithms" sections (stay on the unit pages)
@@ -59,8 +60,12 @@ Header lines `TITLE: COURSE: H1: INTRO: SPLIT: a | b ;; c | d  FILTER: FOOT: JS:
 - `:: topic :: remember` facts rows · `| a | b` table · `> lead` · `! note` · `!! warn` · `$ label | formula ;; line`
 - `~ vizname args` wide widget · `% raw html` · fenced ```` ```file label ```` code
 - Inline: `` `code` `` `**bold**` `^(sup)` `_(sub)` `[[pill]]`. Don't use a bare `|` inside card text (use `∣`).
-Unit pages: hero = SUBJECTS unit name + the book's SPLIT blurb (the unit's own bar is dropped, its byline kept);
-"start" sections (MCQ sheet, calculators) appear on both unit pages under "Both units". Cross-page `#id` links are rewritten.
+Unit pages: hero = SUBJECTS unit name + the book's SPLIT blurb (the unit's own bar is dropped, its byline kept). Rail and
+page have two groups: **Content** (the unit's sections) and **Extras**. A book's "start" sections (last-minute sheet, formula
+sheet, calculators) are written once per book but split per unit at build time (`unit_extras` in pages.py): "h4 Unit N: …"
+subheadings split the sheets, EXTRAS in books.py assigns each widget/formula/calculator (the build fails on an unassigned
+one). CN practice numericals and DSA/MFDS cheatsheets also go to Extras. Cross-page `#id` links are rewritten.
+Legacy calculator scripts are guarded (LEGACY_FIX in pages.py) so a page without a given calculator doesn't break the rest.
 
 ## Quiz DSL (content/<subj>/quiz/*.txt, content/dsa/mcq.txt; pipeline/quiz.py)
 `=== N` unit · `## Topic` · `? question {hp easy|medium|hard SRC 5m}` · `+ more text` · 4-space = code/table

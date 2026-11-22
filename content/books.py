@@ -35,3 +35,35 @@ SUBJECTS = [
          units=('Linear systems and vector spaces', 'Orthogonality and matrix decompositions', 'Probability and statistical modelling', 'Hypothesis testing and regression'),
          extras=(('cwp', 'CWPs', 'class-work problems'),)),
 ]
+
+# Unit pages show two groups: Content (the unit's sections) and Extras (revision sheets, formula sheets, practice
+# numericals, calculators). A book's "start" sections are written once for both of its units; here each item in them
+# is assigned to one unit, so every page gets only its own unit's extras (pipeline/pages.py: unit_extras).
+#   key → unit       keys: 'v:name' / 'v:name:args' for a widget, 'f:title' for a formula row, '#id' for any element.
+#                    An "h4 Unit N: …" subheading (last-minute sheets) assigns everything after it to unit N.
+#   'title'          rename the section (the rail label follows)
+#   'lead'           {unit: text} replaces the section's lead paragraph on that unit's page
+#   'move'           {element id: (unit, section)} pulls an element out of the unit content into that extras section
+# 'extra_ids': regex for sections inside a unit that belong in its extras (DSA/MFDS cheatsheets);
+# a book's "practice" bar (CN worked numericals) also goes to extras.
+EXTRAS = {
+    'os12': {'calc': {'title': 'Calculators', '.calc': 1,
+                      'lead': {2: "Run the Banker's safety check on your own matrices: it shows Need, the work vector and a safe sequence."}},
+             'move': {'bankers': (2, 'calc')}},
+    'os34': {'tools': {'v:paging': 3, 'v:eat': 3, 'v:pagerep': 3, 'v:seg': 3, 'v:alloc': 3,
+                       'v:falloc': 4, 'v:disk': 4, 'v:raid': 4}},
+    'cn12': {'formulas': {'f:Delay at one node': 1, 'f:Many links, one packet': 1, 'f:Queuing': 1, 'f:Throughput': 1,
+                          'f:Pipe and bits': 1, 'f:Switching': 1, 'f:HTTP and caching': 1,
+                          'f:P2P file distribution': 2, 'f:Transport': 2},
+             'calc': {'#cDelay': 1, '#cQueue': 1, '#cUtil': 2, '#cSum': 2, '#cP2P': 2}},
+    'cn34': {'formulas': {'f:TCP sending limit': 3, 'f:Slow start': 3, 'f:CUBIC': 3, 'f:Fragmentation': 3, 'f:Subnetting': 3,
+                          'f:Buffer sizing': 3, 'f:Oversubscription': 3, 'f:Address and port sizes': 3,
+                          'f:Bellman-Ford': 4, 'f:CRC': 4, 'f:Ethernet backoff': 4, 'f:Link-layer and IPv6 sizes': 4},
+             'calc': {'v:cwnd': 3, 'v:frag': 3, 'v:subnet': 3, 'v:vlsm': 3, 'v:lpm': 3,
+                      'v:dijkstra': 4, 'v:crc': 4, 'v:parity2d': 4, 'v:backoff': 4}},
+    'dlcd12': {'helpers': {'v:kmap': 1, 'v:dcalc:path': 1, 'v:numsys': 2, 'v:ieee': 2, 'v:dcalc:seq': 2, 'v:dcalc:addt': 2}},
+    'dlcd34': {'helpers': {'v:mips': 3, 'v:mcalc:bta': 3, 'v:mcalc:jta': 3, 'v:mcalc:ext': 3, 'v:mcalc:li': 3,
+                           'v:mcalc:perf': 4, 'v:mcalc:tc1': 4, 'v:mcalc:tc2': 4}},
+    'dsa12': {'extra_ids': r'^u\d-sheet$'}, 'dsa34': {'extra_ids': r'^u\d-sheet$'},
+    'mfds12': {'extra_ids': r'^u\d-sheet$'}, 'mfds34': {'extra_ids': r'^u\d-sheet$'},
+}

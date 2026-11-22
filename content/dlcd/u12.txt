@@ -91,6 +91,7 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 combined slides (UE25CS251A), which 
 ## helpers | Helpers | minimise, convert, time
 > Type your own values. Each one shows the working.
 ~ kmap
+~ dcalc path
 ~ numsys
 ~ ieee
 ~ dcalc seq

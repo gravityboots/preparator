@@ -93,6 +93,9 @@ FOOT: Built from the DLCD Unit 3 and Unit 4 combined slides (UE25CS251A), which 
 ~ mcalc jta
 ~ mcalc ext
 ~ mcalc li
+~ mcalc perf
+~ mcalc tc1
+~ mcalc tc2
 === unit3 | Unit 3 | Architecture: the MIPS instruction set
 ## u3-asm | Assembly language and operands | instructions, registers, memory, constants
 @ Architecture and microarchitecture | two levels | Architecture is the programmer's view of the computer; microarchitecture is how that view is implemented.
