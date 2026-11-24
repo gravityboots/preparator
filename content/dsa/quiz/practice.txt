@@ -1,0 +1,690 @@
+# DSA practice questions (archived): Unit 3–4 MCQs written in the pattern of the official sheets before the official
+# Unit 3–4 quizzes were available. Kept for extra practice; not high priority. Source tag PRAC.
+
+=== 3
+## Practice: Trees, traversals and BST
+? A tree has 15 nodes. How many edges does it have? {PRAC}
+a) 15
+*b) 14
+c) 16
+d) 30
+= A tree with n nodes always has n − 1 edges: every node except the root has exactly one edge to its parent.
+
+? For the tree with root A, A's children B and C, B's children D and E, and C's only (right) child F, the inorder traversal is: {PRAC}
+a) A B D E C F
+*b) D B E A C F
+c) D E B F C A
+d) D B E A F C
+= Inorder is left, root, right. C has no left child, so C is printed before F.
+
+? Which traversal of a binary search tree prints the keys in ascending order? {PRAC}
+a) Preorder
+*b) Inorder
+c) Postorder
+d) Level order
+= Left subtree (smaller keys), then the node, then the right subtree (larger keys).
+
+? Keys 50, 30, 70, 20, 40, 60, 80 are inserted into an empty BST in that order. The preorder traversal is: {PRAC}
+a) 20 30 40 50 60 70 80
+*b) 50 30 20 40 70 60 80
+c) 20 40 30 60 80 70 50
+d) 50 30 70 20 40 60 80
+= Root 50, then the whole left subtree (30, 20, 40), then the right (70, 60, 80). Option d is level order.
+
+? For the same tree, the postorder traversal is: {PRAC}
+a) 20 30 40 50 60 70 80
+b) 50 30 20 40 70 60 80
+*c) 20 40 30 60 80 70 50
+d) 20 40 60 80 30 70 50
+= Left, right, root: 20 40 30, then 60 80 70, then 50 last.
+
+? When deleting a BST node that has two children, the notes replace its key with: {PRAC}
+a) The root's key
+b) Its left child's key
+*c) The leftmost key of its right subtree
+d) The rightmost key of its right subtree
+= That is the inorder successor: the smallest key larger than the deleted one, and it has no left child, so removing it is easy.
+
+? From the BST built from 50, 30, 70, 20, 40, 60, 80, the key 50 is deleted using the inorder successor. The new root key is: {PRAC}
+a) 40
+*b) 60
+c) 70
+d) 30
+= The leftmost node of the right subtree (70 → 60) is 60. Its key is copied into the root and the old 60 node is removed.
+
+? What does `f(root)` return for the BST built from 50, 30, 70, 20, 40, 60, 80? {PRAC}
+    int f(node_t *p) {
+        if (p == NULL) return 0;
+        if (p->left == NULL && p->right == NULL) return 1;
+        return f(p->left) + f(p->right);
+    }
+a) 7
+b) 3
+*c) 4
+d) 2
+= It counts leaves: 20, 40, 60 and 80.
+
+? What does this function compute? {PRAC}
+    int f(node_t *p) {
+        if (p == NULL) return 0;
+        return 1 + f(p->left) + f(p->right);
+    }
+a) The height of the tree
+*b) The number of nodes
+c) The number of leaves
+d) The sum of the keys
+= One for the node itself plus the counts of both subtrees.
+
+? Keys 10, 20, 30, 40 are inserted into an empty BST in that order. Searching for 40 needs how many key comparisons? {PRAC}
+a) 1
+b) 2
+c) 3
+*d) 4
+= Sorted input gives a right-skewed tree, which is a linked list in disguise: 10 → 20 → 30 → 40.
+
+? How many different binary trees have the inorder traversal A B C? {PRAC}
+a) 1
+b) 3
+*c) 5
+d) 6
+= Root A (2 shapes), root B (1), root C (2). One traversal alone never fixes the tree.
+
+? Which pair of traversals is enough to rebuild a binary tree uniquely? {PRAC}
+a) Preorder and postorder
+*b) Inorder and postorder
+c) Postorder alone, if the tree is full
+d) Level order alone
+= Postorder gives the root (last); inorder then splits the remaining keys into left and right subtrees. Preorder + postorder can't tell a lone left child from a lone right child.
+
+? A binary tree has inorder D B E A F C and postorder D E B F C A. Its preorder is: {PRAC}
+*a) A B D E C F
+b) A B D E F C
+c) A B E D C F
+d) B D E A C F
+= Root A. Left part D B E has postorder D E B → root B with children D and E. Right part F C has postorder F C → root C with left child F.
+
+? `deinit` frees every node of a tree. Which order must it use? {PRAC}
+a) Preorder
+b) Inorder
+*c) Postorder
+d) Any order works
+= Freeing a node before visiting its children loses the only pointers to them.
+
+? A binary tree is stored in an array in level order, root at index 0. The children of the node at index 3 are at: {PRAC}
+a) 4 and 5
+b) 6 and 7
+*c) 7 and 8
+d) 5 and 6
+= 2i + 1 = 7 and 2i + 2 = 8.
+
+? In the course's `insert_recursive`, a key equal to an existing key is placed: {PRAC}
+a) In the left subtree
+*b) In the right subtree
+c) Nowhere; duplicates are rejected
+d) At the root
+= Only strictly smaller keys go left; the `else` branch sends everything else right.
+
+## Practice: Expression tree, threads and heap
+? An expression tree is built from the postfix string `ab+c*`. The root holds: {PRAC}
+a) a
+b) +
+*c) *
+d) c
+= The last operator read becomes the root: (a + b) * c.
+
+? While building an expression tree from postfix, an operator is read. The first node popped becomes its: {PRAC}
+a) Left child
+*b) Right child
+c) Parent
+d) Sibling
+= The right operand was pushed last, so it comes off first. Getting this backwards breaks − and /.
+
+? The expression tree built from `3 4 + 5 2 - *` evaluates to: {PRAC}
+a) 14
+*b) 21
+c) 17
+d) 9
+= (3 + 4) × (5 − 2) = 7 × 3.
+
+? Evaluating an expression tree visits nodes in which order? {PRAC}
+a) Preorder
+b) Inorder
+*c) Postorder
+d) Level order
+= Both operands must be evaluated before the operator can be applied.
+
+? In an expression tree, the leaves are always: {PRAC}
+a) Operators
+*b) Operands
+c) Brackets
+d) Either operators or operands
+= Operators need children, so they are internal nodes. Brackets disappear: the shape carries the precedence.
+
+? A binary tree with n nodes has how many NULL links? {PRAC}
+a) n − 1
+b) n
+*c) n + 1
+d) 2n
+= 2n links in total, n − 1 of them used by edges, leaving n + 1. Threading reuses these.
+
+? In a threaded binary tree, `rthread == 1` at a node means its right link points to: {PRAC}
+a) Its right child
+b) Its parent
+*c) Its inorder successor
+d) NULL
+= The flag distinguishes a thread from a real child.
+
+? The main benefit of threading a binary tree is: {PRAC}
+a) Faster insertion
+b) Less memory per node
+*c) Inorder traversal with no recursion and no stack
+d) The tree stays balanced
+= From any node the successor is one thread away, or the leftmost node of the right subtree.
+
+? A max-heap is stored 1-based as 90, 70, 80, 30, 40, 60, 50. The parent of the element at index 5 is: {PRAC}
+a) 90
+*b) 70
+c) 80
+d) 30
+= Parent index = 5 / 2 = 2, which holds 70.
+
+? 85 is inserted into the max-heap 90, 70, 80, 30, 40, 60, 50. The array becomes: {PRAC}
+a) 90, 70, 80, 30, 40, 60, 50, 85
+b) 90, 85, 80, 30, 40, 60, 50, 70
+*c) 90, 85, 80, 70, 40, 60, 50, 30
+d) 85, 90, 80, 70, 40, 60, 50, 30
+= 85 starts at index 8. Parent 30 (index 4) moves down, parent 70 (index 2) moves down, then 90 ≥ 85 stops it at index 2.
+
+? `delete_max` is called on the max-heap 90, 70, 80, 30, 40, 60, 50. The array becomes: {PRAC}
+a) 70, 80, 30, 40, 60, 50
+*b) 80, 70, 60, 30, 40, 50
+c) 80, 70, 50, 30, 40, 60
+d) 50, 70, 80, 30, 40, 60
+= 50 (the last element) goes to the root; the larger child 80 moves up, then 60 moves up, and 50 settles at index 6.
+
+? Which array is a valid max-heap? {PRAC}
+a) 50, 60, 40, 10, 20, 35
+b) 40, 30, 50, 10, 20, 35
+*c) 50, 30, 40, 10, 20, 35
+d) 50, 30, 40, 35, 20, 10
+= Check every parent against its children. In (d), 30 at index 2 has the child 35 at index 4.
+
+? `build_heap` on an array of n elements (1-based) starts heapifying at index: {PRAC}
+a) 1
+b) n
+*c) n / 2
+d) n − 1
+= n / 2 is the last node with a child. Everything after it is a leaf and already a heap.
+
+? Bottom-up `build_heap` runs on 10, 20, 30, 40, 50. The result is: {PRAC}
+a) 50, 40, 30, 20, 10
+*b) 50, 40, 30, 10, 20
+c) 50, 20, 30, 40, 10
+d) 50, 40, 10, 20, 30
+= Heapify index 2: 50 moves up → 10, 50, 30, 40, 20. Heapify index 1: 50 moves up, then 40 → 50, 40, 30, 10, 20.
+
+? A heap must be which kind of binary tree? {PRAC}
+a) A binary search tree
+b) A full binary tree
+*c) A complete binary tree
+d) A skewed binary tree
+= Every level full except possibly the last, filled left to right. That is what lets it sit in an array with no gaps.
+
+? A priority queue of n jobs is kept in a max-heap. Enqueue and dequeue each cost: {PRAC}
+a) A few operations
+*b) Proportional to log n
+c) Proportional to n
+d) Proportional to n log n
+= Each walks one root-to-leaf path. Compare the ordered and unordered lists of Unit 2, where one of the two is ∝ n.
+
+## Practice: AVL and splay trees
+? The balance factor of an AVL node is height(left) − height(right). Which values are allowed? {PRAC}
+a) 0 only
+*b) −1, 0, 1
+c) −2 to 2
+d) Any value, if the root is 0
+= ±2 means the node is unbalanced and must be rotated.
+
+? 30, 20, 10 are inserted into an empty AVL tree. Which rotation happens? {PRAC}
+*a) A single right rotation at 30
+b) A single left rotation at 30
+c) Left rotation at 20, then right at 30
+d) No rotation
+= LL case: the new key went into the left subtree of the left child.
+
+? 10, 20, 30 are inserted into an empty AVL tree. Which rotation happens? {PRAC}
+a) A single right rotation at 10
+*b) A single left rotation at 10
+c) Right rotation at 20, then left at 10
+d) No rotation
+= RR case, the mirror image of LL.
+
+? 30, 10, 20 are inserted into an empty AVL tree. After rebalancing, the root is: {PRAC}
+a) 30
+b) 10
+*c) 20
+d) It depends on the rotation chosen
+= LR case: left rotation at 10, then right rotation at 30. The middle key always ends up on top.
+
+? 10, 30, 20 are inserted into an empty AVL tree. The fix is: {PRAC}
+a) A single left rotation at 10
+b) A single right rotation at 30
+c) Left rotation at 30, then right rotation at 10
+*d) Right rotation at 30, then left rotation at 10
+= RL case: straighten the zig-zag at the child first, then rotate the unbalanced node.
+
+? 1, 2, 3, 4, 5, 6, 7 are inserted into an empty AVL tree in that order. The root of the final tree is: {PRAC}
+a) 1
+b) 2
+*c) 4
+d) 7
+= The rotations turn sorted input into a perfectly balanced tree of height 3 with 4 at the root.
+
+? A rotation in a BST never changes the tree's: {PRAC}
+a) Height
+b) Root
+*c) Inorder sequence
+d) Preorder sequence
+= Rotations rearrange links but keep every key between the same neighbours, so it is still a BST.
+
+? 50, 30, 70, 20, 10 are inserted into an empty AVL tree. The preorder of the result is: {PRAC}
+a) 50 30 20 10 70
+*b) 50 20 10 30 70
+c) 30 20 10 50 70
+d) 20 10 50 30 70
+= Inserting 10 unbalances 30 (LL). A right rotation at 30 makes 20 the parent of 10 and 30; the root 50 is unaffected.
+
+? A BST has root 50 with children 30 and 70; 30 has children 20 and 40; 20 has a left child 10. The balance factor of the root is: {PRAC}
+a) 0
+b) 1
+*c) 2
+d) −2
+= Left height 3 (30, 20, 10), right height 1 (70). The tree needs a right rotation at 50.
+
+? Why does an AVL tree store a height (or balance factor) in each node? {PRAC}
+a) To make inorder traversal faster
+*b) To detect imbalance without recomputing subtree heights
+c) To count the nodes
+d) To allow duplicate keys
+= Recomputing heights on every insert would cost ∝ n; with the stored value only the nodes on the insert path are updated.
+
+? After any search in a splay tree, the accessed node is: {PRAC}
+a) Deleted
+b) Moved to a leaf
+*c) Moved to the root
+d) Left where it was
+= That is the whole idea: recently used keys sit near the top.
+
+? The zig step (a single rotation) is used when the accessed node's: {PRAC}
+*a) Parent is the root
+b) Parent and grandparent are on the same side
+c) Parent and grandparent are on opposite sides
+d) Key is the smallest
+= With no grandparent there is nothing to pair the rotation with.
+
+? A node is the left child of its parent, which is the left child of the grandparent. Splaying uses: {PRAC}
+a) Zig
+*b) Zig-zig
+c) Zig-zag
+d) No rotation
+= Same side twice: rotate at the grandparent first, then at the parent.
+
+? A splay tree has root 50 with children 30 and 70, and 30 has a left child 20. After accessing 20, the right child of the new root is: {PRAC}
+a) 50
+*b) 30
+c) 70
+d) NULL
+= Zig-zig: rotate right at 50 (30 on top), then right at 30. The tree becomes 20 → 30 → 50 → 70 down the right side.
+
+? Compared with an AVL tree, a splay tree: {PRAC}
+a) Guarantees log n for every single operation
+*b) Stores no balance information and guarantees m·log n for m operations
+c) Never rotates
+d) Cannot be searched
+= One access may cost ∝ n, but the average over a sequence is logarithmic.
+
+? According to the notes, library ordered maps and sets are usually built on: {PRAC}
+a) Plain BSTs
+b) AVL trees
+*c) Red-black trees
+d) Heaps
+= They are balanced enough and need fewer rotations than AVL on insert and delete.
+
+
+=== 4
+## Practice: Graphs and traversals
+? A graph with n vertices is stored as an adjacency matrix. The space used is proportional to: {PRAC}
+a) n
+b) n + |E|
+*c) n²
+d) |E|
+= One cell per ordered pair of vertices, whether or not an edge exists.
+
+? The adjacency matrix of an undirected graph is always: {PRAC}
+a) Upper triangular
+*b) Symmetric
+c) Diagonal
+d) Full of 1s
+= Edge (u, v) sets both adj[u][v] and adj[v][u].
+
+? BFS and DFS use which structures respectively? {PRAC}
+a) Stack, queue
+*b) Queue, stack (recursion)
+c) Queue, queue
+d) Heap, stack
+= BFS takes vertices in arrival order; DFS returns to the most recent vertex with unexplored neighbours.
+
+? An undirected graph has edges A–B, A–C, B–D, C–D, D–E. Neighbours are taken in alphabetical order. BFS from A visits: {PRAC}
+*a) A B C D E
+b) A B D C E
+c) A C B D E
+d) A B D E C
+= A; then its neighbours B, C; then D (from B); then E.
+
+? For the same graph, DFS from A visits: {PRAC}
+a) A B C D E
+*b) A B D C E
+c) A B D E C
+d) A C D B E
+= A → B → D. D's first unvisited neighbour alphabetically is C, then back at D comes E.
+
+? In BFS, when should a vertex be marked visited? {PRAC}
+a) When it is dequeued
+*b) When it is enqueued
+c) After all its neighbours are processed
+d) It doesn't matter
+= Marking late lets the same vertex be enqueued by several neighbours.
+
+? The space used by an adjacency list for a graph with n vertices and |E| edges is proportional to: {PRAC}
+a) n²
+*b) n + |E|
+c) n × |E|
+d) |E|²
+= An array of n list heads plus one node per edge end.
+
+? A program repeatedly calls `to_visit` and runs DFS from the vertex it returns, until `to_visit` returns −1. DFS was started 3 times. The graph has: {PRAC}
+a) 3 vertices
+b) 3 edges
+*c) 3 connected components
+d) 3 cycles
+= Each DFS marks exactly one component.
+
+? What does this function return? {PRAC}
+    int f(const graph_t *p, int v) {
+        int c = 0;
+        for (int i = 0; i < p->n_vertices; i++) c += p->adj_mat[v][i];
+        return c;
+    }
+a) The number of vertices
+b) The number of edges in the graph
+*c) The degree of vertex v
+d) Whether v is isolated
+= Row v has a 1 for every neighbour of v.
+
+? An undirected graph has 12 vertices and 3 connected components. The minimum possible number of edges is: {PRAC}
+a) 11
+*b) 9
+c) 12
+d) 3
+= A component with k vertices needs at least k − 1 edges; in total n − (components) = 12 − 3.
+
+? Path finding with BFS, compared with DFS, returns a path that: {PRAC}
+a) Visits every vertex
+*b) Has the fewest edges
+c) Is found faster in every case
+d) Avoids cycles better
+= BFS explores in order of distance from the source.
+
+? In the DFS path-finding code, `--len` after the loop: {PRAC}
+a) Counts the edges
+*b) Removes the current vertex from the path because it led to a dead end
+c) Marks the vertex unvisited
+d) Ends the recursion with success
+= The vertex was added on entry; if no neighbour reached the destination it comes off again. That is backtracking.
+
+? BFS path finding stores `parent[v]` for each vertex. To print the path from source to destination, the code: {PRAC}
+a) Follows parent links from the source
+*b) Follows parent links from the destination, then reverses
+c) Runs BFS a second time
+d) Sorts the parent array
+= Parent links point back toward the source, so the walk produces the path backwards.
+
+? A graph has 1000 vertices and 2000 edges. Which representation is better, and why? {PRAC}
+a) Matrix, because edge tests are fast
+*b) List, because the graph is sparse and a matrix wastes almost all its cells
+c) Matrix, because it uses less memory
+d) Either; they use the same space
+= 10⁶ cells against about 5000 list entries.
+
+? Testing whether (u, v) is an edge is fastest with: {PRAC}
+*a) An adjacency matrix
+b) An adjacency list
+c) DFS
+d) BFS
+= One array access, against walking u's list.
+
+? A graph is connected exactly when: {PRAC}
+a) Every vertex has degree 2
+*b) One DFS or BFS from any vertex visits every vertex
+c) It has n − 1 edges
+d) Its matrix has no zeros
+= n − 1 edges is necessary but not sufficient: they could form a cycle and leave a vertex isolated.
+
+## Practice: Hashing
+? With the division method and TABLESIZE 19, the key 40 hashes to: {PRAC}
+a) 1
+*b) 2
+c) 19
+d) 21
+= 40 = 2 × 19 + 2.
+
+? A collision occurs when: {PRAC}
+a) The table is full
+*b) Two different keys hash to the same index
+c) A key is searched but absent
+d) The key is negative
+= A full table is overflow; a collision can happen in a nearly empty one.
+
+? TABLESIZE is 19 and keys 40, 21, 59 are inserted with linear probing. 59 is stored at index: {PRAC}
+a) 2
+b) 3
+*c) 4
+d) 5
+= All three hash to 2. 40 takes 2, 21 takes 3, 59 tries 2, 3 and settles at 4.
+
+? Same keys, same table, but quadratic probing. 59 is stored at index: {PRAC}
+a) 4
+b) 5
+*c) 6
+d) 11
+= 59 tries 2 (taken), 2 + 1 = 3 (taken by 21), then 2 + 4 = 6.
+
+? Same table with double hashing, second hash 7 − key % 7. After 40 is at index 2, the key 21 is stored at index: {PRAC}
+a) 3
+b) 7
+*c) 9
+d) 16
+= 21 % 19 = 2 is taken. Step = 7 − 21 % 7 = 7, so the next probe is 2 + 7 = 9.
+
+? Primary clustering is a problem of: {PRAC}
+*a) Linear probing
+b) Quadratic probing
+c) Double hashing
+d) Separate chaining
+= Any key landing in a run extends that run, so long runs grow faster.
+
+? Separate chaining is also known as: {PRAC}
+a) Closed hashing
+*b) Open hashing
+c) Open addressing
+d) Rehashing
+= The names cross over: open **hashing** = chaining; open **addressing** = closed hashing, where keys stay in the table.
+
+? Using the mid-square method, the key 44 gives: {PRAC}
+a) 19
+b) 36
+*c) 93
+d) 44
+= 44² = 1936, and the middle two digits are 93.
+
+? Using the folding method on 123456 with two-digit parts gives: {PRAC}
+a) 21
+*b) 102
+c) 579
+d) 123
+= 12 + 34 + 56.
+
+? Why is TABLESIZE chosen to be a prime such as 19? {PRAC}
+a) Primes are faster to divide by
+*b) Keys with common factors or patterns still spread over the whole table
+c) It makes the table smaller
+d) It removes all collisions
+= With size 20, every key ending in 0 would crowd into slots 0 and 10.
+
+? In open addressing, why is a deleted slot only marked rather than emptied? {PRAC}
+a) To save time
+*b) A search for a key stored further along the probe sequence would stop early at the empty slot
+c) To allow duplicates
+d) Because free() can't be used on arrays
+= Lazy deletion keeps the probe chain intact.
+
+? The second hash function 7 − key % 7 is safe as a step size because: {PRAC}
+a) It is always prime
+b) It is always even
+*c) It is never 0
+d) It is always smaller than the first hash
+= Its value is 1 to 7. A step of 0 would probe the same slot forever.
+
+? The load factor of a hash table is: {PRAC}
+a) TABLESIZE ÷ number of keys
+*b) Number of keys ÷ TABLESIZE
+c) Number of collisions ÷ number of keys
+d) Number of empty slots
+= With chaining it can exceed 1; with open addressing it cannot.
+
+? Keys 10, 15, 22, 7 are inserted into a chained table of size 5. How many slots stay empty? {PRAC}
+a) 1
+b) 2
+*c) 3
+d) 4
+= 10 and 15 go to slot 0; 22 and 7 go to slot 2. Slots 1, 3 and 4 are empty.
+
+? With a good hash function and a low load factor, searching a hash table costs: {PRAC}
+*a) A few operations, independent of n
+b) Proportional to log n
+c) Proportional to n
+d) Proportional to TABLESIZE
+= That is the advantage over a BST. The worst case, all keys colliding, is still ∝ n.
+
+? Which collision method can store more keys than there are slots? {PRAC}
+a) Linear probing
+b) Quadratic probing
+c) Double hashing
+*d) Separate chaining
+= The lists grow outside the table.
+
+## Practice: Tries and suffix trees
+? Searching for a word in a trie costs time proportional to: {PRAC}
+a) The number of words stored
+b) log of the number of words
+*c) The length of the word
+d) The size of the alphabet squared
+= One node per character, however many words share the trie.
+
+? What is `is_word_end` for? {PRAC}
+a) Marking leaf nodes
+*b) Marking that the path from the root to this node spells a stored word
+c) Counting children
+d) Marking deleted nodes
+= "be" can be a word while its node still has children for "bed", so being a leaf is not the test.
+
+? "cat" and "cap" are inserted into an empty trie. How many nodes are created, not counting the root? {PRAC}
+a) 6
+b) 3
+*c) 4
+d) 5
+= c, a are shared; t and p are separate.
+
+? cat, bat, ball, rat, cap, be are inserted into an empty trie. How many nodes exist, not counting the root? {PRAC}
+a) 17
+b) 12
+*c) 13
+d) 6
+= c-a-t plus p (4); b-a-t plus l-l plus e (6); r-a-t (3).
+
+? A trie holds "bat" and "ball". Deleting "bat" must free: {PRAC}
+a) b, a and t
+*b) Only the t node
+c) Nothing
+d) The whole b subtree
+= b and a are still needed by "ball".
+
+? A trie holds "cat" and "cats". Deleting "cat" must: {PRAC}
+a) Free c, a, t
+b) Free the t node
+*c) Only clear `is_word_end` at the t node
+d) Free the s node
+= Every node on the path is still part of "cats".
+
+? `search("ca")` is called on a trie holding only "cat". With the course code it returns: {PRAC}
+a) 1, because the path exists
+*b) 0, because `is_word_end` is 0 at the a node
+c) 0, because the path doesn't exist
+d) It crashes
+= `starts_with("ca")` would return 1; `search` also needs the end flag.
+
+? The main cost of the course's trie node layout is: {PRAC}
+a) Slow search
+*b) 256 child pointers per node, most of them NULL
+c) Collisions
+d) It can't store digits
+= Fast indexing by character code, paid for in memory.
+
+? Which operation is natural in a trie but awkward in a hash table? {PRAC}
+a) Exact search
+b) Insert
+*c) Listing all words with a given prefix
+d) Delete
+= Walk to the prefix node, then print its whole subtree.
+
+? The suffixes of "cat$" number: {PRAC}
+a) 3
+*b) 4
+c) 5
+d) 8
+= cat$, at$, t$ and $.
+
+? Why is a terminator such as $ appended before building a suffix trie? {PRAC}
+a) To make the string longer
+*b) So that no suffix is a prefix of another and each ends at its own leaf
+c) To sort the suffixes
+d) To mark the root
+= In "banana", the suffix "ana" is a prefix of "anana"; with $ they separate.
+
+? A compressed (Patricia) trie is obtained by: {PRAC}
+a) Deleting all leaves
+*b) Merging every chain of single-child nodes into one edge
+c) Sorting the children
+d) Hashing the labels
+= The notes call these chains "silly" nodes: they carry no branching information.
+
+? A suffix trie for a text of length n can need space proportional to: {PRAC}
+a) n
+b) n log n
+*c) n²
+d) 2ⁿ
+= The suffixes have total length n(n + 1)/2. The suffix tree brings this down to ∝ n.
+
+? Once a suffix tree for text T is built, checking whether pattern P occurs in T costs time proportional to: {PRAC}
+a) The length of T
+*b) The length of P
+c) The length of T × the length of P
+d) The number of leaves
+= Follow P from the root; if the path exists, P is a substring.
+
+? Ukkonen's algorithm: {PRAC}
+a) Searches a trie
+*b) Builds a suffix tree in time proportional to n
+c) Balances a BST
+d) Resolves hash collisions
+= The naive construction, inserting suffix after suffix, is ∝ n².

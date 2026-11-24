@@ -94,7 +94,7 @@ def render_subject(S):
               scripts=scripts, bid='%s-%s' % (S['id'], p)))
     return pages
 
-SRC_NAMES = {'PREP': 'already in the Preparator', 'MCQ': 'the given MCQ sheets', 'CW': 'class work', 'NUM': 'worked numericals',
+SRC_NAMES = {'PREP': 'already in the Preparator', 'MCQ': 'the official MCQs', 'PRAC': 'archived practice MCQs', 'CW': 'class work', 'NUM': 'worked numericals',
              'QA': 'the Q&A banks', 'QB': 'the question banks', 'AS': 'assignments'}
 
 def quiz_pages(S):
@@ -114,9 +114,9 @@ def quiz_pages(S):
             h = site.hero(course, 'Quiz', '%d questions across %d units, %d of them high priority. Pick units and topics, filter by priority, difficulty and type, then practise or sit it as an exam. %s.' % (
                 len(qs), len({q['u'] for q in qs}), hp, srcs[0].upper() + srcs[1:] if srcs else ''), S['label'])
         else:
-            h = site.hero(course, 'Main MCQs', '%d MCQs: the given Unit 1–2 sheets and the Unit 3–4 questions written in their pattern. All high priority; your answers count in the DSA quiz too.' % len(qs), S['label'])
+            h = site.hero(course, 'Official MCQs', '%d MCQs from the %d official PESU Academy quizzes for Units 1–4, all solved and explained. Where an unofficial compiled answer key disagreed, the explanation says so. All high priority; your answers count in the DSA quiz too.' % (len(qs), len(data['topics'])), S['label'])
         main = h + quiz.app_html(data, 'prep-quiz-' + S['id'], p)
-        write('%s/%s.html' % (S['id'], p), site.page(SUBJECTS, title='%s %s · Preparator 9000' % (S['label'], 'Quiz' if p == 'quiz' else 'Main MCQs'),
+        write('%s/%s.html' % (S['id'], p), site.page(SUBJECTS, title='%s %s · Preparator 9000' % (S['label'], 'Quiz' if p == 'quiz' else 'Official MCQs'),
               cur_s=S['id'], cur_p=p, side='', main=main, scripts=['quiz.js'], bid='%s-%s' % (S['id'], p)))
         print('%s/%s: %d questions, %d hp, %s' % (S['id'], p, len(qs), hp, by))
 

@@ -192,11 +192,7 @@ $ Regression inference | s² = SSE / (n − 2), SSE = S_(yy) − β̂₁S_(xy) ;
 | P ≤ 0.01 | Strong evidence against H₀
 ~ htest
 ~ crit
-=== cw3 | Unit 3 — class-work problems | every sheet question with its worked solution
-## cw-u3 | Unit 3 class work | click a question for the solution
-> Typed from the official solution key, problems 1–28. Problems 13–22 carry an "excluded" tag, as on your problem sheet.
+=== cw3 | Unit 3 — class-work problems | Problems 1–28 typed from the official solution key, grouped by topic. Problems 13–22 carry an "excluded" tag, as on your problem sheet.
 %%TYPED:u3%%
-=== cw4 | Unit 4 — class-work problems | every sheet question with its worked solution
-## cw-u4 | Unit 4 class work | click a question for the solution
-> Typed from the official solution key.
+=== cw4 | Unit 4 — class-work problems | 20 problems typed from the official solution key, grouped by topic
 %%TYPED:u4%%

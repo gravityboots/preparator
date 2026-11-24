@@ -26,7 +26,7 @@ SUBJECTS = [
          units=('Introduction and process management', 'IPC, threads and concurrency', 'Memory management', 'File, storage management and security')),
     dict(id='dsa', label='DSA', name='Data Structures and Applications', books=('dsa12', 'dsa34'),
          units=('Linked lists and stacks', 'Queues and trees', 'Applications of trees, intro to graphs', 'Graphs, suffix trees and hashing'),
-         extras=(('mcq', 'Main MCQs', 'the given MCQ sheets'),)),
+         extras=(('mcq', 'Official MCQs', 'the PESU MCQ quizzes'),)),
     dict(id='cn', label='CN', name='Computer Networks', books=('cn12', 'cn34'),
          units=('The Internet and the application layer', 'Application layer, UDP and TCP', 'TCP, network layer and IP', 'Network control plane, link layer and WLAN')),
     dict(id='dlcd', label='DLCD', name='Digital Logic and Computer Design', books=('dlcd12', 'dlcd34'),

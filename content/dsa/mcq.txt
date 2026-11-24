@@ -1,5 +1,5 @@
-# DSA Main MCQs: the two given Unit 1–2 MCQ sheets (MCQ) and the Unit 3–4 questions written in their pattern (PREP).
-# All high priority. Also part of the DSA quiz.
+# DSA Official MCQs: the 14 PESU Academy MCQ quizzes for Units 1–4 (source tag MCQ), answers worked out here.
+# Where an unofficial compiled PDF key disagreed, the explanation carries a disclaimer. All high priority. Also part of the DSA quiz.
 
 === 1
 ## L4 revision: C fundamentals
@@ -192,7 +192,7 @@ d) Compilation Error
 a) 10
 b) 20
 *c) 30
-d) Compilation Error
+d) Syntax Error
 = Struct assignment is a memberwise (shallow) copy: `y.b` and `x.b` both hold `&z`. Writing through one changes what the other sees.
 
 ? Consider the following code. What is the output? {hp MCQ}
@@ -211,7 +211,7 @@ d) 10 40 30
     int *f(){ int x=10; return &x; }
     int main(){ int *p; p=f(); printf("\n %d", *p); }
 a) 10
-b) Syntax Error
+b) Prints address
 *c) Dangling pointer
 d) None of the above
 = `x` lived in f's stack frame, which is gone once `f` returns. `p` has access but no location, and dereferencing it is undefined.
@@ -236,7 +236,7 @@ a) 5 10 15
 *b) 5 15 15
 c) 5 20 15
 d) 10 15 20
-= `*(p + 1) = *(p + 1) + *p` sets a[1] = 10 + 5 = 15. Nothing else changes, so the output is 5 15 15. (The compiled key says C (5 20 15). Tracing the one assignment gives 15, so this quiz marks B.)
+= `*(p + 1) = *(p + 1) + *p` sets a[1] = 10 + 5 = 15. Nothing else changes, so the output is 5 15 15. (Disclaimer: the unofficial compiled PDF key says C (5 20 15); it is wrong here.)
 
 ? Besides the sum of individual member sizes, what affects the total size of a structure? {hp MCQ}
 a) The number of functions in the program
@@ -372,11 +372,11 @@ d) 30
         else
             return 2 + what(pres->next_->next_);
     }
-a) gives the correct count of number of nodes in the list
+a) always gives the correct count of number of nodes in the list
 b) gives the correct count if the number of nodes is even, else one less
-c) may end up dereferencing a dangling pointer
-*d) none of these
-= For an odd-length list it reaches the last node and evaluates `NULL->next_`: a NULL dereference, not a dangling one. It also returns a value from a `void` function. (The compiled key uses D as the best technical answer; none of the listed behaviours is exactly right.)
+*c) may end up dereferencing a dangling pointer
+d) none of these
+= For an odd-length list it reaches the last node and evaluates `NULL->next_`, so it dereferences an invalid pointer instead of returning a count. Strictly that pointer is NULL rather than dangling, and the function also returns a value from a `void` function, but C is the intended answer. (Disclaimer: the unofficial compiled PDF key says D; it is wrong here.)
 
 ? If `top_` indicates the index in the array where an element can be pushed, which of the following is the right code for push? Assume that the stack is not full. {hp MCQ}
     struct stack
@@ -389,7 +389,7 @@ a) `ptr_stack->ch_[++ptr_stack->top_] = ch;`
 *b) `ptr_stack->ch_[ptr_stack->top_++] = ch;`
 c) `ptr_stack->ch_[ptr_stack->top_] = ch;`
 d) `ptr_stack->ch_[ptr_stack->++top_] = ch;`
-= If `top_` is already the free slot, write there first and then advance it: post-increment. Pre-increment (A) is correct only when `top_` is the index of the current top element (initialized to −1). (The compiled key says A, which matches the notes' top_ = −1 convention but not the convention stated in this question. This quiz marks B.)
+= If `top_` is already the free slot, write there first and then advance it: post-increment. Pre-increment (A) is correct only when `top_` is the index of the current top element (initialized to −1). (Disclaimer: the unofficial compiled PDF key says A; it is wrong here.)
 
 ? Consider the following list-freeing function. Why must `r = q->next_` be executed before `free(q)`? {hp MCQ}
     void freelist(node_t *q)
@@ -629,7 +629,7 @@ c) 2, 3, 4, 1
 b) 3
 c) 4
 d) 5
-= Depth goes 1, 2 (at `((`), 1, 2 (at `(C-D`), 1, 0, then 1, 2 (at `(F+G`), 1, 0. It never exceeds 2. (The compiled key says B (3). Counting the nesting depth gives a maximum of 2, so this quiz marks A.)
+= Depth goes 1, 2 (at `((`), 1, 2 (at `(C-D`), 1, 0, then 1, 2 (at `(F+G`), 1, 0. It never exceeds 2. (Disclaimer: the unofficial compiled PDF key says B (3); it is wrong here.)
 
 ? A multilist is best described as: {hp MCQ}
 a) A linked list containing only one pointer per node
@@ -683,7 +683,7 @@ a) {[
 b) {[(
 c) {([
 *d) {
-= `(` is popped by `)`, then `[` by `]`. When D is read, only `{` is left. (The compiled key says A. Tracing the pushes and pops leaves only `{`, so this quiz marks D.)
+= `(` is popped by `)`, then `[` by `]`. When D is read, only `{` is left. (Disclaimer: the unofficial compiled PDF key says A (`{ [`); it is wrong here.)
 
 ? In matching of parentheses, if the stack is not empty when the input expression is completely processed, it implies {hp MCQ}
 *a) there are more left parentheses than the right
@@ -837,7 +837,7 @@ a) list students based on sections or based on elective selected
 *b) list of words and for each word, the page number on which it appears in a book (index)
 c) list of cities and for each city, a list of places to visit
 d) list of subjects a student has taken in an exam and the grades in each subject
-= The key picks the book index: it maps each word to page numbers and is only ever read one way, so no node needs to sit on two lists. (Arguable. C has the same one-directional shape; D is the notes' own student–course example, which is a genuine multilist.)
+= The intended answer is the book index: it maps each word to page numbers and is only ever read one way, so no node needs to sit on two lists. (Arguable. C has the same one-directional shape; D is the notes' own student–course example, which is a genuine multilist.)
 
 ? Corrupted expression: `5 1 2 + 4 * + 3`. What's the final stack state, and what does it indicate? {hp MCQ}
 *a) [17, 3]
@@ -881,8 +881,9 @@ c) Only after all characters are processed
 d) none of these
 = That is the one error the checker can report immediately.
 
+
 === 2
-## Doubly and circular linked lists
+## L16: Doubly and circular linked lists
 ? Which operation is more efficient in a doubly linked list compared to a singly linked list? {hp MCQ}
 a) Traversal from head to tail
 b) Insertion at the end
@@ -923,7 +924,10 @@ d) Segmentation fault occurs immediately
 
 ? p points to a node in DLL. If `p->prev_` is NULL, it implies {hp MCQ}
 a) list has only one node
-= The only thing `p->prev_ == NULL` tells you is that p is the first node (it is what `head_` points to). The list may have one node or many. (The source sheet lost options B–D, and its key answer (C) points at an option that is missing. Not scored.)
+b) p points to the last node in the list
+*c) p points to the first node in the list
+d) p could point to a node in the middle of the list
+= Only the first node has no predecessor. The list may still have one node or many, so A is not implied.
 
 ? There is no header or tailer node in the list. How to check whether the list is empty? {hp MCQ}
     struct dll { node_t* head_; node_t* tail_; };
@@ -984,8 +988,9 @@ c) node prev to the one to which temp points to gets deleted
 
 ? Which statement is true for a circular singly linked list? {hp MCQ}
 a) The last node points to NULL
-*b) The last node points back to the first node
-c) Every node has two links
+b) The first node always points to NULL
+*c) The last node points back to the first node
+d) Every node has two links
 = That is the whole definition.
 
 ? Which application commonly uses circular linked lists? {hp MCQ}
@@ -1023,6 +1028,7 @@ d) Would result in memory leak
 a) `new->next = p; new->prev = p->prev; p->prev = new;`
 *b) `new->next = p; new->prev = p->prev; p->prev->next = new; p->prev = new;`
 c) `new->prev = p; new->next = p->next; p->next = new;`
+d) `new->next = p->prev; new->prev = p;`
 = Four links change. `p->prev->next` must be set before `p->prev` is overwritten.
 
 ? A pointer called current points to a node in a non-empty circular list. What would this code do? {hp MCQ}
@@ -1047,7 +1053,7 @@ c) that list has only one node
 d) none of these
 = Both NULL means empty; both pointing to the same node means one node.
 
-? A doubly linked list contains n nodes. A pointer p points directly to the node in the middle of the list containing value X. What operation can be performed without a loop? {hp MCQ}
+? A doubly linked list contains n nodes. A pointer p points directly to the node in the middle of the list containing value X. Which statement is true? {hp MCQ}
 a) deleting this node requires a loop
 b) adding this value to the data in the next node requires a loop
 c) inserting a node before p requires a loop
@@ -1063,7 +1069,7 @@ a) 10 <-> 20 <-> 30 <-> 40 <-> 50
 b) 10 <-> 20 <-> 40 <-> 50
 *c) 10 <-> 20 <-> 30 <-> 50
 d) 10 <-> 30 <-> 40 <-> 50
-= The first line moves p onto 40. The next two lines unlink p's node, so 40 is removed: 10 20 30 50. (The compiled key says B. It overlooks the first line moving p to 40, so this quiz marks C.)
+= The first line moves p onto 40. The next two lines unlink p's node, so 40 is removed: 10 20 30 50. (Disclaimer: the unofficial compiled PDF key says B; it is wrong here.)
 
 ? When we delete an element from a doubly linked list {hp MCQ}
 a) head and tail will never change
@@ -1072,7 +1078,7 @@ c) tail could change, head will never change
 *d) none of these
 = Deleting the first node changes head, deleting the last changes tail, and deleting the only node changes both.
 
-## Queue
+## L18: Queue
 ? A queue is implemented using a circular list using an array of size 5. The queue uses the convention: front points to the first element; rear points to the position where the next element will be inserted. The queue is empty when front == rear. The queue is full when (rear + 1) % 5 == front. Initially, front = rear = 0. The following operations are performed: ENQUEUE(10), ENQUEUE(20), ENQUEUE(30), DEQUEUE(), ENQUEUE(40), ENQUEUE(50). Which of the following is TRUE? {hp MCQ}
 a) The queue contains 10, 20, 30, 40, 50
 *b) The queue contains 20, 30, 40, 50 and the queue is full
@@ -1125,10 +1131,10 @@ b) Queue becomes empty
 d) No further insertion is possible
 = Deleting frees the front slot, and the wrap-around lets rear reach it.
 
-? In the array-based implementation of a queue, what could the `front_` and `rear_` indices be set to upon initialization? {hp MCQ}
+? In the array-based circular list implementation of a queue, what could the `front_` and `rear_` indices be set to upon initialization? {hp MCQ}
 a) Always -1
 b) Always 0
-*c) Any valid index in the array
+*c) Any valid index in the array; they should be equal
 d) MAXSIZE
 = The notes' convention only needs front == rear at the start. 0 is just a convenient choice.
 
@@ -1162,7 +1168,7 @@ d) The queue automatically shifts all elements to the left
 *a) queue
 b) priority queue
 c) stack
-d) circular list with time slicing
+d) circular list
 = First come, first served: FIFO.
 
 ? A queue is used to manage customers at a single-counter bank, strictly following FIFO. A new policy allows a manager to pull out and serve any customer from the middle of the line immediately, then the line continues as before. What does this scenario violate? {hp MCQ}
@@ -1261,7 +1267,7 @@ c) priority queue
 d) circular list with time slicing
 = Arrival order is FIFO.
 
-## Priority queue
+## L22: Priority queue
 ? A hospital emergency department uses a priority queue to manage patients. A smaller priority number indicates a more critical patient. The queue is implemented using a sorted singly linked list, with the highest-priority patient maintained at the front. Initially: Front -> [P1,2] -> [P2,5] -> [P3,7] -> [P4,9] -> NULL. The following patients arrive in this order: P5 with priority 1, P6 with priority 6, P7 with priority 10. The system then performs two DEQUEUE operations. Which patients are served? {hp MCQ}
 *a) P5, P1
 b) P7, P4
@@ -1363,6 +1369,7 @@ d) It alternates between the highest and lowest values.
 *a) Priority 1 (1st arrival), priority 1 (2nd), priority 2, priority 3, priority 4
 b) Priority 4, priority 3, priority 2, priority 1, priority 1
 c) Priority 3, priority 1, priority 4, priority 1, priority 2
+d) Priority 1, priority 2, priority 1, priority 3, priority 4
 = Sort ascending and keep the two 1s in arrival order.
 
 ? Using an unordered list Priority Queue (lower value = higher priority), the following elements (priority, label) are inserted in this order: (5,A), (2,B), (8,C), (2,D). Ties in priority are broken by insertion order (FIFO). If removeMin() is called twice, which two labels are removed, in order? {hp MCQ}
@@ -1384,7 +1391,7 @@ a) at the end of the array; requires only a few operations
 b) at the beginning of the array; may require shifting of jobs
 c) to the right of jobs with the same priority
 *d) to the left of jobs with the same priority
-= Dequeue takes from the right end, so older equal-priority jobs must sit to the right of newer ones. The notes' loop shifts while `priority >= new priority`, which lands the new job to their left. (The compiled key says C. That would serve the newest of equal jobs first (LIFO), contradicting the question's FIFO rule and the notes' `>=` loop, so this quiz marks D.)
+= Dequeue takes from the right end, so older equal-priority jobs must sit to the right of newer ones. The notes' loop shifts while `priority >= new priority`, which lands the new job to their left. C would serve the newest of equal jobs first (LIFO). (Disclaimer: the unofficial compiled PDF key says C; it is wrong here.)
 
 ? If two elements in a priority queue have the same priority, which principle is commonly used? {hp MCQ}
 a) LIFO
@@ -1407,12 +1414,12 @@ c) A = 1, B = 2, C = 3, D = 4
 d) cannot decide based on the input provided
 = Service order is descending priority: A 4, D 3, B 2, C 1.
 
-? An unordered-array priority queue stores jobs with ids: [12, 5, 20, 8, 15] and the corresponding priorities are: [not visible in the uploaded source]. If the leftmost highest-priority element is removed, which element is deleted? {hp MCQ}
+? An unordered-array priority queue stores jobs with ids: [12, 5, 20, 8, 15] and the corresponding priorities are: [2, 7, 4, 9, 7]. Higher the value, higher the priority. If the leftmost highest-priority element is removed, which element is deleted? {hp MCQ}
 a) 12
 b) 5
-c) 8
+*c) 8
 d) 20
-= Without the priorities there is no way to say. The method: scan left to right with strict `>`, so the first maximum wins. (The priority row is missing from the source sheet, and the key marks it N/A. Not scored.)
+= Scan left to right for the largest priority: 9 belongs to id 8. (The compiled PDF lost the priority row and gave no answer.)
 
 ? Which representation maintains elements according to priority so that deletion of the highest-priority element can be done efficiently from one end? {hp MCQ}
 a) Unordered list
@@ -1426,7 +1433,7 @@ a) only enqueue requires number of operations proportional to the number of node
 *b) only dequeue requires number of operations proportional to the number of nodes in the priority queue
 c) both require a few operations independent of number of nodes in the priority queue
 d) both require number of operations proportional to the number of nodes in the priority queue
-= This is true of the unordered implementations. For ordered ones it would be A. (The source gives no implementation for this question. The key assumes an unordered list/array.)
+= This is true of the unordered implementations. For ordered ones it would be A. (The question names no implementation; the answer assumes the course's unordered list/array.)
 
 ? A priority queue contains A = 2, B = 4, C = 1, D = 4, where larger priority value means higher priority. The elements are inserted in the order A, B, C, D. If the priority queue follows FIFO for elements having the same priority, what is the order in which the elements are deleted? {hp MCQ}
 *a) B, D, A, C
@@ -1442,601 +1449,1935 @@ c) Always inserted at the front
 d) Always inserted at the rear
 = Unordered means insertion ignores priority.
 
-=== 3
-=== 3
-## Trees, traversals and BST
-? A tree has 15 nodes. How many edges does it have? {hp PREP}
-a) 15
-*b) 14
-c) 16
-d) 30
-= A tree with n nodes always has n − 1 edges: every node except the root has exactly one edge to its parent.
-? For the tree with root A, A's children B and C, B's children D and E, and C's only (right) child F, the inorder traversal is: {hp PREP}
+## L26: Experiential learning (trees, BST, deque)
+? Adding an edge to a tree of n nodes will result in {hp MCQ}
+a) a cycle; therefore a new tree
+*b) a cycle; therefore it is not a tree
+c) a forest; a collection of trees
+d) a new tree with n edges and no cycle
+= A tree already connects every pair by exactly one path. A new edge gives a second path between its ends, which closes a cycle.
+
+? A deque initially contains 10 20 30, where 10 is at the front and 30 is at the rear. The following operations are performed. What will be the final contents of the deque? {hp MCQ}
+    insertFront(5)
+    deleteRear()
+    insertRear(40)
+    deleteFront()
+a) 5, 20, 40
+b) 20, 40
+*c) 10, 20, 40
+d) 5, 10, 20, 40
+= 5 10 20 30 → 5 10 20 → 5 10 20 40 → 10 20 40.
+
+? A binary tree has n nodes, and each node has two pointers, left and right. How many of these pointers shall be NULL? {hp MCQ}
+a) depends on how the tree is organized
+*b) is always n + 1
+c) is always n - 1
+d) is always n
+= There are 2n pointers, and n − 1 of them are edges (every node except the root has one parent). That leaves 2n − (n − 1) = n + 1 NULLs.
+
+? What does this function do if the root of a binary tree is passed as argument? {hp MCQ}
+    void disp_recursive(node_t* root)
+    {
+        if(root != NULL)
+        {
+            printf("%d ", root->key_);
+            disp_recursive(root);
+        }
+    }
+a) displays the leftmost path from the root to the leftmost leaf
+*b) results in an infinite recursion
+c) displays the nodes in inorder
+d) displays the rightmost path from the root to the rightmost leaf
+= It recurses on `root` itself, not on `root->left_` or `root->right_`, so the argument never changes and the stack eventually overflows.
+
+? If the function is called with the root of the tree, then {hp MCQ}
+    int what(node_t* root)
+    {
+        if(root == NULL)
+            return 0;
+        else if(root->left_ == NULL && root->right_ == NULL)
+            return 1;
+        else
+            return -1;
+    }
+a) it returns 1 if the tree is empty
+*b) it returns 1 if there is only one node in the tree
+c) it returns 0 if there is only one node in the tree
+d) it returns -1 if there is only one node in the tree
+= An empty tree gives 0. A root with no children (a one-node tree) gives 1. Anything bigger gives −1.
+
+? Consider the following tree. What is the relationship of C with respect to D? {hp MCQ}
+          A
+         / \
+        B   C
+       /   / \
+      D   E   F
+a) siblings
+b) ancestors
+*c) uncle
+d) parent
+= D's parent is B, and C is B's sibling, so C is D's uncle.
+
+? What is printed? {hp MCQ}
+    deque_t dq;
+    init(&dq);
+    insert_rear(&dq, 10);
+    insert_front(&dq, 20);
+    delete_rear(&dq);
+    printf("%d", delete_front(&dq));
+a) 10
+*b) 20
+c) Garbage
+d) Error
+= The deque is [20, 10]. delete_rear removes 10, then delete_front returns 20.
+
+? Which statement is always true about the maximum element in a BST based on the predicate < ? {hp MCQ}
+a) It is always a leaf node.
+*b) It never has a right child.
+c) It always has a left child.
+d) It is always at the deepest level.
+= The maximum is reached by going right until there is no right child. It may still have a left subtree, so it need not be a leaf.
+
+? Consider the following binary tree. What is the postorder traversal of this tree? {hp MCQ}
+          A
+         / \
+        B   C
+       / \   \
+      D   E   F
 a) A B D E C F
-*b) D B E A C F
-c) D E B F C A
-d) D B E A F C
-= Inorder is left, root, right. C has no left child, so C is printed before F.
-? Which traversal of a binary search tree prints the keys in ascending order? {hp PREP}
-a) Preorder
-*b) Inorder
-c) Postorder
-d) Level order
-= Left subtree (smaller keys), then the node, then the right subtree (larger keys).
-? Keys 50, 30, 70, 20, 40, 60, 80 are inserted into an empty BST in that order. The preorder traversal is: {hp PREP}
-a) 20 30 40 50 60 70 80
-*b) 50 30 20 40 70 60 80
-c) 20 40 30 60 80 70 50
-d) 50 30 70 20 40 60 80
-= Root 50, then the whole left subtree (30, 20, 40), then the right (70, 60, 80). Option d is level order.
-? For the same tree, the postorder traversal is: {hp PREP}
-a) 20 30 40 50 60 70 80
-b) 50 30 20 40 70 60 80
-*c) 20 40 30 60 80 70 50
-d) 20 40 60 80 30 70 50
-= Left, right, root: 20 40 30, then 60 80 70, then 50 last.
-? When deleting a BST node that has two children, the notes replace its key with: {hp PREP}
-a) The root's key
-b) Its left child's key
-*c) The leftmost key of its right subtree
-d) The rightmost key of its right subtree
-= That is the inorder successor: the smallest key larger than the deleted one, and it has no left child, so removing it is easy.
-? From the BST built from 50, 30, 70, 20, 40, 60, 80, the key 50 is deleted using the inorder successor. The new root key is: {hp PREP}
-a) 40
-*b) 60
-c) 70
-d) 30
-= The leftmost node of the right subtree (70 → 60) is 60. Its key is copied into the root and the old 60 node is removed.
-? What does `f(root)` return for the BST built from 50, 30, 70, 20, 40, 60, 80? {hp PREP}
-    int f(node_t *p) {
-        if (p == NULL) return 0;
-        if (p->left == NULL && p->right == NULL) return 1;
-        return f(p->left) + f(p->right);
-    }
-a) 7
-b) 3
-*c) 4
-d) 2
-= It counts leaves: 20, 40, 60 and 80.
-? What does this function compute? {hp PREP}
-    int f(node_t *p) {
-        if (p == NULL) return 0;
-        return 1 + f(p->left) + f(p->right);
-    }
-a) The height of the tree
-*b) The number of nodes
-c) The number of leaves
-d) The sum of the keys
-= One for the node itself plus the counts of both subtrees.
-? Keys 10, 20, 30, 40 are inserted into an empty BST in that order. Searching for 40 needs how many key comparisons? {hp PREP}
-a) 1
-b) 2
-c) 3
-*d) 4
-= Sorted input gives a right-skewed tree, which is a linked list in disguise: 10 → 20 → 30 → 40.
-? How many different binary trees have the inorder traversal A B C? {hp PREP}
-a) 1
-b) 3
-*c) 5
-d) 6
-= Root A (2 shapes), root B (1), root C (2). One traversal alone never fixes the tree.
-? Which pair of traversals is enough to rebuild a binary tree uniquely? {hp PREP}
-a) Preorder and postorder
-*b) Inorder and postorder
-c) Postorder alone, if the tree is full
-d) Level order alone
-= Postorder gives the root (last); inorder then splits the remaining keys into left and right subtrees. Preorder + postorder can't tell a lone left child from a lone right child.
-? A binary tree has inorder D B E A F C and postorder D E B F C A. Its preorder is: {hp PREP}
-*a) A B D E C F
-b) A B D E F C
-c) A B E D C F
-d) B D E A C F
-= Root A. Left part D B E has postorder D E B → root B with children D and E. Right part F C has postorder F C → root C with left child F.
-? `deinit` frees every node of a tree. Which order must it use? {hp PREP}
-a) Preorder
-b) Inorder
-*c) Postorder
-d) Any order works
-= Freeing a node before visiting its children loses the only pointers to them.
-? A binary tree is stored in an array in level order, root at index 0. The children of the node at index 3 are at: {hp PREP}
-a) 4 and 5
-b) 6 and 7
-*c) 7 and 8
-d) 5 and 6
-= 2i + 1 = 7 and 2i + 2 = 8.
-? In the course's `insert_recursive`, a key equal to an existing key is placed: {hp PREP}
-a) In the left subtree
-*b) In the right subtree
-c) Nowhere; duplicates are rejected
-d) At the root
-= Only strictly smaller keys go left; the `else` branch sends everything else right.
-=== 3
-## Expression tree, threads and heap
-? An expression tree is built from the postfix string `ab+c*`. The root holds: {hp PREP}
-a) a
-b) +
-*c) *
-d) c
-= The last operator read becomes the root: (a + b) * c.
-? While building an expression tree from postfix, an operator is read. The first node popped becomes its: {hp PREP}
-a) Left child
-*b) Right child
-c) Parent
-d) Sibling
-= The right operand was pushed last, so it comes off first. Getting this backwards breaks − and /.
-? The expression tree built from `3 4 + 5 2 - *` evaluates to: {hp PREP}
-a) 14
-*b) 21
-c) 17
-d) 9
-= (3 + 4) × (5 − 2) = 7 × 3.
-? Evaluating an expression tree visits nodes in which order? {hp PREP}
-a) Preorder
-b) Inorder
-*c) Postorder
-d) Level order
-= Both operands must be evaluated before the operator can be applied.
-? In an expression tree, the leaves are always: {hp PREP}
-a) Operators
-*b) Operands
-c) Brackets
-d) Either operators or operands
-= Operators need children, so they are internal nodes. Brackets disappear: the shape carries the precedence.
-? A binary tree with n nodes has how many NULL links? {hp PREP}
-a) n − 1
-b) n
-*c) n + 1
-d) 2n
-= 2n links in total, n − 1 of them used by edges, leaving n + 1. Threading reuses these.
-? In a threaded binary tree, `rthread == 1` at a node means its right link points to: {hp PREP}
-a) Its right child
-b) Its parent
-*c) Its inorder successor
-d) NULL
-= The flag distinguishes a thread from a real child.
-? The main benefit of threading a binary tree is: {hp PREP}
-a) Faster insertion
-b) Less memory per node
-*c) Inorder traversal with no recursion and no stack
-d) The tree stays balanced
-= From any node the successor is one thread away, or the leftmost node of the right subtree.
-? A max-heap is stored 1-based as 90, 70, 80, 30, 40, 60, 50. The parent of the element at index 5 is: {hp PREP}
-a) 90
-*b) 70
-c) 80
-d) 30
-= Parent index = 5 / 2 = 2, which holds 70.
-? 85 is inserted into the max-heap 90, 70, 80, 30, 40, 60, 50. The array becomes: {hp PREP}
-a) 90, 70, 80, 30, 40, 60, 50, 85
-b) 90, 85, 80, 30, 40, 60, 50, 70
-*c) 90, 85, 80, 70, 40, 60, 50, 30
-d) 85, 90, 80, 70, 40, 60, 50, 30
-= 85 starts at index 8. Parent 30 (index 4) moves down, parent 70 (index 2) moves down, then 90 ≥ 85 stops it at index 2.
-? `delete_max` is called on the max-heap 90, 70, 80, 30, 40, 60, 50. The array becomes: {hp PREP}
-a) 70, 80, 30, 40, 60, 50
-*b) 80, 70, 60, 30, 40, 50
-c) 80, 70, 50, 30, 40, 60
-d) 50, 70, 80, 30, 40, 60
-= 50 (the last element) goes to the root; the larger child 80 moves up, then 60 moves up, and 50 settles at index 6.
-? Which array is a valid max-heap? {hp PREP}
-a) 50, 60, 40, 10, 20, 35
-b) 40, 30, 50, 10, 20, 35
-*c) 50, 30, 40, 10, 20, 35
-d) 50, 30, 40, 35, 20, 10
-= Check every parent against its children. In (d), 30 at index 2 has the child 35 at index 4.
-? `build_heap` on an array of n elements (1-based) starts heapifying at index: {hp PREP}
-a) 1
-b) n
-*c) n / 2
-d) n − 1
-= n / 2 is the last node with a child. Everything after it is a leaf and already a heap.
-? Bottom-up `build_heap` runs on 10, 20, 30, 40, 50. The result is: {hp PREP}
-a) 50, 40, 30, 20, 10
-*b) 50, 40, 30, 10, 20
-c) 50, 20, 30, 40, 10
-d) 50, 40, 10, 20, 30
-= Heapify index 2: 50 moves up → 10, 50, 30, 40, 20. Heapify index 1: 50 moves up, then 40 → 50, 40, 30, 10, 20.
-? A heap must be which kind of binary tree? {hp PREP}
-a) A binary search tree
-b) A full binary tree
-*c) A complete binary tree
-d) A skewed binary tree
-= Every level full except possibly the last, filled left to right. That is what lets it sit in an array with no gaps.
-? A priority queue of n jobs is kept in a max-heap. Enqueue and dequeue each cost: {hp PREP}
-a) A few operations
-*b) Proportional to log n
-c) Proportional to n
-d) Proportional to n log n
-= Each walks one root-to-leaf path. Compare the ordered and unordered lists of Unit 2, where one of the two is ∝ n.
-=== 3
-## AVL and splay trees
-? The balance factor of an AVL node is height(left) − height(right). Which values are allowed? {hp PREP}
-a) 0 only
-*b) −1, 0, 1
-c) −2 to 2
-d) Any value, if the root is 0
-= ±2 means the node is unbalanced and must be rotated.
-? 30, 20, 10 are inserted into an empty AVL tree. Which rotation happens? {hp PREP}
-*a) A single right rotation at 30
-b) A single left rotation at 30
-c) Left rotation at 20, then right at 30
-d) No rotation
-= LL case: the new key went into the left subtree of the left child.
-? 10, 20, 30 are inserted into an empty AVL tree. Which rotation happens? {hp PREP}
-a) A single right rotation at 10
-*b) A single left rotation at 10
-c) Right rotation at 20, then left at 10
-d) No rotation
-= RR case, the mirror image of LL.
-? 30, 10, 20 are inserted into an empty AVL tree. After rebalancing, the root is: {hp PREP}
-a) 30
-b) 10
-*c) 20
-d) It depends on the rotation chosen
-= LR case: left rotation at 10, then right rotation at 30. The middle key always ends up on top.
-? 10, 30, 20 are inserted into an empty AVL tree. The fix is: {hp PREP}
-a) A single left rotation at 10
-b) A single right rotation at 30
-c) Left rotation at 30, then right rotation at 10
-*d) Right rotation at 30, then left rotation at 10
-= RL case: straighten the zig-zag at the child first, then rotate the unbalanced node.
-? 1, 2, 3, 4, 5, 6, 7 are inserted into an empty AVL tree in that order. The root of the final tree is: {hp PREP}
-a) 1
-b) 2
-*c) 4
-d) 7
-= The rotations turn sorted input into a perfectly balanced tree of height 3 with 4 at the root.
-? A rotation in a BST never changes the tree's: {hp PREP}
-a) Height
-b) Root
-*c) Inorder sequence
-d) Preorder sequence
-= Rotations rearrange links but keep every key between the same neighbours, so it is still a BST.
-? 50, 30, 70, 20, 10 are inserted into an empty AVL tree. The preorder of the result is: {hp PREP}
-a) 50 30 20 10 70
-*b) 50 20 10 30 70
-c) 30 20 10 50 70
-d) 20 10 50 30 70
-= Inserting 10 unbalances 30 (LL). A right rotation at 30 makes 20 the parent of 10 and 30; the root 50 is unaffected.
-? A BST has root 50 with children 30 and 70; 30 has children 20 and 40; 20 has a left child 10. The balance factor of the root is: {hp PREP}
-a) 0
-b) 1
-*c) 2
-d) −2
-= Left height 3 (30, 20, 10), right height 1 (70). The tree needs a right rotation at 50.
-? Why does an AVL tree store a height (or balance factor) in each node? {hp PREP}
-a) To make inorder traversal faster
-*b) To detect imbalance without recomputing subtree heights
-c) To count the nodes
-d) To allow duplicate keys
-= Recomputing heights on every insert would cost ∝ n; with the stored value only the nodes on the insert path are updated.
-? After any search in a splay tree, the accessed node is: {hp PREP}
-a) Deleted
-b) Moved to a leaf
-*c) Moved to the root
-d) Left where it was
-= That is the whole idea: recently used keys sit near the top.
-? The zig step (a single rotation) is used when the accessed node's: {hp PREP}
-*a) Parent is the root
-b) Parent and grandparent are on the same side
-c) Parent and grandparent are on opposite sides
-d) Key is the smallest
-= With no grandparent there is nothing to pair the rotation with.
-? A node is the left child of its parent, which is the left child of the grandparent. Splaying uses: {hp PREP}
-a) Zig
-*b) Zig-zig
-c) Zig-zag
-d) No rotation
-= Same side twice: rotate at the grandparent first, then at the parent.
-? A splay tree has root 50 with children 30 and 70, and 30 has a left child 20. After accessing 20, the right child of the new root is: {hp PREP}
-a) 50
-*b) 30
-c) 70
-d) NULL
-= Zig-zig: rotate right at 50 (30 on top), then right at 30. The tree becomes 20 → 30 → 50 → 70 down the right side.
-? Compared with an AVL tree, a splay tree: {hp PREP}
-a) Guarantees log n for every single operation
-*b) Stores no balance information and guarantees m·log n for m operations
-c) Never rotates
-d) Cannot be searched
-= One access may cost ∝ n, but the average over a sequence is logarithmic.
-? According to the notes, library ordered maps and sets are usually built on: {hp PREP}
-a) Plain BSTs
-b) AVL trees
-*c) Red-black trees
-d) Heaps
-= They are balanced enough and need fewer rotations than AVL on insert and delete.
-=== 4
-=== 4
-## Graphs and traversals
-? A graph with n vertices is stored as an adjacency matrix. The space used is proportional to: {hp PREP}
-a) n
-b) n + |E|
-*c) n²
-d) |E|
-= One cell per ordered pair of vertices, whether or not an edge exists.
-? The adjacency matrix of an undirected graph is always: {hp PREP}
-a) Upper triangular
-*b) Symmetric
-c) Diagonal
-d) Full of 1s
-= Edge (u, v) sets both adj[u][v] and adj[v][u].
-? BFS and DFS use which structures respectively? {hp PREP}
-a) Stack, queue
-*b) Queue, stack (recursion)
-c) Queue, queue
-d) Heap, stack
-= BFS takes vertices in arrival order; DFS returns to the most recent vertex with unexplored neighbours.
-? An undirected graph has edges A–B, A–C, B–D, C–D, D–E. Neighbours are taken in alphabetical order. BFS from A visits: {hp PREP}
-*a) A B C D E
-b) A B D C E
-c) A C B D E
-d) A B D E C
-= A; then its neighbours B, C; then D (from B); then E.
-? For the same graph, DFS from A visits: {hp PREP}
-a) A B C D E
-*b) A B D C E
-c) A B D E C
-d) A C D B E
-= A → B → D. D's first unvisited neighbour alphabetically is C, then back at D comes E.
-? In BFS, when should a vertex be marked visited? {hp PREP}
-a) When it is dequeued
-*b) When it is enqueued
-c) After all its neighbours are processed
-d) It doesn't matter
-= Marking late lets the same vertex be enqueued by several neighbours.
-? The space used by an adjacency list for a graph with n vertices and |E| edges is proportional to: {hp PREP}
-a) n²
-*b) n + |E|
-c) n × |E|
-d) |E|²
-= An array of n list heads plus one node per edge end.
-? A program repeatedly calls `to_visit` and runs DFS from the vertex it returns, until `to_visit` returns −1. DFS was started 3 times. The graph has: {hp PREP}
-a) 3 vertices
-b) 3 edges
-*c) 3 connected components
-d) 3 cycles
-= Each DFS marks exactly one component.
-? What does this function return? {hp PREP}
-    int f(const graph_t *p, int v) {
-        int c = 0;
-        for (int i = 0; i < p->n_vertices; i++) c += p->adj_mat[v][i];
-        return c;
-    }
-a) The number of vertices
-b) The number of edges in the graph
-*c) The degree of vertex v
-d) Whether v is isolated
-= Row v has a 1 for every neighbour of v.
-? An undirected graph has 12 vertices and 3 connected components. The minimum possible number of edges is: {hp PREP}
-a) 11
-*b) 9
-c) 12
-d) 3
-= A component with k vertices needs at least k − 1 edges; in total n − (components) = 12 − 3.
-? Path finding with BFS, compared with DFS, returns a path that: {hp PREP}
-a) Visits every vertex
-*b) Has the fewest edges
-c) Is found faster in every case
-d) Avoids cycles better
-= BFS explores in order of distance from the source.
-? In the DFS path-finding code, `--len` after the loop: {hp PREP}
-a) Counts the edges
-*b) Removes the current vertex from the path because it led to a dead end
-c) Marks the vertex unvisited
-d) Ends the recursion with success
-= The vertex was added on entry; if no neighbour reached the destination it comes off again. That is backtracking.
-? BFS path finding stores `parent[v]` for each vertex. To print the path from source to destination, the code: {hp PREP}
-a) Follows parent links from the source
-*b) Follows parent links from the destination, then reverses
-c) Runs BFS a second time
-d) Sorts the parent array
-= Parent links point back toward the source, so the walk produces the path backwards.
-? A graph has 1000 vertices and 2000 edges. Which representation is better, and why? {hp PREP}
-a) Matrix, because edge tests are fast
-*b) List, because the graph is sparse and a matrix wastes almost all its cells
-c) Matrix, because it uses less memory
-d) Either; they use the same space
-= 10⁶ cells against about 5000 list entries.
-? Testing whether (u, v) is an edge is fastest with: {hp PREP}
-*a) An adjacency matrix
-b) An adjacency list
-c) DFS
-d) BFS
-= One array access, against walking u's list.
-? A graph is connected exactly when: {hp PREP}
-a) Every vertex has degree 2
-*b) One DFS or BFS from any vertex visits every vertex
-c) It has n − 1 edges
-d) Its matrix has no zeros
-= n − 1 edges is necessary but not sufficient: they could form a cycle and leave a vertex isolated.
-=== 4
-## Hashing
-? With the division method and TABLESIZE 19, the key 40 hashes to: {hp PREP}
-a) 1
-*b) 2
-c) 19
-d) 21
-= 40 = 2 × 19 + 2.
-? A collision occurs when: {hp PREP}
-a) The table is full
-*b) Two different keys hash to the same index
-c) A key is searched but absent
-d) The key is negative
-= A full table is overflow; a collision can happen in a nearly empty one.
-? TABLESIZE is 19 and keys 40, 21, 59 are inserted with linear probing. 59 is stored at index: {hp PREP}
+*b) D E B F C A
+c) D B E A C F
+d) D E B C F A
+= Left, right, root: D E B for B's subtree, F C for C's, then A.
+
+? A general tree is represented using the Left-Child Right-Sibling (LCRS) representation. Which of the following statements is correct in the corresponding binary tree representation? {hp MCQ}
+          A
+        / | \
+       B  C  D
+         / \
+        E   F
+a) A's right child is B.
+*b) C's left child is E.
+c) B's left child is C.
+d) D's left child is F.
+= In LCRS the left pointer is the first child and the right pointer is the next sibling. C's first child is E. (A's left child is B, B's right is C, and D has no children.)
+
+? A general tree is represented as a binary tree using the Left-Child Right-Sibling (LCRS) representation. From a given node X, we move left one step, say to Y. We count Y and then keep moving right until NULL is encountered, counting each node encountered. What does the count indicate with respect to the general tree? {hp MCQ}
+*a) number of children of X.
+b) number of children of Y.
+c) no relation to the general tree
+d) number of siblings of X.
+= The left step reaches X's first child. The right chain from there runs through all of X's children.
+
+? A binary tree has 15 nodes. What is the maximum possible height of the tree, assuming the height is measured as the number of edges on the longest root-to-leaf path? {hp MCQ}
 a) 2
 b) 3
-*c) 4
-d) 5
-= All three hash to 2. 40 takes 2, 21 takes 3, 59 tries 2, 3 and settles at 4.
-? Same keys, same table, but quadratic probing. 59 is stored at index: {hp PREP}
-a) 4
-b) 5
-*c) 6
-d) 11
-= 59 tries 2 (taken), 2 + 1 = 3 (taken by 21), then 2 + 4 = 6.
-? Same table with double hashing, second hash 7 − key % 7. After 40 is at index 2, the key 21 is stored at index: {hp PREP}
-a) 3
-b) 7
-*c) 9
-d) 16
-= 21 % 19 = 2 is taken. Step = 7 − 21 % 7 = 7, so the next probe is 2 + 7 = 9.
-? Primary clustering is a problem of: {hp PREP}
-*a) Linear probing
-b) Quadratic probing
-c) Double hashing
-d) Separate chaining
-= Any key landing in a run extends that run, so long runs grow faster.
-? Separate chaining is also known as: {hp PREP}
-a) Closed hashing
-*b) Open hashing
-c) Open addressing
-d) Rehashing
-= The names cross over: open **hashing** = chaining; open **addressing** = closed hashing, where keys stay in the table.
-? Using the mid-square method, the key 44 gives: {hp PREP}
-a) 19
-b) 36
-*c) 93
-d) 44
-= 44² = 1936, and the middle two digits are 93.
-? Using the folding method on 123456 with two-digit parts gives: {hp PREP}
-a) 21
-*b) 102
-c) 579
-d) 123
-= 12 + 34 + 56.
-? Why is TABLESIZE chosen to be a prime such as 19? {hp PREP}
-a) Primes are faster to divide by
-*b) Keys with common factors or patterns still spread over the whole table
-c) It makes the table smaller
-d) It removes all collisions
-= With size 20, every key ending in 0 would crowd into slots 0 and 10.
-? In open addressing, why is a deleted slot only marked rather than emptied? {hp PREP}
-a) To save time
-*b) A search for a key stored further along the probe sequence would stop early at the empty slot
-c) To allow duplicates
-d) Because free() can't be used on arrays
-= Lazy deletion keeps the probe chain intact.
-? The second hash function 7 − key % 7 is safe as a step size because: {hp PREP}
-a) It is always prime
-b) It is always even
-*c) It is never 0
-d) It is always smaller than the first hash
-= Its value is 1 to 7. A step of 0 would probe the same slot forever.
-? The load factor of a hash table is: {hp PREP}
-a) TABLESIZE ÷ number of keys
-*b) Number of keys ÷ TABLESIZE
-c) Number of collisions ÷ number of keys
-d) Number of empty slots
-= With chaining it can exceed 1; with open addressing it cannot.
-? Keys 10, 15, 22, 7 are inserted into a chained table of size 5. How many slots stay empty? {hp PREP}
-a) 1
-b) 2
-*c) 3
-d) 4
-= 10 and 15 go to slot 0; 22 and 7 go to slot 2. Slots 1, 3 and 4 are empty.
-? With a good hash function and a low load factor, searching a hash table costs: {hp PREP}
-*a) A few operations, independent of n
-b) Proportional to log n
-c) Proportional to n
-d) Proportional to TABLESIZE
-= That is the advantage over a BST. The worst case, all keys colliding, is still ∝ n.
-? Which collision method can store more keys than there are slots? {hp PREP}
-a) Linear probing
-b) Quadratic probing
-c) Double hashing
-*d) Separate chaining
-= The lists grow outside the table.
-=== 4
-## Tries and suffix trees
-? Searching for a word in a trie costs time proportional to: {hp PREP}
-a) The number of words stored
-b) log of the number of words
-*c) The length of the word
-d) The size of the alphabet squared
-= One node per character, however many words share the trie.
-? What is `is_word_end` for? {hp PREP}
-a) Marking leaf nodes
-*b) Marking that the path from the root to this node spells a stored word
-c) Counting children
-d) Marking deleted nodes
-= "be" can be a word while its node still has children for "bed", so being a leaf is not the test.
-? "cat" and "cap" are inserted into an empty trie. How many nodes are created, not counting the root? {hp PREP}
-a) 6
-b) 3
-*c) 4
-d) 5
-= c, a are shared; t and p are separate.
-? cat, bat, ball, rat, cap, be are inserted into an empty trie. How many nodes exist, not counting the root? {hp PREP}
-a) 17
-b) 12
-*c) 13
-d) 6
-= c-a-t plus p (4); b-a-t plus l-l plus e (6); r-a-t (3).
-? A trie holds "bat" and "ball". Deleting "bat" must free: {hp PREP}
-a) b, a and t
-*b) Only the t node
-c) Nothing
-d) The whole b subtree
-= b and a are still needed by "ball".
-? A trie holds "cat" and "cats". Deleting "cat" must: {hp PREP}
-a) Free c, a, t
-b) Free the t node
-*c) Only clear `is_word_end` at the t node
-d) Free the s node
-= Every node on the path is still part of "cats".
-? `search("ca")` is called on a trie holding only "cat". With the course code it returns: {hp PREP}
-a) 1, because the path exists
-*b) 0, because `is_word_end` is 0 at the a node
-c) 0, because the path doesn't exist
-d) It crashes
-= `starts_with("ca")` would return 1; `search` also needs the end flag.
-? The main cost of the course's trie node layout is: {hp PREP}
-a) Slow search
-*b) 256 child pointers per node, most of them NULL
-c) Collisions
-d) It can't store digits
-= Fast indexing by character code, paid for in memory.
-? Which operation is natural in a trie but awkward in a hash table? {hp PREP}
-a) Exact search
-b) Insert
-*c) Listing all words with a given prefix
-d) Delete
-= Walk to the prefix node, then print its whole subtree.
-? The suffixes of "cat$" number: {hp PREP}
+*c) 14
+d) 15
+= The tallest shape is a chain: 15 nodes in a line have 14 edges.
+
+? Consider the following tree. Which pair are siblings? {hp MCQ}
+          A
+         / \
+        B   C
+       / \
+      D   E
+a) A and B
+b) B and E
+*c) D and E
+d) A and C
+= Siblings share a parent. D and E are both children of B.
+
+? The number of paths from the root to a given leaf will be {hp MCQ}
+a) 0
+*b) 1
+c) 2
+d) more than 2
+= A tree has exactly one path between any two nodes.
+
+? Which of the following statements about the height of a binary tree is always true? {hp MCQ}
+a) The height is equal to the number of leaf nodes.
+b) The height depends only on the total number of nodes.
+*c) The height is determined by the length of the longest root-to-leaf path.
+d) Every binary tree with n nodes has the same height.
+= That is the definition. n nodes can give any height from ⌊log₂ n⌋ to n − 1.
+
+? The binary tree is defined as {hp MCQ}
+a) is either empty or a root followed by two nodes left and right
+*b) is either empty or a root followed by two subtrees left and right
+c) having a root followed by two subtrees left and right
+d) is either empty or has a root followed by # of subtrees
+= The recursive definition needs the empty case and two subtrees (each itself a binary tree), not two nodes.
+
+? Consider the following tree. Which of the following is an ancestor of D? {hp MCQ}
+            A
+           /
+          B
+         /
+        C
+       /
+      D
+a) Only C
+b) B and C
+*c) A, B and C
+d) A and D
+= Every node on the path from the root down to D's parent is an ancestor.
+
+? A deque of size 5 is implemented using a circular array. Initially front = rear = -1. The following operations are performed. What are the elements of the deque from front to rear? {hp MCQ}
+    insertRear(10)
+    insertRear(20)
+    insertFront(30)
+    deleteRear()
+    insertFront(40)
+    deleteFront()
+    insertRear(50)
+    insertFront(60)
+*a) elements = 60, 30, 10, 50
+b) elements = 60, 30, 50, 10
+c) elements = 60, 10, 30, 50
+d) Overflow occurs during insertFront(60)
+= 10 → 10 20 → 30 10 20 → 30 10 → 40 30 10 → 30 10 → 30 10 50 → 60 30 10 50. Only 4 slots are used, so no overflow (front ends at index 3, rear at 1).
+
+? The following keys are inserted into an initially empty BST in this order: 50, 30, 70, 20, 40, 60, 80. What is the inorder traversal of the resulting BST? {hp MCQ}
+a) 50, 30, 20, 40, 70, 60, 80
+*b) 20, 30, 40, 50, 60, 70, 80
+c) 20, 40, 30, 60, 80, 70, 50
+d) 80, 70, 60, 50, 40, 30, 20
+= Inorder of a BST is always the keys in ascending order.
+
+? Which node has no parent in a tree? {hp MCQ}
+a) leaf
+b) any internal node
+*c) root
+d) any external node
+= The root is the only node without a parent.
+
+? A BST is constructed by inserting the following elements in this order: 40, 20, 10, 30, 60, 50, 70. Which of the following is the postorder traversal? {hp MCQ}
+*a) 10, 30, 20, 50, 70, 60, 40
+b) 10, 20, 30, 40, 50, 60, 70
+c) 20, 10, 30, 60, 50, 70, 40
+d) 30, 10, 20, 50, 70, 60, 40
+= The tree is 40(20(10, 30), 60(50, 70)). Left, right, root gives 10 30 20, 50 70 60, then 40.
+
+? Consider the following binary tree. Which node is visited immediately after node E during an inorder traversal? {hp MCQ}
+            A
+          /   \
+         B     C
+        / \   / \
+       D   E F   G
+            /
+           H
+*a) A
+b) H
+c) C
+d) F
+= E is the last node of A's left subtree, so inorder moves on to A next (then H F C G).
+
+? Which of the following is true about a deque? {hp MCQ}
+a) Insertion and deletion are allowed only at one end
+*b) Insertion and deletion are allowed at both ends
+c) It is the same as a stack
+d) It is the same as a queue
+= Double-ended queue: both operations at both ends.
+
+? The minimum number of leaves in a tree of n nodes is {hp MCQ}
+a) depends on the arity - max number of branches at a node - of the tree
+*b) 1
+c) n/2
+d) n - 1
+= A chain has a single leaf, whatever the arity.
+
+? With the insertion predicate below, what will the inorder traversal print? {hp MCQ}
+    struct node { int key; struct node* left; struct node* right; };
+    struct node* root = NULL;
+    root = insert(root, 50);
+    root = insert(root, 30);   // referred to as 30(1)
+    root = insert(root, 70);
+    root = insert(root, 30);   // referred to as 30(2)
+    // predicate used for insertion at the root:  <= : go left   > : go right
+a) 30(1) 30(2) 50 70
+*b) 30(2) 30(1) 50 70
+c) 50 30 30 70
+d) 70 50 30 30
+= 30(2) ≤ 50 goes left, then 30(2) ≤ 30(1) goes left again, so it is 30(1)'s left child and is printed first.
+
+? Consider the binary tree below. Which of the following is the preorder traversal? {hp MCQ}
+          A
+         / \
+        B   C
+       / \   \
+      D   E   F
+a) D B E A C F
+*b) A B D E C F
+c) A B D E F C
+d) D E B F C A
+= Root, left, right: A, then B D E, then C F.
+
+? Removing an edge from a tree of n nodes will result in {hp MCQ}
+*a) two disconnected trees
+b) still be a single tree with one less edge
+c) a cycle
+d) a single list
+= Every edge of a tree is a bridge: removing it splits the tree into two components, each still a tree.
+
+? What is the maximum number of leaves in a tree of n nodes? {hp MCQ}
+*a) depends on the arity - max number of branches at a node - of the tree
+b) n - 1
+c) 1
+d) n / 2
+= With no limit on children a star gives n − 1 leaves. A binary tree tops out at ⌈n/2⌉, so the answer depends on the arity.
+
+? A binary tree of n nodes is populated completely at all but the last level. What is the number of leaves? {hp MCQ}
+a) floor(n/2)
+*b) floor((n+1)/2)
+c) n
+d) 1
+= In a complete binary tree nodes 1..⌊n/2⌋ are internal and the rest are leaves: n − ⌊n/2⌋ = ⌈n/2⌉ = ⌊(n+1)/2⌋.
+
+? A deque (double ended queue) allows insertion and deletion at both ends. Which of the following restrictions would transform a deque into a stack? {hp MCQ}
+a) Allow insertion only at the rear and deletion only at the front.
+*b) Allow insertion and deletion only at the front.
+c) Allow insertion at both ends and deletion only at the rear.
+d) Allow insertion only at the front and deletion only at the rear.
+= A stack inserts and removes at the same end. A and D give a queue.
+
+? Which will be the rightmost node in a post order traversal of a binary tree? {hp MCQ}
+*a) root of the tree
+b) rightmost child
+c) leftmost child
+d) some internal node
+= Postorder visits the root after both subtrees, so it is always last.
+
+
+=== 3
+## L29–30: Array implementation of trees
+? What is the output of the program, and how many dynamically allocated tree nodes are created? {hp MCQ}
+    struct Node { int data; struct Node *left; struct Node *right; };
+    int main() {
+        struct Node *root;
+        root = (struct Node *)malloc(sizeof(struct Node));
+        root->data = 20;
+        root->left = (struct Node *)malloc(sizeof(struct Node));
+        root->right = NULL;
+        root->left->data = 10;
+        root->left->left = NULL; root->left->right = NULL;
+        printf("%d", root->left->data);
+        return 0;
+    }
+a) Output: 20; one node is created.
+*b) Output: 10; two nodes are created.
+c) Output: 10; three nodes are created.
+d) Compilation error because malloc() cannot allocate memory for tree nodes.
+= There are two mallocs (root and its left child), and the program prints the left child's data, 10.
+
+? Consider the BST below. If 30 is deleted using its inorder successor, which of the following represents the correct resulting tree structure? {hp MCQ}
+              50
+            /    \
+          30       70
+         /  \     /  \
+       20    40  60    80
+            /
+          35
+*a) 50(35(20, 40), 70(60, 80))
+b) 50(40(20, 35), 70(60, 80))
+c) 50(35(20, ·), 70(60, 80)) with 40 as 20's right child
+d) 50(40(20, ·), 70(60, 80)) with 35 as 20's right child
+= The inorder successor of 30 is the leftmost node of its right subtree: 35. Copy 35 into 30's place and remove the old 35 leaf. 40 keeps its position.
+
+? A university stores the organizational structure of its departments using a binary tree. Each node is a department, and its left and right children are two sub-departments. Which traversal visits the sub-departments before their parent department? {hp MCQ}
+           CSE
+          /   \
+       AIML    ISE
+       /  \       \
+     DS    ML      CS
+a) inorder
+b) preorder
+*c) postorder
+d) level order
+= Postorder prints both subtrees before the node itself, so every child comes before its parent.
+
+? For a node at index i, its parent in a 0-based array representation is: {hp MCQ}
+a) i/2
+*b) (i-1)/2
+c) (i+1)/2
+d) 2*i+1
+= Children are 2i + 1 and 2i + 2, so integer division (i − 1)/2 inverts both.
+
+? An array-based BST uses -1 to indicate no child. If the node at index 1 is deleted, which node becomes the replacement when the inorder successor method is used? {hp MCQ}
+    Index  Key  Left  Right
+      0     50    1     3
+      1     30    2     4
+      2     20   -1    -1
+      3     70    5     6
+      4     40   -1    -1
+      5     60   -1    -1
+      6     80   -1    -1
+a) Index 0, key 50
+b) Index 2, key 20
+*c) Index 4, key 40
+d) Index 3, key 70
+= Index 1 (30) has right child index 4 (40), which has no left child, so 40 is the inorder successor.
+
+? What is the main disadvantage of implementing a BST using an array? {hp MCQ}
+a) Parent of a node cannot be found
+b) Inorder traversal is impossible
+*c) Memory is wasted for skewed or sparse trees
+d) Searching takes O(n²) time
+= Positions are fixed by 2i + 1 / 2i + 2, so a skewed tree of depth d needs about 2^(d+1) slots for d + 1 keys.
+
+? A BST is represented using an array with 1-based indexing, where the left child of the node at index i is at 2i and the right child is at 2i+1. If the keys are inserted in the order 50, 30, 70, 20, 40, 60, 80, which of the following is the correct array representation? {hp MCQ}
+*a) [50, 30, 70, 20, 40, 60, 80]
+b) [50, 30, 70, 20, 40, 60]
+c) [50, 30, 70, 40, 20, 60, 80]
+d) [50, 70, 30, 20, 40, 60, 80]
+= The tree is perfect: 50 at 1, 30/70 at 2/3, 20/40/60/80 at 4–7, which is level order.
+
+? A binary tree is stored in an array using 1-based indexing (root at index 1). What is the index of the parent of the node stored at index 9? {hp MCQ}
 a) 3
 *b) 4
 c) 5
 d) 8
-= cat$, at$, t$ and $.
-? Why is a terminator such as $ appended before building a suffix trie? {hp PREP}
-a) To make the string longer
-*b) So that no suffix is a prefix of another and each ends at its own leaf
-c) To sort the suffixes
-d) To mark the root
-= In "banana", the suffix "ana" is a prefix of "anana"; with $ they separate.
-? A compressed (Patricia) trie is obtained by: {hp PREP}
-a) Deleting all leaves
-*b) Merging every chain of single-child nodes into one edge
-c) Sorting the children
-d) Hashing the labels
-= The notes call these chains "silly" nodes: they carry no branching information.
-? A suffix trie for a text of length n can need space proportional to: {hp PREP}
-a) n
-b) n log n
-*c) n²
-d) 2ⁿ
-= The suffixes have total length n(n + 1)/2. The suffix tree brings this down to ∝ n.
-? Once a suffix tree for text T is built, checking whether pattern P occurs in T costs time proportional to: {hp PREP}
-a) The length of T
-*b) The length of P
-c) The length of T × the length of P
-d) The number of leaves
-= Follow P from the root; if the path exists, P is a substring.
-? Ukkonen's algorithm: {hp PREP}
-a) Searches a trie
-*b) Builds a suffix tree in time proportional to n
-c) Balances a BST
-d) Resolves hash collisions
-= The naive construction, inserting suffix after suffix, is ∝ n².
+= Parent = ⌊9/2⌋ = 4 (node 9 is 4's right child, 2·4 + 1).
+
+? Consider the tree below. Which of the following is an ancestor of D? {hp MCQ}
+            A
+           /
+          B
+         /
+        C
+       /
+      D
+a) Only C
+b) B and C
+*c) A, B and C
+d) A and D
+= All nodes on the root-to-parent path are ancestors.
+
+? A BST is constructed by inserting the following elements in this order: 40, 20, 10, 30, 60, 50, 70. Which of the following is the postorder traversal? {hp MCQ}
+*a) 10, 30, 20, 50, 70, 60, 40
+b) 10, 20, 30, 40, 50, 60, 70
+c) 20, 10, 30, 60, 50, 70, 40
+d) 30, 10, 20, 50, 70, 60, 40
+= The tree is 40(20(10, 30), 60(50, 70)). Left, right, root: 10 30 20 50 70 60 40.
+
+? Which of the following sequences cannot represent the preorder traversal of a BST containing distinct keys? {hp MCQ}
+a) 50, 30, 20, 40, 70, 60, 80
+b) 50, 40, 30, 20, 70, 60, 80
+c) 50, 30, 40, 70, 60, 65, 80
+*d) 50, 30, 70, 20, 40, 60, 80
+= In D, 70 starts 50's right subtree, so every later key must exceed 50. 20 and 40 break that.
+
+? Search on a binary search tree in the worst case will do {hp MCQ}
+*a) n comparisons
+b) n/2 comparisons
+c) Log(n) to base 2 comparisons
+d) Log(n) to base e comparisons
+= A skewed BST is a chain, so a search may compare against every node.
+
+? Suppose `createNode(10)` is called successfully. Which of the following statements is TRUE? {hp MCQ}
+    struct Node *createNode(int value) {
+        struct Node *newNode;
+        newNode = (struct Node *)malloc(sizeof(struct Node));
+        newNode->data = value; newNode->left = NULL; newNode->right = NULL;
+        return newNode;
+    }
+a) Memory for the node is allocated on the stack, and the pointer is stored on the heap.
+*b) Memory for the node is allocated dynamically on the heap, and newNode stores its address.
+c) Memory for the node and the pointer newNode are both allocated on the heap.
+d) Memory for the node is allocated statically, and its address is returned.
+= malloc returns heap memory. `newNode` itself is a local variable on the stack that holds the address.
+
+? For which kind of binary tree is the array implementation (parent at i, children at 2i and 2i+1) most space-efficient? {hp MCQ}
+*a) Complete binary tree
+b) Left-skewed binary tree
+c) Right-skewed binary tree
+d) Any tree with very few nodes and large height
+= A complete tree fills indices 1..n with no gaps.
+
+? A binary tree has n nodes. What is the maximum possible number of nodes at level k, assuming the root is at level 0? {hp MCQ}
+a) k
+b) 2k
+*c) 2^k
+d) 2k+1
+= Each level can at most double: 1, 2, 4, … 2^k.
+
+? Consider an initially empty BST. The keys are inserted in this order: 50, 30, 70, 20, 40, 60, 80, 35. Which node becomes the parent of 35? {hp MCQ}
+a) 20
+b) 30
+*c) 40
+d) 50
+= 35 < 50 goes left, > 30 goes right, < 40 goes left: it becomes 40's left child.
+
+? Consider the tree below. Which pair consists of siblings? {hp MCQ}
+          A
+         / \
+        B   C
+       / \
+      D   E
+a) A and B
+b) B and E
+*c) D and E
+d) A and C
+= D and E share the parent B.
+
+? A binary tree contains 15 nodes. What is the minimum possible height of the tree, where the height of a single-node tree is 0? {hp MCQ}
+a) 2
+*b) 3
+c) 4
+d) 14
+= A perfect tree of height 3 holds 1 + 2 + 4 + 8 = 15 nodes.
+
+? In a zero-based array representation of a binary tree, a node is stored at index 6. At which index would its right child be stored? {hp MCQ}
+a) 12
+b) 13
+*c) 14
+d) 15
+= Right child = 2i + 2 = 14.
+
+? Consider a binary tree whose preorder and inorder traversals are given below. What is the postorder traversal of the tree? {hp MCQ}
+    Preorder: A B D E C F G
+    Inorder:  D B E A F C G
+*a) D E B F G C A
+b) D E B F C G A
+c) D E B C F G A
+d) D E B C G F A
+= Preorder gives the root A; inorder splits it into D B E | F C G. That gives A(B(D, E), C(F, G)), whose postorder is D E B F G C A.
+
+? In 0-based indexing, the parent of a node at index i is located at {hp MCQ}
+*a) (i-1)/2
+b) i/2
+c) (i+1)/2
+d) 2*i
+= Children are at 2i + 1 and 2i + 2. Integer (i − 1)/2 maps both back to i.
+
+? What is the output? {hp MCQ}
+    int tree[7] = {10, 20, 30, 40, 50, 60, 70};
+    int i = 1;
+    printf("%d ", tree[2 * i + 1]);
+    printf("%d ", tree[2 * i + 2]);
+    printf("%d", tree[(i - 1) / 2]);
+a) 20 30 10
+*b) 40 50 10
+c) 40 50 20
+d) 30 40 10
+= Indices 3, 4 and 0: 40 50 10 (the children and the parent of 20).
+
+? Consider the tree below. What is the path length from A to E? {hp MCQ}
+          A
+         / \
+        B   C
+       /
+      D
+     /
+    E
+*a) 3
+b) 4
+c) 5
+d) 2
+= A–B, B–D, D–E: 3 edges.
+
+? In a dynamically allocated binary tree, which operation is necessary to avoid a memory leak when deleting an entire tree in a language such as C? {hp MCQ}
+a) Set the root pointer to NULL without freeing nodes.
+b) Free only the root node.
+*c) Free every allocated node, typically using postorder traversal.
+d) Set every node's data field to zero.
+= Postorder frees both children before the node, so no pointer is read from freed memory.
+
+? Why can an array-based representation be inefficient for a highly skewed binary tree? {hp MCQ}
+a) Array indexing takes more time.
+b) The tree cannot be traversed using an array.
+*c) Many array positions may remain unused because child indices grow rapidly with depth.
+d) Every node requires two dynamically allocated pointers.
+= Indices double with each level, so a chain of depth d spans about 2^d slots.
+
+? A tree is implemented in an array using 1-based indexing. For preorder traversal, what should the blanks contain? {hp MCQ}
+    void preorder(int a[], int i, int n)
+    {
+        if(i >= n) return;
+        printf("%d ", a[i]);
+        preorder(a, _____, n);   // A
+        preorder(a, _____, n);   // B
+    }
+*a) 2*i, 2*i+1
+b) 2*i-1, 2*i
+c) 2*i+1, 2*i+2
+d) i, i+1
+= With 1-based indexing the left child is 2i and the right child 2i + 1. C is the 0-based rule.
+
+? The array is 1-indexed. Consider a node at index 7. What are its parent, left child and right child? {hp MCQ}
+a) Parent = 3, Left = 15, Right = 16
+b) Parent = 4, Left = 14, Right = 15
+*c) Parent = 3, Left = 14, Right = 15
+d) Parent = 2, Left = 15, Right = 16
+= Parent ⌊7/2⌋ = 3, children 2·7 = 14 and 15.
+
+? The smallest key in a binary search tree will {hp MCQ}
+a) Always be a leaf in the left subtree
+b) Always be a leaf in the right subtree
+*c) Could be an internal node with no left subtree
+d) Could be an internal node with no right subtree
+= The minimum is where the left walk stops. It has no left child but may have a right subtree.
+
+? The following keys are inserted into an initially empty BST in this order: 50, 30, 70, 20, 40, 60, 80. What is the inorder traversal of the resulting BST? {hp MCQ}
+a) 50, 30, 20, 40, 70, 60, 80
+*b) 20, 30, 40, 50, 60, 70, 80
+c) 20, 40, 30, 60, 80, 70, 50
+d) 80, 70, 60, 50, 40, 30, 20
+= Inorder of a BST is ascending order.
+
+? Consider the following binary tree. What is the postorder traversal of this tree? {hp MCQ}
+          A
+         / \
+        B   C
+       / \   \
+      D   E   F
+a) A B D E C F
+*b) D E B F C A
+c) D B E A C F
+d) D E B C F A
+= Left, right, root: D E B, F C, A.
+
+## L32: Threaded binary trees and expression trees
+? Which traversal of an expression tree yields the prefix expression? {hp MCQ}
+*a) Preorder
+b) Inorder
+c) Postorder
+d) Level order
+= Operator before operands is preorder.
+
+? What is the primary purpose of a threaded binary tree? {hp MCQ}
+a) To ensure that every node has exactly two children.
+*b) To use otherwise NULL child pointers to facilitate tree traversal.
+c) To store nodes in sorted array order.
+d) To eliminate the need for a binary tree structure.
+= The n + 1 NULL links are reused as threads to the inorder predecessor/successor.
+
+? In an expression tree, operands are generally stored in: {hp MCQ}
+*a) Leaf nodes
+b) Root only
+c) Internal nodes
+d) Parent nodes only
+= Operators are internal nodes; operands have no children.
+
+? Why does each node in a threaded BST usually store extra boolean flags (e.g., lthread, rthread)? {hp MCQ}
+a) To store the height of the node
+b) To mark whether the node is red or black
+*c) To distinguish a real child link from a thread
+d) To store the balance factor
+= Both a child link and a thread are plain pointers; the flag says which one it is.
+
+? Which traversal of an expression tree produces the postfix expression? {hp MCQ}
+a) Preorder
+*b) Postorder
+c) Inorder
+d) Level-order
+= Operands first, then the operator: postorder.
+
+? An expression tree is built from the postfix expression `5 1 2 + 4 * + 3 −`. What is the value obtained on evaluating the tree? {hp MCQ}
+a) 12
+*b) 14
+c) 16
+d) 18
+= 1 + 2 = 3, 3 × 4 = 12, 5 + 12 = 17, 17 − 3 = 14.
+
+? In a threaded binary tree, the NULL pointers are replaced by: {hp MCQ}
+a) Pointers to the root
+b) Pointers to leaf nodes
+*c) Pointers to inorder predecessor or successor nodes
+d) Pointers to the parent only
+= Left NULL → inorder predecessor, right NULL → inorder successor.
+
+? Consider the postfix expression `3 4 + 5 6 + * 7 +`. The number of leaves of the expression tree corresponding to this expression is {hp MCQ}
+a) 4
+*b) 5
+c) depends on how the tree is constructed
+d) 6
+= Leaves are the operands: 3, 4, 5, 6, 7.
+
+? An expression tree is built from the postfix expression `a b + c d - * e /`. What is the preorder traversal of this tree? {hp MCQ}
+*a) / * + a b - c d e
+b) * + a b / - c d e
+c) / + a b * - c d e
+d) / * a b + c d - e
+= The tree is ((a + b) * (c − d)) / e. Preorder: / * + a b − c d e.
+
+? What is the main purpose of a threaded binary tree? {hp MCQ}
+a) To increase tree height
+b) To make insertion faster
+*c) To utilize NULL pointers for traversal information
+d) To convert a binary tree into a heap
+= Threads turn wasted NULL links into inorder links, so traversal needs no stack.
+
+? In an inorder-threaded BST, node P has lthread = 1 and its left pointer points to node Q. Node Q is not necessarily the parent of P. What is the relationship between P and Q? {hp MCQ}
+a) Q is the left child of P
+*b) Q is the inorder predecessor of P
+c) Q is the inorder successor of P
+d) Q is the parent of P
+= lthread = 1 means the left link is a thread, and a left thread points to the inorder predecessor.
+
+? Consider this function for a right in-threaded binary tree. In a fully threaded tree, what does it return when node p has a real right child? {hp MCQ}
+    struct node* what(struct node *p) {
+        if (p->rthread == 1) return p->right;
+        p = p->right;
+        while (p->lthread == 0) p = p->left;
+        return p;
+    }
+a) p’s parent
+b) p’s right child
+*c) The leftmost node in p’s right subtree
+d) The rightmost node in p’s left subtree
+= It is the inorder successor routine. With a real right child it goes right once, then left as far as possible.
+
+? An expression tree has the postorder traversal `A B + C D - *`. Which node is the root of the expression tree? {hp MCQ}
+a) +
+b) -
+*c) *
+d) /
+= The root is the last node in postorder.
+
+? In a threaded binary tree, a NULL left pointer can be replaced by: {hp MCQ}
+*a) Pointer to the inorder predecessor
+b) Pointer to the root only
+c) Pointer to the right child
+d) Pointer to itself
+= Left threads point to the inorder predecessor.
+
+? What is the main advantage of a threaded BST based on inorder traversal? {hp MCQ}
+a) Faster insertion than a normal BST
+*b) Inorder traversal without recursion or an explicit stack
+c) Uses no extra memory
+d) Guarantees a balanced tree
+= The successor is one thread away (or a short left walk), so no stack is needed. The flags cost a little memory.
+
+? Consider the expression `(a+b) X (c-d)`. Which node should be the root of its expression tree? {hp MCQ}
+a) +
+b) -
+c) a
+*d) X
+= The operator applied last (the multiplication X) is the root.
+
+? While constructing an expression tree from the postfix expression `A B + C *`, when `*` is encountered, which nodes become its children? {hp MCQ}
+a) A and B
+b) B and C
+*c) + and C
+d) A and C
+= The stack then holds the + subtree and C. `*` pops both: + on the left, C on the right.
+
+? In an expression tree for an arithmetic expression with binary operators, what do the leaf nodes contain? {hp MCQ}
+a) Operators
+*b) Operands
+c) Parentheses
+d) Both operators and operands
+= Binary operators always have two children, so leaves are operands. Parentheses are implied by the shape.
+
+? The inorder successor of a node p in an inorder-threaded binary tree is {hp MCQ}
+*a) p->right_ if p->rthread == 1
+b) p->right_ if p->rthread == 0
+c) always p->right
+d) p->right_ if p->lthread == 1
+= A right thread points straight at the successor. With a real right child the successor is the leftmost node of that subtree.
+
+? Consider the postfix expression `A B + C D - * E F + /`. Which of the following is the correct infix expression represented by its expression tree? {hp MCQ}
+a) (A + B) * (C - D) / (E + F)
+*b) ((A + B) * (C - D)) / (E + F)
+c) (A + B) * ((C - D) / (E + F))
+d) A + B * (C - D) / (E + F)
+= The root is `/`, with left subtree (A + B) * (C − D) and right subtree E + F. B states that grouping explicitly.
+
+## L33–34: Heaps and priority queues
+? Consider the max-heap `[50, 30, 40, 10, 20, 35, 25]`. After inserting the element 45, what will be the resulting array? {hp MCQ}
+a) [50, 30, 45, 10, 20, 35, 25, 40]
+b) [50, 30, 40, 10, 20, 35, 25, 45]
+*c) [50, 45, 40, 30, 20, 35, 25, 10]
+d) [50, 40, 45, 10, 20, 35, 25, 30]
+= 45 goes to index 7, whose parent is index 3 (10): swap. The next parent is index 1 (30): swap. 50 stops it.
+
+? A priority queue is implemented using a binary max-heap. Starting empty, it performs Insert(20), Insert(15), Insert(30), Insert(10), DeleteMax(), Insert(25) in order. Which of the statements below is correct? {hp MCQ}
++ Statement I: The element removed by DeleteMax() is 30.
++ Statement II: After all operations, the level-order representation of the heap is [25, 15, 20, 10].
+a) Both Statement I and Statement II are true.
+*b) Statement I is true, but Statement II is false.
+c) Statement I is false, but Statement II is true.
+d) Both statements are false.
+= The heap is [30, 15, 20, 10]. DeleteMax removes 30, leaving [20, 15, 10]. 25 goes in at index 3, below 15, and sifts up twice: [25, 20, 10, 15].
+
+? A max-heap with 15 distinct elements is stored in an array (1-indexed). At which positions can the minimum element be? {hp MCQ}
+a) Any of indices 4 to 15
+b) Only at index 15
+c) Only at index 8
+*d) Any of indices 8 to 15
+= The minimum cannot have a child, so it must be a leaf. Leaves are indices ⌊15/2⌋ + 1 = 8 to 15.
+
+? Consider the array `A = [4, 10, 3, 5, 1, 8]`. A max-heap is constructed from it using the bottom-up Build-Heap algorithm, then the maximum element is deleted once. What is the resulting array? {hp MCQ}
+a) [8, 5, 4, 1, 3]
+*b) [8, 5, 3, 4, 1]
+c) [5, 4, 3, 1, 8]
+d) [8, 4, 5, 1, 3]
+= Build: [4, 10, 8, 5, 1, 3] → [10, 5, 8, 4, 1, 3]. Delete 10, move 3 to the root and sift down past 8: [8, 5, 3, 4, 1].
+
+? Which of the following tree structures is a complete binary tree that satisfies the parental dominance criteria but has no internal order between siblings? {hp MCQ}
+a) Binary Search Tree
+b) AVL Tree
+c) Splay Tree
+*d) Heap
+= A heap only orders parent against child; siblings can be in any order.
+
+? A max-heap contains the elements 50, 30, 40, 10, 20, 35. What is the maximum number of swaps required when inserting a new element 60? {hp MCQ}
+a) 1
+*b) 2
+c) 3
+d) 4
+= The new element goes to index 6, whose path to the root is 6 → 2 → 0: two swaps at most.
+
+? Which statement about a max heap is false? {hp MCQ}
+a) A binary heap is a complete binary tree.
+b) A max heap has its maximum value at the root.
+*c) A binary heap must always be a Binary Search Tree.
+d) A heap can be represented using an array.
+= A heap has no left < root < right order.
+
+? Which of the following arrays does NOT represent a valid min-heap? {hp MCQ}
+a) [2, 5, 3, 9, 6, 4]
+b) [1, 3, 2, 7, 4, 5]
+*c) [2, 6, 3, 7, 5, 1]
+d) [3, 4, 6, 8, 5, 7]
+= In C, index 5 (value 1) has parent index 2 (value 3), and 3 > 1.
+
+? During the construction of a max-heap from an arbitrary array of length n using the bottom-up heapify algorithm, at which index does the sequence of active heapify calls begin? {hp MCQ}
+a) 1
+*b) floor(n/2)
+c) floor(n/2) + 1
+d) n
+= ⌊n/2⌋ is the last node with a child (1-based). Everything after it is a leaf and is already a heap.
+
+? Suppose two elements have equal priority. Which statement is correct? {hp MCQ}
+a) The element with the larger value must always be removed first.
+b) The element inserted first must always be removed first in every priority queue.
+*c) Their removal order depends on the implementation and its tie-breaking rule.
+d) Equal-priority elements cannot be stored.
+= A heap is not stable by itself; FIFO among ties needs an extra rule (such as an arrival counter).
+
+? A binary min-heap priority queue removes the smallest key first. The elements 18, 12, 25, 8, 15, 10 are inserted in order, then DeleteMin() is performed exactly twice. Which of the statements below is correct? {hp MCQ}
++ Statement I: The elements removed by the two DeleteMin() operations are 8 and 10, respectively.
++ Statement II: After the two deletions, the root of the min-heap is 12.
+*a) Both Statement I and Statement II are true.
+b) Statement I is true, but Statement II is false.
+c) Statement I is false, but Statement II is true.
+d) Both statements are false.
+= DeleteMin always removes the current minimum: 8, then 10. The next smallest, 12, is at the root.
+
+? An array represents a binary max-heap: `A = [50, 30, 40, 10, 20, 35, 25]`. Which of the statements below is correct? {hp MCQ}
++ Statement I: The parent of the element 35 is 40.
++ Statement II: If the root element is deleted and the standard heapify-down operation is performed, the resulting heap is [40, 30, 35, 10, 20, 25].
+*a) Both Statement I and Statement II are true.
+b) Statement I is true, but Statement II is false.
+c) Statement I is false, but Statement II is true.
+d) Both statements are false.
+= 35 is at index 5, whose parent is index 2 (40). After deletion 25 goes to the root and sifts down past 40, then 35: [40, 30, 35, 10, 20, 25].
+
+? What is the maximum number of keys an 8-node complete binary tree max-heap can store at its bottom-most level? {hp MCQ}
+*a) 1
+b) 2
+c) 3
+d) 4
+= Levels hold 1, 2 and 4 nodes, so the 8th node is alone on level 3.
+
+? Which of the following arrays represents a valid min-heap? {hp MCQ}
+a) [5, 10, 8, 15, 12, 6]
+*b) [3, 7, 5, 9, 8, 6]
+c) [2, 4, 3, 1, 5, 6]
+d) [4, 6, 5, 7, 3, 8]
+= In B every parent is ≤ its children. A fails at 6 < 8, C at 1 < 4, D at 3 < 6.
+
+? A binary max-heap is stored from index 1. What is the exact condition to verify that a node index i has no valid left child? {hp MCQ}
+*a) 2i > n
+b) 2i + 1 > n
+c) i > n
+d) 2i - 1 > n
+= The left child is at 2i; it exists only if 2i ≤ n.
+
+? In a max-heap, which property holds true for every node? {hp MCQ}
+a) Its value is less than or equal to the values of its children
+*b) Its value is greater than or equal to the values of its children
+c) Its value is equal to the average of the values of its children
+d) Its value is greater than the value of its immediate left sibling
+= That is parental dominance for a max-heap.
+
+? Consider the following operations on a max-priority queue, where the element with the largest priority is removed first. What is the sequence of elements removed by the two deleteMax() operations? {hp MCQ}
+    insert(20) insert(40) insert(10) insert(30) deleteMax() insert(50) deleteMax()
+a) 20, 30
+*b) 40, 50
+c) 40, 30
+d) 50, 40
+= The first deleteMax takes 40 (the largest so far). Then 50 arrives and is the largest.
+
+? Consider the following max heap. If the root is deleted, which value ends up replacing it once the max-heap property is restored? {hp MCQ}
+          50
+         /  \
+       30    40
+      /  \
+    10    20
+a) 10
+b) 20
+c) 30
+*d) 40
+= The last node, 20, moves to the root and sifts down to its larger child, so 40 becomes the new root.
+
+? A hospital treats a patient with a higher priority number first. Equal-priority patients are processed in insertion order. Which patient is treated first and which second? {hp MCQ}
+    Patient  :  P1  P2  P3  P4
+    Priority :   3   8   5   8
+a) P1, P3
+*b) P2, P4
+c) P4, P2
+d) P3, P2
+= Both 8s go first, and P2 arrived before P4.
+
+? A max-priority queue is implemented as an array-based max-heap. The values 10, 40, 30 and 20 are inserted in that order into an empty queue. What is the final array? {hp MCQ}
+a) [40, 30, 20, 10]
+b) [40, 30, 10, 20]
+c) [30, 40, 20, 10]
+*d) [40, 20, 30, 10]
+= [10] → [40, 10] → [40, 10, 30] → 20 goes to index 3, under 10, and swaps up once: [40, 20, 30, 10].
+
+? In a max-heap of n nodes whose keys are natural numbers, which of the following could break the max-heap property? {hp MCQ}
+a) add a positive integer to each key
+b) multiply with a positive integer
+*c) recursively interchange the left subtree and the right subtree (mirror)
+d) remove the nth node of the tree
+= Order survives A and B, and removing the last node keeps the tree complete. The mirror image of a complete tree fills its last level right to left, so it is no longer complete.
+
+? A priority queue is implemented using a max heap. The elements are inserted in this order: 40, 20, 35, 10, 15, 30. What will be the element removed by the third successive delete operation? {hp MCQ}
+a) 20
+*b) 30
+c) 35
+d) 15
+= Deletions come out in descending order: 40, 35, 30.
+
+? The elements 15, 5, 20 and 10 are inserted into an empty min-priority queue implemented as a min-heap. After two deleteMin operations, which element is at the root? {hp MCQ}
+a) 5
+b) 10
+*c) 15
+d) 20
+= 5 and 10 are removed. The smaller of the rest, 15, is the root.
+
+? In a max-heap, the smallest element {hp MCQ}
+*a) will be a leaf
+b) can be an internal node
+c) will be the last node in the array representation
+d) depends on how the input is provided while creating the heap
+= Any internal node is ≥ its child, so with distinct keys the minimum has no child. It is a leaf, but not necessarily the last one.
+
+? A heap contains 16 elements. What is the maximum possible height of the heap (the length of the longest path from the root to the farthest leaf)? {hp MCQ}
+a) 3
+*b) 4
+c) 5
+d) 19
+= A heap is complete, so its height is fixed: 15 nodes fill levels 0–3, and the 16th starts level 4.
+
+## L35–36: AVL and splay trees
+? The keys 10, 20, 30, 40, 50, 25 are inserted in this order into an empty AVL tree. Which key is at the root of the final tree? {hp MCQ}
+a) 20
+b) 40
+*c) 30
+d) 25
+= 10, 20, 30 → RR at 10 → 20(10, 30). 40, 50 → RR at 30 → 20(10, 40(30, 50)). 25 → RL imbalance at 20 → 30(20(10, 25), 40(·, 50)).
+
+? Consider the following splay tree. If node 75 is accessed, which rotation sequence is required? {hp MCQ}
+        100
+        /
+      50
+        \
+         75
+a) Two right rotations
+b) Two left rotations
+*c) Left rotation followed by right rotation
+d) Right rotation followed by left rotation
+= 75 is the right child of a left child: zig-zag. Rotate left at 50, then right at 100.
+
+? An initially empty AVL tree is built by inserting 10, 30, 20 in that order. Which of the statements below is correct? {hp MCQ}
++ Statement I: The insertion of 20 causes a Right-Left (RL) imbalance at node 10.
++ Statement II: The AVL tree is balanced by first performing a right rotation at node 30 and then a left rotation at node 10, resulting in 20 as the root.
+*a) Both Statement I and Statement II are true.
+b) Statement I is true, but Statement II is false.
+c) Statement I is false, but Statement II is true.
+d) Both statements are false.
+= 20 went into the left subtree of 10's right child (RL). The fix is right at 30, then left at 10, which puts 20 on top.
+
+? An AVL tree receives the keys 30, 20, 10 in that order. Which rotation is required to restore the AVL property? {hp MCQ}
+a) Left rotation
+*b) Right rotation
+c) Left-Right rotation
+d) Right-Left rotation
+= LL case at 30: a single right rotation.
+
+? In an AVL tree the height of a single-node tree is 0. What is the maximum number of nodes in an AVL tree of height 3? {hp MCQ}
+a) 7
+b) 31
+*c) 15
+d) 8
+= The maximum is a perfect tree: 2^(3+1) − 1 = 15.
+
+? The node 75 is accessed in the splay tree below, and the standard splay operation is performed until it becomes the root. Which of the statements below is correct? {hp MCQ}
+        100
+        /
+      50
+        \
+         75
++ Statement I: The operation performed is a zig-zag rotation.
++ Statement II: After splaying, the root becomes 75, with 50 as its left child and 100 as its right child.
+*a) Both Statement I and Statement II are true.
+b) Statement I is true, but Statement II is false.
+c) Statement I is false, but Statement II is true.
+d) Both statements are false.
+= A zig-zag lifts 75 between its parent and grandparent: 75(50, 100).
+
+? Insert the values 10, 20, 30 into an empty AVL tree. Which rotation is required? {hp MCQ}
+a) Right rotation
+*b) Left rotation (RR case)
+c) Left-Right rotation
+d) Right-Left rotation
+= A right-leaning chain at 10 is the RR case, fixed by one left rotation.
+
+? A BST holds the keys 1, 2, 3, 4 as a right-leaning chain (1 is the root, 2 is 1's right child, 3 is 2's right child, 4 is 3's right child). After Splay(4), what is the shape of the tree? {hp MCQ}
+a) 4 has left child 3, 3 has left child 2, 2 has left child 1
+b) 4 has left child 2, and 2 has children 1 (left) and 3 (right)
+*c) 4 has left child 1, 1 has right child 3, 3 has left child 2
+d) 4 has left child 1, 1 has right child 2, 2 has right child 3
+= Zig-zig with 3 and 2 (rotate at 2, then 3) gives 4(3(2)) under 1. Then a zig at 1 makes 4 the root with 1 as its left child, and 4's old left subtree 3(2) becomes 1's right child.
+
+? An insertion into an AVL tree causes an imbalance at a node X. The path from X to the newly inserted node goes through its right child and then its left child. Which sequence of operations fixes this imbalance? {hp MCQ}
+a) A single Left rotation around X
+b) A single Right rotation around X
+*c) A Right rotation followed by a Left rotation
+d) A Left rotation followed by a Right rotation
+= RL case: rotate right at X's right child, then left at X.
+
+? Consider the following splay tree. If node 100 is accessed, which sequence of rotations will be performed? {hp MCQ}
+          100
+          /
+        50
+        /
+      25
+a) One Zig rotation
+b) One Zig-Zag operation
+c) Two Zig-Zig rotations
+*d) No rotation
+= 100 is already the root.
+
+? The key 25 is inserted into the AVL tree below. While moving upward from the inserted node, which of these nodes is the first ancestor that must be checked for a possible AVL imbalance? {hp MCQ}
+              40
+            /    \
+          20      60
+         /  \    /  \
+       10   30  50   70
+a) 10
+*b) 20
+c) 40
+d) 60
+= 25 becomes 30's left child. Strictly, 30 is checked first, but it is not offered; among the options, 20 is the first ancestor on the way up. (10 and 60 are not on the path at all.)
+
+? A splay tree has root 30, with 20 as its left child and 10 as the left child of 20. After searching for 10, what is the preorder traversal of the tree? {hp MCQ}
+a) 10, 30, 20
+b) 20, 10, 30
+*c) 10, 20, 30
+d) 30, 10, 20
+= Zig-zig turns the left chain into the right chain 10(·, 20(·, 30)). Its preorder is 10, 20, 30.
+
+? An AVL tree has the preorder traversal 40, 20, 10, 30, 50. After deleting 50 and rebalancing, what is the preorder traversal? {hp MCQ}
+a) 30, 20, 10, 40
+*b) 20, 10, 40, 30
+c) 20, 10, 30, 40
+d) 10, 20, 30, 40
+= The tree is 40(20(10, 30), 50). Removing 50 leaves 40 left-heavy by 2 with 20 balanced, so a single right rotation gives 20(10, 40(30, ·)).
+
+? In a splay tree, node x is the right child of its parent p, and p is also the right child of grandparent g. Which operation is performed to move x upward during splaying? {hp MCQ}
+*a) Zig-Zig: two left rotations
+b) Zig-Zig: two right rotations
+c) Zig-Zag: one left rotation followed by one right rotation
+d) A single right rotation
+= Same direction twice is zig-zig; right children are lifted with left rotations (first at g, then at p).
+
+? At a particular AVL node, the left subtree has height 4 and the right subtree has height 2. What is its balance factor, and what does it indicate? {hp MCQ}
+*a) +2; the node is unbalanced.
+b) −2; the node is balanced.
+c) +1; the node is balanced.
+d) 0; both subtrees have equal height.
+= Balance factor = h(left) − h(right) = 2. Anything outside −1..+1 is unbalanced.
+
+? The key 25 is inserted into the AVL tree below. Which node will have an imbalance? {hp MCQ}
+              40
+            /    \
+          20      60
+         /  \    /  \
+       10   30  50   70
+a) 10
+b) 20
+c) 40
+*d) none
+= After the insert, 30 has BF +1, 20 has −1 and 40 has +1. All are within limits.
+
+? Which balance factors are permitted for every node in a balanced AVL tree? {hp MCQ}
+a) −2, −1, 0
+*b) −1, 0, +1
+c) 0, +1, +2
+d) −2, 0, +2
+= Subtree heights may differ by at most one.
+
+? The keys 30, 20, 10, 25, 28 are inserted into an initially empty AVL tree. Which rotation is required when inserting 28? {hp MCQ}
+a) LL rotation
+b) RR rotation
+*c) LR rotation
+d) RL rotation
+= After 30, 20, 10 the tree is 20(10, 30). 25 goes under 30 on the left, and 28 to the right of 25. 30 is then left-heavy by 2 through left-then-right: LR.
+
+? An initially empty AVL tree is built by inserting 30, 20, 10 in that order. Which of the statements below is correct? {hp MCQ}
++ Statement I: After inserting 10, node 30 becomes unbalanced.
++ Statement II: A single right rotation at node 30 restores the AVL property, making 20 the root.
+*a) Both Statement I and Statement II are true.
+b) Statement I is true, but Statement II is false.
+c) Statement I is false, but Statement II is true.
+d) Both statements are false.
+= LL case at 30 (BF +2), fixed by one right rotation.
+
+? In a splay tree, a frequently accessed node x is the left child of a parent y, and y is the left child of a grandparent z (LL case). What exact sequence of operations is triggered during a splay(x) call? {hp MCQ}
+a) A single right rotation followed by a left rotation
+b) A single left rotation followed by a right rotation
+c) Two consecutive left rotations
+*d) Two consecutive right rotations
+= Zig-zig on left children: rotate right at z, then right at y.
+
+? Which of the following is correct with respect to an AVL tree of n nodes? {hp MCQ}
+*a) In LL case, with the first imbalance as we move from the leaf towards the root, the insertion has happened in the left subtree to the left of it.
+b) In LL case, the imbalance factor is -2
+c) LL case requires a left rotation
+d) In LL case, with the first imbalance as we move from the root towards the leaf, the insertion has happened in the left subtree to the left of it.
+= The imbalance that matters is the first one found walking up from the new leaf. LL has BF +2 and needs a right rotation.
+
+? Which statement correctly distinguishes an AVL tree from a Splay Tree? {hp MCQ}
+a) Both maintain a balance factor of −1, 0, or +1 at every node.
+*b) An AVL tree maintains strict height balance, while a Splay Tree moves accessed nodes to the root.
+c) A Splay Tree is always perfectly balanced.
+d) An AVL tree does not support rotations.
+= Splay trees keep no balance information; they only splay on access.
+
+? Node 25 is accessed in the splay tree below, and the standard splay operation is performed until 25 becomes the root. Which of the statements below is correct? {hp MCQ}
+          100
+          /
+        50
+        /
+      25
++ Statement I: The splaying operation uses a zig-zig rotation pattern.
++ Statement II: After splaying, the tree becomes 25 → 50 → 100 as a chain of right children.
+*a) Both Statement I and Statement II are true.
+b) Statement I is true, but Statement II is false.
+c) Statement I is false, but Statement II is true.
+d) Both statements are false
+= Left child of a left child is zig-zig. Rotating at 100 and then at 50 leaves 25(·, 50(·, 100)).
+
+? How do the rotations in an AVL tree affect the structural property and the in-order traversal listing sequence of its keys? {hp MCQ}
+a) They alter the BST property but keep the structure intact
+*b) They alter the shape but preserve the exact in-order listing sequence
+c) They modify the in-order listing sequence but keep the height constant
+d) They convert it into a max-heap structure
+= A rotation only relinks nodes; every key keeps the same inorder neighbours.
+
+? Which is true of a splay tree of n nodes? {hp MCQ}
+a) It is a general tree
+b) It has an extra balance factor in each node
+*c) It moves the accessed node to the root of the tree
+d) Accessing the same node a second time will require n operations
+= A second access finds the node at the root straight away.
+
+? Consider the following tree. Node 20 is accessed. Which splaying case applies? {hp MCQ}
+          30
+          /
+        20
+        /
+      10
+*a) Zig
+b) Zig-Zig
+c) Zig-Zag
+d) No rotation
+= 20's parent is the root, so a single rotation (zig) finishes the splay.
+
+
+=== 4
+## L42: Graphs and connected components
+? Look at the controller for depth-first search below. If `dfs` completes its entire execution starting from vertex 0 but several values inside `visited` remain 0, what does this indicate about the graph's structure? {hp MCQ}
+    void dfs(graph_t *ptr_graph, int u) {
+        int visited[MAXSIZE];
+        for(int i = 0; i < ptr_graph->n_vertices_; ++i) visited[i] = 0;
+        dfs_recursive(ptr_graph->n_vertices_, ptr_graph->adj_mat_, visited, u);
+        printf("\n");
+    }
+a) The search algorithm ran into a cycle and backtracked early.
+*b) The graph is not fully connected, indicating the presence of isolated or disconnected components.
+c) The adjacency matrix size was allocated with dynamic memory blocks incorrectly.
+d) The graph is a complete binary search tree.
+= DFS from one vertex reaches exactly its own component. Unvisited vertices lie in other components.
+
+? Consider an undirected graph with edges AB, AC, BD, BE, CF, EF. What is the BFS traversal starting from A? Assume that the nodes are examined in alphabetical order. {hp MCQ}
+a) A, B, D, E, F, C
+*b) A, B, C, D, E, F
+c) A, C, F, E, B, D
+d) A, D, B, E, C, F
+= Level 1: B, C. From B: D, E. From C: F.
+
+? A connected undirected graph has 8 vertices with degrees [2, 4, 2, 3, 3, 2, 4, 2]. Which of the following statements is correct? {hp MCQ}
+a) The graph has an Eulerian circuit because all vertices have even degree.
+*b) The graph has an Eulerian path but does not have an Eulerian circuit.
+c) The graph has neither an Eulerian path nor an Eulerian circuit.
+d) The graph has an Eulerian circuit because exactly two vertices have odd degree.
+= Connected with exactly two odd vertices (the two 3s): an Euler path from one odd vertex to the other, but no circuit.
+
+? A Hamiltonian cycle visits: {hp MCQ}
+a) Every edge exactly once and returns to the starting vertex
+*b) Every vertex exactly once and returns to the starting vertex
+c) Every edge exactly once and may not return to the starting vertex
+d) Every vertex exactly once and may not return to the starting vertex
+= Hamiltonian is about vertices; Eulerian is about edges. A cycle returns to the start.
+
+? Which statement about connected components in an undirected graph is TRUE? {hp MCQ}
+a) Every connected component must contain the same number of vertices.
+b) Two connected components may share a vertex.
+*c) Every vertex belongs to exactly one connected component.
+d) A connected graph always has at least two connected components.
+= Components partition the vertex set.
+
+? Which degree sequence CANNOT belong to a simple undirected graph with 4 vertices? {hp MCQ}
+a) 3, 3, 3, 3
+b) 2, 2, 2, 2
+c) 2, 2, 1, 1
+*d) 3, 3, 1, 1
+= A degree-3 vertex is adjacent to all three others. With two such vertices, every other vertex has degree at least 2, not 1.
+
+? A graph has vertices A, B, C, D and E. The only edges are A–B and C–D; E is isolated. If DFS is started only at A, which statement is correct? {hp MCQ}
+a) DFS will visit all five vertices automatically.
+b) DFS will visit A, B, C, D, and E in that order.
+*c) DFS will visit only A and B; a loop over unvisited vertices is needed to cover every component.
+d) DFS cannot start because E is isolated.
+= One DFS covers one component.
+
+? Consider an undirected graph whose adjacency lists are visited in alphabetical order. Starting from A, what is the DFS traversal? {hp MCQ}
+    A: B, C     B: A, D, E     C: A, F
+    D: B        E: B, F        F: C, E
+*a) A, B, D, E, F, C
+b) A, B, C, D, E, F
+c) A, C, F, E, B, D
+d) A, C, B, D, F, E
+= A → B → D (dead end, back to B) → E → F → C.
+
+? A DFS traversal is performed from vertex A on an undirected graph stored as an adjacency list. Which of the following statements is/are TRUE? {hp MCQ}
++ I. DFS may not visit all vertices if the graph is disconnected.
++ II. In an undirected graph, if vertex B appears in the adjacency list of A, then A also appears in the adjacency list of B.
++ III. A vertex that has already been visited can be visited again during DFS as a new vertex.
++ IV. DFS uses backtracking when a vertex has no unvisited adjacent vertices.
+a) I and II only
+*b) I, II and IV only
+c) II and III only
+d) I, III and IV only
+= III is what the visited array prevents.
+
+? An undirected graph contains 15 vertices and 11 edges. It is guaranteed to be a forest. How many connected components are present? {hp MCQ}
+a) 2
+b) 3
+*c) 4
+d) 5
+= A forest with k trees has n − k edges, so k = 15 − 11 = 4.
+
+? The adjacency matrix of an undirected graph is given below. How many edges does the graph have? {hp MCQ}
+    0 1 1 0
+    1 0 1 1
+    1 1 0 1
+    0 1 1 0
+a) 4
+b) 6
+c) 10
+*d) 5
+= The 1s sum to 10, and each undirected edge appears twice: 5 edges.
+
+? The size of the adjacency matrix of a graph (V, E), where V is the set of vertices and E is the set of edges, is {hp MCQ}
+*a) |V| x |V|
+b) |E| x |E|
+c) |V| x |E|
+d) (|V| + |V|) x (|V| + |V|)
+= One row and one column per vertex.
+
+? In an adjacency list of a graph, the number of nodes in the list corresponding to a vertex u indicates {hp MCQ}
+*a) out degree of u
+b) in degree of u
+c) the number of vertices |V| of the graph
+d) sum of the in degree and the out degree
+= u's list holds one node per edge leaving u. For an undirected graph that is just its degree.
+
+? In an undirected simple graph, what is the relationship between the sum of degrees of all vertices and the total number of edges |E|? {hp MCQ}
+a) Sum of degrees = |E|
+b) Sum of degrees = |E| / 2
+*c) Sum of degrees = 2|E|
+d) Sum of degrees = |E|^2
+= Handshake lemma: every edge adds 1 to the degree of each of its two ends.
+
+? A directed graph with 5 vertices is stored in an adjacency matrix A, where A[i][j] = 1 means an edge from i to j. The third row sums to 3 and the third column sums to 2. Which of the following statements is necessarily true? {hp MCQ}
+a) Vertex 3 has an in-degree of 3 and an out-degree of 2.
+*b) Vertex 3 has an out-degree of 3 and an in-degree of 2.
+c) Vertex 3 has a total degree of 6.
+d) not possible as the indegree should be equal to the outdegree
+= Row = edges out of the vertex, column = edges into it.
+
+? An undirected graph has 10 vertices and 3 connected components. What is the minimum number of edges it can have? {hp MCQ}
+*a) 7
+b) 8
+c) 9
+d) 10
+= The fewest edges is a forest of 3 trees: n − k = 10 − 3 = 7.
+
+? For a directed graph stored as an adjacency matrix `adj_mat_[V][V]`, how is the in-degree of a vertex v calculated? {hp MCQ}
+*a) By counting the total number of entries equal to 1 along column 'v'.
+b) By counting the total number of entries equal to 1 along row 'v'.
+c) By checking the value of the principal diagonal entry at `adj_mat_[v][v]`.
+d) By summing the values of the entries at row 'v' and column 'v' together.
+= Column v lists the edges coming into v.
+
+? An undirected graph has 8 vertices. A DFS from vertex 0 visits all 8 vertices. What can we conclude? {hp MCQ}
+*a) The graph is connected
+b) The graph is complete
+c) The graph has exactly 8 edges
+d) The graph is connected and complete
+= Every vertex is reachable from 0. That says nothing about the edge count.
+
+? Consider the following statements about undirected graphs and trees. Which option is correct? {hp MCQ}
++ I. Every tree is a graph, but every graph is not necessarily a tree.
++ II. A tree with n vertices always contains exactly n-1 edges.
++ III. Adding an edge between any two vertices of a tree always creates a cycle.
++ IV. Every connected undirected graph with no parallel edges with n vertices and n-1 edges is a tree.
+a) Only I and II are true.
+b) Only I, II and III are true.
+c) Only II, III and IV are true.
+*d) All four statements are true.
+= III: the two vertices are already joined by a path. IV: connected with n − 1 edges means no cycle, so it is a tree.
+
+? An undirected graph has the edges 1–2, 1–3, 2–5, 3–4, 4–5 and 5–6. BFS is run from 1, and smaller-numbered neighbours are visited first. What is the visiting order? {hp MCQ}
+a) 1, 2, 3, 4, 5, 6
+*b) 1, 2, 3, 5, 4, 6
+c) 1, 2, 5, 3, 4, 6
+d) 1, 3, 2, 4, 5, 6
+= 1 → 2, 3. 2 → 5. 3 → 4. 5 → 6.
+
+? BFS is performed from vertex S on an undirected, unweighted graph G. Which of the following statements is/are TRUE? {hp MCQ}
++ I. BFS explores all vertices at distance 1 from S before exploring vertices at distance 2 from S.
++ II. BFS uses a queue to maintain the vertices waiting to be explored.
++ III. BFS can be used to find the shortest path (minimum number of edges) between two vertices in an unweighted graph.
++ IV. A vertex can be inserted into the BFS queue multiple times even when a visited array is used correctly.
+a) I and II only
+*b) I, II and III only
+c) II, III and IV only
+d) I, II, III and IV
+= Marking a vertex when it is enqueued stops it from being queued twice, so IV is false.
+
+? An undirected graph has the edges A–B, A–C, B–D, B–E, C–F and E–F. BFS is run from A, and neighbours are visited in alphabetical order. Vertex B has been dequeued and its neighbours processed. What does the queue now hold, from front to rear? {hp MCQ}
+a) D, E, C
+b) C, D, E, F
+*c) C, D, E
+d) D, E
+= After A the queue is B, C. Dequeuing B adds D and E behind C.
+
+? In a BFS path-finding routine, an auxiliary array called `parent` records how each vertex is reached. If the algorithm finds a path from `from` to `to`, how is the final sequence compiled? {hp MCQ}
+a) By recursively tracking forward from index 0 of the adjacency matrix array.
+*b) By working backwards from the destination `to` using the `parent` array until the source is reached, and then reversing the resulting array.
+c) By calculating the prime modulo division properties of the vertex indices.
+d) By computing the total sum of degrees across the principal diagonal.
+= `parent` links point backwards, so follow them from `to` and reverse.
+
+? Why should a DFS implementation mark a vertex as visited before recursively exploring its neighbours? {hp MCQ}
+a) To make every edge point toward the root
+*b) To avoid repeatedly visiting vertices, especially when cycles exist
+c) To sort the adjacency matrix
+d) To ensure the graph becomes connected
+= Without the mark, a cycle leads back to the vertex and the recursion never ends.
+
+? In the adjacency matrix representation, what does V[i][j] = 1 mean? {hp MCQ}
+a) The vertex i has weight j
+*b) There is an edge from vertex i to vertex j
+c) Vertex j has been visited from i
+d) There are j edges at vertex i
+= Entry (i, j) records the edge i → j.
+
+? In an undirected graph, how can the degree of a vertex be obtained from its adjacency matrix when there are no self-loops? {hp MCQ}
+a) By multiplying all entries in its row
+*b) By summing all entries in its row
+c) By counting only diagonal entries
+d) By summing all diagonal entries
+= Each 1 in the row is one neighbour.
+
+? During DFS of an undirected graph, the current vertex has a neighbour that is already visited and is not its parent. What does this indicate? {hp MCQ}
+*a) The graph contains a cycle
+b) The graph is disconnected
+c) The graph is a complete graph
+d) The neighbour is an isolated vertex
+= That is a back edge: there is a second path to the neighbour, which closes a cycle.
+
+? Perform DFS on the directed graph below, starting from vertex A, visiting adjacent vertices in alphabetical order. What is the DFS traversal? {hp MCQ}
+    A → B, C     B → D, E     C → B, F     D → G
+    E → G        F → E        G → C
+*a) A, B, D, G, C, F, E
+b) A, B, E, G, C, F, D
+c) A, C, B, D, G, F, E
+d) A, B, D, G, E, C, F
+= A → B → D → G → C (B is already visited) → F → E. Everything is then visited.
+
+? For a simple directed graph with 5 vertices, what is the maximum number of edges possible if self-loops are not allowed? {hp MCQ}
+a) 10
+b) 15
+*c) 20
+d) 25
+= Every ordered pair of distinct vertices: 5 × 4 = 20.
+
+? Consider an undirected graph with vertices A–E and the following adjacency lists. Which of the following statements is correct? {hp MCQ}
+    A: B, C, D     B: A, C     C: A, B, D, E     D: A, C     E: C
+a) The graph contains 8 edges because the total number of adjacency entries is 8.
+*b) The graph contains 6 edges, and vertex C has the highest degree.
+c) The graph contains 5 edges, and vertices A and C have the same degree.
+d) The graph contains 10 edges because each adjacency entry represents a separate edge
+= There are 12 entries, each edge listed twice, so 6 edges. C has degree 4.
+
+? An undirected graph has 8 vertices and 3 connected components. An edge is added between two vertices that already belong to the same component. What will be the effect on the number of connected components? {hp MCQ}
+a) The number of connected components increases by one.
+b) The number of connected components decreases by one.
+*c) The number of connected components remains unchanged.
+d) The number of connected components becomes equal to the number of vertices.
+= The two vertices were already connected; the edge only adds a cycle.
+
+? A directed graph has the edges A→B, B→C, C→A and C→D. Which statement is true? {hp MCQ}
+a) Every pair of nodes is connected in either direction
+b) Vertex A has an in-degree of 2
+*c) Vertex D has out-degree 0 and in-degree 1
+d) The graph does not contain any cycle
+= Only C→D touches D. A has in-degree 1, and A→B→C→A is a cycle.
+
+? In an adjacency-list representation of an undirected graph, what should happen when an edge is added between vertices U and V? {hp MCQ}
+a) V is added only to U's list.
+b) U is added only to V's list.
+*c) V is added to U's list and U is added to V's list.
+d) Both vertices are removed from their lists.
+= An undirected edge is stored in both lists.
+
+? An undirected graph has 6 vertices and 7 edges. Which of the following options contains all the correct statements? {hp MCQ}
++ S1: The sum of the degrees of all vertices is 14.
++ S2: The graph must be connected because it has 6 vertices and 7 edges.
++ S3: The graph can contain a cycle.
++ S4: Every vertex must have degree at least 1.
+*a) S1 and S3 only
+b) S1, S2 and S3 only
+c) S2 and S4 only
+d) S1, S3 and S4 only
+= Degree sum = 2 × 7 = 14. With more than n − 1 edges there is certainly a cycle. Five vertices can hold up to 10 edges, so the sixth may be isolated: S2 and S4 fail. (The original question's figure is not in the copy; the statements settle it anyway.)
+
+? If a graph is disconnected, what happens when BFS starts at vertex 1? {hp MCQ}
+a) It visits every vertex in the graph
+b) It ends in an infinite loop
+*c) It visits only vertices reachable from vertex 1
+d) It automatically jumps to every disconnected component
+= The queue only ever receives neighbours, so BFS stays in 1's component.
+
+? A simple undirected graph G with 5 vertices and 6 edges is represented by an adjacency matrix A. Which of the following statements about the matrix is necessarily true? {hp MCQ}
+a) The matrix is symmetric, and the sum of all its entries is 6.
+*b) The matrix is symmetric, its diagonal entries are zero, and the sum of all its entries is 12.
+c) The matrix is asymmetric, and the sum of its diagonal entries is 6.
+d) The matrix is symmetric, and the sum of all its entries is 5.
+= Undirected means symmetric, simple means no self-loops, and each edge contributes two 1s.
+
+? A DFS is run over an undirected graph G with 10 vertices as follows. All vertices start unvisited; pick an unvisited vertex and run DFS; then pick another unvisited vertex and repeat until all are visited. Which of the following statements is/are TRUE? {hp MCQ}
++ I. The number of times a new DFS traversal is initiated gives the number of connected components.
++ II. Every vertex in a connected component is reachable from every other vertex in that component.
++ III. A connected graph always contains exactly one connected component.
++ IV. Adding an edge between two vertices belonging to different connected components merges those two components.
+a) I and II only
+b) I, II and III only
+c) II, III and IV only
+*d) I, II, III and IV
+= Each new start begins an unseen component (I). II and III are definitions, and IV joins the two components into one.
+
+? An undirected graph has 6 vertices and 7 edges. What is the sum of all entries in its adjacency matrix, assuming there are no self-loops? {hp MCQ}
+a) 7
+b) 12
+*c) 14
+d) 21
+= Every edge is stored twice: 2 × 7.
+
+? An undirected simple graph contains 8 vertices, and every vertex has degree 3. What is the total number of edges? {hp MCQ}
+*a) 12
+b) 16
+c) 20
+d) 24
+= |E| = (8 × 3) / 2 = 12.
+
+? Consider an undirected graph with edges AB, AC, BD, BE, CF, EF. What is the DFS traversal starting from A? Assume that the nodes are examined in alphabetical order. {hp MCQ}
+*a) A, B, D, E, F, C
+b) A, B, C, D, E, F
+c) A, C, F, E, B, D
+d) A, B, E, F, C, D
+= A → B → D (back) → E → F → C.
+
+? What happens when a recursive DFS call reaches a vertex with no unvisited neighbours? {hp MCQ}
+a) The graph is deleted
+b) The recursion continues forever
+*c) The function returns to the previous call
+d) The queue is emptied
+= That return is the backtracking step.
+
+? In `dfs_recursive`, what is the purpose of the condition `a[u][i] && !visited[i]`? {hp MCQ}
+    for(int i = 0; i < n; ++i) {
+        if(a[u][i] && !visited[i])
+            dfs_recursive(n, a, visited, i);
+    }
+a) Visit every vertex i, whether or not it is connected to u
+*b) Visit only unvisited vertices that are adjacent to u
+c) Visit only vertices that have already been visited
+d) Stop the recursion after the first edge is found
+= `a[u][i]` says there is an edge, and `!visited[i]` says it is new.
+
+? What does `count++` represent? {hp MCQ}
+    count = 0;
+    for(i = 1; i <= n; i++) {
+        if(visit[i] == 0) { dfs(i); count++; }
+    }
+a) Number of vertices visited.
+b) Number of edges traversed.
+*c) Number of connected components discovered.
+d) Number of cycles detected.
+= Each new DFS start covers one whole component.
+
+? Which condition is sufficient to establish that an undirected graph is connected? {hp MCQ}
+a) Every vertex has degree at least 1.
+b) The graph contains exactly |V| − 1 edges.
+*c) There exists a path between every pair of distinct vertices.
+d) Every vertex has an even degree.
+= That is the definition. Two disjoint edges satisfy A, and a triangle plus an isolated vertex satisfies B.
+
+? Can BFS and DFS produce the same traversal order for a graph? {hp MCQ}
+a) No, never
+*b) Yes, if the graph is linear
+c) Only for directed graphs
+d) Only when the graph has no cycles
+= On a path started from one end, both visit the vertices in the same order. (Stars and some other shapes match too.)
+
+? A directed graph has the edges 1→2, 1→3, 2→4, 3→4, 4→5 and 5→2. Recursive DFS is run from 1, and smaller-numbered neighbours are visited first. In what order do the vertices finish (all neighbours fully explored)? {hp MCQ}
+a) 1, 2, 4, 5, 3
+b) 5, 4, 3, 2, 1
+*c) 5, 4, 2, 3, 1
+d) 3, 5, 4, 2, 1
+= 1 → 2 → 4 → 5 (2 is already visited): 5, 4 and 2 finish. Then 3 (4 is done) finishes, then 1.
+
+? An undirected graph contains 7 vertices and 4 connected components. An edge is added between two vertices belonging to different components. Which statement is always correct? {hp MCQ}
+a) The number of connected components remains unchanged.
+*b) The number of connected components decreases by exactly one.
+c) The number of connected components increases by exactly one
+d) The number of connected components depends on the degrees of the two vertices.
+= It merges exactly the two components it touches.
+
+? An undirected graph has vertices 0 to 6 and the edges 0–3, 1–5, 3–6 and 2–4. Components are labelled by running DFS from vertices 0, 1, 2, … in order, skipping visited ones; each new DFS gets the next label, starting at 1. What is the final comp[] array for vertices 0 to 6? {hp MCQ}
+a) [1, 2, 3, 1, 2, 3, 1]
+*b) [1, 2, 3, 1, 3, 2, 1]
+c) [1, 1, 2, 1, 3, 2, 1]
+d) [1, 2, 3, 4, 3, 2, 1]
+= Label 1: {0, 3, 6}. Label 2: {1, 5}. Label 3: {2, 4}.
+
+? DFS or BFS is run from vertex A on a simple undirected connected graph, with alphabetical order breaking ties between neighbours. Which statement accurately reflects the traversal behaviour? {hp MCQ}
+a) Both algorithms are mathematically guaranteed to output the exact same vertex processing sequence.
+*b) DFS follows a single branch as deeply as possible via recursive tracking, whereas BFS processes all immediate neighbors level-by-level using a queue structure.
+c) BFS uses implicit recursive execution states while DFS requires an auxiliary queue.
+d) Neither algorithm can completely visit all vertices if the graph is a simple linear chain.
+= C swaps the two. A connected graph is fully visited by either.
+
+? Consider an undirected graph with the edges (1,2), (1,3), (2,4), (3,4), (4,5), (5,6). Which of the following statements is correct? {hp MCQ}
+a) The graph is acyclic and connected.
+*b) The graph contains exactly one cycle and is connected.
+c) The graph contains two independent cycles and is disconnected.
+d) The graph contains exactly one cycle and is disconnected.
+= 1–2–4–3–1 is the only cycle, and 5 and 6 hang off 4. 6 vertices and 6 edges, connected: exactly one cycle.
+
+## L43–46: Hashing
+? Why is h(s) = (sum of the ASCII codes of the characters of s) mod m a poor hash function for strings? {hp MCQ}
+*a) Strings that are anagrams, like “abc” and “cab”, always collide
+b) Strings of different lengths can never be placed in the table
+c) The function returns a different index each time it is called
+d) The function cannot be computed for strings with lowercase letters
+= Addition ignores order, so every permutation of the same letters hashes alike.
+
+? A table of size 10 uses h(k) = k mod 10 with linear probing. The keys 12, 22, 32 and 13 are inserted in that order. At which index is 13 stored? {hp MCQ}
+a) 3
+b) 4
+c) 6
+*d) 5
+= 12 → 2, 22 → 3, 32 → 4. 13 hashes to 3, then probes 4 and lands in 5.
+
+? A table of size 7 uses quadratic probing, and -1 marks an empty slot. What does the call return? {hp MCQ}
+    int insertQ(int *t, int m, int k) {
+        int h = k % m;
+        for (int i = 0; i < m; i++) {
+            int idx = (h + i * i) % m;
+            if (t[idx] == -1) { t[idx] = k; return idx; }
+        }
+        return -1;
+    }
+    // t = {7, -1, -1, 10, 11, -1, -1};   call: insertQ(t, 7, 17);
+a) 6
+*b) 5
+c) 0
+d) 4
+= h = 3. Probes 3 (10), 4 (11) and 0 (7) are taken; i = 3 gives (3 + 9) % 7 = 5, which is free.
+
+? A hash table of size 7 uses h(k) = k % 7. The keys 10, 17, 24, 31, 12 are inserted in that order, and separate chaining inserts at the beginning of each list. What is the order of nodes at index 3, and how many key comparisons are needed to search for 10? {hp MCQ}
+a) 10 → 17 → 24 → 31; 1 comparison
+*b) 31 → 24 → 17 → 10; 4 comparisons
+c) 31 → 24 → 17 → 10; 1 comparison
+d) 10 → 17 → 24 → 31; 4 comparisons
+= 10, 17, 24 and 31 all hash to 3, and head insertion reverses them. 10 is last in the chain: 4 comparisons. (12 goes to index 5.)
+
+? Which formula represents double hashing? {hp MCQ}
+a) (h1(key) + i) % TABLESIZE
+*b) (h1(key) + i × h2(key)) % TABLESIZE
+c) (h1(key) + i²) % TABLESIZE
+d) (key × TABLESIZE) % i
+= A is linear probing and C is quadratic; double hashing steps by a second hash.
+
+? What occurs in a hash table when two distinct keys produce the same index under a given hash function? {hp MCQ}
+a) An array overflow exception
+*b) A structural collision state
+c) A lazy deletion failure
+d) A memory fragmentation trap
+= That is a collision.
+
+? Consider a hash table that uses separate chaining to resolve collisions. Which of the following statements is/are TRUE? {hp MCQ}
++ I. Two different keys can be mapped to the same hash-table index.
++ II. Each hash-table index can store a linked list of keys.
++ III. Deleting an element from a chain requires shifting all the subsequent elements in the hash table.
++ IV. The number of keys stored in a hash table can be greater than the size of the hash table.
+a) I and II only
+*b) I, II and IV only
+c) II, III and IV only
+d) I, II, III and IV
+= Deleting from a linked chain only relinks pointers, so III is false. Chains can grow, so the load factor may exceed 1.
+
+? A hash table uses separate chaining with h(k) = k mod 7. The keys 10, 17, 24, 31 and 38 are inserted in that order, with insertion at the beginning of each chain. What is the resulting chain at index 3? {hp MCQ}
+a) 10 → 17 → 24 → 31 → 38
+*b) 38 → 31 → 24 → 17 → 10
+c) 10 → 24 → 17 → 38 → 31
+d) 17 → 10 → 31 → 24 → 38
+= All five hash to 3, and head insertion puts the newest first.
+
+? Consider the insertion code below, where `temp` is a newly created node. What happens when a new node is inserted? {hp MCQ}
+    temp->next = ht->head[index];
+    ht->head[index] = temp;
+a) The new node is inserted at the end of the linked list.
+*b) The new node is inserted at the beginning of the linked list.
+c) The new node replaces the existing node.
+d) The entire linked list is deleted.
+= The new node points at the old head and becomes the head.
+
+? In linear probing, when can the search conclude that the element is not present? {hp MCQ}
+a) on indexing based on hash and the key does not match
+*b) on linear probing, an empty slot is found
+c) on linear probing, all slots are checked
+d) on linear probing, end of the table is reached
+= The key would have been placed in the first empty slot of its probe run. (Checking every slot also ends a search, but an empty slot is the usual stopping rule.)
+
+? In double hashing, the second hash function determines: {hp MCQ}
+a) The initial index only
+*b) The step size for probing
+c) The size of the hash table
+d) The number of keys
+= h1 picks the start; h2 picks how far each probe jumps.
+
+? Quadratic probing uses the probe sequence (h(k) + i²) % m, with i = 0, 1, 2, … For h(k) = 2 and m = 11, which index is probed when i = 2? {hp MCQ}
+*a) 6
+b) 4
+c) 3
+d) 5
+= (2 + 4) % 11 = 6.
+
+? A hash table of size 11 uses h(k) = k mod 11 and quadratic probing (h(k) + i·i) mod 11. If the initial index is 4 and the first two probe locations are occupied, what is the third probe location (i = 3)? {hp MCQ}
+a) 0
+b) 1
+*c) 2
+d) 3
+= (4 + 9) mod 11 = 2.
+
+? A table of size 8 uses double hashing. For a key k, h1(k) = 0 and h2(k) = 4. Which slots can the probe sequence for k ever visit? {hp MCQ}
+a) All 8 slots of the table
+b) Only slot 0
+c) Slots 0, 4 and 8
+*d) Only slots 0 and 4
+= 0, 4, 8 % 8 = 0, … The step shares a factor with 8, which is why h2 must be coprime to the table size.
+
+? A hash table has size 11 and uses quadratic probing. The initial index is 2. What is the probe sequence for i = 0, 1, 2, 3? {hp MCQ}
+*a) 2, 3, 6, 0
+b) 2, 4, 6, 8
+c) 2, 3, 6, 11
+d) 2, 5, 8, 1
+= 2 + 0, 1, 4, 9 → 2, 3, 6, 11 mod 11 = 0.
+
+? A table of size 7 uses h(k) = k mod 7 with linear probing. The keys 10, 17, 24, 3 and 6 are inserted in that order. What is the final table, from index 0 to 6? (– means empty) {hp MCQ}
+a) [3, –, –, 10, 17, 24, 6]
+*b) [6, –, –, 10, 17, 24, 3]
+c) [–, 6, –, 10, 17, 24, 3]
+d) [6, 3, –, 10, 17, 24, –]
+= 10, 17 and 24 fill 3, 4 and 5. 3 probes 3, 4, 5 and lands in 6. 6 finds 6 taken and wraps to 0.
+
+? In the division method h(k) = k mod m, why is a prime number usually chosen for m? {hp MCQ}
+*a) It spreads keys with regular patterns more evenly across the table
+b) It guarantees that no two keys will ever collide in the table
+c) It allows the table to store more keys than its total size
+d) It makes the hash function return only odd-numbered indices
+= A prime shares no factor with common key strides, so patterned keys don't pile onto a few slots.
+
+? The hash function is h(k) = k mod 7. Which group of keys all map to the same index? {hp MCQ}
+a) 14, 22, 31
+b) 10, 20, 30
+c) 12, 25, 38
+*d) 15, 22, 29
+= 15, 22 and 29 are 7 apart, all ≡ 1 (mod 7).
+
+? In separate chaining, if three keys generate the same hash index, how are they stored? {hp MCQ}
+a) Only the first key is stored.
+b) They are stored in three different array positions.
+*c) They are stored in a linked list associated with the same index.
+d) The remaining two keys are discarded.
+= Each slot holds a chain of every key that hashes there.
+
+? Which statement is TRUE about separate chaining? {hp MCQ}
+a) The table cannot store more elements than its size.
+b) It requires all keys to have unique hash values.
+*c) Multiple keys can be stored at the same index using a linked list.
+d) It does not require memory allocation.
+= Chains absorb collisions, at the cost of a malloc per node.
+
+? A hash table has 11 slots (0 to 10) and h(k) = k mod 11. Using separate chaining, the keys 22, 33, 44, 15, 26 are inserted. Which chain is formed at index 0? {hp MCQ}
+*a) 22 → 33 → 44
+b) 22 → 33 → 44 → 15
+c) 22 → 33 → 44 → 15 → 26
+d) 15 → 26 → 22 → 33 → 44
+= 22, 33 and 44 are multiples of 11. 15 and 26 go to index 4.
+
+? How is the number of operations required for searching a hash of n keys related to n? {hp MCQ}
+*a) on average, it is constant and does not depend on the size
+b) on average, it is proportional to n
+c) In the worst case, it is constant and does not depend on the size
+d) In the worst case, it is proportional to n^2
+= O(1) on average with a reasonable load factor. The worst case (everything colliding) is O(n), not constant or n².
+
+? A table of size 7 uses linear probing, and empty slots hold -1. Where does 8 end up, and how many occupied slots were skipped to place it? {hp MCQ}
+    #define M 7
+    void insert(int *t, int k) {
+        int i = k % M;
+        while (t[i] != -1) i = (i + 1) % M;
+        t[i] = k;
+    }
+    // main: insert(t,15); insert(t,22); insert(t,3); insert(t,10); insert(t,8);
+*a) Index 5; 4 occupied slots skipped
+b) Index 2; 1 occupied slot skipped
+c) Index 4; 3 occupied slots skipped
+d) Index 1; 0 occupied slots skipped
+= 15 → 1, 22 → 2, 3 → 3, 10 → 4. 8 hashes to 1, skips 1–4 and lands in 5.
+
+? A hash table of size 7 (indices 0 to 6) uses h(k) = k mod 7. The keys 10, 20, 15, 7, 32, 17 are inserted in that order, using separate chaining with insertion at the end of each list. What will be the final contents of the hash table? {hp MCQ}
+a) 0 → 7 → 14; 1 → 15; 2 → 10 → 32; 3 → 17; 6 → 20
+b) 0 → 7; 1 → 15; 2 → 10 → 17 → 32; 3 → 17; 6 → 20
+*c) 0 → 7; 1 → 15; 3 → 10 → 17; 4 → 32; 6 → 20
+d) 0 → 10 → 20; 1 → 15 → 32; 2 → 7; 3 → 17
+= 10 → 3, 20 → 6, 15 → 1, 7 → 0, 32 → 4, and 17 → 3, appended after 10. (The copied options were run together; they are separated by ; here.)
+
+? A hash table has size 10, with hash function key % tablesize. Keys 25 and 35 are inserted using linear probing. What are their positions? {hp MCQ}
+a) 5, 5
+*b) 5, 6
+c) 5, 7
+d) 2, 3
+= 25 → 5. 35 also hashes to 5, so it takes the next slot, 6.
+
+## L51–52: Experiential learning (tries, suffix trees, LRU)
+? In a standard character Trie, where are the individual letters of an inserted string explicitly stored? {hp MCQ}
+a) Inside an auxiliary string array variable wrapped inside every leaf
+*b) They are not stored explicitly inside the nodes; rather, they are represented by the index selections of the child pointer edges traversed
+c) They reside exclusively along the principal diagonal of a adjacency matrix
+d) They are computed recursively at runtime using hashing callbacks
+= With `child[26]`, following `child['c' - 'a']` is what spells the letter c.
+
+? A trie for lowercase words uses the node below. What does `isEnd == 1` mean for a node? {hp MCQ}
+    struct TrieNode { struct TrieNode *child[26]; int isEnd; };
+a) The node is the root of the trie
+b) The node has no children
+*c) The path from the root to this node spells a complete stored word
+d) The node has all 26 children present
+= It marks the end of a word, even when the node has children (for example "in" inside "inn").
+
+? A suffix tree is constructed for a string of length n. What is the maximum number of leaf nodes in the tree when a unique terminal symbol is included? {hp MCQ}
+a) n − 1
+b) n
+*c) n + 1
+d) 2n
+= With $ appended there are n + 1 suffixes (counting the lone "$"), and $ makes each one end at its own leaf. (Some texts don't count the "$" suffix and say n.)
+
+? In the Trie implementation using `child[256]`, what does 256 represent? {hp MCQ}
+a) Maximum number of words
+*b) cardinality of the char set forming the strings
+c) Number of levels
+d) nothing special about it
+= One child slot per possible character: 256 for 8-bit chars.
+
+? A Trie contains the words DOG, DOT and DOLL. How many character nodes are required, excluding the root? {hp MCQ}
+a) 5
+*b) 6
+c) 7
+d) 8
+= D, O shared, then G, T and L–L: 2 + 1 + 1 + 2 = 6.
+
+? A trie contains only the word “inn”. What is the result of searching for the word “in”? {hp MCQ}
+a) Found, because the path i → n exists in the trie
+*b) Not found, because node ’n’ is not marked as a word end
+c) Not found, because “in” has fewer letters than “inn”
+d) Found, because “in” is a prefix of the stored word “inn”
+= A search needs both the path and the end-of-word mark on its last node.
+
+? A Trie contains the words TO, TEA, TEN, IN, INN. Which of the following statements is correct after deleting the word TEA? {hp MCQ}
++ I. The node corresponding to T must be deleted.
++ II. The node corresponding to A can be deleted.
++ III. The node corresponding to E must be retained.
++ IV. The word TEN remains searchable.
+a) I and II only
+*b) II, III and IV only
+c) I, III and IV only
+d) All four statements
+= Only A belongs to TEA alone. E is shared with TEN and T with TO.
+
+? The least number of nodes (not counting the root node) in a trie having n words is {hp MCQ}
+a) sum of the lengths of the n strings
+b) average of the lengths of the n strings
+*c) length of the longest string
+d) none of the these
+= You can never have fewer nodes than the longest word's path, and you hit exactly that when every word is a prefix of it.
+
+? The words ANT, AN, AND, ANTE, BAT are inserted into an empty Trie. How many nodes should have is_word_end = true after insertion? {hp MCQ}
+a) 3
+b) 4
+*c) 5
+d) 6
+= One end mark per distinct word, even when the word ends at an internal node (AN, ANT).
+
+? Which of the following statements most accurately defines a Trie as a data structure? {hp MCQ}
+a) A Trie is a binary search tree in which keys are stored in sorted order based on their numerical values.
+*b) A Trie is a tree-based data structure that stores strings by representing their prefixes as paths from the root, with edges or nodes corresponding to characters.
+c) A Trie is a hash-based data structure that maps each complete string to a unique memory location.
+d) A Trie is a balanced tree in which each node stores multiple keys to reduce the height of the tree.
+= Shared prefixes share paths. D describes a B-tree.
+
+? A Trie is built by inserting CAR, CARE, CAT, DOG, DOT into an initially empty Trie. The root node is not counted. How many character nodes are created in total? {hp MCQ}
+a) 10
+b) 11
+c) 12
+*d) None of the above
+= C-A-R-E plus T under A gives 5; D-O-G plus T under O gives 4. That is 9 in total.
+
+? APPLE, APP and APPLICATION are inserted into an empty Trie. Which statement is correct? {hp MCQ}
+a) The node representing APP must be a leaf.
+*b) The node representing APP can be both an end-of-word node and an internal node.
+c) APP cannot be stored because it is a prefix of another word.
+d) Separate paths are created for all three words.
+= The second P is marked as a word end and still leads on to L.
+
+? In an LRU cache implemented with a fixed-size doubly linked list, what happens whenever a key that is already in the cache is accessed? {hp MCQ}
+a) The node is dropped from the list completely and deleted from memory.
+*b) The node is detached from its current internal position and moved directly to the front (head) of the doubly linked list.
+c) The key is hashed again using secondary quadratic formula increments.
+d) It triggers an up-heapify operation to update its parental dominance tier.
+= The front holds the most recently used key; the tail is the one evicted.
+
+? The number of operations needed to insert a string into a Trie is proportional {hp MCQ}
+a) to number of strings in the trie
+*b) to the length of the string inserted
+c) to the logarithm of the length of the string inserted
+d) to the logarithm of the number of strings in the trie
+= One step per character, independent of how many words are stored.
+
+? A Trie contains FLOW, FLOWER, FLOWERS, FLOCK, FLIGHT, FLU. How many words will be returned when the prefix FLO is searched? {hp MCQ}
+a) 2
+b) 3
+*c) 4
+d) 5
+= FLOW, FLOWER, FLOWERS and FLOCK.
+
+? A standard Trie contains MISS, MIST and MISSION. When the word MISS is deleted, what is the correct operation? {hp MCQ}
+a) Delete the complete path M → I → S → S.
+b) Delete the nodes M and I only.
+*c) Reset the end-of-word marker and retain shared nodes.
+d) Delete all nodes beginning with M.
+= M-I-S-S still leads on to MISSION and M-I-S to MIST, so only the mark goes.
+
+? Which data structure is used to keep the path of parent nodes during an iterative Trie deletion? {hp MCQ}
+a) Queue
+*b) Stack
+c) Hash table
+d) Graph
+= Nodes are pruned bottom-up, in reverse order of the descent: LIFO.
+
+? A suffix tree is constructed for BANANA$. Which of the following patterns occurs in the original string? {hp MCQ}
+a) NAB
+*b) NANA
+c) ANB
+d) BNA
+= A pattern occurs if it is a prefix of some suffix: NANA starts the suffix NANA$.
+
+? In our LRU implementation, which node represents the most recently used key? {hp MCQ}
+*a) First node
+b) Last node
+c) Middle node
+d) Any node
+= Accessed and new keys go to the head; the tail is the least recently used.
+
+? Suppose a node is the only node in the DLL, and it is accessed. What should happen? {hp MCQ}
+a) The node should be deleted.
+b) The node should be inserted twice.
+*c) The DLL remains unchanged.
+d) The node should be moved to the rear.
+= It is already at the front.
+
+? A Trie contains APPLE, APPLICATION, APPLY, APT. A search traverses the characters A → P → P → L. Which statement is correct? {hp MCQ}
+a) The prefix is invalid because it is not a complete word.
+*b) The prefix is valid, and at least three words share it.
+c) The prefix is valid, and exactly two words share it.
+d) The prefix is invalid because the node must have no children.
+= APPLE, APPLICATION and APPLY all start with APPL.
+
+? In a compressed suffix tree, an edge label can contain: {hp MCQ}
+a) Only one character
+*b) sequence of characters
+c) Only numbers
+d) Only special symbols
+= Compression merges single-child chains into one edge labelled by a substring.
+
+? How does a compressed trie, such as a Patricia trie, handle "silly nodes" (internal nodes with exactly one child) to save memory? {hp MCQ}
+a) It shifts single-child nodes into standalone linked chain elements outside the trie.
+*b) It collapses and merges consecutive single-child paths into a single edge labeled with the corresponding character substring sequence.
+c) It forces single-child nodes to transform into dual-branching trees.
+d) It re-hashes the string paths using secondary step size functions.
+= After compression every internal node branches at least twice.
+
+? A string of length 5 is used to construct a Suffix Trie by inserting all its suffixes. Which statement about the construction is correct? {hp MCQ}
+*a) Exactly 5 suffixes are inserted, and the sum of their lengths is 15.
+b) Exactly 5 suffixes are inserted, and the sum of their lengths is 25.
+c) Exactly 4 suffixes are inserted, and the sum of their lengths is 15.
+d) Exactly 6 suffixes are inserted, and the sum of their lengths is 15.
+= Suffixes have lengths 5, 4, 3, 2, 1, which sum to 15.
+
+? A trie having n words has as many character nodes (not counting the root node) as the length of the longest string in the trie. What does that mean? {hp MCQ}
+a) Trie has to have only one string - n has to be 1
+b) This is impossible
+*c) every string in the trie is a prefix of the longest string
+d) every string in the trie is a suffix of the longest string
+= The longest word alone needs that many nodes, so every other word must lie on its path.
+
+? What is a primary advantage of a string Trie over a standard Binary Search Tree (BST) for a dictionary lookup engine? {hp MCQ}
+a) Search operations scale gracefully with no additional space across all memory blocks.
+*b) The worst-case search time complexity is proportional to the length of the query string rather than the total number of items stored in the tree.
+c) It eliminates pointer overhead by maintaining a completely dense sequential layout.
+d) It enforces absolute structural balancing symmetry without triggering single rotations.
+= A lookup is O(length of the word). Tries spend more memory on pointers, not less.

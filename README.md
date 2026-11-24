@@ -2,7 +2,7 @@
 
 Exam prep for PES University B.Tech CSE semester 3: OS, DSA, CN, DLCD and MFDS. Each subject has Unit 1–4 pages
 (one-line takeaway cards that open into detail and interactive visuals, cheatsheets, code), a quiz built from the
-course question banks, and every end-semester paper with a worked solution for each question. DSA adds Main MCQs;
+course question banks, and every end-semester paper with a worked solution for each question. DSA adds the Official MCQs (the PESU quizzes, solved);
 MFDS adds the class-work problems.
 
 ## Build

@@ -5,11 +5,11 @@ var root=document.getElementById('qz');if(!root)return;
 var D=JSON.parse(document.getElementById('qdata').textContent),Q=D.q,T=D.topics,KEY=root.dataset.key,MODE=root.dataset.mode;
 var BY={};Q.forEach(function(q){BY[q.id]=q});
 var UNITS=[];Q.forEach(function(q){if(UNITS.indexOf(q.u)<0)UNITS.push(q.u)});UNITS.sort();
-var DN={e:'Easy',m:'Medium',h:'Hard'},SRC={PREP:'Preparator',MCQ:'MCQ sheet',CW:'Class work',QA:'Q&A',QB:'Question bank',AS:'Assignment',NUM:'Numerical'},L='ABCDEFGH';
+var DN={e:'Easy',m:'Medium',h:'Hard'},SRC={PREP:'Preparator',MCQ:'Official MCQ',PRAC:'Practice (archived)',CW:'Class work',QA:'Q&A',QB:'Question bank',AS:'Assignment',NUM:'Numerical'},L='ABCDEFGH';
 function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 
-/* one store per subject (shared by its quiz and Main MCQs pages); settings and the open round are per page */
+/* one store per subject (shared by its quiz and Official MCQs pages); settings and the open round are per page */
 var SK=MODE==='mcq'?'mcq':'quiz',st={r:{},rt:{},set:{},ses:{}},all=null;
 try{all=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 if(all&&typeof all==='object'){st.r=all.r||{};st.rt=all.rt||{};st.set=all.set||{};st.ses=all.ses||{}}
@@ -139,7 +139,7 @@ run.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)
 
 /* ---------- side: progress and mistakes ---------- */
 function renderSide(){if(!side)return;
-  var nm=Q.filter(function(q){return wrong(q.id)}).length,h='<div class="grp"><h2>'+(MODE==='mcq'?'Main MCQs':'Quiz')+'</h2><nav><a href="#qz-setup">Set up a round</a>'+
+  var nm=Q.filter(function(q){return wrong(q.id)}).length,h='<div class="grp"><h2>'+(MODE==='mcq'?'Official MCQs':'Quiz')+'</h2><nav><a href="#qz-setup">Set up a round</a>'+
     (st.cur?'<a href="#qz-run">Current round</a>':'')+'<a href="#" data-act="mistakes">My mistakes <span class="sc">'+nm+'</span></a></nav></div><div class="grp"><h2>Progress</h2><div class="qz-prog">';
   UNITS.forEach(function(u){var qs=Q.filter(function(q){return q.u===u}),a=0,r=0,hp=0,hpa=0;qs.forEach(function(q){var x=st.r[q.id];if(q.hp)hp++;if(x){a++;if(x.l==='r')r++;if(q.hp)hpa++}});
     h+='<div class="qz-pu"><div><b>Unit '+u+'</b><span>'+a+' / '+qs.length+(a?' · '+Math.round(r/a*100)+'% right':'')+'</span></div><div class="qz-bar"><i style="width:'+Math.round(a/qs.length*100)+'%"></i></div>'+

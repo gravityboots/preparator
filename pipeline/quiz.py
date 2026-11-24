@@ -1,6 +1,6 @@
 """Quiz question sources → JSON for web/quiz.js.
 
-Files: content/<subj>/quiz/*.txt (unit = the N in uN.txt unless set by `=== N`), and content/dsa/mcq.txt (Main MCQs).
+Files: content/<subj>/quiz/*.txt (unit = the N in uN.txt unless set by `=== N`), and content/dsa/mcq.txt (Official MCQs).
 
     === 3                                   switch unit
     ## Topic name                           topic for the questions that follow
@@ -15,7 +15,7 @@ Files: content/<subj>/quiz/*.txt (unit = the N in uN.txt unless set by `=== N`),
     %import <book> <section-glob> {meta}    every worked question (details.q) in those sections of a built book
     # comment
 
-Source tags: PREP (already in the Preparator), MCQ (given MCQ sheets), CW (class work), QA, QB, AS (assignment), NUM.
+Source tags: PREP (already in the Preparator), MCQ (official PESU MCQ quizzes), PRAC (archived practice MCQs), CW (class work), QA, QB, AS (assignment), NUM.
 """
 import re, os, json, hashlib, fnmatch, html, glob
 from bs4 import BeautifulSoup
@@ -120,12 +120,13 @@ def guess_diff(q):
     return 'e' if n < 80 else 'm' if n < 200 else 'h'
 
 def finish(qs, files_label=''):
-    """Assign ids, topics index, default difficulty; drop exact duplicates (first wins)."""
-    seen, out, topics = set(), [], []
+    """Assign ids, topics index, default difficulty. Every question is kept, so counts match the sources exactly;
+    a repeat of an earlier question gets its own id (hash + occurrence number), the first copy keeps the plain hash."""
+    seen, out, topics = {}, [], []
     for q in qs:
         i = qid(re.sub(r'<[^>]+>', ' ', q['q']), [re.sub(r'<[^>]+>', ' ', o) for o in q.get('o', [])])
-        if i in seen: continue
-        seen.add(i)
+        k = seen.get(i, 0); seen[i] = k + 1
+        if k: i = hashlib.sha1(('%s#%d' % (i, k)).encode()).hexdigest()[:10]
         key = (q['unit'], q['topic'])
         if key not in topics: topics.append(key)
         d = dict(id=i, u=q['unit'], t=topics.index(key), q=q['q'])

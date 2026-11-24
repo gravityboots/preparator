@@ -1,3 +1,4 @@
+#T Large-sample tests for a population mean
 #Q 1 | A mobile mapping system was tested on a sample of 160 roadway elements. The average measurement error was 1.90% with a standard deviation of 21.20%. Test H₀: μ = 0 versus H₁: μ ≠ 0 and find the P-value.
 p: The sample is large, so a z test is appropriate: n = 160, x̄ = 1.90, s = 21.20, μ₀ = 0.
 m: SE = s/√n = 21.20/√160 = 21.20/12.649 = 1.676
@@ -11,6 +12,7 @@ m: z  = (4.5 - 5.4)/0.3019 = -2.98
 m: P  = P(Z ≤ -2.98) = 1 - 0.9986 = 0.0014          (left tail)
 a: P = 0.0014 is below 0.05 and 0.01: reject H₀. The evidence supports a reduction in mean sick days.
 p: The test shows the sampled group has fewer sick days than the historical average. It cannot by itself prove telecommuting caused the drop, since nothing else was held fixed.
+#T P-values, significance & confidence intervals
 #Q 3 | George and Luis analyse the same hypothesis test. Both agree the result is statistically significant at the 5% level, but George reports P = 0.20 and Luis reports P = 0.02. Could each be correct?
 p: A result is significant at the 5% level exactly when P ≤ 0.05.
 p: <strong>George:</strong> P = 0.20 is larger than 0.05, which would not be significant: this contradicts the agreed result.
@@ -34,6 +36,7 @@ p: Direct check with SE = 0.9659:
 m: μ0 = 11:  z = (12.68 - 11)/0.9659 = 1.74,   P = 2(1 - 0.9591) ≈ 0.082 > 0.05
 m: μ0 = 10:  z = (12.68 - 10)/0.9659 = 2.77,   P = 2(1 - 0.9972) ≈ 0.006 < 0.05
 a: 11 is inside the interval and 10 is outside it.
+#T Small-sample t tests
 #Q 7 | Purity testing of an alumina shipment (required to exceed 85%) gave 93.2, 87.0, 92.1, 90.1, 87.3, 93.6. (a) State the hypotheses. (b) Compute the P-value. (c) Should the shipment be accepted?
 p: <strong>(a)</strong> What we want evidence for goes in the alternative: H₀: μ ≤ 85 versus H₁: μ > 85.
 p: <strong>(b)</strong> Only n = 6 values, so a t test with 5 degrees of freedom (assuming a roughly normal population).
@@ -59,6 +62,7 @@ m: SE = 4.1/√10 = 4.1/3.162 = 1.297
 m: t  = (10.7 - 10)/1.297 = 0.54
 m: t(0.05, 9) = 1.833  ->  0.54 is not in the rejection region;  P = P(t9 ≥ 0.54) ≈ 0.30
 a: Do not reject H₀. 10.7% is only slightly above 10%, well within ordinary sampling variation for ten replications; we cannot conclude the mean reduction exceeds 10%.
+#T One-way ANOVA
 #Q 9 | Four brands of spark plug, five plugs each. One-way ANOVA output: Brand DF 3, SS 176.482; Error DF (b), SS (c), MS (d); Total DF 19, SS 235.958; MS brand (a), F (e), P (f). (a) Fill in the blanks. (b) Is it plausible that all four brands have the same mean lifetime?
 p: Degrees of freedom and sums of squares add down the column; each mean square is SS ÷ df.
 m: (b) error df    = 19 - 3 = 16                 (check: N - I = 20 - 4)
@@ -81,6 +85,7 @@ m:            = 1 - (660/35)/(960/39) = 1 - 18.857/24.615 = 1 - 0.7661 = 0.2339
 p: R²: about 31.3% of the variation is explained by differences between the five treatments; 68.8% is within treatments.
 p: Adjusted R²: R² always creeps up when groups are added, even useless ones. Dividing by degrees of freedom removes that effect: about 23.4% is genuinely explained. It is always lower than R².
 a: SS between = 300, R² = 0.3125, adjusted R² = 0.234.
+#T Chi-square tests
 #Q 11 | A fair die is rolled 600 times (expected count 100 per face). The observed chi-square statistic is 6.12. Using the table at 5 df (upper 10% point = 9.236), what can be said about the P-value, and is there evidence the die is unfair?
 m: P = P(χ²5 ≥ 6.12)
 m: table: P(χ²5 ≥ 9.236) = 0.10, and 6.12 < 9.236, so the area to its right is larger:  P > 0.10
@@ -121,6 +126,7 @@ p: H₀: the loci are independent. df checks out: (3 − 1)(3 − 1) = 4.
 p: <strong>(a) No.</strong> P = 0.301 is much larger than 0.05, so we do not reject H₀. A statistic of 4.868 on 4 df is close to the mean of the distribution (which equals the df): unremarkable.
 p: <strong>(b) No.</strong> A large P-value means the data are compatible with independence; it does not show independence is true. A test is built to find evidence against H₀, and finding none proves nothing. A weak association could go undetected with 316 individuals over 9 cells.
 a: Neither. The accurate statement: the data do not provide evidence against linkage equilibrium.
+#T Type I & II errors and power
 #Q 15 | A new, expensive coal-liquefaction process is tested with H₀: μ ≤ 15 versus H₁: μ > 15. Adopting it when it is really no better would be a costly error. Which gives a smaller probability of this error: testing at 5% or at 1%?
 p: The costly error is adopting the process when H₀ is true: rejecting a true null, a <strong>Type I error</strong>.
 p: The level α is the largest probability of a Type I error the procedure allows: up to 5% at α = 0.05, at most 1% at α = 0.01.
