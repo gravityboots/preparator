@@ -1,0 +1,215 @@
+#T Canonical forms and minimisation
+#Q 2.2 | Write a Boolean equation in sum-of-products canonical form for each of the truth tables in Figure 2.81.
+q: The Y columns of Figure 2.81, rows in binary order (A is the most significant input):
+qm: row          0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+qm: (a) A B      0 1 1 1
+qm: (b) A B C    0 1 1 1 1 0 1 0
+qm: (c) A B C    0 1 0 0 0 0 1 1
+qm: (d) A B C D  1 0 1 1 0 0 1 1 1 0 1  0  0  0  0  0
+qm: (e) A B C D  0 0 0 1 0 0 1 1 1 1 1  1  0  0  0  0
+p: Each row with Y = 1 gives one minterm: the AND of every input, complemented where that input is 0. OR the minterms together.
+m: (a) Y = Σ(1, 2, 3)          = A′B + AB′ + AB
+m: (b) Y = Σ(1, 2, 3, 4, 6)    = A′B′C + A′BC′ + A′BC + AB′C′ + ABC′
+m: (c) Y = Σ(1, 6, 7)          = A′B′C + ABC′ + ABC
+m: (d) Y = Σ(0, 2, 3, 6, 7, 8, 10)
+m:       = A′B′C′D′ + A′B′CD′ + A′B′CD + A′BCD′ + A′BCD + AB′C′D′ + AB′CD′
+m: (e) Y = Σ(3, 6, 7, 8, 9, 10, 11)
+m:       = A′B′CD + A′BCD′ + A′BCD + AB′C′D′ + AB′C′D + AB′CD′ + AB′CD
+a: The five sums of minterms above (canonical: every term contains every input).
+#Q 2.4 | Write a Boolean equation in product-of-sums canonical form for the truth tables in Figure 2.81 (Exercise 2.2).
+p: Each row with Y = 0 gives one maxterm: the OR of every input, complemented where that input is 1. AND the maxterms together.
+m: (a) Y = Π(0)  = (A + B)
+m: (b) Y = Π(0, 5, 7)
+m:       = (A + B + C)(A′ + B + C′)(A′ + B′ + C′)
+m: (c) Y = Π(0, 2, 3, 4, 5)
+m:       = (A + B + C)(A + B′ + C)(A + B′ + C′)(A′ + B + C)(A′ + B + C′)
+m: (d) Y = Π(1, 4, 5, 9, 11, 12, 13, 14, 15)
+m:       = (A + B + C + D′)(A + B′ + C + D)(A + B′ + C + D′)(A′ + B + C + D′)(A′ + B + C′ + D′)
+m:         (A′ + B′ + C + D)(A′ + B′ + C + D′)(A′ + B′ + C′ + D)(A′ + B′ + C′ + D′)
+m: (e) Y = Π(0, 1, 2, 4, 5, 12, 13, 14, 15)
+m:       = (A + B + C + D)(A + B + C + D′)(A + B + C′ + D)(A + B′ + C + D)(A + B′ + C + D′)
+m:         (A′ + B′ + C + D)(A′ + B′ + C + D′)(A′ + B′ + C′ + D)(A′ + B′ + C′ + D′)
+a: The five products of maxterms above. Check: SOP and POS of one table together list every row exactly once.
+#Q 2.6 | Minimize each of the Boolean equations from Exercise 2.2 (use K-maps).
+p: Circle the 1s in the largest power-of-two rectangles (rows and columns in Gray-code order, edges wrap), using as few rectangles as possible.
+m: (a) only AB = 00 is 0                              Y = A + B
+m: (b) 1s at 1, 2, 3, 4, 6:  A′C (1,3)   AC′ (4,6)   and row 2 by BC′ (2,6) or A′B (2,3)
+m:                                                    Y = A′C + AC′ + BC′   or   A′C + AC′ + A′B
+m: (c) 1s at 1, 6, 7:  AB (6,7), row 1 alone          Y = AB + A′B′C
+m: (d)        CD=00  01  11  10
+m:     AB=00    1    0   1   1
+m:     AB=01    0    0   1   1
+m:     AB=11    0    0   0   0
+m:     AB=10    1    0   0   1
+m:     quad A′C (2,3,6,7) and the four corners B′D′ (0,2,8,10)
+m:                                                    Y = A′C + B′D′
+m: (e) 1s at 3, 6, 7, 8–11:  AB′ (8–11), A′BC (6,7), row 3 by A′CD (3,7) or B′CD (3,11)
+m:                                                    Y = AB′ + A′BC + A′CD   or   AB′ + A′BC + B′CD
+a: (a) A + B (b) A′C + AC′ + BC′ (c) AB + A′B′C (d) A′C + B′D′ (e) AB′ + A′BC + A′CD.
+n: The slide key gives (d) as BC + B′D′. That covers rows 14 and 15 (0 in this table) and misses row 3, so it belongs to another version of the table; A′C + B′D′ is the one that matches Figure 2.81(d).
+#Q 2.8 | Sketch a reasonably simple combinational circuit implementing each of the functions from Exercise 2.6.
+p: <strong>(a)</strong> One 2-input OR gate.
+p: <strong>(b)</strong> A′C + AC′ = A ⊕ C, so Y = (A ⊕ C) + BC′: an XOR, an AND with C inverted, and an OR. (Or C ⊕ A with A′B.)
+p: <strong>(c)</strong> AND(A, B) and a 3-input AND with A and B inverted and C, into an OR.
+p: <strong>(d)</strong> AND with A inverted and C, AND with B and D both inverted, into an OR.
+p: <strong>(e)</strong> Three ANDs (AB′, A′BC, A′CD) into a 3-input OR.
+f: img/cw-2-8-s.png | Exercise 2.8 circuits (slides)
+n: In the slide figure, (d) feeds B to the top AND gate (the key's BC + B′D′). For Figure 2.81(d) that input is A′.
+#Q 2.31 | Find a minimal Boolean equation for the function in Figure 2.86. Remember to take advantage of the don't care entries.
+qm: ABCD  0000 0001 0010 0011 0100 0101 0110 0111 1000 1001 1010 1011 1100 1101 1110 1111
+qm: Y       0    1    X    X    0    X    X    X    1    0    0    1    0    1    X    1
+m:        CD=00  01  11  10
+m: AB=00    0    1   X   X
+m: AB=01    0    X   X   X
+m: AB=11    0    1   1   X
+m: AB=10    1    0   1   0
+p: Use Xs as 1s only where they make a group bigger:
+m: A′D      quad 1, 3, 5, 7          (covers 1)
+m: BD       quad 5, 7, 13, 15        (covers 13)
+m: CD       quad 3, 7, 11, 15        (covers 11)
+m: AB′C′D′  row 8 alone: its neighbours 0, 9, 10, 12 are all 0
+a: Y = A′D + BD + CD + AB′C′D′ = D(A′ + B + C) + AB′C′D′
+p: Four terms is the minimum: rows 1, 8, 11 and 13 can't share a group, since any rectangle joining two of them contains a 0 (row 9, for example).
+#Q 2.33 | Ben Bitdiddle will enjoy his picnic on sunny days that have no ants. He will also enjoy his picnic any day he sees a hummingbird, as well as on days where there are ants and ladybugs. Write a Boolean equation for his enjoyment (E) in terms of sun (S), ants (A), hummingbirds (H), and ladybugs (L).
+p: Each sentence is one product term; "also" and "as well as" are ORs:
+m: sunny and no ants      S·A′
+m: a hummingbird          H
+m: ants and ladybugs      A·L
+a: E = SA′ + AL + H
+#T Combinational design
+#Q 2.35 | A circuit has four inputs and two outputs. The inputs A3:0 represent a number from 0 to 15. Output P should be TRUE if the number is prime (0 and 1 are not prime, but 2, 3, 5, and so on, are prime). Output D should be TRUE if the number is divisible by 3. Give simplified Boolean equations for each output and sketch a circuit.
+p: <strong>Truth table.</strong> P = 1 for 2, 3, 5, 7, 11, 13. D = 1 for 3, 6, 9, 12, 15 (the slides' table takes 0 as not divisible).
+m:           A1A0=00  01  11  10                      A1A0=00  01  11  10
+m: P  A3A2=00     0    0   1   1        D  A3A2=00     0    0   1   0
+m:        01      0    1   1   0               01      0    0   0   1
+m:        11      0    1   0   0               11      1    0   1   0
+m:        10      0    0   1   0               10      0    1   0   0
+p: <strong>D</strong>: no two 1s are adjacent (3, 6, 9, 12, 15 each differ in two bits), so every minterm stays.
+a: D = A3′A2′A1A0 + A3′A2A1A0′ + A3A2′A1′A0 + A3A2A1′A0′ + A3A2A1A0
+p: <strong>P</strong>: three pairs are essential: A3′A2′A1 (2, 3) for 2, A2′A1A0 (3, 11) for 11, A2A1′A0 (5, 13) for 13. Row 7 can pair with 3 or with 5, so there are two minimal answers.
+a: P = A3′A2′A1 + A2′A1A0 + A2A1′A0 + A3′A1A0   (or the last term A3′A2A0)
+f: img/cw-2-35-s.png | Exercise 2.35 circuit (slides)
+n: If 0 counts as divisible by 3, D gains the term A3′A2′A1′A0′ (row 0 has no 1s next to it either).
+#Q 2.36 | A priority encoder has 2^N inputs. It produces an N-bit binary output indicating the most significant bit of the input that is TRUE, or 0 if none of the inputs are TRUE. It also produces an output NONE that is TRUE if none of the inputs are TRUE. Design an eight-input priority encoder with inputs A7:0 and outputs Y2:0 and NONE. For example, if the input is 00100000, the output Y should be 101 and NONE should be 0. Give a simplified Boolean equation for each output, and sketch a schematic.
+m: A7 … A0     Y2 Y1 Y0  NONE
+m: 00000000     0  0  0    1
+m: 00000001     0  0  0    0
+m: 0000001X     0  0  1    0
+m: 000001XX     0  1  0    0
+m: 00001XXX     0  1  1    0
+m: 0001XXXX     1  0  0    0
+m: 001XXXXX     1  0  1    0
+m: 01XXXXXX     1  1  0    0
+m: 1XXXXXXX     1  1  1    0
+p: Read each output as "the highest 1 is at one of these positions", and require every input above it to be 0:
+m: Y2   = A7 + A6 + A5 + A4                          (highest 1 in 4–7)
+m: Y1   = A7 + A6 + A5′A4′A3 + A5′A4′A2              (highest 1 in 7, 6, 3, 2)
+m: Y0   = A7 + A6′A5 + A6′A4′A3 + A6′A4′A2′A1         (highest 1 in 7, 5, 3, 1)
+m: NONE = A7′A6′A5′A4′A3′A2′A1′A0′ = (A7 + A6 + … + A0)′
+p: Check with 00100000: Y2 = A5 = 1, Y1 = 0 (A5′ = 0), Y0 = A6′A5 = 1 → 101, NONE = 0.
+a: The four equations above.
+f: img/cw-2-36-s.png | Exercise 2.36 schematic (slides)
+#Q 2.38 | An M-bit thermometer code for the number k consists of k 1's in the least significant bit positions and M – k 0's in all the more significant bit positions. A binary-to-thermometer code converter has N inputs and 2^N–1 outputs. It produces a 2^N–1 bit thermometer code for the number specified by the input. For example, if the input is 110, the output should be 0111111. Design a 3:7 binary-to-thermometer code converter. Give a simplified Boolean equation for each output, and sketch a schematic.
+m: ABC  k   Y7 … Y1
+m: 000  0   0000000
+m: 001  1   0000001
+m: 010  2   0000011
+m: 011  3   0000111
+m: 100  4   0001111
+m: 101  5   0011111
+m: 110  6   0111111
+m: 111  7   1111111
+p: Output Yi is 1 exactly when k ≥ i, so each is a threshold on ABC:
+m: Y1 = A + B + C      (k ≥ 1)
+m: Y2 = A + B          (k ≥ 2)
+m: Y3 = A + BC         (k ≥ 3)
+m: Y4 = A              (k ≥ 4)
+m: Y5 = A(B + C)       (k ≥ 5)
+m: Y6 = AB             (k ≥ 6)
+m: Y7 = ABC            (k = 7)
+p: Schematic: Y4 is a wire; Y6 and Y7 are ANDs; Y1, Y2 ORs; Y3 = OR(A, AND(B, C)); Y5 = AND(A, OR(B, C)). Note the symmetry: Y(8−i) is the dual of Yi.
+a: The seven equations above.
+#T Multiplexer circuits
+#Q 2.40 | Write a minimized Boolean equation for the function performed by the circuit in Figure 2.88.
+i: img/cw-2-40.png | Figure 2.88 multiplexer circuit
+p: <strong>First mux</strong> (selects C, D): input 00 is tied to 1, inputs 01, 10, 11 to 0, so its output is X = C′D′.
+p: <strong>Second mux</strong> (selects A, B): 00 → 1, 01 → X, 10 → X, 11 → 0.
+m: Y = A′B′ + A′B·X + AB′·X = A′B′ + (A ⊕ B)C′D′
+m:   = A′B′ + A′BC′D′ + AB′C′D′
+m:   = A′(B′ + BC′D′) + AB′C′D′ = A′B′ + A′C′D′ + AB′C′D′     (B′ + BX = B′ + X)
+m:   = A′B′ + A′C′D′ + B′C′D′                                  (same step on B′)
+a: Y = A′B′ + A′C′D′ + B′C′D′   ( = A′B′ + (A ⊕ B)C′D′ )
+n: One line on the solution slide writes Y = AB + X(A ⊕ B); the AB is a slip for A′B′ (input 11 is 0). Its final answer, C′D′(A ⊕ B) + A′B′, is right.
+#Q 2.41 | Implement the function from Figure 2.80(b) using (a) an 8:1 multiplexer, (b) a 4:1 multiplexer and one inverter, (c) a 2:1 multiplexer and two other logic gates.
+qm: ABC  000 001 010 011 100 101 110 111
+qm: Y     1   0   0   0   0   0   0   1
+p: Y = A′B′C′ + ABC: 1 only when all three inputs are equal.
+p: <strong>(a)</strong> 8:1 mux, selects A, B, C: D0 = D7 = 1, D1 to D6 = 0 (the truth table copied onto the data inputs).
+p: <strong>(b)</strong> 4:1 mux, selects A, B; C goes into the data inputs. Look at each pair of rows:
+m: AB = 00 → Y = C′  (inverter)
+m: AB = 01 → Y = 0
+m: AB = 10 → Y = 0
+m: AB = 11 → Y = C
+p: <strong>(c)</strong> 2:1 mux, select A: A = 0 → Y = B′C′ = NOR(B, C); A = 1 → Y = BC = AND(B, C).
+a: (a) D0 = D7 = 1, rest 0 (b) D00 = C′, D01 = D10 = 0, D11 = C (c) D0 = NOR(B, C), D1 = AND(B, C).
+f: img/cw-2-41-s.png | Exercise 2.41 implementations (slides)
+#T Latches and flip-flops
+#Q 3.1 | Given the input waveforms shown in Figure 3.61, sketch the output, Q, of an SR latch.
+i: img/cw-3-1.png | Figure 3.61 S and R waveforms
+p: SR (NOR) latch rules: S = 1 sets Q = 1, R = 1 resets Q = 0, S = R = 0 holds. S = R = 1 drives both Q and Q̄ to 0.
+p: Walk left to right: the first S pulse sets Q; the two R pulses reset it and it stays 0; the second S pulse sets Q, but R rises while S is still high, so Q is 0 during the overlap and stays 0 while R alone is high; the last S pulse starts while R is still high (Q = 0), and when R falls S alone sets Q = 1, which then holds.
+f: img/cw-3-1-s.png | Exercise 3.1 output Q (slides)
+a: Q is high from the first S pulse to the first R pulse, a short pulse during the second S pulse (until R rises), and high from the end of the last R pulse onward.
+#Q 3.3 | Given the input waveforms shown in Figure 3.63, sketch the output, Q, of a D latch.
+i: img/cw-3-3.png | Figure 3.63 CLK and D waveforms
+p: A D latch is transparent while CLK = 1 (Q follows D) and holds while CLK = 0.
+p: First high phase: D is 0, then pulses to 1, then 0, so Q copies the pulse and holds 0. Second high phase: D rises partway through, so Q rises with it and holds 1. Third high phase: D falls while CLK is high, so Q falls and holds 0. Fourth high phase: D is 1, so Q = 1.
+f: img/cw-3-3-s.png | Exercise 3.3 output Q (slides)
+a: Q follows D during every CLK-high interval and is flat while CLK is low.
+#Q 3.5 | Given the input waveforms shown in Figure 3.63, sketch the output, Q, of a D flip-flop.
+i: img/cw-3-3.png | Figure 3.63 CLK and D waveforms
+p: A D flip-flop copies D only at each rising edge of CLK. Sample D at the four rising edges:
+m: edge 1: D = 0 → Q = 0
+m: edge 2: D = 0 (its pulse came and went while CLK was low) → Q = 0
+m: edge 3: D = 1 → Q = 1
+m: edge 4: D = 1 → Q = 1
+f: img/cw-3-5-s.png | Exercise 3.5 output Q (slides)
+a: Q = 0 from the first rising edge, goes to 1 at the third rising edge and stays 1. The narrow D pulses between edges never reach Q.
+#Q 3.7 | Is the circuit in Figure 3.65 combinational logic or sequential logic? Explain in a simple fashion what the relationship is between the inputs and outputs. What would you call this circuit?
+i: img/cw-3-7.png | Figure 3.65 cross-coupled NAND gates
+p: <strong>Sequential.</strong> Each NAND's output feeds the other's input, so there is feedback and the output depends on past inputs, not just the present ones.
+m: S′ R′ | Q   Q′
+m: 0  1  | 1   0     set
+m: 1  0  | 0   1     reset
+m: 1  1  | Q   Q′    hold (remembers)
+m: 0  0  | 1   1     not allowed: both outputs 1
+a: Sequential: an S′R′ latch, the NAND form of the SR latch with active-low inputs.
+#Q 3.9 | The toggle (T) flip-flop has one input, CLK, and one output, Q. On each rising edge of CLK, Q toggles to the complement of its previous value. Draw a schematic for a T flip-flop using a D flip-flop and an inverter.
+p: A D flip-flop gives Q⁺ = D. Toggling needs Q⁺ = Q′, so feed the flip-flop its own inverted output.
+m: Q → inverter → D,  CLK → flip-flop clock
+m: rising edge:  Q⁺ = D = Q′   (0 → 1 → 0 → 1 …)
+a: D = Q′: connect Q through an inverter back to D. Q then toggles on every rising edge (a divide-by-2 counter).
+#Q 3.10 | A JK flip-flop receives a clock and two inputs, J and K. On the rising edge of the clock, it updates the output, Q. If J and K are both 0, Q retains its old value. If only J is 1, Q becomes 1. If only K is 1, Q becomes 0. If both J and K are 1, Q becomes the opposite of its present state. (a) Construct a JK flip-flop using a D flip-flop and some combinational logic. (b) Construct a D flip-flop using a JK flip-flop and some combinational logic. (c) Construct a T flip-flop (see Exercise 3.9) using a JK flip-flop.
+p: <strong>(a)</strong> D must equal the next state the JK flip-flop would reach:
+m: J K Q | Q⁺ = D
+m: 0 0 0 |  0
+m: 0 0 1 |  1      hold
+m: 0 1 X |  0      reset
+m: 1 0 X |  1      set
+m: 1 1 0 |  1
+m: 1 1 1 |  0      toggle
+m: K-map → D = JQ′ + K′Q
+p: <strong>(b)</strong> Use the JK set and reset rows: J = D, K = D′ (one inverter). D = 1 sets Q, D = 0 resets it.
+p: <strong>(c)</strong> Tie J = K = 1: every rising edge toggles Q. (For a T flip-flop with a T input, J = K = T.)
+a: (a) D = JQ′ + K′Q (b) J = D, K = D′ (c) J = K = 1
+f: img/cw-3-10-s.png | Exercise 3.10 circuits (slides)
+n: The slide marks the textbook circuit D = JK′ + JKQ′ + J′K′Q as incorrect, but it is correct: it simplifies to JQ′ + K′Q + JK′, and JK′ is the consensus term of JQ′ and K′Q, so it is redundant, not wrong.
+#T Synchronous sequential circuits
+#Q 3.18 | Which of the circuits in Figure 3.68 are synchronous sequential circuits? Explain.
+i: img/cw-3-18.png | Figure 3.68 four circuits
+p: A synchronous sequential circuit has at least one register, all registers on one clock, and a register in every cyclic path.
+p: <strong>(a)</strong> No: there is no register at all (it is combinational).
+p: <strong>(b)</strong> No: it has a register, but the loop around the first logic block feeds back without passing through a register.
+p: <strong>(c)</strong> Yes: both cyclic paths go through a clocked register.
+p: <strong>(d)</strong> Yes: the only loop goes through the register.
+a: (c) and (d) are synchronous sequential; (a) has no register; (b) has a loop with no register.

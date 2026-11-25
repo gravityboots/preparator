@@ -1,0 +1,216 @@
+#T Finite state machines
+#Q 3.19 | You are designing an elevator controller for a building with 25 floors. The controller has two inputs: UP and DOWN. It produces an output indicating the floor that the elevator is on. There is no floor 13. What is the minimum number of bits of state in the controller?
+p: The state is the current floor. Floors 1–25 without 13 leave 24 floors, so 24 states.
+m: 2^4 = 16 < 24 ≤ 32 = 2^5
+a: 5 bits of state (⌈log₂ 24⌉ = 5).
+n: The QA bank's version says 25 floor positions; with floor 13 missing there are 24. The answer is 5 bits either way.
+#Q 3.20 | You are designing an FSM to keep track of the mood of four students working in the digital design lab. Each student's mood is either HAPPY (the circuit works), SAD (the circuit blew up), BUSY (working on the circuit), CLUELESS (confused about the circuit), or ASLEEP (face down on the circuit board). How many states does the FSM have? What is the minimum number of bits necessary to represent these states?
+p: Each student independently has 5 moods, so the machine's state is one choice per student:
+m: states = 5 × 5 × 5 × 5 = 5^4 = 625
+m: 2^9 = 512 < 625 ≤ 1024 = 2^10
+a: 625 states, at least 10 bits.
+p: Factoring into four separate 3-bit machines (one per student) would use 12 bits: more flip-flops, but much simpler logic.
+#Q 3.22 | Describe in words what the state machine in Figure 3.69 does. Using binary state encodings, complete a state transition table and output table for the FSM. Write Boolean equations for the next state and output and sketch a schematic of the FSM.
+i: img/cw-3-22.png | Figure 3.69 state transition diagram
+p: <strong>In words:</strong> a Moore machine that asserts Q for one clock cycle when A is TRUE in one cycle and B is TRUE in the next (the pattern "A then B").
+p: Encoding S0 = 00, S1 = 01, S2 = 10 (bits S1S0). ⁺ marks the next state, ′ is NOT.
+m: S1 S0 | A B | S1⁺ S0⁺          S1 S0 | Q
+m: 0  0  | 0 X |  0   0           0  0  | 0
+m: 0  0  | 1 X |  0   1           0  1  | 0
+m: 0  1  | X 0 |  0   0           1  0  | 1
+m: 0  1  | X 1 |  1   0
+m: 1  0  | X X |  0   0
+p: Read the equations off the 1 rows (11 is unused, so it's a don't care):
+m: S1⁺ = S0·B
+m: S0⁺ = S1′S0′A
+m: Q   = S1
+p: Schematic: a 2-bit register with reset; an AND of S0 and B into S1; a 3-input AND of S1′, S0′ and A into S0; Q is the S1 output.
+f: img/cw-3-22-s.png | Exercise 3.22 schematic (slides)
+a: S1⁺ = S0B, S0⁺ = S1′S0′A, Q = S1.
+#Q 3.25 | Alyssa P. Hacker's snail from Section 3.4.3 has a daughter with a Mealy machine FSM brain. The daughter snail smiles whenever she slides over the pattern 1101 or the pattern 1110. Sketch the state transition diagram for this happy snail using as few states as possible. Choose state encodings and write a combined state transition and output table using your encodings. Write the next state and output equations and sketch your FSM schematic. (Trace the sequence 0100110111.)
+p: Each state records the useful end of what has been seen. Both patterns start 11, so they share the first states:
+m: S0  nothing useful      S1  …1      S2  …11      S3  …110      S4  …111
+f: img/cw-3-25-s.png | Exercise 3.25 state diagram (slides)
+p: Mealy outputs sit on the arrows: from S3 an input 1 completes 1101 (output 1, keep the last 1 → S1); from S4 a 0 completes 1110 (output 1, keep 110 → S3). Encoding S0–S4 = 000, 001, 010, 011, 100:
+m: S2S1S0 | A | S2⁺S1⁺S0⁺ | y
+m: 000    | 0 |   000     | 0
+m: 000    | 1 |   001     | 0
+m: 001    | 0 |   000     | 0
+m: 001    | 1 |   010     | 0
+m: 010    | 0 |   011     | 0
+m: 010    | 1 |   100     | 0
+m: 011    | 0 |   000     | 0
+m: 011    | 1 |   001     | 1      1101
+m: 100    | 0 |   011     | 1      1110
+m: 100    | 1 |   100     | 0      1111 still ends in 111
+p: K-maps on S2S1 against S0A, with states 101, 110, 111 as don't cares:
+m: S2⁺ = S2A + S1S0′A
+m: S1⁺ = S2A′ + S1′S0A + S1S0′A′
+m: S0⁺ = S2A′ + S1S0′A′ + S1S0A + S2′S1′S0′A
+m: y   = S1S0A + S2A′
+p: Schematic: a 3-bit register with reset, an SOP gate network per equation, and the output gates fed by both the state and A (that's what makes it Mealy).
+p: <strong>Trace</strong> of 0100110111 from S0:
+m: A     0  1  0  0  1  1  0  1  1  1
+m: state S0 S0 S1 S0 S0 S1 S2 S3 S1 S2 → S4
+m: y     0  0  0  0  0  0  0  1  0  0
+a: Five states (S0–S4) with the equations above; on 0100110111 she smiles once, on the 8th bit (…1101).
+n: The slides' encoding table numbers S3 = 100, S4 = 101, while their worked K-maps use 011 and 100 as here. Either encoding works; the equations change with it.
+#T Arithmetic circuits
+#Q 5.1 | What is the delay for the following types of 64-bit adders? Assume that each two-input gate delay is 150 ps and that a full adder delay is 450 ps. (a) a ripple-carry adder (b) a carry-lookahead adder with 4-bit blocks (c) a prefix adder
+p: <strong>(a)</strong> The carry passes through all 64 full adders:
+m: t_ripple = N·t_FA = 64 × 450 ps = 28 800 ps
+a: (a) 28.8 ns
+p: <strong>(b)</strong> N = 64, k = 4. t_pg = one gate = 150 ps; t_pg_block for a 4-bit block = 6 gate levels = 900 ps; t_AND_OR = 2 gates = 300 ps.
+m: t_CLA = t_pg + t_pg_block + (N/k − 1)·t_AND_OR + k·t_FA
+m:       = 150 + 900 + (16 − 1) × 300 + 4 × 450
+m:       = 150 + 900 + 4500 + 1800 = 7350 ps
+a: (b) 7.35 ns
+p: <strong>(c)</strong> log₂64 = 6 prefix levels, each a 2-gate (AND-OR) cell of 300 ps, plus the final XOR:
+m: t_PA = t_pg + log₂N·t_pg_prefix + t_XOR = 150 + 6 × 300 + 150 = 2100 ps
+a: (c) 2.1 ns
+n: The textbook key adds that the CLA is really 7.2 ns, because the first block's AND-OR gate only needs 150 ps.
+#Q 5.8 | Design the following comparators for 32-bit numbers. Sketch the schematics. (a) not equal (b) greater than (c) less than or equal to
+p: <strong>(a) A ≠ B:</strong> XOR each bit pair (1 where they differ) and OR all 32 results.
+m: NotEqual = (A31 ⊕ B31) + (A30 ⊕ B30) + … + (A0 ⊕ B0)
+p: <strong>(b) A > B</strong> is the same as B − A < 0: a 32-bit subtractor computes B − A, and its sign bit (bit 31) is the output.
+p: <strong>(c) A ≤ B</strong> is NOT(A > B): the same subtractor, with an inverter on bit 31.
+f: img/cw-5-8-s.png | Exercise 5.8 comparators (slides)
+a: (a) 32 XORs into a 32-input OR (b) sign bit of B − A (c) inverted sign bit of B − A.
+n: The sign-bit test is right for signed numbers as long as B − A doesn't overflow. For full range use sign ⊕ overflow, and for unsigned numbers use the carry out of the subtraction.
+#Q 5.14 | Design 4-bit left and right rotators. Sketch a schematic of your design.
+p: Each output bit is a 4:1 mux whose select is the rotate amount rotamt1:0. For rotate left by k, Yi = A(i−k) mod 4; for rotate right, Yi = A(i+k) mod 4.
+m: rotate left     k=00  01  10  11        rotate right    k=00  01  10  11
+m: Y3              A3   A2  A1  A0         Y3              A3   A0  A1  A2
+m: Y2              A2   A1  A0  A3         Y2              A2   A3  A0  A1
+m: Y1              A1   A0  A3  A2         Y1              A1   A2  A3  A0
+m: Y0              A0   A3  A2  A1         Y0              A0   A1  A2  A3
+f: img/cw-5-14-s.png | Exercise 5.14 rotators (slides)
+a: Four 4:1 muxes per rotator, wired as in the tables; nothing is lost, the bits wrap around.
+#Q 5.15 | Design an 8-bit left shifter using only 24 2:1 multiplexers. The shifter accepts an 8-bit input A and a 3-bit shift amount, shamt2:0. It produces an 8-bit output Y. Sketch the schematic.
+p: Shift in three stages, one per bit of shamt (a logarithmic shifter): stage k shifts by 2^k when shamt_k = 1. Each stage is a row of eight 2:1 muxes, so 3 × 8 = 24.
+m: stage 0 (shamt0, by 1):  B_i = shamt0 ? A_(i−1) : A_i      (B_0 gets 0)
+m: stage 1 (shamt1, by 2):  C_i = shamt1 ? B_(i−2) : B_i      (C_1, C_0 get 0)
+m: stage 2 (shamt2, by 4):  Y_i = shamt2 ? C_(i−4) : C_i      (Y_3 … Y_0 get 0)
+p: Example: shamt = 101 shifts by 1 then by 4: 5 places in total.
+f: img/cw-5-15-s.png | Exercise 5.15 shifter (slides)
+a: Three rows of eight 2:1 muxes shifting by 1, 2 and 4; zeros enter at the right.
+#Q 5.42 | An incrementer adds 1 to an N-bit number. Build an 8-bit incrementer using half adders.
+p: Adding 1 is adding a carry-in of 1 with B = 0, so each column only needs a half adder (two inputs: A_i and the carry).
+m: HA0: inputs A0 and 1   → S0, C0
+m: HAi: inputs Ai and C(i−1) → Si, Ci       (i = 1 … 7)
+m: Si = Ai ⊕ C(i−1),  Ci = Ai·C(i−1)
+p: Eight half adders in a chain; C7 is the overflow (FFh + 1 = 00h). Adding a register with reset around it, as in the figure, makes a counter.
+f: img/cw-5-42-s.png | Exercise 5.42 incrementer (slides)
+a: A chain of 8 half adders, the first with its second input tied to 1.
+#T HDL designs and multiplication
+#Q 5.4 | Design the 16-bit prefix adder of Figure 5.7 in Verilog. Simulate and test your module to prove that it functions correctly.
+i: img/cw-5-4.png | Figure 5.7 16-bit prefix adder
+p: Index the columns from −1 (which holds C_in: G = C_in, P = 0) and run four levels of black cells: at level k, a column whose index has bit k set combines with the span just below it, G(i:j) = G(i:k) + P(i:k)·G(k−1:j). After four levels every column holds G(i−1:−1), the carry into it.
+m: // 16-bit prefix adder (Figure 5.7). Index j = column + 1, so j = 0 is column -1 (G = cin, P = 0).
+m: module prefixadd16(input [15:0] a, b, input cin, output [15:0] s, output cout);
+m:   wire [79:0] g, p;               // g[16k + j]: generate of the span ending at j after level k
+m:   assign g[15:0] = {a[14:0] & b[14:0], cin};
+m:   assign p[15:0] = {a[14:0] | b[14:0], 1'b0};
+m:   genvar k, j;
+m:   generate
+m:     for (k = 0; k < 4; k = k + 1) begin : level
+m:       for (j = 0; j < 16; j = j + 1) begin : col
+m:         if ((j >> k) & 1) begin : black      // combine with the span just below
+m:           assign g[16*(k+1) + j] = g[16*k + j] | (p[16*k + j] & g[16*k + ((j >> k) << k) - 1]);
+m:           assign p[16*(k+1) + j] = p[16*k + j] & p[16*k + ((j >> k) << k) - 1];
+m:         end else begin : pass                 // wire straight down
+m:           assign g[16*(k+1) + j] = g[16*k + j];
+m:           assign p[16*(k+1) + j] = p[16*k + j];
+m:         end
+m:       end
+m:     end
+m:   endgenerate
+m:   assign s = a ^ b ^ g[79:64];                // carry into column i = G(i-1:-1)
+m:   assign cout = (a[15] & b[15]) | ((a[15] | b[15]) & g[79]);
+m: endmodule
+p: Testbench: compare against the behavioural sum on random inputs.
+m: module prefix_tb;
+m:   reg [15:0] a, b; reg cin; wire [15:0] s; wire cout; integer i, bad;
+m:   prefixadd16 dut(a, b, cin, s, cout);
+m:   initial begin
+m:     bad = 0;
+m:     for (i = 0; i < 20000; i = i + 1) begin
+m:       a = $random; b = $random; cin = $random;
+m:       #1 if ({cout, s} !== a + b + cin) bad = bad + 1;
+m:     end
+m:     $display("%0d tests, %0d failures", i, bad); $finish;
+m:   end
+m: endmodule
+a: Run in iVerilog (iverilog prefix.v prefix_tb.v; vvp a.out): 20000 tests, 0 failures.
+#Q 5.9 | Design the 32-bit ALU shown in Figure 5.15 using your favorite HDL. You can make the top-level module either behavioral or structural.
+i: img/cw-5-9.png | Figure 5.15 N-bit ALU
+p: F2 inverts B and supplies the adder's carry-in (so the adder does A − B); F1:0 picks AND, OR, the sum, or SLT (the sign bit of A − B, zero-extended).
+m: // 32-bit ALU of Figure 5.15
+m: module alu32(input [31:0] a, b, input [2:0] f, output reg [31:0] y, output zero);
+m:   wire [31:0] bb = f[2] ? ~b : b;
+m:   wire [31:0] s  = a + bb + f[2];      // A + B, or A - B when F2 = 1
+m:   always @(*)
+m:     case (f[1:0])
+m:       2'b00: y = a & bb;
+m:       2'b01: y = a | bb;
+m:       2'b10: y = s;
+m:       2'b11: y = {31'b0, s[31]};         // slt
+m:     endcase
+m:   assign zero = (y == 32'b0);
+m: endmodule
+m: F = 000 AND · 001 OR · 010 add · 100 AND B′ · 101 OR B′ · 110 subtract · 111 slt
+a: The module above; a random testbench against &, |, +, − and slt in iVerilog gives 20000 tests, 0 failures.
+#Q 5.20 | Design a multiplier that handles two's complement numbers.
+p: In two's complement the sign bit weighs −2^(N−1) and the other bits have their usual weights:
+m: P = (−y(N−1)·2^(N−1) + Σ yj·2^j)(−x(N−1)·2^(N−1) + Σ xi·2^i)
+m:   = Σ Σ xi·yj·2^(i+j) + x(N−1)·y(N−1)·2^(2N−2) − Σ xi·y(N−1)·2^(i+N−1) − Σ x(N−1)·yj·2^(j+N−1)
+p: So the partial products are the usual AND terms, except the two rows that involve exactly one sign bit are subtracted. Subtract by adding their two's complement (invert, add 1). Folding the constant 1s together gives the modified Baugh–Wooley array: invert the partial-product bits that contain one sign bit, add a 1 in column N and in column 2N−1, and sum with the same adder array as an unsigned multiplier.
+f: img/cw-5-20-s.png | Figure 5.8 4×4 two's complement multiplier (key)
+p: A simpler (bigger) alternative: sign-extend both N-bit inputs to 2N bits, multiply unsigned, keep the low 2N bits. Check with N = 4, −3 × 2:
+m: 1101 → 11111101,  0010 → 00000010
+m: 11111101 × 00000010 = 1 11111010  → low 8 bits 11111010 = −6 ✓
+a: A Baugh–Wooley array: AND partial products, with the sign-bit rows inverted and 1s added in columns N and 2N−1, summed by an adder array into a 2N-bit product.
+#T Number systems
+#Q 5.24 | What is the range of numbers that can be represented by the following number systems? (a) 24-bit unsigned fixed-point numbers with 12 integer bits and 12 fraction bits (b) 24-bit sign and magnitude fixed-point numbers with 12 integer bits and 12 fraction bits (c) 24-bit two's complement fixed-point numbers with 12 integer bits and 12 fraction bits
+p: The value is the 24-bit integer reading divided by 2^12, so the step is 2^−12 and the largest fraction is (2^12 − 1)/2^12 = 1 − 2^−12.
+m: (a) unsigned:           0 … (2^24 − 1)/2^12 = 2^12 − 2^−12
+m: (b) sign/magnitude:     11 integer bits for the magnitude: ±(2^11 − 2^−12)
+m: (c) two's complement:   −2^23/2^12 … (2^23 − 1)/2^12 = −2^11 … 2^11 − 2^−12
+a: (a) [0, 4095.999755859375] (b) [−2047.999755859375, +2047.999755859375] (c) [−2048, 2047.999755859375]
+n: The slide key writes the lower end of (c) as −(2^11 + (2^12 − 1)/2^12); the most negative two's complement value is exactly −2^11 = −2048 (pattern 1000…0).
+#Q 5.25 | Express the following base 10 numbers in 16-bit fixed-point sign/magnitude format with eight integer bits and eight fraction bits. Express your answer in hexadecimal. (a) −13.5625 (b) 42.3125 (c) −17.15625
+p: Convert the magnitude (integer part by place value, fraction by repeated doubling), then set the top bit for negative numbers.
+m: (a) 13 = 0000 1101,  .5625 = .1001       → 0000 1101 . 1001 0000, negative → 1000 1101 . 1001 0000
+m: (b) 42 = 0010 1010,  .3125 = .0101       → 0010 1010 . 0101 0000
+m: (c) 17 = 0001 0001,  .15625 = .00101     → 0001 0001 . 0010 1000, negative → 1001 0001 . 0010 1000
+p: Fraction check for (c): .15625 × 2 = 0.3125 → 0, × 2 = 0.625 → 0, × 2 = 1.25 → 1, × 2 = 0.5 → 0, × 2 = 1.0 → 1.
+a: (a) 0x8D90 (b) 0x2A50 (c) 0x9128
+#Q 5.34 | Add the following IEEE 754 single-precision floating-point numbers. (a) C0123456 + 81C564B7 (b) D0B10301 + D1B43203 (c) 5EF10324 + 5E039020
+p: Steps: split each into sign, biased exponent (subtract 127) and mantissa 1.fraction; shift the smaller mantissa right by the exponent difference; add (same signs); normalise; round to 23 fraction bits.
+p: <strong>(a)</strong>
+m: C0123456 = 1 10000000 00100100011010001010110 → −1.00100100011010001010110 × 2^1   (≈ −2.2844)
+m: 81C564B7 = 1 00000011 10001010110010010110111 → −1.10001010110010010110111 × 2^−124
+m: exponent difference = 1 − (−124) = 125: the second mantissa shifts right 125 places, past all 23 fraction bits and the rounding bits
+a: (a) C0123456 (the second number, about −7 × 10^−38, is too small to change it)
+p: <strong>(b)</strong>
+m: D0B10301 = 1 10100001 01100010000001100000001 → −1.01100010000001100000001 × 2^34
+m: D1B43203 = 1 10100011 01101000011001000000011 → −1.01101000011001000000011 × 2^36
+m: shift the first right by 2:
+m:     1.01101000011001000000011
+m:   + 0.0101100010000001100000001
+m:   = 1.1100000011100101100001101    already normalised, exponent 36
+m: round to 23 fraction bits: the dropped bits are 01 (less than half) → round down
+m: 1 | 36 + 127 = 163 = 10100011 | 11000000111001011000011
+m: = 1101 0001 1110 0000 0111 0010 1100 0011
+a: (b) D1E072C3
+p: <strong>(c)</strong>
+m: 5EF10324 = 0 10111101 11100010000001100100100 → 1.11100010000001100100100 × 2^62
+m: 5E039020 = 0 10111100 00000111001000000100000 → 1.00000111001000000100000 × 2^61
+m: shift the second right by 1:
+m:     1.11100010000001100100100
+m:   + 0.100000111001000000100000
+m:   = 10.011001011001011001101000
+m: normalise: shift right 1 → 1.0011001011001011001101000 × 2^63 (dropped bits all 0, exact)
+m: 0 | 63 + 127 = 190 = 10111110 | 00110010110010110011010
+m: = 0101 1111 0001 1001 0110 0101 1001 1010
+a: (c) 5F19659A

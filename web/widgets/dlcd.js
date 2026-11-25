@@ -147,4 +147,23 @@ V.r.multi=function(el){var ST=[['S0 Fetch','IorD = 0, ALUSrcA = 0, ALUSrcB = 01,
  V.sel(c,'instruction',['lw=lw (5 cycles)','sw=sw (4 cycles)','R=R-type (4 cycles)','beq=beq (3 cycles)','addi=addi (4 cycles)','j=j (3 cycles)'],function(e){cur=e.target.value;st.n=P[cur].length;st.go(0)});
  ST.forEach(function(x,i){var p=x[0].split(' ');g.push(V.box(s,XY[i][0]-70,XY[i][1]-21,140,42,p[0],'',p[1]))});
  st=V.step(el,5,function(i){var p=P[cur];g.forEach(function(b,k){var at=p.indexOf(k);b.setAttribute('class','g '+(at===i?'hi':at>=0&&at<i?'h2':at>=0?'':'off'))});var x=ST[p[i]];return '<b>'+x[0]+'</b>: '+x[2]+'<br>Control: '+x[1]+'.'+(i===p.length-1?' Then back to S0: <b>'+p.length+' cycles</b> for this instruction.':'')},1500);st.n=P[cur].length;st.go(0)};
+/* ---------- pipeline diagram: step through the cycles of a scenario (ideal, fwd, stall, branch) ---------- */
+V.r.pipe=function(el,arg){var NM={F:'IF',D:'ID',E:'EX',M:'MEM',W:'WB'},
+ SC={ideal:{r:[['lw $s2, 40($0)','F D E M W'],['add $s3, $s9, $s10','. F D E M W'],['sub $s4, $t1, $s5','. . F D E M W'],['and $s5, $t5, $t6','. . . F D E M W'],['sw $s6, 20($s1)','. . . . F D E M W']],a:[],
+   n:{1:'lw is fetched.',2:'lw is decoded while add is fetched.',5:'The pipeline is full: five instructions in five stages at once.',9:'Five instructions in 9 cycles; once full, one instruction finishes every cycle.'}},
+  fwd:{r:[['add $s0, $s2, $s3','F D E M W'],['and $t0, $s0, $s1','. F D E M W'],['or $t1, $s4, $s0','. . F D E M W'],['sub $t2, $s0, $s5','. . . F D E M W']],a:[[0,4,1],[0,5,2]],
+   n:{3:'and reads $s0 in Decode, but add has only just computed it: the register file still holds the old value.',4:'Forward: add’s result, now in the Memory stage, goes straight into and’s Execute.',5:'Forward from Writeback into or. sub reads $s0 from the register file: written in the first half of the cycle, read in the second.',8:'No stalls: forwarding hides the dependence completely.'}},
+  stall:{r:[['lw $s0, 40($0)','F D E M W'],['and $t0, $s0, $s1','. F D D* E M W'],['or $t1, $s4, $s0','. . F F* D E M W'],['sub $t2, $s0, $s5','. . . . F D E M W']],a:[[0,5,1]],
+   n:{3:'and will need $s0 in Execute in cycle 4, but lw reads memory only in cycle 4.',4:'Stall: and stays in Decode, or stays in Fetch, and a bubble (all controls 0) enters Execute.',5:'lw’s loaded value is forwarded from Writeback into and. or reads $s0 from the register file.',9:'One stall cycle: 9 cycles instead of 8.'}},
+  branch:{r:[['20 beq $t1, $t2, L','F D E M W'],['24 sub $t8, $s0, $s1','. F D E x'],['28 or $t9, $s6, $s7','. . F D x'],['2C slt $t3, $s2, $s3','. . . F x'],['64 L: add $s2, $s3, $s4','. . . . F D E M W']],a:[],
+   n:{1:'beq is fetched. The processor predicts not taken and keeps fetching in order.',4:'beq is decided in the Memory stage: taken. The three instructions behind it are on the wrong path.',5:'They are flushed (their pipeline registers cleared) and fetching restarts at the target L = 0x64.',9:'Misprediction penalty: 3 cycles. Comparing the registers in Decode cuts it to 1.'}}},
+ S0=SC[arg]||SC.ideal,R=S0.r.map(function(x){return [x[0],x[1].split(' ')]}),C=Math.max.apply(null,R.map(function(x){return x[1].length})),
+ LW=150,P=50,s=V.svg(el,LW+C*P+4,26+R.length*32),cells=[],arrs=[];
+ for(var c=1;c<=C;c++)V.txt(s,LW+(c-1)*P+23,14,c,'s dim');
+ R.forEach(function(x,r){var y=22+r*32;V.txt(s,4,y+16,x[0],'',  'start');x[1].forEach(function(k,c){if(k==='.')return;var st=k[0]==='x'?'×':NM[k[0]],b=V.box(s,LW+c*P,y,46,24,st);cells.push({b:b,c:c+1,k:k})})});
+ (S0.a||[]).forEach(function(a){var x=LW+(a[1]-1)*P+42,y1=22+a[0]*32+14,y2=22+a[2]*32+12;var e=V.edge(s,x,y1,x,y2,0,'hi',a[2]-a[0]>1?-12:0);arrs.push({e:e,c:a[1]})});
+ V.step(el,C,function(i){var cy=i+1,now=[];cells.forEach(function(o){var stall=o.k.length>1,fl=o.k==='x',cls=o.c>cy?'off':fl?'bad':stall?'bad':o.c===cy?'hi':'';o.b.setAttribute('class','g '+cls)});
+  arrs.forEach(function(a){a.e.style.opacity=a.c<=cy?1:0});
+  R.forEach(function(x){var k=x[1][cy-1];if(k&&k!=='.')now.push((k==='x'?'flushed':NM[k[0]]+(k.length>1?' (stalled)':''))+': '+x[0])});
+  return '<b>Cycle '+cy+'</b>'+(S0.n[cy]?' — '+S0.n[cy]:'')+'<br><span class="dim">'+(now.join(' · ')||'pipeline empty')+'</span>'},1400)};
 })();

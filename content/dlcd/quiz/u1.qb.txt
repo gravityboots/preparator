@@ -60,12 +60,6 @@
 
 ? Explain the difference between an implicant, prime implicant, and essential prime implicant. Illustrate the difference using a suitable K-Map. {QB}
 
-? T Clock A sequential circuit has two JK flip-flops A and B and one input x . The circuit is described by the following flip-flop input equations: JA = x KA= B JB = x KB= A’ (a) Derive the state equations A ( t + 1) and B ( t + {QB}
-
-? by substituting the input equations for the J and K variables. (b) Draw the state diagram of the circuit. {QB}
-
-? Starting from state a, and the input sequence 01110010011, determine the output sequence for (a) The state table of the previous problem. (b) The reduced state table from the previous problem. Show that the same output sequence is obtained for both. {QB}
-
 ? Minimize F(A,B,C)=Σ(0,2,3,4,6,7) using a K-Map. Identify all useful prime implicants and determine which are essential. {QB}
 
 ? What is the main difference between an initial statement and an always statement in Verilog HDL? {QB}
@@ -80,23 +74,11 @@
 
 ? A PN flip-flop has four operations: clear to 0, no change, complement, and set to 1, when inputs P and N are 00, 01, 10, and 11, respectively. (a) Tabulate the characteristic table. (b) Derive the characteristic equation. (c) Tabulate the excitation table. (d) Show how the PN flip-flop can be converted to a D flip-flop. {QB}
 
-? For the following state table {QB}
-+ (a) Draw the corresponding state diagram.
-+ (b) Tabulate the reduced state table.
-+ (c) Draw the state diagram corresponding to the reduced state table.
-
 ? Explain the differences among a truth table, a state table, a characteristic table, and an excitation table. Also, explain the difference among a Boolean equation, a state equation, a characteristic equation, and a flip-flop input equation. {QB}
-
-? A sequential circuit has one flip-flop Q, two inputs x and y, and one output S . It consists of a full-adder circuit connected to a D flip-flop, as shown in Fig . Derive the state table and state diagram of the sequential circuit. {QB}
 
 ? Explain why a group of 8 cells eliminates three variables, a group of 4 eliminates two variables, and a group of 2 eliminates one variable. Derive this rule logically rather than merely stating it. {QB}
 
 ? Given a 4-variable K-Map with several 1s and don't-care cells, describe a systematic algorithm for obtaining the minimum SOP expression, starting from identifying the largest possible groups and ending with the selection of required groups. {QB}
-
-? A sequential circuit has three flip-flops A, B, C ; one input x_in ; and one output y_out . The state diagram is shown in Fig below . The circuit is to be designed by treating the unused states as don’t-care conditions. Analyze the circuit obtained from the design to determine the effect of the unused states. {QB}
-+ (a)Use D flip-flops in the design. (b) Use JK flip-flops in the design.
-
-? Design the sequential circuit specified by the state diagram of Figure, using T flip-flops. {QB}
 
 ? Explain the operation of a 2:1 multiplexer using its block diagram, truth table, Boolean equation, and gate-level implementation. {QB}
 
@@ -164,23 +146,6 @@
 
 ? Design an asynchronously resettable D flip-flop using logic gates. {QB}
 
-? A sequential circuit with two D flip-flops A and B, two inputs, x and y ; and one output z is specified by the following next-state and output equations: {QB}
-+ A(t + 1) = xy’+ xB B(t + 1) = xA + xB’ z=A
-+ (a) Draw the logic diagram of the circuit.
-+ (b) List the state table for the sequential circuit.
-+ (c) Draw the corresponding state diagram.
-
-? Derive the state table and the state diagram of the sequential circuit shown in the Figure.Explain the function that the circuit performs. {QB}
-
-? For the circuit described by the state diagram of the Figure , {QB}
-+ (a) Determine the state transitions and output sequence that will be generated when an input sequence of 010110111011110 is applied to the circuit and it is initially in the state 00.
-+ (b) Find all of the equivalent states in the Figure and draw a simpler, but equivalent, state diagram.
-+ (c) Using D flip-flops, design the equivalent machine (including its logic diagram) described by the state diagram in (b).
-
-? Design a sequential circuit with two D flip-flops A and B, and one input x_in . {QB}
-+ (a) When x_in = 0, the state of the circuit remains the same. When x_in = 1, the circuit goes through the state transitions from 00 to 01, to 11, to 10, back to 00, and repeats.
-+ (b) When x_in = 0, the state of the circuit remains the same. When x_in =1, the circuit goes through the state transitions from 00 to 11, to 01, to 10, back to 00, and repeats.
-
 ? Which of the circuits in the Figure are synchronous sequential circuits? Explain. {QB}
 
 ? Implement a full adder with two 4x1 multiplexers. {QB}
@@ -201,29 +166,11 @@
 
 ? A ring oscillator is built using five inverters instead of three, each with a propagation delay of 1 ns. Derive the oscillation period of this circuit and generalize a formula for an odd-numbered inverter loop, explaining why an even number of inverters would not oscillate in the same way. {QB}
 
-? Ben Bitdiddle has designed the circuit in the Figure to compute a registered four-input XOR function. Each two-input XOR gate has a propagation delay of 100 ps and a contamination delay of 55 ps. Each flip-flop has a setup time of 60 ps, a hold time of 20 ps, a clock-to-Q maximum delay of 70 ps, and a clock-to-Q minimum delay of 50 ps. {QB}
-+ (a) If there is no clock skew, what is the maximum operating frequency of the circuit?
-+ (b) How much clock skew can the circuit tolerate if it must operate at 2 GHz?
-+ (c) How much clock skew can the circuit tolerate before it might experience a hold time violation?
-
-? Alyssa P. Hacker points out that she can redesign the combinational logic between the registers to be faster and tolerate more clock skew. Her improved circuit also uses three two-input XORs, but they are arranged differently. What is her circuit? What is its maximum frequency if there is no clock skew? How much clock skew can the circuit tolerate before it might experience a hold time violation? {QB}
-
-? Two D flip-flops are connected back-to-back (output of the first feeding the input of the second) and share the same clock signal, but a buffer introduces a small delay between the clock reaching the first and second flip-flop. Analyze whether this circuit will function correctly as a synchronous shift register, and identify the potential failure mode this delay could introduce (hint: consider hold-time violations). {QB}
-
 ? You are asked to design a resettable, enabled D flip-flop that must also synchronously load new data only when EN is high, and reset to 0 regardless of D when RESET is high, without introducing clock glitches. Draw a gate-level design combining the enable and reset logic, and justify the order in which the reset and enable conditions should be prioritized. {QB}
 
 ? What is the difference between a latch and a flip-flop? Under what circumstances is each one preferable? {QB}
 
 ? A combinational circuit's output is mistakenly fed back into one of its own inputs without any register in the path, but the designer argues the circuit is "fast and works fine in simulation." Explain, using the concept of race conditions and propagation delay, why this design is unsafe for real hardware even if simulation shows no errors. {QB}
-
-? Given a synchronous circuit with a feedback path containing exactly one register, and a clock period that is deliberately shortened until errors appear, explain — in terms of combinational propagation delay and setup time — what determines the minimum safe clock period, and derive a general inequality relating clock period, propagation delay, and setup time for correct operation. {QB}
-
-? Ben Bitdiddle has hundreds of friends coming to his party and needs to bake cookies faster. He is considering using spatial and/or temporal parallelism. {QB}
-+ a) Spatial Parallelism: Ben asks Alyssa P. Hacker to help out.
-+ She has her own cookie tray and oven.
-+ b) Temporal Parallelism: Ben gets a second cookie tray. Once he puts one cookie tray in the oven, he starts rolling cookies on the other tray rather than waiting for the first tray to bake.
-+ c) What is the throughput and latency using spatial parallelism?
-+ Using temporal parallelism? Using both?
 
 ? Given the input waveforms shown in the Figure, sketch the output Q, of a D flip-flop. {QB}
 
@@ -276,4 +223,50 @@
 ? A synchronous sequential circuit is composed of combinational logic blocks and registers, but a designer accidentally omits a register on one of the feedback paths while keeping registers on all others. {QB}
 + Explain why this circuit fails the formal definition of a synchronous sequential circuit, and predict what kind of behavioral problems could result during operation.
 
+# Re-filed by unit to match the 2026 DLCD unit folders (FSMs and sequential timing are Unit 2, parallelism Unit 3).
+
+=== 2
+## Finite state machines
+? T Clock A sequential circuit has two JK flip-flops A and B and one input x . The circuit is described by the following flip-flop input equations: JA = x KA= B JB = x KB= A’ (a) Derive the state equations A ( t + 1) and B ( t + {QB}
+? by substituting the input equations for the J and K variables. (b) Draw the state diagram of the circuit. {QB}
+? Starting from state a, and the input sequence 01110010011, determine the output sequence for (a) The state table of the previous problem. (b) The reduced state table from the previous problem. Show that the same output sequence is obtained for both. {QB}
+? For the following state table {QB}
++ (a) Draw the corresponding state diagram.
++ (b) Tabulate the reduced state table.
++ (c) Draw the state diagram corresponding to the reduced state table.
+? A sequential circuit has one flip-flop Q, two inputs x and y, and one output S . It consists of a full-adder circuit connected to a D flip-flop, as shown in Fig . Derive the state table and state diagram of the sequential circuit. {QB}
+? A sequential circuit has three flip-flops A, B, C ; one input x_in ; and one output y_out . The state diagram is shown in Fig below . The circuit is to be designed by treating the unused states as don’t-care conditions. Analyze the circuit obtained from the design to determine the effect of the unused states. {QB}
++ (a)Use D flip-flops in the design. (b) Use JK flip-flops in the design.
+? Design the sequential circuit specified by the state diagram of Figure, using T flip-flops. {QB}
+? A sequential circuit with two D flip-flops A and B, two inputs, x and y ; and one output z is specified by the following next-state and output equations: {QB}
++ A(t + 1) = xy’+ xB B(t + 1) = xA + xB’ z=A
++ (a) Draw the logic diagram of the circuit.
++ (b) List the state table for the sequential circuit.
++ (c) Draw the corresponding state diagram.
+? Derive the state table and the state diagram of the sequential circuit shown in the Figure.Explain the function that the circuit performs. {QB}
+? For the circuit described by the state diagram of the Figure , {QB}
++ (a) Determine the state transitions and output sequence that will be generated when an input sequence of 010110111011110 is applied to the circuit and it is initially in the state 00.
++ (b) Find all of the equivalent states in the Figure and draw a simpler, but equivalent, state diagram.
++ (c) Using D flip-flops, design the equivalent machine (including its logic diagram) described by the state diagram in (b).
+? Design a sequential circuit with two D flip-flops A and B, and one input x_in . {QB}
++ (a) When x_in = 0, the state of the circuit remains the same. When x_in = 1, the circuit goes through the state transitions from 00 to 01, to 11, to 10, back to 00, and repeats.
++ (b) When x_in = 0, the state of the circuit remains the same. When x_in =1, the circuit goes through the state transitions from 00 to 11, to 01, to 10, back to 00, and repeats.
+
+## Timing of sequential logic
+? Ben Bitdiddle has designed the circuit in the Figure to compute a registered four-input XOR function. Each two-input XOR gate has a propagation delay of 100 ps and a contamination delay of 55 ps. Each flip-flop has a setup time of 60 ps, a hold time of 20 ps, a clock-to-Q maximum delay of 70 ps, and a clock-to-Q minimum delay of 50 ps. {QB}
++ (a) If there is no clock skew, what is the maximum operating frequency of the circuit?
++ (b) How much clock skew can the circuit tolerate if it must operate at 2 GHz?
++ (c) How much clock skew can the circuit tolerate before it might experience a hold time violation?
+? Alyssa P. Hacker points out that she can redesign the combinational logic between the registers to be faster and tolerate more clock skew. Her improved circuit also uses three two-input XORs, but they are arranged differently. What is her circuit? What is its maximum frequency if there is no clock skew? How much clock skew can the circuit tolerate before it might experience a hold time violation? {QB}
+? Two D flip-flops are connected back-to-back (output of the first feeding the input of the second) and share the same clock signal, but a buffer introduces a small delay between the clock reaching the first and second flip-flop. Analyze whether this circuit will function correctly as a synchronous shift register, and identify the potential failure mode this delay could introduce (hint: consider hold-time violations). {QB}
+? Given a synchronous circuit with a feedback path containing exactly one register, and a clock period that is deliberately shortened until errors appear, explain — in terms of combinational propagation delay and setup time — what determines the minimum safe clock period, and derive a general inequality relating clock period, propagation delay, and setup time for correct operation. {QB}
 ? Consider a system with two independent clock domains, each synchronous internally, that need to exchange a single data bit. Using the asynchronous-vs-synchronous design concepts discussed, explain why directly connecting a flip-flop output from one clock domain to a flip-flop input in the other domain is risky, and propose a safer approach at a conceptual level. {QB}
+
+=== 3
+## Parallelism
+? Ben Bitdiddle has hundreds of friends coming to his party and needs to bake cookies faster. He is considering using spatial and/or temporal parallelism. {QB}
++ a) Spatial Parallelism: Ben asks Alyssa P. Hacker to help out.
++ She has her own cookie tray and oven.
++ b) Temporal Parallelism: Ben gets a second cookie tray. Once he puts one cookie tray in the oven, he starts rolling cookies on the other tray rather than waiting for the first tray to bake.
++ c) What is the throughput and latency using spatial parallelism?
++ Using temporal parallelism? Using both?

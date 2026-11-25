@@ -1,14 +1,26 @@
 TITLE: DLCD Prep Book Units 3–4
 COURSE: UE25CS251A · Digital Logic and Computer Design · PES University
-H1: Two more units, one book:<br>MIPS architecture and the processor that runs it.
-INTRO: Units 3 and 4 cut down to what gets tested, following Harris & Harris as the slides do. Each card is one line; click it for the detail and, where it helps, something to drive: an assembler and disassembler that shows every field, branch and jump address calculators, a control-signal explorer for the single-cycle processor, and the multicycle control FSM stepped state by state.
-SPLIT: Unit 3 | Assembly language, operands, machine language and the R / I / J formats, logical and shift instructions, branches, loops, arrays, function calls and the stack, addressing modes, compiling, assembling and loading. ;; Unit 4 | Architectural state, single-cycle datapath and control, extending with addi and j, performance, multicycle datapath, the control FSM, multicycle performance. ;; How to use it | Revise from the last-minute sheet. Open a card when a line doesn't ring a bell. Check encodings and addresses with the helpers.
-FILTER: Filter — try funct, lui, beq, $ra, pseudo-direct, RegDst, IorD…
+H1: Two more units, one book:<br>memory, MIPS architecture and the processor that runs it.
+INTRO: Units 3 and 4 cut down to what gets tested, following Harris & Harris as the slides do. Each card is one line; click it for the detail and, where it helps, something to drive: a counter and shift register you can clock, an assembler and disassembler that shows every field, branch and jump address calculators, a control-signal explorer for the single-cycle processor, the multicycle control FSM stepped state by state, and pipeline diagrams stepped cycle by cycle.
+SPLIT: Unit 3 | Counters and shift registers, memory arrays (RAM, ROM, register files, LUTs) and logic arrays, assembly language, operands, machine language and the R / I / J formats, logical and shift instructions, branches, loops, arrays, function calls and the stack, addressing modes, parallelism, compiling, assembling and loading. ;; Unit 4 | Architectural state, single-cycle datapath and control, extending with addi and j, performance, multicycle datapath, the control FSM, multicycle performance, the pipelined processor: stages, data and control hazards, forwarding, stalls and flushes. ;; How to use it | Revise from the last-minute sheet. Open a card when a line doesn't ring a bell. Check encodings and addresses with the helpers.
+FILTER: Filter — try counter, ROM, funct, beq, $ra, pseudo-direct, IorD, forwarding…
 JS: fields.js,dlcd.js
-FOOT: Built from the DLCD Unit 3 and Unit 4 combined slides (UE25CS251A), which follow Harris & Harris, Digital Design and Computer Architecture, 2nd edition. The helpers reproduce the slides' numbers: add $s0, $s1, $s2 = 0x02328020, j to 0x004000A0 = 0x08100028, single-cycle T_c = 925 ps and 92.5 s, and the multicycle state sequence S0–S11.
+FOOT: Built from the DLCD Unit 3 and Unit 4 slides (UE25CS251A, units as in the 2026 slide folders), which follow Harris & Harris, Digital Design and Computer Architecture, 2nd edition. The helpers reproduce the slides' numbers: add $s0, $s1, $s2 = 0x02328020, j to 0x004000A0 = 0x08100028, single-cycle T_c = 925 ps and 92.5 s, and the multicycle state sequence S0–S11.
 === start | Start here | The one-liners MCQs are built on, and helpers for encodings and addresses
 ## facts | Last-minute revision sheet | filterable
 > One row per fact that can become a question.
+### Unit 3: sequential building blocks and memory
+:: Counter :: An adder (+1) feeding a register: increments on every clock edge. Used for the PC, timers, clock division.
+:: Synchronous vs ripple counter :: Synchronous: one clock drives every flip-flop, outputs change together. **Ripple** (asynchronous): only the first flip-flop gets the clock; each next one is clocked by the previous output, so delays add up and outputs change one after another.
+:: Ripple counter wiring :: T = 1 (toggle) flip-flops. Falling-edge flip-flops: clock the next from **Q** to count up, from Q′ to count down. Rising-edge: the reverse. Each stage halves the frequency (f/2, f/4, …).
+:: Synchronous counter design :: From the excitation table. 2-bit up with JK: J0 = K0 = 1, J1 = K1 = Q0. 3-bit up with T: T0 = 1, T1 = Q0, T2 = Q1Q0.
+:: Shift register :: Flip-flops in series: serial-in / parallel-out, or with a load input parallel-in / serial-out. **Scan chains** use them for testing.
+:: Memory array :: N address bits and M data bits → **2^(N) words × M bits**. Wordlines select the row; bitlines carry the data.
+:: Memory types :: **DRAM**: bit on a capacitor, needs refresh, densest. **SRAM**: cross-coupled inverters, faster, 6 transistors. **ROM / flash**: non-volatile. RAM is volatile.
+:: DRAM vs SRAM speed :: DRAM reads are slow and destructive (a tiny charge must be sensed and written back) and it needs refresh. **SDRAM** is clocked; **DDR** SDRAM transfers on both clock edges.
+:: ROM types :: Mask ROM (fixed at the factory) · **PROM** (fuses, program once) · **EPROM** (erase with UV light) · **EEPROM** (erase electrically, bit by bit) · **flash** (EEPROM erased in blocks: cheaper, denser).
+:: ROM dot notation :: Address → decoder → one wordline per word; a dot where a wordline meets a bitline stores a 1. A 2^(N) × M ROM is an N-input, M-output truth table.
+:: Logic arrays :: **PLA**: AND array then OR array, implements SOP directly. **FPGA**: an array of LUTs + flip-flops with programmable wiring.
 ### Unit 3: architecture
 :: Architecture vs microarchitecture :: **Architecture**: the programmer's view: instruction set and operand locations. **Microarchitecture**: how it is built in hardware. One architecture, many microarchitectures.
 :: MIPS :: A **RISC** architecture (Hennessy, Stanford, 1980s): few simple instructions, 32-bit, 32 registers.
@@ -55,6 +67,9 @@ FOOT: Built from the DLCD Unit 3 and Unit 4 combined slides (UE25CS251A), which 
 :: Translation chain :: High-level code → **compiler** → assembly → **assembler** → object file → **linker** → executable → **loader** → memory.
 :: Assembler passes :: Pass 1 assigns addresses and builds the **symbol table**; pass 2 produces machine code.
 :: Pseudoinstructions :: Convenience forms the assembler expands: `li`, `move`, `nop`, `mul`, `clear`. `nop` = `sll $0, $0, 0` = 0x00000000.
+:: Parallelism :: Spatial (duplicate hardware) or temporal (**pipelining**). Latency = time for one token; throughput = tokens per unit time.
+:: Cookie example :: Roll 5 min, bake 15 min: one baker latency 20 min, 3 trays/h. Two bakers (spatial): 6 trays/h. Pipelined, roll the next tray while one bakes (temporal): 4 trays/h, one every 15 min. Both: 8 trays/h. Latency stays 20 min.
+:: Pipelining a circuit :: T_(c) = t_(pcq) + logic + t_(setup) per stage. Slides: 0.3 + (3 + 2 + 4) + 0.2 = 9.5 ns unpipelined (105 MHz). Two stages (register after the 2 ns block): 5.5 ns and 4.5 ns → T_(c) = **5.5 ns**, 182 MHz; latency 11 ns.
 ### Unit 4: microarchitecture
 :: Architectural state :: **PC, the 32 registers, and memory**: everything a programmer can see.
 :: Datapath and control :: Datapath: registers, memories, ALU, muxes that operate on data. Control: decodes the instruction and sets the selects and enables.
@@ -85,6 +100,17 @@ FOOT: Built from the DLCD Unit 3 and Unit 4 combined slides (UE25CS251A), which 
 :: Multicycle T_(c) :: t_(pcq) + t_(mux) + max(t_(ALU) + t_(mux), t_(mem)) + t_(setup) = 30 + 25 + 250 + 20 = **325 ps**.
 :: Multicycle time :: SPECINT mix (25% load, 10% store, 11% branch, 2% jump, 52% R-type) → CPI **4.12** → 100 × 10⁹ × 4.12 × 325 ps = **133.9 s**: slower than single-cycle here.
 :: Why multicycle can lose :: The steps aren't equal in length, and every cycle pays register setup and clock-to-Q overhead.
+:: Pipeline stages :: **Fetch, Decode, Execute, Memory, Writeback**, separated by four pipeline registers; one instruction starts every cycle.
+:: Pipeline timing (slides) :: Stages 250, 150, 200, 250, 100 ps. Single-cycle: latency **950 ps**, one instruction per 950 ps. Pipelined: T_(c) = slowest stage = 250 ps, latency 5 × 250 = **1250 ps**, throughput one per **250 ps** (4 × 10⁹ per second).
+:: Register file in a pipeline :: Written in the **first half** of a cycle, read in the **second half**, so a value written back can be read in the same cycle.
+:: Signals travel together :: Every signal of an instruction moves down the pipe with it: the register written must be WriteReg**W** (from Writeback), not WriteRegE, or lw writes the wrong register.
+:: Pipelined control :: The same control unit as the single-cycle processor, in Decode; its outputs ride the pipeline registers to the stage that uses them.
+:: Hazards :: **Data** (RAW): reading a register an earlier instruction hasn't written back yet. **Control**: the next PC isn't known when the next fetch happens (beq). Cures: forwarding, stalls, flushes.
+:: Forwarding :: If rs or rt of the instruction in **Execute** matches the destination of the one in Memory (priority) or Writeback, and that one has RegWrite = 1 (and the register isn't $0), take the value from there.
+:: lw stall :: lw's data exists only at the end of Memory, too late for the next instruction's Execute: stall it **one cycle** in Decode (Fetch stalls too), put a **bubble** in Execute, then forward from Writeback.
+:: Stall logic :: lwstall = ((rsD = rtE) OR (rtD = rtE)) AND MemtoRegE; StallF = StallD = FlushE = lwstall.
+:: Control hazard :: Branch decided in Memory → **predict not taken**; if taken, flush the 3 fetched instructions (**misprediction penalty** 3). An equality comparator in Decode decides earlier: penalty 1.
+:: Pipelined performance :: T_(c) = 550 ps (Decode stage, early branch), CPI ≈ **1.15** → 100 × 10⁹ × 1.15 × 550 ps = **63.3 s** (single-cycle 92.5 s, multicycle 133.9 s).
 
 ## helpers | Helpers | encode, decode, compute addresses
 > Type your own values. Each one shows the working.
@@ -96,7 +122,29 @@ FOOT: Built from the DLCD Unit 3 and Unit 4 combined slides (UE25CS251A), which 
 ~ mcalc perf
 ~ mcalc tc1
 ~ mcalc tc2
-=== unit3 | Unit 3 | Architecture: the MIPS instruction set
+=== unit3 | Unit 3 | Sequential building blocks, memory arrays and the MIPS architecture
+## u3-seq | Counters and shift registers | sequential building blocks
+@ Counter | +1 every clock | A register whose input is its own output plus one. | counter
+- Uses: program counter, timers, dividing the clock, sequencing.
+- An N-bit counter has 2^N states, 0 … 2^N − 1, then wraps to 0.
+- **Synchronous**: every flip-flop on the one clock. Designed from excitation tables: 2-bit up with JK, J0 = K0 = 1, J1 = K1 = Q0; 3-bit up with T, T0 = 1, T1 = Q0, T2 = Q1Q0.
+- **Ripple (asynchronous)**: toggle flip-flops, each clocked by the previous output. Falling-edge flip-flops count up when clocked from Q (down from Q′); rising-edge the reverse. Simple, but the delay grows with every stage.
+- Up/down counter: add +1 or −1 (all 1s) chosen by Up. Counting by 4 adds the constant 4 (the MIPS PC).
+@ Shift register | serial ↔ parallel | Each clock moves every bit one flip-flop along. | shiftreg
+- With a Load control it becomes parallel-to-serial.
+- **Scan chain**: all flip-flops of a design linked as a shift register for testing.
+## u3-mem | Memory arrays and logic arrays | RAM, ROM, LUTs, PLA, FPGA
+@ Memory arrays | 2^N × M | An address selects one row (word) of M bits. | dcalc mem
+- A decoder asserts one wordline; each cell on that row drives its bitline.
+- **DRAM**: 1 transistor + capacitor per bit; reading destroys the value; must be refreshed.
+- **SRAM**: 6 transistors, no refresh, faster. Flip-flops: fastest, about 20 transistors.
+- **ROM**: non-volatile; a bit is the presence or absence of a transistor. In dot notation a dot on wordline × bitline stores a 1.
+- ROM family: mask ROM, PROM (fuses, once), EPROM (UV erase), EEPROM (electrical erase), flash (block erase).
+- DRAM is slower than SRAM (destructive read, refresh). SDRAM is clocked; DDR moves data on both clock edges. A register file is a small multiported SRAM.
+- A memory can act as a lookup table to implement logic.
+@ Logic arrays | PLA and FPGA | Programmable hardware: an AND–OR plane, or an array of lookup tables.
+- **PLA**: programmable AND array feeding a programmable OR array: SOP directly; combinational only.
+- **FPGA**: logic elements (LUT + flip-flop + mux) with programmable interconnect and I/O blocks; combinational and sequential logic.
 ## u3-asm | Assembly language and operands | instructions, registers, memory, constants
 @ Architecture and microarchitecture | two levels | Architecture is the programmer's view of the computer; microarchitecture is how that view is implemented.
 - An architecture is defined by its instruction set and its operand locations.
@@ -236,6 +284,11 @@ diffofsums:
 @ Pseudo-direct addressing | jumps | The instruction holds 26 bits of the target; the low 2 are 00 and the top 4 come from the PC. | mcalc jta
 - Instructions are word-aligned, so the two low bits needn't be stored.
 - A jump can't leave the current 256 MB region; `jr` can go anywhere.
+## u3-par | Parallelism | latency, throughput, pipelining
+@ Parallelism | speed by structure | Do several things at once with more hardware, or split one job into pipeline stages.
+- Token, latency, throughput. Pipelining raises throughput while slightly increasing latency.
+- Slides' cookie example: roll 5 min + bake 15 min = latency 20 min, 3 trays per hour. Two bakers (spatial): 6 per hour. Roll the next tray while one bakes (temporal): 4 per hour. Both: 8 per hour.
+- Pipelining a circuit: T_c = t_pcq + combinational delay + t_setup. Slides: blocks of 3, 2 and 4 ns with t_pcq = 0.3 ns and t_setup = 0.2 ns give 9.5 ns (105 MHz) unpipelined; with a register after the 2 ns block, stage 1 = 0.3 + 3 + 2 + 0.2 = 5.5 ns and stage 2 = 0.3 + 4 + 0.2 = 4.5 ns, so T_c = 5.5 ns (182 MHz) and latency becomes 2 × 5.5 = 11 ns.
 ## u3-load | Compiling, assembling and loading | memory map, translation
 @ The memory map | 4 GB address space | Text, global data, heap and stack each have a fixed place. | memmap
 - Global variables are reached with small offsets from $gp.
@@ -321,3 +374,30 @@ diffofsums:
 - T_c is limited by the longer of an ALU operation or a memory access, plus register overhead.
 - With the slides' numbers: 133.9 s against 92.5 s for single-cycle.
 - The real benefits are less hardware and the route to pipelining.
+## u4-pipe | Pipelined processor | stages, hazards, forwarding, stalls
+@ Pipelining the datapath | five stages | Cut the single-cycle datapath into Fetch, Decode, Execute, Memory and Writeback with a register between stages, and start a new instruction every cycle. | pipe ideal
+- Slides' numbers: stages 250, 150, 200, 250, 100 ps. Single-cycle latency 950 ps; pipelined T_c = 250 ps (the slowest stage), latency 1250 ps, but one instruction finishes every 250 ps.
+- Latency gets slightly longer (unequal stages, register overhead); throughput is close to 5× higher.
+- The register file is written in the first half of a cycle and read in the second half.
+- All of an instruction's signals must advance together: the destination register travels down as WriteRegE → WriteRegM → WriteRegW and is used in Writeback.
+- Control: the single-cycle control unit in Decode; its signals are carried along in the pipeline registers.
+@ Data hazards and forwarding | RAW | A later instruction reads a register before the earlier one has written it back; forward the result from the Memory or Writeback stage instead of waiting. | pipe fwd
+- Read after write: add $s0 … followed by and … $s0 reads the old $s0 in cycles 3 and 4; the new value is only written in cycle 5.
+- Forwarding muxes in front of the ALU, driven by a hazard unit that compares rsE / rtE with WriteRegM and WriteRegW.
+- ForwardAE = 10 if rsE ≠ 0, rsE = WriteRegM and RegWriteM; else 01 if rsE = WriteRegW and RegWriteW; else 00 (the register file). Same for B with rtE.
+- sw and beq write no register, so their results are never forwarded.
+@ The lw hazard: stall | one bubble | A load's data arrives at the end of Memory, too late for the very next instruction's Execute, so that instruction waits one cycle in Decode. | pipe stall
+- Stall Fetch and Decode (keep their pipeline registers), and clear the Execute register: a bubble that behaves like a nop.
+- lwstall = ((rsD = rtE) OR (rtD = rtE)) AND MemtoRegE; StallF = StallD = FlushE = lwstall.
+- A compiler can often hide it by putting an independent instruction after the lw.
+@ Control hazards | beq | The instruction after a branch is fetched before the branch is decided; predict not taken and flush the wrong-path instructions if it is taken. | pipe branch
+- Stalling until the decision (made in Memory) would cost 3 cycles on every branch.
+- Predict not taken: no cost when right; when taken, flush the 3 instructions behind it (the misprediction penalty).
+- Early branch: an equality comparator in Decode decides by the end of Decode, so only 1 instruction is flushed. It needs forwarding into Decode and can add stalls of its own.
+@ Pipelined performance | CPI a bit over 1 | Stalls and flushes push CPI just above 1, while the cycle shrinks to the slowest stage.
+- Textbook: T_c = 550 ps (the Decode stage with the early branch comparator), CPI ≈ 1.15.
+- 100 × 10⁹ instructions × 1.15 × 550 ps = 63.3 s, against 92.5 s single-cycle and 133.9 s multicycle.
+=== cw3 | Unit 3 — class-work problems | Exercises 5.43–6.22 from the Unit 3 sheet: counters, ROM logic, memory, machine language and MIPS programs.
+%%CW:dlcd/cw_u3.txt:3%%
+=== cw4 | Unit 4 — class-work problems | Exercises 7.1–7.30 from the Unit 4 sheet: single-cycle, multicycle and pipelined processors.
+%%CW:dlcd/cw_u4.txt:4%%

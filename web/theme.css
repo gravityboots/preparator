@@ -272,5 +272,13 @@ details.esa .body ul{padding-left:20px;margin:6px 0}
 details.esa .body li{font-size:14.5px;color:var(--ink-dim);margin-bottom:4px}
 details.esa .nosol{color:var(--ink-faint);font-style:italic}
 @media (max-width:700px){details.q.tx.esa>summary{grid-template-columns:minmax(0,1fr)}details.esa>summary .esa-figs{width:auto;flex-direction:row;flex-wrap:wrap}details.esa>summary img.thumb{width:140px}}
+/* DLCD class-work cards (pipeline/mfds.py typed(): q:/qm:/i:/f: lines): question figures as click-to-enlarge thumbnails */
+details.q.dcw>summary .cw-q p{margin:0 0 8px}
+details.q.dcw>summary .cw-q p:last-child{margin-bottom:0}
+details.q.dcw>summary .cw-q pre.m{margin:8px 0;font-size:12.5px}
+details.q.dcw>summary .cw-figs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+details.q.dcw>summary img.thumb{margin:0;width:auto;max-width:min(100%,420px);max-height:170px;cursor:zoom-in}
+details.q.dcw .body p.cw-fig{margin:10px 0}
+details.q.dcw .body img.thumb{margin:0;width:auto;max-width:min(100%,560px);max-height:420px;cursor:zoom-in}
 .lcp-lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out;animation:lcpin .15s ease}
 .lcp-lb img{max-width:100%;max-height:100%;border-radius:10px;background:#fff;padding:10px;filter:invert(.88) hue-rotate(180deg)}

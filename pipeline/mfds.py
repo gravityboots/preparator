@@ -2,6 +2,9 @@
   %%OLD:cw1%%   Unit 1–2 CW questions imported from content/mfds/la.legacy.html (+ cw12_extra.py)
   %%TYPED:u3%%  Unit 3 CW, from content/mfds/cw_u3.txt (text extracted once from the solutions PDF)
   %%TYPED:u4%%  Unit 4 CW, from content/mfds/cw_u4.txt (hand-typed: #T topic, #Q n | question, then p:/m:/a:/n: lines)
+  %%CW:<file>:<unit>%%  class work typed in the same format as cw_u4.txt (used by DLCD: content/dlcd/cw_uN.txt), with extras:
+                 q: question paragraph (raw html) · qm: question monospace line · i: img/x.png | alt (figure beside the question)
+                 f: img/x.png | alt (figure in the solution) · h: raw html in the solution
 Both emit one section per topic (## cwN-<slug> | topic | Qa–Qb), like the Unit 1–2 CW pages.
 """
 import re, os, html, runpy
@@ -25,8 +28,11 @@ def old(prefix):
             out.append('% '+str(d).replace('\n','&#10;'))
     return '\n'.join(out)
 
-def qhtml(lab,q,body,badge=''):
-    return '%% <details class="q tx"><summary><span class="qid">%s</span>%s%s</summary><div class="body">%s</div></details>'%(lab,q,badge,body.replace('\n','&#10;'))
+def qhtml(lab,q,body,badge='',cls=''):
+    return '%% <details class="q tx%s"><summary><span class="qid">%s</span>%s%s</summary><div class="body">%s</div></details>'%(' '+cls if cls else '',lab,q.replace('\n','&#10;'),badge,body.replace('\n','&#10;'))
+def fig(t,cls='thumb'):
+    src,_,alt=t.partition(' | ')
+    return '<img class="%s" loading="lazy" alt="%s (click to enlarge)" src="%s">'%(cls,html.escape(alt or 'figure',quote=True),html.escape(src.strip(),quote=True))
 def blocks(items):
     out=[];pre=[]
     def fl():
@@ -37,9 +43,11 @@ def blocks(items):
             fl()
             if k=='a': out.append('<div class="ans"><b>Answer</b> %s</div>'%t)
             elif k=='n': out.append('<p class="note">%s</p>'%t)
+            elif k=='f': out.append('<p class="cw-fig">%s</p>'%fig(t))
+            elif k=='h': out.append(t)
             else: out.append('<p>%s</p>'%t)
     fl(); return ''.join(out)
-def sections(unit, topics):
+def sections(unit, topics, prefix='Q'):
     """topics = [(title, [(n, question html line)])] → one DSL section per topic, tagged with its question range."""
     out=[]; used=set()
     for title,qs in topics:
@@ -48,20 +56,33 @@ def sections(unit, topics):
         slug='-'.join(slug[:3]); s=slug; k=2
         while s in used: s='%s-%d'%(slug,k); k+=1
         used.add(s); a,b=qs[0][0],qs[-1][0]
-        out.append('## cw%d-%s | %s | %s'%(unit,s,title,'Q%d'%a if a==b else 'Q%d–Q%d'%(a,b)))
+        out.append('## cw%d-%s | %s | %s'%(unit,s,title,'%s%s'%(prefix,a) if a==b else '%s%s–%s%s'%(prefix,a,prefix if prefix=='Q' else '',b)))
         out+=[h for _,h in qs]
     return '\n'.join(out)
-def typed_u4():
+def typed(path, unit, prefix='Q', cls=''):
+    """#T topic, #Q label | question, then question lines (q:/qm:/i:) and solution lines (p:/m:/a:/n:/f:/h:)."""
     topics=[];cur=None
     def done():
-        if cur: topics[-1][1].append((int(cur[0]),qhtml(cur[0],cur[1],blocks(cur[2]))))
-    for ln in open(os.path.join(M,'cw_u4.txt'),encoding='utf8').read().split('\n'):
+        if not cur: return
+        lab,q,qx,sol=cur; parts=[];pre=[]
+        for k,t in qx+[('q',None)]:
+            if k!='qm' and pre: parts.append('<pre class="m">%s</pre>'%html.escape('\n'.join(pre),quote=False)); pre.clear()
+            if k=='qm': pre.append(t)
+            elif k=='q' and t is not None: parts.append('<p>%s</p>'%t)
+        figs=[fig(t) for k,t in qx if k=='i']
+        if parts or figs:
+            q='<span class="cw-q"><p>%s</p>%s</span>%s'%(q,''.join(parts),'<span class="cw-figs">%s</span>'%''.join(figs) if figs else '')
+        topics[-1][1].append((lab,qhtml(lab,q,blocks(sol),cls=cls)))
+    for ln in open(path,encoding='utf8').read().split('\n'):
         if ln.startswith('#T '): done(); cur=None; topics.append((ln[3:].strip(),[]))
         elif ln.startswith('#Q '):
-            done(); n,q=ln[3:].split(' | ',1); cur=[n,html.escape(q,quote=False),[]]
-        elif ln[:2] in('p:','m:','a:','n:'): cur[2].append((ln[0],ln[3:]))
+            done(); n,q=ln[3:].split(' | ',1); cur=[n.strip(),html.escape(q,quote=False),[],[]]
+        elif ln.startswith('qm:'): cur[2].append(('qm',ln[4:]))
+        elif ln[:2] in('q:','i:'): cur[2].append((ln[0],ln[3:]))
+        elif ln[:2] in('p:','m:','a:','n:','f:','h:'): cur[3].append((ln[0],ln[3:]))
     done()
-    return sections(4,topics)
+    return sections(unit,topics,prefix)
+def typed_u4(): return typed(os.path.join(M,'cw_u4.txt'),4)
 FIX3={5:('Z = (0.50−0.51)/0.0724','Z = (0.50−0.66)/0.0724','The printed key writes 0.51 in this line; the mean is 0.66, and the value −2.2095 is what 0.66 gives.'),
       28:('according to E=1/√n','because E is proportional to 1/√n',None)}
 TOP3={'Sample, Population, Types of Population':'Samples, populations & their types','Sampling Methods (Random Sampling)':'Sampling methods',
@@ -112,6 +133,7 @@ def make(src, out):
     s=open(src,encoding='utf8').read()
     s=s.replace('%%TYPED:u3%%',typed_u3() if '%%TYPED:u3%%' in s else '').replace('%%TYPED:u4%%',typed_u4() if '%%TYPED:u4%%' in s else '')
     s=re.sub(r'%%OLD:(\w+)%%',lambda m:old(m.group(1)+'-'),s)
+    s=re.sub(r'%%CW:([\w/.]+):(\d)%%',lambda m:typed(os.path.join(CONTENT,m.group(1)),int(m.group(2)),'Ex ','dcw'),s)
     os.makedirs(WORK,exist_ok=True)
     tmp=os.path.join(WORK,'_'+os.path.basename(out).replace('.html','.txt'))   # expanded DSL, kept for debugging
     open(tmp,'w',encoding='utf8').write(s)

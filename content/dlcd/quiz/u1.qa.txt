@@ -5,7 +5,7 @@
 > A digital circuit is a network of elements that processes discrete-valued variables, generally represented using binary values 0 and 1.
 > A digital circuit can be viewed as a black box having:
 
-## A timing specification
+## General
 ? A digital control system has three inputs A, B, C. The output Y must be HIGH whenever at least two of the inputs are HIGH. Obtain the truth table and derive the Boolean equation in sum-of-products form. {QA}
 > Since the output is HIGH whenever at least two inputs are HIGH, the required input combinations are 011, 101, 110, and 111.
 > Truth table:
@@ -249,6 +249,10 @@
 > Frequency:
 > f = 1/T = 1/(12 × 10^-9) ≈ 83.33 MHz The circuit is not a stable combinational circuit because the output of each inverter is fed back into the input of another. The feedback prevents a stable Boolean assignment and causes the signal to continually propagate around the loop, producing oscillation.
 
+# Re-filed by unit to match the 2026 DLCD unit folders (FSMs and sequential timing are Unit 2, parallelism Unit 3).
+
+=== 2
+## Finite state machines
 ? An elevator controller is designed for a building containing 25 floors, but floor 13 does not exist. The controller must remember the current floor. Determine the minimum number of state bits required and explain your reasoning. {QA}
 > The controller must represent 25 valid floor positions.
 > The number of state bits N must satisfy:

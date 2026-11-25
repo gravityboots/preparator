@@ -1,11 +1,11 @@
 TITLE: DLCD Prep Book Units 1–2
 COURSE: UE25CS251A · Digital Logic and Computer Design · PES University
-H1: Two units, one book:<br>gates, flip-flops, state machines and building blocks.
-INTRO: Units 1 and 2 cut down to what gets tested, following Harris & Harris as the slides do. Each card is one line; click it for the detail and, where it helps, a circuit you can drive: a K-map that minimises as you click, latches and flip-flops with live waveforms, a clockable FSM, adders, shifters and counters.
-SPLIT: Unit 1 | Boolean equations, SOP and POS, Boolean algebra, K-maps, combinational blocks, timing, latches, flip-flops, synchronous sequential logic. ;; Unit 2 | Finite state machines, sequential timing, adders, subtractors, comparators, ALU, shifters, multipliers, number systems, counters, shift registers, memory and logic arrays. ;; How to use it | Revise from the last-minute sheet. Open a card when a line doesn't ring a bell. Check numericals with the helpers.
+H1: Two units, one book:<br>gates, flip-flops, state machines and arithmetic.
+INTRO: Units 1 and 2 cut down to what gets tested, following Harris & Harris as the slides do. Each card is one line; click it for the detail and, where it helps, a circuit you can drive: a K-map that minimises as you click, latches and flip-flops with live waveforms, a clockable FSM, adders, shifters and number converters.
+SPLIT: Unit 1 | Boolean equations, SOP and POS, Boolean algebra, K-maps, combinational blocks (mux, decoder, encoders), timing, latches, flip-flops and their conversions, synchronous sequential logic. ;; Unit 2 | Finite state machines, sequential timing, adders, subtractors, comparators, ALU, shifters, multipliers and dividers, fixed and floating-point numbers. ;; How to use it | Revise from the last-minute sheet. Open a card when a line doesn't ring a bell. Check numericals with the helpers.
 FILTER: Filter — try minterm, K-map, latch, setup, Moore, lookahead, ALU…
 JS: fields.js,dlcd.js
-FOOT: Built from the DLCD Unit 1 and Unit 2 combined slides (UE25CS251A), which follow Harris & Harris, Digital Design and Computer Architecture, 2nd edition. The helpers reproduce the slides' numbers: y = bc + ac′, the 12 ns critical path, the 9.6 / 3.3 / 1.2 ns adder comparison, and the shifter examples on 11001. Rows marked "textbook" are standard results from the same book that MCQs often assume.
+FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 2026 slide folders), which follow Harris & Harris, Digital Design and Computer Architecture, 2nd edition. The helpers reproduce the slides' numbers: y = bc + ac′, the 12 ns critical path, the 9.6 / 3.3 / 1.2 ns adder comparison, and the shifter examples on 11001. Rows marked "textbook" are standard results from the same book that MCQs often assume.
 === start | Start here | The one-liners MCQs are built on, and helpers for the numericals
 ## facts | Last-minute revision sheet | filterable
 > One row per fact that can become a question.
@@ -31,6 +31,9 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 combined slides (UE25CS251A), which 
 :: X and Z :: X: **contention** or unknown (both 0 and 1 driven) — a bug. Z: **floating**, high impedance, as from a disabled tristate buffer.
 :: Multiplexer :: Selects one of N inputs with **log₂N** select lines. A 2^(N):1 mux can implement any N-input function as a lookup table.
 :: Decoder :: N inputs → 2^(N) outputs, **one-hot**; each output is a minterm, so decoder + OR gates makes any function.
+:: Mux sizing :: An N-input function fits a **2^(N−1):1** mux: N − 1 variables on the selects, the last one (or its complement, 0 or 1) on each data input. An 8:1 mux built from 2:1 muxes needs **7**.
+:: Encoder :: The reverse of a decoder: 2^(N) inputs, exactly one of them 1 → its N-bit index. 4:2: A1 = Y3 + Y2, A0 = Y3 + Y1. 8:3: A2 = Y7 + Y6 + Y5 + Y4. Decimal→BCD: 10 inputs, 4 outputs.
+:: Priority encoder :: Several inputs may be 1: outputs the index of the **highest** one, plus a valid bit V (0 when no input is 1). 4:2: A1 = Y3 + Y2, A0 = Y3 + Y2′Y1, V = Y3 + Y2 + Y1 + Y0.
 :: Propagation delay t_(pd) :: **Maximum** time from an input change until the output reaches its final value: the **critical (longest) path**.
 :: Contamination delay t_(cd) :: **Minimum** time from an input change until the output starts to change: the **short path**.
 :: Slides' delay example :: Longest path = max(5, 8) + 4 = **12 ns**.
@@ -46,6 +49,8 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 combined slides (UE25CS251A), which 
 :: Enabled / resettable flip-flop :: EN = 0 keeps the old value. Reset forces Q = 0: **synchronous** (at the clock edge) or **asynchronous** (immediately).
 :: T and JK flip-flops :: T = 1 toggles. JK: 00 hold, 01 reset, 10 set, **11 toggle**. [[textbook]]
 :: Characteristic equations :: D: Q⁺ = D. T: Q⁺ = T ⊕ Q. JK: Q⁺ = JQ′ + K′Q. SR: Q⁺ = S + R′Q. [[textbook]]
+:: Excitation tables :: Inputs needed for each change Q → Q⁺. JK: 0→0 **0X**, 0→1 **1X**, 1→0 **X1**, 1→1 **X0**. SR: 0X, 10, 01, X0. T = Q ⊕ Q⁺. D = Q⁺.
+:: Flip-flop conversion :: Target's characteristic table + the available flip-flop's excitation table → K-map its inputs. D→JK: **D = JQ′ + K′Q**. JK→D: J = D, K = D′. JK→T: J = K = T. D→T: D = T ⊕ Q.
 :: Problem circuits :: A ring of 3 inverters is **astable** (it oscillates: period 6 ns with 1 ns gates). Cyclic paths can also cause **races**.
 :: Synchronous sequential circuit :: Every element is a register or combinational; at least one register; all registers share one clock; **every cyclic path contains a register**.
 :: Why synchronous :: Breaking loops with clocked registers removes races, provided the clock period is long enough.
@@ -62,10 +67,10 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 combined slides (UE25CS251A), which 
 :: Hold constraint :: t_(ccq) + t_(cd) ≥ t_(hold) (+ skew). Independent of the clock period: fixed by adding delay, not by slowing the clock.
 :: Clock skew :: The clock reaches different registers at different times; it eats into both constraints.
 :: Metastability :: Violating setup or hold can leave Q between 0 and 1 for an unbounded time. A **synchroniser** (two flip-flops in series) makes failure very unlikely; MTBF grows exponentially with the wait.
-:: Parallelism :: Spatial (duplicate hardware) or temporal (**pipelining**). Latency = time for one token; throughput = tokens per unit time.
-### Unit 2: building blocks
+### Unit 2: arithmetic and number systems
 :: Half and full adder :: Half: S = A ⊕ B, C = AB. Full: S = A ⊕ B ⊕ C_(in), C_(out) = AB + AC_(in) + BC_(in).
 :: Ripple-carry adder :: N full adders chained; t = **N × t_(FA)**: slow for large N.
+:: Ripple-carry timing :: Carry out of adder x is ready at **x · t_(carry)**; sum bit x at **(x − 1) · t_(carry) + t_(sum)**. From the gates: t_(carry) = t_(AND) + t_(OR) (two levels), t_(sum) = t_(XOR).
 :: Carry-lookahead adder :: Generate G_(i) = A_(i)B_(i), propagate P_(i) = A_(i) + B_(i), C_(i) = G_(i) + P_(i)C_(i−1). Blocks of k bits compute carries in advance.
 :: Prefix adder :: Computes all carries in **log₂N** levels; fastest and largest.
 :: 32-bit comparison :: Ripple **9.6 ns**, carry-lookahead **3.3 ns**, prefix **1.2 ns** (t_(FA) = 300 ps, gate = 100 ps).
@@ -82,11 +87,6 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 combined slides (UE25CS251A), which 
 :: Sign vs zero extension :: Sign: copy the MSB leftward (two's complement). Zero: pad with 0s (unsigned).
 :: Fixed point :: An implied binary point: 0110.1100 = 6.75.
 :: Floating point (IEEE 754 single) :: 1 sign bit, 8 exponent bits (**bias 127**), 23 fraction bits; the leading 1 is implicit. Double: 11-bit exponent (bias 1023), 52-bit fraction.
-:: Counter :: An adder (+1) feeding a register: increments on every clock edge. Used for the PC, timers, clock division.
-:: Shift register :: Flip-flops in series: serial-in / parallel-out, or with a load input parallel-in / serial-out. **Scan chains** use them for testing.
-:: Memory array :: N address bits and M data bits → **2^(N) words × M bits**. Wordlines select the row; bitlines carry the data.
-:: Memory types :: **DRAM**: bit on a capacitor, needs refresh, densest. **SRAM**: cross-coupled inverters, faster, 6 transistors. **ROM / flash**: non-volatile. RAM is volatile.
-:: Logic arrays :: **PLA**: AND array then OR array, implements SOP directly. **FPGA**: an array of LUTs + flip-flops with programmable wiring.
 
 ## helpers | Helpers | minimise, convert, time
 > Type your own values. Each one shows the working.
@@ -153,6 +153,13 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 combined slides (UE25CS251A), which 
 - Logic with a mux: use it as a lookup table, with variables on the select lines.
 @ Decoder | one-hot | A decoder turns an N-bit code into 2^N one-hot outputs. | mux dec
 - Used for memory wordlines and for building SOP logic with one OR gate per output.
+@ Encoders | one-hot → binary | An encoder outputs the index of its one active input; a priority encoder picks the highest active input.
+- 4:2 encoder: A1 = Y3 + Y2, A0 = Y3 + Y1. 8:3: A2 = Y7 + Y6 + Y5 + Y4, A1 = Y7 + Y6 + Y3 + Y2, A0 = Y7 + Y5 + Y3 + Y1.
+- Decimal-to-BCD: 10 inputs, 4 outputs (A3 = Y9 + Y8, A0 = Y9 + Y7 + Y5 + Y3 + Y1).
+- A plain encoder gives nonsense if two inputs are 1 (0110 would OR the codes 10 and 01).
+- **Priority encoder**: the highest input wins. V (valid) = 0 only when no input is 1.
++ Y3Y2Y1Y0 → A1A0 V:  0000 → XX 0 · 0001 → 00 1 · 001X → 01 1 · 01XX → 10 1 · 1XXX → 11 1
++ A1 = Y3 + Y2 · A0 = Y3 + Y2′Y1 · V = Y3 + Y2 + Y1 + Y0
 @ X and Z | illegal and floating | X means the value is unknown or contended; Z means the node is driven by nothing.
 - Contention: two outputs drive a node to opposite values → wasted power, maybe damage.
 - A **tristate buffer** outputs Z when its enable is 0, which lets several chips share a bus.
@@ -188,6 +195,11 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 combined slides (UE25CS251A), which 
 - **Enabled**: new data loads only when EN = 1 (a mux, or a gated clock).
 - **Resettable**: synchronous reset acts at the clock edge; asynchronous reset acts at once. Settable flip-flops load 1.
 - **T**: toggles when T = 1. **JK**: set, reset, hold or toggle.
+@ Flip-flop conversion | excitation tables | To build one flip-flop from another, find what the available flip-flop's inputs must be for every change the target makes.
+- Steps: write the target's characteristic table (inputs, Q → Q⁺); for each row look up the available flip-flop's excitation entry; K-map those inputs.
+- D → JK: D = JQ′ + K′Q. JK → D: J = D, K = D′. JK → T: J = K = T. D → T: D = T ⊕ Q.
++ Excitation (Q → Q⁺):  0 → 0: JK 0X, SR 0X, T 0, D 0  ·  0 → 1: JK 1X, SR 10, T 1, D 1
++ 1 → 0: JK X1, SR 01, T 1, D 0  ·  1 → 1: JK X0, SR X0, T 0, D 1
 @ Registers | N flip-flops | A bank of flip-flops with a common clock stores a multi-bit value.
 ## u1-sync | Synchronous sequential logic | rules of composition
 @ Problem circuits | astable, races | Uncontrolled feedback either oscillates or depends on which gate happens to be faster.
@@ -201,7 +213,7 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 combined slides (UE25CS251A), which 
 @ Synchronous vs asynchronous | why we choose it | Asynchronous circuits are more general but far harder to design and verify.
 - Asynchronous parts are needed between clock domains and for inputs arriving at arbitrary times.
 - Examples of synchronous sequential circuits: FSMs and pipelines. A lone flip-flop qualifies; a latch or an AND gate with feedback does not.
-=== unit2 | Unit 2 | Finite state machines and digital building blocks
+=== unit2 | Unit 2 | Finite state machines, arithmetic circuits and number systems
 ## u2-fsm | Finite state machines | Moore, Mealy, design
 @ What an FSM is | structure | A state register plus two blocks of combinational logic: next state and output.
 - M inputs, N outputs, k state bits → up to 2^k states.
@@ -238,13 +250,14 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 combined slides (UE25CS251A), which 
 @ Metastability and synchronisers | asynchronous inputs | An input that changes inside the aperture can leave the flip-flop undecided for a while.
 - The resolution time is unbounded, but the chance of still being metastable falls exponentially with time.
 - A synchroniser, two flip-flops in series, gives the first a full cycle to resolve.
-@ Parallelism | speed by structure | Do several things at once with more hardware, or split one job into pipeline stages.
-- Token, latency, throughput. Pipelining raises throughput while slightly increasing latency.
+
 ## u2-add | Adders and subtractors | ripple, lookahead, prefix
 @ Half and full adders | one bit | A full adder adds A, B and a carry-in to give a sum and a carry-out.
 - S = A ⊕ B ⊕ C_in. C_out = AB + AC_in + BC_in (the majority function).
 @ Ripple-carry adder | simple, slow | Chain N full adders; the carry must ripple through all of them. | adder
 - t_ripple = N × t_FA: 32 × 300 ps = 9.6 ns.
+- Slides' numericals with separate carry and sum delays: the carry out of adder x is ready at x·t_carry; the sum bit of adder x at (x − 1)·t_carry + t_sum. The worst case is the last sum bit (or the last carry, if later).
+- From gates: t_carry = t_AND + t_OR (C_out = AB + AC_in + BC_in is two levels), t_sum = t_XOR. E.g. 4-bit adder, t_carry = 4 ns, t_sum = 3 ns: the last carry at 4 × 4 = 16 ns, the last sum bit at 3 × 4 + 3 = 15 ns, so the worst case is 16 ns.
 @ Carry-lookahead adder | generate and propagate | Work out from A and B alone whether each block will generate or pass on a carry.
 - G_i = A_iB_i (creates a carry). P_i = A_i + B_i (passes one on). C_i = G_i + P_iC_(i−1).
 - 4-bit block: G_(3:0) = G3 + P3(G2 + P2(G1 + P1G0)); P_(3:0) = P3P2P1P0.
@@ -278,18 +291,7 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 combined slides (UE25CS251A), which 
 - Single precision: 1 + 8 + 23 bits, bias 127. Double: 1 + 11 + 52, bias 1023.
 - Special values: 0, ±∞, NaN.
 - Rounding modes: down, up, toward zero, to nearest. Adding: align exponents, add mantissas, normalise, round.
-## u2-seq | Counters, shift registers, memory and logic arrays | sequential building blocks
-@ Counter | +1 every clock | A register whose input is its own output plus one. | counter
-- Uses: program counter, timers, dividing the clock, sequencing.
-@ Shift register | serial ↔ parallel | Each clock moves every bit one flip-flop along. | shiftreg
-- With a Load control it becomes parallel-to-serial.
-- **Scan chain**: all flip-flops of a design linked as a shift register for testing.
-@ Memory arrays | 2^N × M | An address selects one row (word) of M bits. | dcalc mem
-- A decoder asserts one wordline; each cell on that row drives its bitline.
-- **DRAM**: 1 transistor + capacitor per bit; reading destroys the value; must be refreshed.
-- **SRAM**: 6 transistors, no refresh, faster. Flip-flops: fastest, about 20 transistors.
-- **ROM**: non-volatile; a bit is the presence or absence of a transistor. Flash is electrically erasable.
-- A memory can act as a lookup table to implement logic.
-@ Logic arrays | PLA and FPGA | Programmable hardware: an AND–OR plane, or an array of lookup tables.
-- **PLA**: programmable AND array feeding a programmable OR array: SOP directly; combinational only.
-- **FPGA**: logic elements (LUT + flip-flop + mux) with programmable interconnect and I/O blocks; combinational and sequential logic.
+=== cw1 | Unit 1 — class-work problems | Exercises 2.2–3.18 from the Unit 1 sheet, worked, grouped by topic. Notes mark where the slide key is wrong or differs.
+%%CW:dlcd/cw_u1.txt:1%%
+=== cw2 | Unit 2 — class-work problems | Exercises 3.19–5.34 from the Unit 2 sheet: FSMs, arithmetic circuits, HDL designs and number systems, all worked.
+%%CW:dlcd/cw_u2.txt:2%%

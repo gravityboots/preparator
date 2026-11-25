@@ -1,0 +1,76 @@
+#T Single-cycle processor
+#Q 7.1 | Suppose that one of the following control signals in the single-cycle MIPS processor has a stuck-at-0 fault, meaning that the signal is always 0, regardless of its intended value. What instructions would malfunction? Why? (a) RegWrite (b) ALUOp1 (c) MemWrite
+p: An instruction breaks if it needs that signal to be 1. From the main decoder: RegWrite = 1 for R-type, lw, addi; ALUOp = 10 only for R-type; MemWrite = 1 only for sw.
+p: <strong>(a) RegWrite</strong>: no instruction can write the register file, so R-type, lw and addi lose their results.
+p: <strong>(b) ALUOp1</strong>: R-type's ALUOp 10 becomes 00, so the ALU always adds and funct is ignored. Every R-type instruction except add gives the wrong result (add still works, by luck). lw, sw, addi (00) and beq (01) are unaffected.
+p: <strong>(c) MemWrite</strong>: data memory is never written, so sw does nothing.
+a: (a) R-type, lw, addi (b) R-type (all but add) (c) sw
+#Q 7.3(a) | Modify the single-cycle MIPS processor to implement sll. Mark up a copy of Figure 7.11 to indicate the changes to the datapath. Name any new control signals. Mark up a copy of Table 7.8 to show the changes to the main decoder. Describe any other changes that are required.
+i: img/cw-7-3.png | Figure 7.11 single-cycle MIPS processor
+q: Table 7.8, main decoder:
+qm: Instr   Op      RegWrite RegDst ALUSrc Branch MemWrite MemtoReg ALUOp
+qm: R-type  000000     1       1      0      0       0        0      10
+qm: lw      100011     1       0      1      0       0        1      00
+qm: sw      101011     0       X      1      0       1        X      00
+qm: beq     000100     0       X      0      1       0        X      01
+p: sll rd, rt, shamt is R-type (op 000000, funct 000000): rd = rt << shamt. The register file already reads rt as SrcB, writes rd (RegDst = 1) and the result comes from the ALU (MemtoReg = 0). What is missing is a shifter and the shift amount.
+p: <strong>Datapath:</strong> add a left shifter to the ALU that shifts SrcB by shamt, and route Instr10:6 (shamt) to it. The ALU result mux gets one more input, so ALUControl grows from 3 to 4 bits.
+m: ALUControl3:0   function
+m: 0000            A AND B
+m: 0001            A OR B
+m: 0010            A + B
+m: 1000            A AND B′
+m: 1001            A OR B′
+m: 1010            A − B
+m: 1011            SLT
+m: 0100            SLL (SrcB << shamt)       ← new
+p: <strong>Main decoder:</strong> no change. sll uses the R-type row as it is (RegWrite 1, RegDst 1, ALUSrc 0, ALUOp 10).
+p: <strong>ALU decoder:</strong> one new row, ALUOp = 1X with funct = 000000 → ALUControl = 0100 (the old 3-bit codes F2 F1 F0 become F2 0 F1 F0, so add is 0010 and subtract 1010).
+f: img/cw-7-3-alu-s.png | Modified ALU and ALU decoder table (slides)
+f: img/cw-7-3-dp-s.png | Figure 7.2 single-cycle processor extended for sll (slides)
+a: New: a shifter in the ALU fed by shamt = Instr10:6, a 4-bit ALUControl with SLL = 0100, and an ALU-decoder row for funct 000000. Main decoder unchanged; no new control signal beyond the wider ALUControl.
+n: nop (0x00000000) is sll $0, $0, 0, so it still does nothing: writes to $0 are discarded.
+#T Multicycle processor
+#Q 7.9 | Suppose one of the following control signals in the multicycle MIPS processor has a stuck-at-0 fault, meaning that the signal is always 0, regardless of its intended value. What instructions would malfunction? Why? (a) MemtoReg (b) ALUOp0 (c) PCSrc
+p: <strong>(a) MemtoReg</strong> is 1 only in the lw writeback state (S4). Stuck at 0, lw writes ALUOut (the address) instead of the loaded Data.
+p: <strong>(b) ALUOp0</strong> is 1 only for beq (ALUOp 01, subtract). Stuck at 0, the ALU adds A + B, so Zero is wrong and branches go the wrong way.
+p: <strong>(c) PCSrc</strong> (2 bits: 00 = ALUResult, 01 = ALUOut, 10 = jump address) stuck at 00 always loads PC + 4 from the ALU. beq needs 01 (the branch target saved in ALUOut) and j needs 10.
+a: (a) lw (b) beq (c) beq and j
+#Q 7.18 | Your friend, the crack circuit designer, has offered to redesign one of the units in the multicycle MIPS processor to be much faster. Using the delays from Table 7.6, which unit should she work on to obtain the greatest speedup of the overall processor? How fast should it be? (Making it faster than necessary is a waste of your friend's effort.) What is the cycle time of the improved processor?
+qm: Table 7.6   t_pcq 30 · t_setup 20 · t_mux 25 · t_ALU 200 · t_mem 250 · t_RFread 150 · t_RFsetup 20  (ps)
+p: Multicycle cycle time: every step is one register → mux → (ALU or memory) → register.
+m: T_c = t_pcq + t_mux + max(t_ALU + t_mux, t_mem) + t_setup
+m:     = 30 + 25 + max(200 + 25, 250) + 20
+m:     = 30 + 25 + 250 + 20 = 325 ps          (memory read is the critical step)
+p: Speeding up memory helps only until it ties with the ALU path, t_ALU + t_mux = 225 ps. Below that the ALU path sets the cycle.
+m: t_mem = 225 ps → T_c = 30 + 25 + 225 + 20 = 300 ps
+m: speedup = 325 / 300 = 1.083
+a: Improve the memory, from 250 ps to 225 ps; the cycle time drops from 325 ps to 300 ps.
+n: The slides give 300 ps → 275 ps (speedup 1.091). That leaves out the 25 ps address mux (IorD) in front of the memory. The step "memory to 225 ps" is the same either way.
+#T Pipelined processor
+#Q 7.28 | The pipelined MIPS processor is running the following program. Which registers are being written, and which are being read on the fifth cycle? addi $s1, $s2, 5 · sub $t0, $t1, $t2 · lw $t3, 15($s1) · sw $t5, 72($t0) · or $t2, $s4, $s5
+p: One instruction enters per cycle, so in cycle 5 the five instructions fill the five stages.
+m: cycle              1    2    3    4    5
+m: addi $s1,$s2,5     IF   ID   EX   MEM  WB     writes $s1
+m: sub  $t0,$t1,$t2        IF   ID   EX   MEM
+m: lw   $t3,15($s1)             IF   ID   EX
+m: sw   $t5,72($t0)                  IF   ID     reads $t0 and $t5
+m: or   $t2,$s4,$s5                       IF
+p: The register file is written in the first half of the cycle (Writeback) and read in the second half (Decode).
+a: Written: $s1 (addi, Writeback). Read: $t0 and $t5 (sw, Decode).
+n: lw uses $s1 in Execute in cycle 5, but it gets it by forwarding from addi, not by a register-file read. sw's $t0 read is stale (sub writes it only in cycle 6); it is corrected in cycle 6 by forwarding from sub's Writeback stage.
+#Q 7.30 | Using a diagram similar to Figure 7.52, show the forwarding and stalls needed to execute the following instructions on the pipelined MIPS processor. add $t0, $s0, $s1 · sub $t0, $t0, $s2 · lw $t1, 60($t0) · and $t2, $t1, $t0
+p: Find each register an instruction reads that an earlier one writes, then ask whether the value exists in time:
+m: add → sub   $t0   ALU result ready at the end of add's EX: forward from Memory stage   no stall
+m: sub → lw    $t0   forward sub's result from Memory into lw's EX                       no stall
+m: lw  → and   $t1   lw has the data only at the end of its MEM: one stall, then forward from Writeback
+m: sub → and   $t0   by then sub has written it (cycle 6), and reads it from the register file
+m:
+m: cycle               1    2    3    4    5    6    7    8    9
+m: add $t0,$s0,$s1     IF   ID   EX   MEM  WB
+m: sub $t0,$t0,$s2          IF   ID   EX   MEM  WB                  EX ← $t0 from add (MEM)
+m: lw  $t1,60($t0)               IF   ID   EX   MEM  WB             EX ← $t0 from sub (MEM)
+m: and $t2,$t1,$t0                    IF   ID   ID   EX   MEM  WB   stall; EX ← $t1 from lw (WB)
+p: During the stall the and stays in Decode, the instruction behind it stays in Fetch, and a bubble (all control signals zero) goes down the pipe.
+a: Two forwards from the Memory stage (add → sub, sub → lw), one stall for the lw → and dependence, then a forward from Writeback: 9 cycles in total.
+n: The slide's solution puts a second stall on lw and finishes in 8 cycles, which isn't possible: four instructions need at least 4 + 4 = 8 cycles even with no stalls. lw needs no stall here, because sub's result can be forwarded.

@@ -1,0 +1,3 @@
+# DLCD Unit 1 quiz. Class-work problems are imported from the CWP page.
+
+%import dlcd12 cw1-* {hp CW}

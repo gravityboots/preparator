@@ -1,0 +1,3 @@
+# DLCD Unit 3 quiz. Class-work problems are imported from the CWP page.
+
+%import dlcd34 cw3-* {hp CW}
