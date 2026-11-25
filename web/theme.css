@@ -282,3 +282,45 @@ details.q.dcw .body p.cw-fig{margin:10px 0}
 details.q.dcw .body img.thumb{margin:0;width:auto;max-width:min(100%,560px);max-height:420px;cursor:zoom-in}
 .lcp-lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out;animation:lcpin .15s ease}
 .lcp-lb img{max-width:100%;max-height:100%;border-radius:10px;background:#fff;padding:10px;filter:invert(.88) hue-rotate(180deg)}
+/* single-cycle MIPS processor (dlcd.js V.r.sc): wires grey, used path green, control blue, live values amber */
+.scp h6 u{text-decoration:none;color:var(--green)}
+.scp .scd{font-family:var(--mono);overflow:visible}
+.scp .scd text{font-size:12px;fill:var(--ink-dim);paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
+.scp .scd .sb{font-size:9px}.scp .scd .bt{font-size:10px;fill:var(--ink-faint)}.scp .scd .bn{fill:var(--ink);stroke:var(--field)}
+.scp .scd .cl{fill:var(--blue)}.scp .scd .cv{fill:var(--blue);font-weight:600}.scp .scd .vl{fill:var(--amber);font-size:10.5px}
+.scp .wl{fill:none;stroke:#3b4340;stroke-width:1.3;stroke-linejoin:round;transition:stroke .25s,stroke-width .25s}
+.scp .dt{fill:#3b4340;transition:fill .25s}
+.scp .w.on .wl{stroke:var(--green);stroke-width:2.4}.scp .w.on .dt{fill:var(--green)}
+.scp .w.on.past .wl{stroke:var(--green-deep);stroke-width:2}.scp .w.on.past .dt{fill:var(--green-deep)}
+.scp .cwl{fill:none;stroke:var(--blue-deep);stroke-width:1.1;stroke-linejoin:round;transition:stroke .25s,opacity .25s}
+.scp .c.on .cwl{stroke:var(--blue);stroke-width:1.6}.scp .c.x .cwl{stroke-dasharray:3 3}.scp .c.hid .cwl{opacity:.3}
+.scp .hit{fill:none;stroke:transparent;stroke-width:10;cursor:help;pointer-events:stroke}
+.scp .bx{fill:var(--field);stroke:#5d6763;stroke-width:1.2;transition:stroke .2s,fill .2s}
+.scp .ck,.scp .ckl{fill:none;stroke:#5d6763;stroke-width:1.1}
+.scp .dash{fill:none;stroke:var(--ink-faint);stroke-dasharray:4 4}
+.scp .blk{cursor:pointer;transition:opacity .25s}.scp .blk.dim{opacity:.4}.scp .blk.dim2{opacity:.32}
+.scp .blk:hover .bx{stroke:var(--ink)}.scp .blk.key .bx{stroke:var(--blue);stroke-width:1.6}
+.scp .blk.sel .bx{stroke:var(--green);fill:var(--green-wash);stroke-width:1.8}
+.scp .mi{fill:none;stroke:var(--green);stroke-width:2.2;display:none}.scp .mi.on{display:inline}
+.scp .scd text,.scp .mi{pointer-events:none}.scp .blk text{pointer-events:none}
+.scp-hv{font-size:12.5px;color:var(--ink-dim);min-height:3em;margin:6px 2px 0;line-height:1.5}
+.scp-hv b{color:var(--green);font-weight:500}.scp-hv code{color:var(--amber)}
+.scp-p{margin-top:6px}.scp-p .vo{margin-top:4px}.scp-p .vo>div>svg{max-width:470px}
+.scp-st{margin:6px 0;padding-left:20px;font-size:13px;line-height:1.55;white-space:normal}.scp-st b{color:var(--green)}
+.viz input.bad{box-shadow:inset 0 0 0 1px var(--red)}
+.scp-ov{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow:auto;padding:2vh 2vw;animation:lcpin .15s ease}
+.scp-ov>.viz.scp{max-width:1680px;margin:0 auto;background:var(--card);overflow:visible}
+.scp-ov .scp-f{overflow-x:auto}.scp-ov .scm{min-width:900px}
+@media (min-width:1200px){.scp-ov .scp-b{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:20px;align-items:start}.scp-ov .scp-p{margin-top:0;max-height:calc(96vh - 110px);overflow-y:auto}}
+/* multicycle control FSM (dlcd.js V.r.mfsm) shares the .scp look */
+.scp .mfa{fill:#4a5350}.scp .mfg{fill:var(--green)}
+.scp .wl.hl{stroke:var(--green);stroke-width:2.4}
+.scp .w.on text{fill:var(--green)}
+.scp .scd .stt{fill:var(--blue);font-weight:600;stroke:var(--field)}
+.scp .blk.vis .bx{stroke:var(--green-deep);stroke-width:1.6}.scp .blk.ext .bx{stroke-dasharray:5 3}
+.scp .blk.sel .stt{fill:var(--green)}
+.scp .blk text.lb{stroke:var(--field)}.scp .blk.sel text.lb{stroke:none}
+.scp-rt{font-family:var(--mono);font-size:12.5px;color:var(--ink);margin:2px 0 4px;white-space:normal}.scp-rt b{color:var(--green)}
+.viz.scp label input[type=checkbox]{accent-color:var(--green)}
+.scp .fsm .blk.dim{opacity:.6}
+.scp-p>b{display:block;margin-top:10px}

@@ -137,16 +137,295 @@ V.r.mcalc=function(el,a){var F={
  }[a];V.calc(el,F[0],F[1])};
 V.r.memmap=function(el){var s=V.svg(el,400,236),L=[['Reserved','0x80000000 – 0xFFFFFFFC','OS and I/O',''],['Stack ↓','top: $sp = 0x7FFFFFFC','grows down; locals, saved registers','h2'],['Dynamic data: heap ↑','from 0x10010000','grows up; malloc / new','h2'],['Global data','0x10000000; $gp = 0x10008000','globals, reached by offset from $gp','hi'],['Text','0x00400000','the program\'s machine code','hi'],['Reserved','0x00000000','','']];
  L.forEach(function(l,i){V.box(s,8,8+i*37,150,33,l[0],l[3]);V.txt(s,168,24+i*37,l[1],'s','start');V.txt(s,168,37+i*37,l[2],'s dim','start')});V.cap(el).innerHTML='The MIPS memory map. Text and globals are fixed at load time; the heap and stack grow toward each other. 2 GB of user space, 2 GB reserved.'};
-V.r.datapath=function(el){var I={R:{n:'R-type (add, sub, and, or, slt)',s:[1,1,0,0,0,0,'10',0],u:[1,1,1,0,1,0,1],m:'PC → instruction memory → read rs and rt → ALU does the funct operation → result written to <b>rd</b>.'},lw:{n:'lw',s:[1,0,1,0,0,1,'00',0],u:[1,1,1,1,1,1,1],m:'Read base rs → ALU adds the sign-extended offset → data memory <b>read</b> at that address → data written to <b>rt</b>. Uses every block: the critical path.'},sw:{n:'sw',s:[0,'X',1,0,1,'X','00',0],u:[1,1,1,1,1,1,0],m:'Read rs (base) and rt (data) → ALU computes the address → data memory <b>write</b>. No register write.'},beq:{n:'beq',s:[0,'X',0,1,0,'X','01',0],u:[1,1,1,1,1,0,0],m:'Read rs and rt → ALU <b>subtracts</b>; if Zero = 1, PCSrc = Branch AND Zero selects PC + 4 + SignImm × 4.'},addi:{n:'addi',s:[1,0,1,0,0,0,'00',0],u:[1,1,1,1,1,0,1],m:'Like lw without the memory step: ALU adds rs and the sign-extended immediate; result written to <b>rt</b>.'},j:{n:'j',s:[0,'X','X','X',0,'X','XX',1],u:[1,1,0,0,0,0,0],m:'PC ← { (PC + 4)[31:28], addr, 00 }. The ALU result is ignored.'}},
- B=['PC','Instr mem','Reg read','Sign ext','ALU','Data mem','Reg write'],SN=['RegWrite','RegDst','ALUSrc','Branch','MemWrite','MemtoReg','ALUOp','Jump'],
- SD=['write the register file','destination: 1 = rd, 0 = rt','ALU input B: 0 = register rt, 1 = SignImm','branch if Zero','write data memory','register gets: 0 = ALU result, 1 = memory data','00 add, 01 subtract, 10 use funct','PC from the jump address'],cur='R',c=V.ctl(el),s=V.svg(el,640,64),o=V.out(el),cap=V.cap(el),g;
- V.sel(c,'instruction',Object.keys(I).map(function(k){return k+'='+I[k].n}),function(e){cur=e.target.value;draw()});g=B.map(function(b,i){if(i)V.edge(s,4+i*91-9,32,4+i*91,32,0);return V.box(s,4+i*91,16,82,32,b,'')});
- function draw(){var t=I[cur];g.forEach(function(b,i){b.setAttribute('class','g '+(t.u[i]?'hi':'off'))});o.innerHTML='<table><tr>'+SN.map(function(n){return '<th>'+n+'</th>'}).join('')+'</tr><tr>'+t.s.map(function(v){return '<td class="'+(v===1?'hi':'')+'">'+v+'</td>'}).join('')+'</tr></table><div style="margin-top:6px;font-size:12px;line-height:1.5" class="dim">'+SN.map(function(n,i){return n+': '+SD[i]}).join(' · ')+'</div>';cap.innerHTML='<b>'+t.n+'</b>: '+t.m+' Green blocks are used; X = don\'t care (the result is never written, so it doesn\'t matter).'}draw()};
-V.r.multi=function(el){var ST=[['S0 Fetch','IorD = 0, ALUSrcA = 0, ALUSrcB = 01, ALUOp = 00, PCSrc = 00, <b>IRWrite, PCWrite</b>','Read the instruction at PC into the instruction register; the ALU computes PC + 4 at the same time.'],['S1 Decode','ALUSrcA = 0, ALUSrcB = 11, ALUOp = 00','Read rs and rt into A and B. The idle ALU precomputes the branch target PC + 4 + SignImm × 4.'],['S2 MemAdr','ALUSrcA = 1, ALUSrcB = 10, ALUOp = 00','ALU adds base A and SignImm; the address goes to ALUOut.'],['S3 MemRead','IorD = 1','Read memory at ALUOut into the Data register.'],['S4 MemWriteback','RegDst = 0, MemtoReg = 1, <b>RegWrite</b>','Write Data into rt.'],['S5 MemWrite','IorD = 1, <b>MemWrite</b>','Write B to memory at ALUOut.'],['S6 Execute','ALUSrcA = 1, ALUSrcB = 00, ALUOp = 10','ALU computes A op B as chosen by funct.'],['S7 ALUWriteback','RegDst = 1, MemtoReg = 0, <b>RegWrite</b>','Write ALUOut into rd.'],['S8 Branch','ALUSrcA = 1, ALUSrcB = 00, ALUOp = 01, PCSrc = 01, <b>Branch</b>','ALU subtracts A − B; if Zero, PC ← the target computed in S1.'],['S9 ADDIExecute','ALUSrcA = 1, ALUSrcB = 10, ALUOp = 00','ALU adds A and SignImm.'],['S10 ADDIWriteback','RegDst = 0, MemtoReg = 0, <b>RegWrite</b>','Write ALUOut into rt.'],['S11 Jump','PCSrc = 10, <b>PCWrite</b>','PC ← the jump target address.']],
- P={lw:[0,1,2,3,4],sw:[0,1,2,5],R:[0,1,6,7],beq:[0,1,8],addi:[0,1,9,10],j:[0,1,11]},cur='lw',c=V.ctl(el),s=V.svg(el,640,170),g=[],st,XY=[[80,30],[80,86],[240,30],[400,30],[560,30],[400,86],[240,86],[400,142],[240,142],[80,142],[560,86],[560,142]];
- V.sel(c,'instruction',['lw=lw (5 cycles)','sw=sw (4 cycles)','R=R-type (4 cycles)','beq=beq (3 cycles)','addi=addi (4 cycles)','j=j (3 cycles)'],function(e){cur=e.target.value;st.n=P[cur].length;st.go(0)});
- ST.forEach(function(x,i){var p=x[0].split(' ');g.push(V.box(s,XY[i][0]-70,XY[i][1]-21,140,42,p[0],'',p[1]))});
- st=V.step(el,5,function(i){var p=P[cur];g.forEach(function(b,k){var at=p.indexOf(k);b.setAttribute('class','g '+(at===i?'hi':at>=0&&at<i?'h2':at>=0?'':'off'))});var x=ST[p[i]];return '<b>'+x[0]+'</b>: '+x[2]+'<br>Control: '+x[1]+'.'+(i===p.length-1?' Then back to S0: <b>'+p.length+' cycles</b> for this instruction.':'')},1500);st.n=P[cur].length;st.go(0)};
+/* larger view: move a widget into a full-window overlay and back (Esc or the backdrop closes it); returns a function that adds its button */
+function bigview(el,lab){var ov=null,hold=null,b;function esc(e){if(e.key==='Escape')go(0)}
+ function go(on){if(on){hold=document.createComment('big');el.parentNode.insertBefore(hold,el);ov=V.H('div',{class:'scp-ov',role:'dialog','aria-modal':'true','aria-label':lab});
+   ov.addEventListener('click',function(e){if(e.target===ov)go(0)});ov.appendChild(el);document.body.appendChild(ov);document.documentElement.style.overflow='hidden';document.addEventListener('keydown',esc);b.textContent='✕ Close'}
+  else if(ov){hold.parentNode.insertBefore(el,hold);hold.remove();ov.remove();ov=null;document.documentElement.style.overflow='';document.removeEventListener('keydown',esc);b.textContent='⤢ Larger view'}}
+ return function(p){b=V.btn(p,'⤢ Larger view',function(){go(!ov)});return b}}
+/* ---------- single-cycle MIPS processor: the slides' full datapath + control unit (without j) ---------- */
+V.r.sc=function(el){
+ var REG={8:3,9:0,16:0x10010000,17:12,18:5,19:7},MEM={0x10010008:42},PC0=0x00400010,
+  EX=['add $s0, $s1, $s2','sub $t0, $s1, $s2','and $t1, $s1, $s2','or $s3, $s1, $s2','slt $t2, $s2, $s1','lw $t0, 8($s0)','sw $s1, 12($s0)','addi $t1, $s1, -4','beq $s1, $s2, 3','beq $t1, $0, 3'],
+  /* main decoder (slides' table): name, RegWrite, RegDst, ALUSrc, Branch, MemWrite, MemtoReg, ALUOp */
+  MD={0:['R-type',1,1,0,0,0,0,'10'],35:['lw',1,0,1,0,0,1,'00'],43:['sw',0,'X',1,0,1,'X','00'],4:['beq',0,'X',0,1,0,'X','01'],8:['addi',1,0,1,0,0,0,'00']},MO=[0,35,43,4,8],
+  SN=['RegWrite','RegDst','ALUSrc','Branch','MemWrite','MemtoReg','ALUOp'],FU={32:['add',2],34:['sub',6],36:['and',0],37:['or',1],42:['slt',7]},
+  FT=['A AND B','A OR B','A + B','not used','A AND B′','A OR B′','A − B','SLT'],
+  S,ph=0,tab='ins',WI={},CL={},BL={},MX={},VL=[],s,hv,pc,tb={};
+ function rv(r){return r?(REG[r]|0):0}
+ function fm(v){v=v|0;return v>-65536&&v<65536?String(v):hex(v)}
+ function alu(F,A,B){var bb=F&4?~B:B,sum=(A+bb+(F&4?1:0))|0,y;switch(F&3){case 0:y=A&bb;break;case 1:y=A|bb;break;case 2:y=sum;break;default:y=sum>>>31}return{y:y|0,bb:bb|0,sum:sum}}
+ function sim(w){var op=w>>>26,fn=w&63,m=MD[op],im=w&0xffff;if(!m||(op===0&&!FU[fn]))throw 0;
+  var x={w:w,op:op,rs:w>>>21&31,rt:w>>>16&31,rd:w>>>11&31,fn:fn,im:im,si:im>=32768?im-65536:im,k:m[0],c:m.slice(1)};
+  x.F=m[7]==='00'?2:m[7]==='01'?6:FU[fn][1];x.A=rv(x.rs);x.rd2=rv(x.rt);x.B=m[3]?x.si:x.rd2;var r=alu(x.F,x.A,x.B);x.y=r.y;x.bb=r.bb;x.sum=r.sum;x.zero=x.y===0?1:0;
+  x.pcsrc=m[4]&&x.zero?1:0;x.pc=PC0;x.pp4=PC0+4;x.pcb=(PC0+4+x.si*4)>>>0;x.pcn=x.pcsrc?x.pcb:x.pp4;x.rdata=MEM[x.y>>>0]||0;x.wreg=m[2]===1?x.rd:x.rt;x.result=m[6]===1?x.rdata:x.y;return x}
+ /* ---- svg helpers ---- */
+ function P(p){return 'M'+p.map(function(q){return q[0]+','+q[1]}).join(' L')}
+ function tx(par,x,y,t,cls,anc){var q=String(t).split('_'),e=V.S('text',{x:x,y:y,class:cls||'lb','text-anchor':anc||'start'},[q[0]]);if(q[1])e.appendChild(V.S('tspan',{dy:3,class:'sb'},[q[1]]));par.appendChild(e);return e}
+ function wire(sv,reg,id,phs,pts,dots){var g=V.S('g',{class:'w'});g.appendChild(V.S('path',{d:P(pts),class:'wl'}));(dots||[]).forEach(function(d){g.appendChild(V.S('circle',{cx:d[0],cy:d[1],r:2.6,class:'dt'}))});
+  sv.appendChild(g);if(reg)reg[id]={g:g,ph:phs};if(reg===WI){var h=V.S('path',{d:P(pts),class:'hit'});g.appendChild(h);h.addEventListener('mouseenter',function(){hv.innerHTML=desc(id)});h.addEventListener('mouseleave',info);h.addEventListener('click',function(){hv.innerHTML=desc(id)})}return g}
+ function ctl(sv,pts){var g=V.S('g',{class:'c'});g.appendChild(V.S('path',{d:P(pts),class:'cwl'}));sv.appendChild(g);return g}
+ function rect(x,y,w,h,rx){return V.S('rect',{x:x,y:y,width:w,height:h,rx:rx||3,class:'bx'})}
+ function poly(p){return V.S('polygon',{points:p.map(function(q){return q.join(',')}).join(' '),class:'bx'})}
+ function muxp(x,y,h){return poly([[x,y],[x+14,y+8],[x+14,y+h-8],[x,y+h]])}
+ function addp(x,y,w,h){return poly([[x,y],[x+w,y+h*.25],[x+w,y+h*.75],[x,y+h],[x,y+h*.58],[x+w*.22,y+h*.5],[x,y+h*.42]])}
+ function ck(x,y){return V.S('path',{d:'M'+x+','+y+' l6,8 l6,-8',class:'ck'})}
+ function blk(id,shape,labs,key){var g=V.S('g',{class:'blk'});g.appendChild(shape);s.appendChild(g);(labs||[]).forEach(function(l){tx(g,l[0],l[1],l[2],l[3]||'bn',l[4]||'middle')});BL[id]={g:g,key:key};
+  g.addEventListener('click',function(){if(id==='cu'||id==='alu'){tab=id;draw()}else hv.innerHTML=binfo(id)});return g}
+ function mux(id,x,ins,out){var g=BL[id].g;MX[id]=ins.map(function(y){var p=V.S('path',{d:P([[x,y],[x+14,out]]),class:'mi'});g.appendChild(p);return p})}
+ /* ---- controls ---- */
+ el.classList.add('scp');el.appendChild(V.H('h6',{},'Single-cycle MIPS processor: pick an instruction, click the <u>Control Unit</u> or the <u>ALU</u>, hover a wire for its value'));
+ var c1=V.ctl(el),c2=V.ctl(el),es=V.sel(c1,'example',EX,function(){inp.value=es.value;run()}),inp=V.inp(c1,'or type','add $s0, $s1, $s2',19,run),fb=bigview(el,'Single-cycle MIPS processor')(c1),
+  PB=['Whole cycle','1 Fetch','2 Decode','3 Execute','4 Memory','5 Write back'].map(function(l,i){return V.btn(c2,l,function(){ph=i;draw()})}),
+  bd=V.H('div',{class:'scp-b'}),fg=V.H('div',{class:'scp-f'}),pn=V.H('div',{class:'scp-p'});el.appendChild(bd);bd.appendChild(fg);bd.appendChild(pn);
+ s=V.svg(fg,1070,590);s.classList.add('scd');s.classList.add('scm');hv=V.H('div',{class:'scp-hv'});fg.appendChild(hv);
+ var c3=V.ctl(pn);[['ins','Instruction & signals'],['cu','Control unit'],['alu','ALU']].forEach(function(t){tb[t[0]]=V.btn(c3,t[1],function(){tab=t[0];draw()})});pc=V.H('div',{class:'vo'});pn.appendChild(pc);
+ /* ---- datapath wires (id, phase, points, junction dots) ---- */
+ var TAP={t_op:95,t_fn:118,t_rs:258,t_rt:300,t_rtd:390,t_rd:412,t_imm:470},BUS=[[95,118],[118,258],[258,300],[300,390],[390,412],[412,470]];
+ [['pc',1,[[166,258],[200,258]],[[180,258]]],['pca',1,[[180,258],[180,416],[200,416]]],['four',1,[[190,466],[200,466]]],['ins',1,[[300,258],[380,258]]],
+  ['pp4',1,[[240,442],[270,442],[270,514]],[[270,514]]],['pp4b',3,[[270,514],[780,514]]],['pp4m',5,[[270,514],[270,556],[92,556],[92,246],[104,246]]],
+  ['pcb',5,[[820,490],[840,490],[840,578],[80,578],[80,270],[104,270]]],['pcn',5,[[118,258],[146,258]]],
+  ['t_op',2,[[380,95],[420,95]]],['t_fn',2,[[380,118],[420,118]],[[380,118]]],['t_rs',2,[[380,258],[440,258]],[[380,258]]],['t_rt',2,[[380,300],[440,300]],[[380,300]]],
+  ['t_rtd',2,[[380,390],[590,390]],[[380,390]]],['t_rd',2,[[380,412],[590,412]],[[380,412]]],['t_imm',2,[[380,470],[440,470]]],
+  ['rd1',2,[[560,258],[720,258]]],['rd2',2,[[560,300],[630,300]],[[630,300]]],['rd2b',3,[[630,300],[660,300]]],['wd',4,[[630,300],[630,352],[850,352]]],
+  ['si',2,[[560,470],[648,470]],[[648,470]]],['si_b',3,[[648,470],[648,330],[660,330]]],['si_s',3,[[648,470],[684,470]]],['sh',3,[[724,470],[780,470]]],
+  ['srcb',3,[[674,316],[720,316]]],['ar',3,[[770,300],[815,300]],[[815,300]]],['arm',4,[[815,300],[850,300]]],['arr',5,[[815,300],[815,214],[1002,214],[1002,290],[1016,290]]],
+  ['z',3,[[770,268],[800,268],[800,84],[846,84]]],['rdd',4,[[950,320],[1016,320]]],['res',5,[[1030,305],[1046,305],[1046,540],[366,540],[366,356],[440,356]]],
+  ['wreg',5,[[604,401],[616,401],[616,436],[410,436],[410,334],[440,334]]]].forEach(function(d){wire(s,WI,d[0],d[1],d[2],d[3])});
+ BUS.forEach(function(b,i){wire(s,WI,'bus'+i,2,[[380,b[0]],[380,b[1]]])});
+ /* control lines: name, points, value position */
+ [['MemtoReg',[[490,36],[1023,36],[1023,280]],[1028,272]],['MemWrite',[[490,56],[920,56],[920,236]],[925,229]],['Branch',[[490,76],[846,76]],[840,71,'end']],
+  ['ALUControl',[[490,96],[745,96],[745,245]],[750,237]],['ALUSrc',[[490,116],[667,116],[667,290]],[672,282]],['RegDst',[[490,136],[597,136],[597,384]],[602,377]],
+  ['RegWrite',[[490,156],[500,156],[500,236]],[505,229]],['PCSrc',[[868,80],[890,80],[890,12],[111,12],[111,236]],[116,228]]].forEach(function(d,i){
+  var g=ctl(s,d[1]);if(i<7)tx(s,494,d[1][0][1]-6,d[0]==='ALUControl'?'ALUControl_2:0':d[0],'cl');CL[d[0]]={g:g,t:tx(s,d[2][0],d[2][1],'','cv',d[2][2])}});
+ CL.Zero={g:{setAttribute:function(){}},t:tx(s,840,99,'','cv','end')};tx(s,895,84,'PCSrc','cl');
+ /* blocks */
+ blk('mpc',muxp(104,232,52),[[108,250,'0','bt'],[108,274,'1','bt']]);mux('mpc',104,[246,270],258);
+ blk('pc',rect(146,236,20,44)).appendChild(ck(150,236));
+ blk('im',rect(200,236,100,114),[[206,262,'A','lb','start'],[294,262,'RD','lb','end'],[250,302,'Instruction'],[250,318,'Memory']]);
+ blk('add4',addp(200,398,40,88),[[224,446,'+']]);
+ blk('cu',rect(420,24,70,148,10),[[455,52,'Control'],[455,67,'Unit'],[426,99,'Op','lb','start'],[426,122,'Funct','lb','start']],1);
+ blk('rf',rect(440,236,120,136),[[446,262,'A1','lb','start'],[446,304,'A2','lb','start'],[446,338,'A3','lb','start'],[446,360,'WD3','lb','start'],[554,262,'RD1','lb','end'],[554,304,'RD2','lb','end'],[500,252,'WE3','lb'],[505,282,'Register'],[505,296,'File']]).appendChild(ck(446,236));
+ blk('se',poly([[440,460],[560,448],[560,492],[440,480]]),[[500,474,'Sign Extend']]);
+ blk('mdst',muxp(590,380,44),[[594,394,'0','bt'],[594,416,'1','bt']]);mux('mdst',590,[390,412],401);
+ blk('msrc',muxp(660,286,60),[[664,304,'0','bt'],[664,334,'1','bt']]);mux('msrc',660,[300,330],316);
+ blk('alu',addp(720,232,50,106),[[753,289,'ALU']],1);
+ blk('sl2',rect(684,458,40,24),[[704,474,'<<2']]);
+ blk('addb',addp(780,446,40,88),[[804,494,'+']]);
+ blk('and',V.S('path',{d:'M846,68 H856 A12,12 0 0 1 856,92 H846 Z',class:'bx'}));
+ blk('dm',rect(850,236,100,136),[[856,304,'A','lb','start'],[856,356,'WD','lb','start'],[944,324,'RD','lb','end'],[920,252,'WE','lb'],[900,280,'Data'],[900,294,'Memory']]).appendChild(ck(856,236));
+ blk('mres',muxp(1016,276,58),[[1020,294,'0','bt'],[1020,324,'1','bt']]);mux('mres',1016,[290,320],305);
+ /* static labels */
+ [[122,252,'PC′'],[170,252,'PC'],[318,252,'Instr'],[684,252,'SrcA'],[686,310,'SrcB'],[776,323,'ALUResult'],[774,262,'Zero'],[955,314,'ReadData'],[656,346,'WriteData'],
+  [568,464,'SignImm'],[276,460,'PCPlus4'],[846,494,'PCBranch'],[1040,534,'Result','lb','end'],[470,431,'WriteReg_4:0'],[156,224,'CLK','lb','middle'],[452,224,'CLK','lb','middle'],[862,224,'CLK','lb','middle'],[186,470,'4','lb','end'],
+  [384,91,'31:26','bt'],[384,114,'5:0','bt'],[384,254,'25:21','bt'],[384,296,'20:16','bt'],[384,386,'20:16','bt'],[384,408,'15:11','bt'],[384,466,'15:0','bt']].forEach(function(l){tx(s,l[0],l[1],l[2],l[3]||'lb',l[4])});
+ [[156,228,156,236],[452,228,452,236],[862,228,862,236]].forEach(function(l){s.appendChild(V.S('path',{d:P([[l[0],l[1]],[l[2],l[3]]]),class:'ckl'}))});
+ /* live values on wires: position, wire that must be on, value */
+ VL=[[122,300,'pc',function(){return hex(S.pc)}],[304,274,'ins',function(){return hex(S.w)}],[467,262,'t_rs',function(){return RN[S.rs]}],[467,304,'t_rt',function(){return RN[S.rt]}],
+  [467,338,'wreg',function(){return RN[S.wreg]}],[475,360,'res',function(){return fm(S.result)}],[604,252,'rd1',function(){return fm(S.A)}],[566,294,'rd2',function(){return fm(S.rd2)}],
+  [678,331,'srcb',function(){return fm(S.B)}],[568,486,'si',function(){return fm(S.si)}],[728,462,'sh',function(){return fm(S.si*4)}],[776,337,'ar',function(){return fm(S.y)}],
+  [955,336,'rdd',function(){return fm(S.rdata)}],[656,366,'wd',function(){return fm(S.rd2)}],[1040,554,'res',function(){return fm(S.result)},'end'],
+  [276,474,'pp4',function(){return hex(S.pp4)}],[846,508,'pcb',function(){return hex(S.pcb)}]].map(function(v){return{t:tx(s,v[0],v[1],'','vl',v[4]),w:v[2],f:v[3]}});
+ /* ---- which wires, blocks and mux inputs an instruction uses ---- */
+ function act(){var w={pc:1,ins:1,pca:1,four:1,pp4:1,pcn:1,t_op:1},b={pc:1,im:1,add4:1,cu:1,rf:1,alu:1,mpc:1,msrc:1},m={mpc:S.pcsrc},k=S.k;
+  function on(l){l.split(' ').forEach(function(x){w[x]=1})}function bo(l){l.split(' ').forEach(function(x){b[x]=1})}
+  if(S.c[6]==='10')w.t_fn=1;
+  if(k==='R-type'){on('t_rs t_rt t_rd rd1 rd2 rd2b srcb ar arr res wreg');bo('mdst mres');m.msrc=0;m.mdst=1;m.mres=0}
+  else if(k==='lw'){on('t_rs t_rtd t_imm rd1 si si_b srcb ar arm rdd res wreg');bo('se dm mdst mres');m.msrc=1;m.mdst=0;m.mres=1}
+  else if(k==='sw'){on('t_rs t_rt t_imm rd1 rd2 wd si si_b srcb ar arm');bo('se dm');m.msrc=1}
+  else if(k==='addi'){on('t_rs t_rtd t_imm rd1 si si_b srcb ar arr res wreg');bo('se mdst mres');m.msrc=1;m.mdst=0;m.mres=0}
+  else{on('t_rs t_rt t_imm rd1 rd2 rd2b srcb z si si_s sh pp4b');bo('se sl2 addb and');m.msrc=0}
+  on(S.pcsrc?'pcb':'pp4m');
+  BUS.forEach(function(r,i){for(var t in TAP)if(w[t]&&((r[1]<=258&&TAP[t]<=r[0])||(r[0]>=258&&TAP[t]>=r[1])))w['bus'+i]=1});return{w:w,b:b,m:m}}
+ function vis(p){return !ph||p<=ph}
+ function lit(reg,a){for(var k in reg){var o=reg[k],on=a[k]&&vis(o.ph);o.g.setAttribute('class','w'+(on?' on'+(ph&&o.ph<ph?' past':''):''))}}
+ /* ---- text: steps, hover info, block info ---- */
+ function opx(){var A=fm(S.A),B=fm(S.B);return S.F===7?'is '+A+' &lt; '+B+'? → '+S.y:S.F===6?A+' − '+B+' = '+fm(S.y):S.F===2?A+' + '+B+' = '+fm(S.y):S.F===1?A+' OR '+B+' = '+fm(S.y):A+' AND '+B+' = '+fm(S.y)}
+ function steps(){var k=S.k,c=S.c,r=RN,o=[];
+  o[1]='<b>Fetch</b>: PC = '+hex(S.pc)+' → instruction memory → Instr = '+hex(S.w)+'. The PC + 4 adder already gives '+hex(S.pp4)+'.';
+  o[2]='<b>Decode</b>: op = '+bin(S.op,6)+' → main decoder picks the <b>'+k+'</b> row'+(c[6]==='10'?'; funct = '+bin(S.fn,6)+' ('+FU[S.fn][0]+') goes to the ALU decoder':'')+'. Read rs = '+r[S.rs]+' → RD1 = '+fm(S.A)+(k==='R-type'||k==='sw'||k==='beq'?', rt = '+r[S.rt]+' → RD2 = '+fm(S.rd2):'')+(k!=='R-type'?'; SignImm = '+fm(S.si):'')+'.';
+  o[3]='<b>Execute</b>: ALUSrc = '+c[2]+' → SrcB = '+(c[2]?'SignImm':'RD2')+'; ALUControl = '+bin(S.F,3)+' ('+FT[S.F]+'): '+opx()+'.'+(k==='beq'?' Zero = '+S.zero+'; the branch adder gives PCBranch = '+hex(S.pp4)+' + '+fm(S.si)+' × 4 = '+hex(S.pcb)+'.':'');
+  o[4]='<b>Memory</b>: '+(k==='lw'?'read address '+hex(S.y)+' → ReadData = '+fm(S.rdata)+'.':k==='sw'?'MemWrite = 1: write '+fm(S.rd2)+' (rt = '+r[S.rt]+') to address '+hex(S.y)+' at the clock edge.':'not used (MemWrite = 0'+(c[0]?'; MemtoReg = 0 ignores ReadData':'')+').');
+  o[5]='<b>Write back</b>: '+(c[0]?'Result = '+(c[5]?'ReadData':'ALUResult')+' = '+fm(S.result)+' → '+r[S.wreg]+' ('+(c[1]?'rd':'rt')+', RegDst = '+c[1]+') at the clock edge':'nothing (RegWrite = 0)')+'. PC ← '+(S.pcsrc?'PCBranch':'PC + 4')+' = '+hex(S.pcn)+(k==='beq'?' (PCSrc = Branch AND Zero = 1 AND '+S.zero+' = '+S.pcsrc+')':'')+'.';
+  o[0]='<b>One clock cycle</b> does it all: green wires carry this instruction, blue lines are control. Pick a step above to build the path up in order.';return o}
+ function info(){hv.innerHTML=steps()[ph]}
+ function desc(k){var r=RN,t={pc:['PC',hex(S.pc)],ins:['Instr',hex(S.w)],pca:['PC → PC + 4 adder',hex(S.pc)],four:['constant','4'],pp4:['PCPlus4',hex(S.pp4)],pp4b:['PCPlus4 → branch adder',hex(S.pp4)],
+  pp4m:['PCPlus4 → PC′ mux input 0',hex(S.pp4)],pcb:['PCBranch → PC′ mux input 1',hex(S.pcb)],pcn:['PC′, loaded into PC at the clock edge',hex(S.pcn)],
+  t_op:['Instr<sub>31:26</sub> → Op',bin(S.op,6)],t_fn:['Instr<sub>5:0</sub> → Funct',bin(S.fn,6)],t_rs:['Instr<sub>25:21</sub> = rs → A1',S.rs+' = '+r[S.rs]],t_rt:['Instr<sub>20:16</sub> = rt → A2',S.rt+' = '+r[S.rt]],
+  t_rtd:['Instr<sub>20:16</sub> = rt → RegDst mux input 0',S.rt+' = '+r[S.rt]],t_rd:['Instr<sub>15:11</sub> = rd → RegDst mux input 1',S.rd+' = '+r[S.rd]],t_imm:['Instr<sub>15:0</sub> = imm → Sign Extend',hex(S.im,4)],
+  rd1:['RD1 = SrcA',r[S.rs]+' = '+fm(S.A)],rd2:['RD2',r[S.rt]+' = '+fm(S.rd2)],rd2b:['RD2 → ALUSrc mux input 0',fm(S.rd2)],wd:['WriteData (RD2) → data memory WD',fm(S.rd2)],
+  si:['SignImm',fm(S.si)+' = '+hex(S.si)],si_b:['SignImm → ALUSrc mux input 1',fm(S.si)],si_s:['SignImm → shift left 2',fm(S.si)],sh:['SignImm << 2',fm(S.si*4)],srcb:['SrcB',fm(S.B)],
+  ar:['ALUResult',fm(S.y)],arm:['ALUResult → data memory address',hex(S.y)],arr:['ALUResult → MemtoReg mux input 0',fm(S.y)],z:['Zero',S.zero],rdd:['ReadData',fm(S.rdata)],
+  res:['Result → WD3',fm(S.result)],wreg:['WriteReg → A3',S.wreg+' = '+r[S.wreg]]}[k]||['Instr bus',hex(S.w)],a=act();
+  return '<b>'+t[0]+'</b> = <code>'+t[1]+'</code>'+(a.w[k]?'':' <span class="dim">(computed, but not used by this instruction)</span>')}
+ function binfo(id){var c=S.c;return {pc:'<b>PC register</b>: holds the address of this instruction ('+hex(S.pc)+') and loads PC′ = '+hex(S.pcn)+' at the next rising clock edge.',
+  im:'<b>Instruction memory</b>: A = PC → RD = Instr = '+hex(S.w)+'. Read only, combinational.',add4:'<b>PC + 4 adder</b>: instructions are 4 bytes, so the next one is at '+hex(S.pp4)+'.',
+  rf:'<b>Register file</b>: reads A1 → RD1 and A2 → RD2 combinationally; writes WD3 into register A3 at the clock edge only when WE3 = RegWrite = 1 (now '+c[0]+').',
+  se:'<b>Sign extend</b>: copies Instr<sub>15</sub> into bits 31:16. imm = '+hex(S.im,4)+' → SignImm = '+hex(S.si)+' ('+fm(S.si)+').',
+  mdst:'<b>RegDst mux</b>: WriteReg = rt (0, I-type) or rd (1, R-type). RegDst = '+c[1]+'.',msrc:'<b>ALUSrc mux</b>: SrcB = RD2 (0) or SignImm (1). ALUSrc = '+c[2]+'.',
+  mres:'<b>MemtoReg mux</b>: Result = ALUResult (0) or ReadData (1). MemtoReg = '+c[5]+'.',mpc:'<b>PC′ mux</b>: PCPlus4 (0) or PCBranch (1), chosen by PCSrc = Branch AND Zero = '+S.pcsrc+'.',
+  sl2:'<b>Shift left 2</b>: turns the word offset into a byte offset (× 4): '+fm(S.si)+' → '+fm(S.si*4)+'.',addb:'<b>Branch adder</b>: PCBranch = PCPlus4 + (SignImm << 2) = '+hex(S.pcb)+'.',
+  and:'<b>AND gate</b>: PCSrc = Branch AND Zero = '+c[3]+' AND '+S.zero+' = '+S.pcsrc+'.',
+  dm:'<b>Data memory</b>: A = ALUResult; RD is read every cycle; WD is written at the clock edge only when WE = MemWrite = 1 (now '+c[4]+').'}[id]}
+ /* ---- detail panels ---- */
+ function row(cells,hi){return '<tr>'+cells.map(function(x){return '<td class="'+(hi?'hi':'')+'">'+x+'</td>'}).join('')+'</tr>'}
+ function insTab(){var e=enc(inp.value),c=S.c;
+  return showf(e)+'Machine code <b><code>'+hex(S.w)+'</code></b> · '+S.k+(S.k==='R-type'?' ('+FU[S.fn][0]+')':'')+
+   '<table><tr>'+SN.map(function(n){return '<th>'+n+'</th>'}).join('')+'<th>ALUControl</th><th>PCSrc</th></tr>'+row(c.concat([bin(S.F,3),S.pcsrc]).map(function(v){return v==='X'?'<span class="dim">X</span>':v}),1)+'</table>'+
+   '<ol class="scp-st">'+steps().slice(1).map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>'+
+   '<div class="dim" style="font-size:12px">Registers before: $s0 = 0x10010000, $s1 = 12, $s2 = 5, $s3 = 7, $t0 = 3, $t1 = 0, the rest 0; memory[0x10010008] = 42; PC = '+hex(PC0)+'.</div>'}
+ function cuTab(){var c=S.c,d=V.H('div',{}),sv=V.svg(d,470,250),fu=c[6]==='10';sv.classList.add('scd');
+  sv.appendChild(V.S('rect',{x:8,y:6,width:454,height:238,rx:10,class:'dash'}));tx(sv,20,26,'Control Unit','cl');
+  wire(sv,0,0,0,[[106,95],[150,95]]).setAttribute('class','w on');tx(sv,14,91,'Opcode_5:0');tx(sv,14,110,bin(S.op,6),'vl');
+  wire(sv,0,0,0,[[106,205],[150,205]]).setAttribute('class','w'+(fu?' on':''));tx(sv,14,201,'Funct_5:0');tx(sv,14,220,bin(S.fn,6)+(fu?'':' (ignored)'),'vl');
+  var g=V.S('g',{class:'blk'});g.appendChild(rect(150,36,90,118,8));sv.appendChild(g);tx(g,195,90,'Main','bn','middle');tx(g,195,106,'Decoder','bn','middle');
+  g=V.S('g',{class:'blk'+(fu?'':' dim2')});g.appendChild(rect(150,182,90,46,8));sv.appendChild(g);tx(g,195,201,'ALU','bn','middle');tx(g,195,217,'Decoder','bn','middle');
+  [['MemtoReg',5],['MemWrite',4],['Branch',3],['ALUSrc',2],['RegDst',1],['RegWrite',0]].forEach(function(o,i){var y=48+i*20,v=c[o[1]];ctl(sv,[[240,y],[262,y]]).setAttribute('class','c'+(v===1?' on':v==='X'?' x':''));var t=tx(sv,266,y+4,o[0],'cl');t.appendChild(V.S('tspan',{class:'cv'},[' = '+v]))});
+  ctl(sv,[[195,154],[195,182]]).setAttribute('class','c on');var t=tx(sv,203,173,'ALUOp_1:0','cl');t.appendChild(V.S('tspan',{class:'cv',dy:-3},[' = '+c[6]]));
+  ctl(sv,[[240,205],[262,205]]).setAttribute('class','c on');t=tx(sv,266,209,'ALUControl_2:0','cl');t.appendChild(V.S('tspan',{class:'cv',dy:-3},[' = '+bin(S.F,3)]));
+  var AD=[['00','X','010 (add)'],['X1','X','110 (subtract)'],['1X','100000 (add)','010'],['1X','100010 (sub)','110'],['1X','100100 (and)','000'],['1X','100101 (or)','001'],['1X','101010 (slt)','111']],
+   ai=c[6]==='00'?0:c[6]==='01'?1:{32:2,34:3,36:4,37:5,42:6}[S.fn];
+  return [d,'<b>Main decoder</b> (opcode → control signals and ALUOp)<table><tr><th>Instruction</th><th>Op<sub>5:0</sub></th>'+SN.map(function(n){return '<th>'+n+'</th>'}).join('')+'</tr>'+
+   MO.map(function(o){return row([MD[o][0],bin(o,6)].concat(MD[o].slice(1)),o===S.op)}).join('')+'</table><b>ALU decoder</b> (ALUOp and funct → ALUControl)<table><tr><th>ALUOp<sub>1:0</sub></th><th>Funct</th><th>ALUControl<sub>2:0</sub></th></tr>'+
+   AD.map(function(r,i){return row(r,i===ai)}).join('')+'</table><div class="cap">op = '+bin(S.op,6)+' → <b>'+S.k+'</b> row → ALUOp = '+c[6]+(fu?' (look at funct) → funct = '+bin(S.fn,6)+' ('+FU[S.fn][0]+')':c[6]==='00'?' (add)':' (subtract)')+' → ALUControl = <b>'+bin(S.F,3)+'</b>. ALUOp is never 11, so the table can use X1 and 1X; R-type funct always starts 10, so those two bits are ignored.</div>']}
+ function aluTab(){var d=V.H('div',{}),sv=V.svg(d,440,322),F=S.F,f=F&3,inv=F>>2,R={},A=fm(S.A),B=fm(S.B);sv.classList.add('scd');
+  [['a0',[[150,22],[150,150]],[[150,150]]],['aad',[[150,150],[150,170]]],['ah1',[[150,150],[287,150]],[[287,150]]],['ado',[[287,150],[287,170]]],['ah2',[[287,150],[347,150],[347,170]]],
+   ['b0',[[300,22],[300,40]],[[300,40]]],['bs',[[300,40],[300,100]]],['bi',[[300,40],[260,40],[260,56]]],['bi2',[[260,84],[260,100]]],['bb',[[280,118],[280,140]],[[280,140]]],
+   ['bad',[[280,140],[210,140],[210,170]]],['bh1',[[280,140],[303,140]],[[303,140]]],['bdo',[[303,140],[303,170]]],['bh2',[[303,140],[363,140],[363,170]]],
+   ['s',[[180,200],[180,250]],[[180,216]]],['slt',[[180,216],[130,216],[130,224]]],['slt2',[[130,242],[130,250]]],['yo',[[295,202],[295,250]]],['ya',[[355,201],[355,250]]],['y',[[245,270],[245,300]]]].forEach(function(w){wire(sv,R,w[0],0,w[1],w[2])});
+  var on={a0:1,b0:1,bb:1,y:1};on[inv?'bi':'bs']=1;if(inv)on.bi2=1;if(f>=2){on.aad=on.bad=on.s=1;if(f===3)on.slt=on.slt2=1}else{on.ah1=on.bh1=1;if(f===1)on.ado=on.bdo=1;else on.ah2=on.bh2=1}
+  for(var k in R)R[k].g.setAttribute('class','w'+(on[k]?' on':''));
+  function gb(shape,lab,used){var g=V.S('g',{class:'blk'+(used?'':' dim2')});g.appendChild(shape);sv.appendChild(g);if(lab)tx(g,lab[0],lab[1],lab[2],lab[3]||'bn','middle');return g}
+  gb(poly([[250,56],[270,56],[260,76]]),0,inv);gb(V.S('circle',{cx:260,cy:80,r:4,class:'bx'}),0,inv);
+  var m2=gb(poly([[245,100],[315,100],[305,118],[255,118]]),0,1);tx(m2,260,112,'1','bt','middle');tx(m2,300,112,'0','bt','middle');m2.appendChild(V.S('path',{d:P([[inv?260:300,100],[280,118]]),class:'mi on'}));
+  gb(poly([[130,170],[175,170],[180,178],[185,170],[230,170],[215,200],[145,200]]),[180,193,'+'],f>=2);
+  gb(V.S('path',{d:'M280,170 Q295,178 310,170 Q310,190 295,202 Q280,190 280,170 Z',class:'bx'}),0,f===1);
+  gb(V.S('path',{d:'M340,170 H370 V186 A15,15 0 0 1 340,186 Z',class:'bx'}),0,f===0);
+  gb(rect(116,224,28,18),[130,237,'ZE','bt'],f===3);
+  var m4=gb(poly([[110,250],[380,250],[366,270],[124,270]]),0,1),X=[355,295,180,130];[3,2,1,0].forEach(function(i){tx(m4,X[i],263,String(i),'bt','middle')});m4.appendChild(V.S('path',{d:P([[X[f],250],[245,270]]),class:'mi on'}));
+  ctl(sv,[[310,109],[392,109]]).setAttribute('class','c'+(inv?' on':''));tx(sv,396,113,'F_2','cl');tx(sv,396,128,String(inv),'cv');
+  ctl(sv,[[230,185],[244,185]]).setAttribute('class','c'+(inv?' on':''));tx(sv,248,189,'C_in','cl');
+  ctl(sv,[[373,260],[400,260]]).setAttribute('class','c on');tx(sv,404,264,'F_1:0','cl');tx(sv,404,280,bin(f,2),'cv');
+  [[150,14,'A = SrcA'],[300,14,'B = SrcB']].forEach(function(l){tx(sv,l[0],l[1],l[2],'lb','middle')});tx(sv,136,212,'[31]','bt');tx(sv,186,233,'S','lb');
+  tx(sv,156,64,A,'vl');tx(sv,inv?266:306,inv?36:72,B,'vl');tx(sv,286,134,fm(S.bb),'vl');if(f>=2)tx(sv,186,246,fm(S.sum),'vl');tx(sv,251,296,'Y = ALUResult = '+fm(S.y),'vl');
+  tx(sv,251,314,'Zero = (Y == 0) = '+S.zero,'cl');
+  return [d,'<table><tr><td>A</td><td><code>'+bin(S.A,32)+'</code></td><td>'+A+'</td></tr><tr><td>'+(inv?'B′':'B')+'</td><td><code>'+bin(S.bb,32)+'</code></td><td>'+fm(S.bb)+'</td></tr><tr><td><b>Y</b></td><td class="hi"><code>'+bin(S.y,32)+'</code></td><td><b>'+fm(S.y)+'</b></td></tr></table>'+
+   '<div class="cap">ALUControl = F<sub>2:0</sub> = <b>'+bin(F,3)+'</b>. F<sub>2</sub> = '+inv+(inv?' inverts B and sets the adder\'s carry-in, so the adder gives A + B′ + 1 = A − B':' passes B unchanged')+'; F<sub>1:0</sub> = '+bin(f,2)+' picks mux input '+f+' ('+['AND','OR','adder','SLT: the adder\'s sign bit, zero-extended'][f]+'): '+opx()+'. Zero = '+S.zero+(S.k==='beq'?(S.zero?': equal, so beq branches.':': not equal, so beq falls through.'):'.')+'</div>'+
+   '<table><tr><th>F<sub>2:0</sub></th><th>Function</th></tr>'+FT.map(function(n,i){return row([bin(i,3),n],i===F)}).join('')+'</table>']}
+ /* ---- redraw ---- */
+ function draw(){var a=act(),c=S.c,k;lit(WI,a.w);
+  for(k in MX)MX[k].forEach(function(p,i){p.setAttribute('class','mi'+(a.m[k]===i&&vis(k==='msrc'?3:5)?' on':''))});
+  var cv={RegWrite:c[0],RegDst:c[1],ALUSrc:c[2],Branch:c[3],MemWrite:c[4],MemtoReg:c[5],ALUControl:bin(S.F,3),PCSrc:S.pcsrc,Zero:S.zero};
+  for(k in CL){var v=cv[k],show=ph!==1;CL[k].g.setAttribute('class','c'+(!show?' hid':v==='X'?' x':/1/.test(String(v))?' on':''));CL[k].t.textContent=show?(k==='Zero'?'Zero '+v:String(v)):''}
+  for(k in BL)BL[k].g.setAttribute('class','blk'+(a.b[k]?'':' dim')+(BL[k].key?' key':'')+(k===tab?' sel':''));
+  VL.forEach(function(v){v.t.textContent=a.w[v.w]&&vis(WI[v.w].ph)?v.f():''});
+  PB.forEach(function(b,i){b.classList.toggle('on',i===ph)});for(k in tb)tb[k].classList.toggle('on',k===tab);info();
+  pc.innerHTML='';var r=tab==='cu'?cuTab():tab==='alu'?aluTab():[null,insTab()];if(r[0])pc.appendChild(r[0]);pc.insertAdjacentHTML('beforeend',r[1])}
+ function run(){try{var e=enc(inp.value);S=sim(e.w);inp.classList.remove('bad');draw()}catch(x){inp.classList.add('bad');hv.innerHTML='<span class="bad">This datapath runs add, sub, and, or, slt, lw, sw, beq and addi (j is left out).</span>'}}
+ run()};
+/* ---------- multicycle control FSM: the slides' Figure 7.39 (S0–S8) + addi and j (S9–S11, H&H Fig. 7.42), every control signal in every state ---------- */
+V.r.mfsm=function(el){
+ var REG={8:3,9:0,16:0x10010000,17:12,18:5,19:7},MEM={0x10010008:42},PC0=0x00400010,
+  EX=['lw $t0, 8($s0)','sw $s1, 12($s0)','add $s0, $s1, $s2','or $s3, $s1, $s2','beq $t1, $0, 3','beq $s1, $s2, 3','addi $t1, $s1, -4','j 0x00400040'],
+  SEL=['IorD','ALUSrcA','ALUSrcB','ALUOp','PCSrc','RegDst','MemtoReg'],ENS=['IRWrite','PCWrite','Branch','MemWrite','RegWrite'],
+  FU={32:['add',2],34:['sub',6],36:['and',0],37:['or',1],42:['slt',7]},
+  /* name, title, cx, cy, rx, ry, signals (selects that matter, asserted enables), bubble lines as on the slides, addi/j extension */
+  ST=[['S0','Fetch',165,90,118,50,{IorD:0,ALUSrcA:0,ALUSrcB:'01',ALUOp:'00',PCSrc:0,IRWrite:1,PCWrite:1},['IorD = 0, PCSrc = {0}','ALUSrcA = 0','ALUSrcB = 01, ALUOp = 00','IRWrite, PCWrite']],
+   ['S1','Decode',520,90,88,42,{ALUSrcA:0,ALUSrcB:'11',ALUOp:'00'},['ALUSrcA = 0','ALUSrcB = 11','ALUOp = 00']],
+   ['S2','MemAdr',250,255,84,40,{ALUSrcA:1,ALUSrcB:'10',ALUOp:'00'},['ALUSrcA = 1','ALUSrcB = 10','ALUOp = 00']],
+   ['S3','MemRead',80,420,66,28,{IorD:1},['IorD = 1']],
+   ['S4','MemWriteback',262,420,84,46,{RegDst:0,MemtoReg:1,RegWrite:1},['RegDst = 0','MemtoReg = 1','RegWrite']],
+   ['S5','MemWrite',440,420,70,34,{IorD:1,MemWrite:1},['IorD = 1','MemWrite']],
+   ['S6','Execute',610,255,82,40,{ALUSrcA:1,ALUSrcB:'00',ALUOp:'10'},['ALUSrcA = 1','ALUSrcB = 00','ALUOp = 10']],
+   ['S7','ALUWriteback',610,420,82,42,{RegDst:1,MemtoReg:0,RegWrite:1},['RegDst = 1','MemtoReg = 0','RegWrite']],
+   ['S8','Branch',880,90,90,52,{ALUSrcA:1,ALUSrcB:'00',ALUOp:'01',PCSrc:1,Branch:1},['ALUSrcA = 1','ALUSrcB = 00','ALUOp = 01','PCSrc = {1}','Branch']],
+   ['S9','ADDIExecute',800,255,82,40,{ALUSrcA:1,ALUSrcB:'10',ALUOp:'00'},['ALUSrcA = 1','ALUSrcB = 10','ALUOp = 00'],1],
+   ['S10','ADDIWriteback',800,420,88,42,{RegDst:0,MemtoReg:0,RegWrite:1},['RegDst = 0','MemtoReg = 0','RegWrite'],1],
+   ['S11','Jump',975,255,66,30,{PCSrc:2,PCWrite:1},['PCSrc = 10','PCWrite'],1]],
+  NX=['S1','S2 (lw, sw) · S6 (R-type) · S8 (beq)','S3 (lw) · S5 (sw)','S4','S0','S0','S7','S0','S0','S10','S0','S0'],
+  DO=['Read memory at the PC (IorD = 0) into IR (IRWrite). The idle ALU adds PC + 4 (ALUSrcA = 0, ALUSrcB = 01, ALUOp = 00) and the PC takes it (PCSrc picks ALUResult, PCWrite).',
+   'The register file reads rs and rt into A and B and the immediate is sign-extended; the opcode picks the next state. The free ALU computes the branch target PC + 4 + SignImm × 4 into ALUOut (ALUSrcA = 0, ALUSrcB = 11, ALUOp = 00).',
+   'lw and sw: the ALU adds base A and SignImm (ALUSrcA = 1, ALUSrcB = 10, ALUOp = 00); the address goes into ALUOut.',
+   'IorD = 1 sends ALUOut to the memory address; the word read lands in the Data register.',
+   'Write Data into rt: RegDst = 0, MemtoReg = 1, RegWrite.',
+   'IorD = 1 addresses memory with ALUOut and MemWrite stores B (the rt value).',
+   'The ALU computes A funct B (ALUSrcA = 1, ALUSrcB = 00, ALUOp = 10, so the ALU decoder reads funct); the result goes into ALUOut.',
+   'Write ALUOut into rd: RegDst = 1, MemtoReg = 0, RegWrite.',
+   'The ALU subtracts A − B (ALUOp = 01). PCSrc offers ALUOut (the target from S1) as PC′ and Branch loads it only if Zero: PCEn = PCWrite + Branch · Zero.',
+   'addi: the ALU adds A and SignImm (ALUSrcA = 1, ALUSrcB = 10, ALUOp = 00) into ALUOut.',
+   'Write ALUOut into rt: RegDst = 0, MemtoReg = 0, RegWrite.',
+   'PCSrc = 10 picks the jump target {PC[31:28], addr, 00} and PCWrite loads it.'],
+  ED=[[0,1,[[283,90],[432,90]]],[1,8,[[608,90],[790,90]],'Op = BEQ',699,82,'middle'],[1,2,[[452,116],[300,222]],'Op = LW or SW',368,160,'end'],[1,6,[[560,127],[600,215]],'Op = R-type',566,180,'end'],
+   [1,9,[[590,118],[760,222]],'Op = ADDI',670,198,'end'],[1,11,[[603,105],[930,226]],'Op = J',838,182,'start'],[2,3,[[195,284],[115,393]],'Op = LW',146,345,'end'],[2,5,[[300,284],[410,394]],'Op = SW',366,330,'start'],
+   [3,4,[[146,420],[178,420]]],[6,7,[[610,295],[610,378]]],[9,10,[[800,295],[800,378]]]],
+  RET={4:[[262,466],[262,490]],5:[[440,454],[440,490]],7:[[610,462],[610,490]],10:[[800,462],[800,490]],8:[[970,90],[1055,90],[1055,490]],11:[[1041,255],[1055,255],[1055,490]]},
+  PATH={lw:[0,1,2,3,4],sw:[0,1,2,5],R:[0,1,6,7],beq:[0,1,8],addi:[0,1,9,10],j:[0,1,11]},
+  ext=1,X,path=[0],snap=[],i=0,tm=null,G=[],E=[],RG={},uid='mf'+Math.random().toString(36).slice(2,7),s,hv,pn;
+ function rv(r){return r?(REG[r]|0):0}
+ function fm(v){v=v|0;return v>-65536&&v<65536?String(v):hex(v)}
+ function alu(F,A,B){var bb=F&4?~B:B,sum=(A+bb+(F&4?1:0))|0;return [A&bb,A|bb,sum,sum>>>31][F&3]|0}
+ function P(p){return 'M'+p.map(function(q){return q[0]+','+q[1]}).join(' L')}
+ function tx(par,x,y,t,cls,anc){var q=String(t).split('_'),e=V.S('text',{x:x,y:y,class:cls||'lb','text-anchor':anc||'start'},[q[0]]);if(q[1])e.appendChild(V.S('tspan',{dy:3,class:'sb'},[q[1]]));par.appendChild(e);return e}
+ function pcs(v){return ext?bin(v,2):String(v)}
+ function sig(k,n){var v=ST[k][6][n];if(v==null)return SEL.indexOf(n)>=0?'X':0;return n==='PCSrc'?pcs(v):v}
+ /* ---- controls ---- */
+ el.classList.add('scp');el.appendChild(V.H('h6',{},'Multicycle control FSM: pick an instruction and step through its cycles; click a state for its signals'));
+ var c1=V.ctl(el),c2=V.ctl(el),es=V.sel(c1,'example',EX,function(){inp.value=es.value;load()}),inp=V.inp(c1,'or type','lw $t0, 8($s0)',19,load),
+  xl=V.H('label',{},''),xb=V.H('input',{type:'checkbox','aria-label':'addi and j'});xb.checked=true;xl.appendChild(xb);xl.appendChild(document.createTextNode(' addi and j (S9–S11)'));c1.appendChild(xl);
+ xb.addEventListener('change',function(){ext=xb.checked;load()});bigview(el,'Multicycle control FSM')(c1);
+ function stop(){if(tm){clearInterval(tm);tm=null;pb.textContent='Play'}}
+ V.btn(c2,'⏮',function(){stop();go(0)});V.btn(c2,'◀ Back',function(){stop();go(i-1)});V.btn(c2,'Next ▶',function(){stop();go(i+1)});
+ var pb=V.btn(c2,'Play',function(){if(tm){stop();return}if(i>=path.length)go(0);pb.textContent='Pause';tm=setInterval(function(){if(i>=path.length)stop();else go(i+1)},1400)});
+ var bd=V.H('div',{class:'scp-b'}),fg=V.H('div',{class:'scp-f'});pn=V.H('div',{class:'scp-p vo'});el.appendChild(bd);bd.appendChild(fg);bd.appendChild(pn);
+ s=V.svg(fg,1070,505);s.classList.add('scd');s.classList.add('scm');s.classList.add('fsm');hv=V.H('div',{class:'scp-hv'});fg.appendChild(hv);
+ s.appendChild(V.S('defs',{},[['a','mfa'],['g','mfg']].map(function(m){return V.S('marker',{id:uid+m[0],viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},[V.S('path',{d:'M0,1L10,5L0,9z',class:m[1]})])})));
+ /* ---- drawing: return bus, edges, states ---- */
+ var base=V.S('g',{class:'w'});s.appendChild(base);
+ base.appendChild(V.S('path',{d:P([[1055,490],[18,490],[18,90],[47,90]]),class:'wl','marker-end':'url(#'+uid+'a)'}));
+ for(var k in RET)RG[k]={b:V.S('path',{d:P(RET[k]),class:'wl'}),h:V.S('path',{d:P(RET[k].concat([[18,490],[18,90],[47,90]])),class:'wl hl','marker-end':'url(#'+uid+'g)'})};
+ for(k in RET)base.appendChild(RG[k].b);for(k in RET)s.appendChild(RG[k].h);
+ tx(s,30,30,'Reset','lb');var rs=V.S('g',{class:'w'});rs.appendChild(V.S('path',{d:P([[60,36],[96,58]]),class:'wl','marker-end':'url(#'+uid+'a)'}));s.appendChild(rs);
+ E=ED.map(function(d){var g=V.S('g',{class:'w'}),p=V.S('path',{d:P(d[2]),class:'wl','marker-end':'url(#'+uid+'a)'});g.appendChild(p);s.appendChild(g);if(d[3])tx(g,d[4],d[5],d[3],'lb',d[6]);return{g:g,p:p,f:d[0],t:d[1]}});
+ G=ST.map(function(st,k){var g=V.S('g',{class:'blk'});g.appendChild(V.S('ellipse',{cx:st[2],cy:st[3],rx:st[4],ry:st[5],class:'bx'}));s.appendChild(g);
+  var n=st[7].length+1,o=-(n-1)*7.5;tx(g,st[2],st[3]+o+4,st[0]+': '+st[1],'stt','middle');var L=st[7].map(function(l,j){return tx(g,st[2],st[3]+o+15*(j+1)+4,l,'lb','middle')});
+  g.addEventListener('click',function(){var at=path.indexOf(k);if(at>=0){stop();go(at)}else hv.innerHTML='<b>'+st[0]+' '+st[1]+'</b>: '+DO[k]+' <span class="dim">Not on this instruction\'s path.</span>'});return{g:g,L:L}});
+ /* ---- run the instruction through its states, recording the registers after each clock edge ---- */
+ function load(){stop();try{var e=enc(inp.value),w=e.w,op=w>>>26,fn=w&63,k=op===0&&FU[fn]?'R':{35:'lw',43:'sw',4:'beq',8:'addi',2:'j'}[op];if(!k)throw 0;
+   if(!ext&&(k==='addi'||k==='j')){inp.classList.add('bad');hv.innerHTML='<span class="bad">Tick “addi and j” to run '+k+' (S9–S11 are not in the slides\' Figure 7.39).</span>';return}
+   X={w:w,k:k,op:op,fn:fn,rs:w>>>21&31,rt:w>>>16&31,rd:w>>>11&31,si:((w&0xffff)<<16)>>16};X.F=k==='R'?FU[fn][1]:k==='beq'?6:2;path=PATH[k];sim();inp.classList.remove('bad');go(0)}
+  catch(x){inp.classList.add('bad');hv.innerHTML='<span class="bad">The FSM runs add, sub, and, or, slt, lw, sw, beq, addi and j.</span>'}}
+ function sim(){var R={PC:hex(PC0),IR:'—',A:'—',B:'—',ALUOut:'—',Data:'—'},pc=PC0,A=rv(X.rs),B=rv(X.rt),si=X.si,ao=0,d=0,bt=0,r;snap=[];
+  path.forEach(function(st){var ch={},rtl='',wr='',z=null;
+   if(st===0){R.IR=hex(X.w);pc=PC0+4;R.PC=hex(pc);ch={IR:1,PC:1};rtl='IR ← Mem[PC] = '+hex(X.w)+'; ALUResult = PC + 4 = '+hex(pc)+' → PC'}
+   else if(st===1){bt=(pc+si*4)>>>0;ao=bt;R.A=fm(A);R.B=fm(B);R.ALUOut=hex(bt);ch={A:1,B:1,ALUOut:1};rtl='A ← '+RN[X.rs]+' = '+fm(A)+', B ← '+RN[X.rt]+' = '+fm(B)+'; ALUOut ← PC + SignImm × 4 = '+hex(pc)+' + '+si+' × 4 = '+hex(bt)+(X.k==='beq'?' (the branch target)':' (unused unless beq: harmless)')}
+   else if(st===2||st===9){ao=(A+si)|0;R.ALUOut=fm(ao);ch={ALUOut:1};rtl='ALUOut ← A + SignImm = '+fm(A)+' + '+si+' = '+fm(ao)}
+   else if(st===3){d=MEM[ao>>>0]||0;R.Data=fm(d);ch={Data:1};rtl='Data ← Mem[ALUOut] = Mem['+hex(ao)+'] = '+fm(d)}
+   else if(st===4){wr=RN[X.rt]+' ← '+fm(d);rtl='R['+RN[X.rt]+'] ← Data = '+fm(d)}
+   else if(st===5){wr='Mem['+hex(ao)+'] ← '+fm(B);rtl='Mem['+hex(ao)+'] ← B = '+fm(B)}
+   else if(st===6){ao=alu(X.F,A,B);R.ALUOut=fm(ao);ch={ALUOut:1};rtl='ALUOut ← A '+FU[X.fn][0]+' B = '+fm(A)+' '+FU[X.fn][0]+' '+fm(B)+' = '+fm(ao)}
+   else if(st===7){wr=RN[X.rd]+' ← '+fm(ao);rtl='R['+RN[X.rd]+'] ← ALUOut = '+fm(ao)}
+   else if(st===8){r=alu(6,A,B);z=r===0?1:0;if(z){pc=bt;R.PC=hex(pc);ch={PC:1}}rtl='ALUResult = A − B = '+fm(r)+' → Zero = '+z+'; PCEn = PCWrite + Branch · Zero = 0 + 1 · '+z+' = '+z+(z?' → PC ← ALUOut = '+hex(bt):' → PC stays '+hex(pc)+' (falls through)')}
+   else if(st===10){wr=RN[X.rt]+' ← '+fm(ao);rtl='R['+RN[X.rt]+'] ← ALUOut = '+fm(ao)}
+   else if(st===11){pc=((pc&0xF0000000)|((X.w&0x3ffffff)<<2))>>>0;R.PC=hex(pc);ch={PC:1};rtl='PC ← {PC[31:28], addr, 00} = '+hex(pc)}
+   snap.push({R:JSON.parse(JSON.stringify(R)),ch:ch,rtl:rtl,wr:wr,z:z})})}
+ /* ---- show step i (i = path.length: back to S0) ---- */
+ function go(n){i=Math.max(0,Math.min(path.length,n));var cur=path[i],back=i===path.length,last=path[path.length-1];
+  G.forEach(function(g,k){var st=ST[k],at=path.indexOf(k);g.g.style.display=st[8]&&!ext?'none':'';
+   g.g.setAttribute('class','blk'+(st[8]?' ext':'')+(k===cur||(back&&k===0)?' sel':at>=0&&at<i?' vis':at>=0?'':' dim'));
+   st[7].forEach(function(l,j){g.L[j].textContent=l.replace('{0}',pcs(0)).replace('{1}',pcs(1))})});
+  E.forEach(function(e){var a=path.indexOf(e.f),on=a>=0&&path[a+1]===e.t&&a+1<=i,hide=(ST[e.f][8]||ST[e.t][8])&&!ext;e.g.style.display=hide?'none':'';e.g.setAttribute('class','w'+(on?' on':''));e.p.setAttribute('marker-end','url(#'+uid+(on?'g':'a')+')')});
+  for(var k in RG){RG[k].b.style.display=ST[k][8]&&!ext?'none':'';RG[k].h.style.display=back&&+k===last?'':'none'}
+  var c=back?null:snap[i],F=cur==null?0:sig(cur,'ALUOp'),ac=F==='00'?'010 (add)':F==='01'?'110 (subtract)':F==='10'?bin(X.F,3)+' ('+FU[X.fn][0]+', from funct)':'X',pe=back?0:(sig(cur,'PCWrite')||(sig(cur,'Branch')&&c.z)?1:0);
+  hv.innerHTML=back?'<b>Back to S0</b>: '+(X.k==='R'?'R-type':X.k)+' took <b>'+path.length+' cycles</b> ('+path.map(function(p){return ST[p][0]}).join(' → ')+'); the next clock edge fetches the next instruction.':
+   '<b>Cycle '+(i+1)+' of '+path.length+' · '+ST[cur][0]+' '+ST[cur][1]+'</b>: '+DO[cur];
+  var rows=ST.filter(function(st){return ext||!st[8]}).map(function(st){var k=ST.indexOf(st),on=path.indexOf(k)>=0;
+   return '<tr><td class="'+(k===cur?'hi':on?'h2':'')+'">'+st[0]+' '+st[1]+'</td><td class="dim">'+bin(k,4)+'</td>'+SEL.concat(ENS).map(function(n){var v=sig(k,n);return '<td class="'+(k===cur?'hi':v==='X'||v===0&&ENS.indexOf(n)>=0?'dim':'')+'">'+v+'</td>'}).join('')+'<td class="'+(k===cur?'hi':'dim')+'">'+NX[k].replace(/ · S9.*/,'')+(k===1&&ext?' · S9 (addi) · S11 (j)':'')+'</td></tr>'}).join('');
+  var regs=['PC','IR','A','B','ALUOut','Data'],sn=back?snap[snap.length-1]:c;
+  pn.innerHTML=(back?'':'<div class="scp-rt"><b>'+ST[cur][0]+'</b> '+c.rtl+'.</div><div class="cap">ALUControl = <b>'+ac+'</b> · PCEn = PCWrite + Branch · Zero = <b>'+pe+'</b> · state register = <b>'+bin(cur,4)+'</b> · next: '+(i+1<path.length?ST[path[i+1]][0]:'S0')+'</div>')+
+   '<b>Registers after '+(back?'the last':'this')+' clock edge</b> (non-architectural: IR, A, B, ALUOut, Data)<table><tr>'+regs.map(function(r){return '<th>'+r+'</th>'}).join('')+'<th>written</th></tr><tr>'+regs.map(function(r){return '<td class="'+(!back&&sn.ch[r]?'hi':'')+'">'+sn.R[r]+'</td>'}).join('')+'<td class="'+(!back&&c.wr?'hi':'')+'">'+(back?'—':c.wr||'—')+'</td></tr></table>'+
+   '<b>Every control signal in every state</b> (selects: X = don\'t care; enables: 0 unless asserted)<table><tr><th>State</th><th>S<sub>3:0</sub></th>'+SEL.concat(ENS).map(function(n){return '<th>'+n+'</th>'}).join('')+'<th>Next state</th></tr>'+rows+'</table>'+
+   '<div class="dim" style="font-size:12px">Registers before: $s0 = 0x10010000, $s1 = 12, $s2 = 5, $t0 = 3, $t1 = 0; memory[0x10010008] = 42; PC = '+hex(PC0)+'. Blue rows: this instruction\'s states.'+(ext?' PCSrc is 2 bits once j is added: 00 ALUResult, 01 ALUOut, 10 jump target.':' PCSrc: 0 = ALUResult, 1 = ALUOut.')+'</div>'}
+ load()};
 /* ---------- pipeline diagram: step through the cycles of a scenario (ideal, fwd, stall, branch) ---------- */
 V.r.pipe=function(el,arg){var NM={F:'IF',D:'ID',E:'EX',M:'MEM',W:'WB'},
  SC={ideal:{r:[['lw $s2, 40($0)','F D E M W'],['add $s3, $s9, $s10','. F D E M W'],['sub $s4, $t1, $s5','. . F D E M W'],['and $s5, $t5, $t6','. . . F D E M W'],['sw $s6, 20($s1)','. . . . F D E M W']],a:[],

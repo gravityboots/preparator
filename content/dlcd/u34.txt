@@ -1,7 +1,7 @@
 TITLE: DLCD Prep Book Units 3–4
 COURSE: UE25CS251A · Digital Logic and Computer Design · PES University
 H1: Two more units, one book:<br>memory, MIPS architecture and the processor that runs it.
-INTRO: Units 3 and 4 cut down to what gets tested, following Harris & Harris as the slides do. Each card is one line; click it for the detail and, where it helps, something to drive: a counter and shift register you can clock, an assembler and disassembler that shows every field, branch and jump address calculators, a control-signal explorer for the single-cycle processor, the multicycle control FSM stepped state by state, and pipeline diagrams stepped cycle by cycle.
+INTRO: Units 3 and 4 cut down to what gets tested, following Harris & Harris as the slides do. Each card is one line; click it for the detail and, where it helps, something to drive: a counter and shift register you can clock, an assembler and disassembler that shows every field, branch and jump address calculators, the whole single-cycle processor to drive (datapath, control unit and ALU, instruction by instruction), the multicycle control FSM stepped state by state with every control signal and register, and pipeline diagrams stepped cycle by cycle.
 SPLIT: Unit 3 | Counters and shift registers, memory arrays (RAM, ROM, register files, LUTs) and logic arrays, assembly language, operands, machine language and the R / I / J formats, logical and shift instructions, branches, loops, arrays, function calls and the stack, addressing modes, parallelism, compiling, assembling and loading. ;; Unit 4 | Architectural state, single-cycle datapath and control, extending with addi and j, performance, multicycle datapath, the control FSM, multicycle performance, the pipelined processor: stages, data and control hazards, forwarding, stalls and flushes. ;; How to use it | Revise from the last-minute sheet. Open a card when a line doesn't ring a bell. Check encodings and addresses with the helpers.
 FILTER: Filter — try counter, ROM, funct, beq, $ra, pseudo-direct, IorD, forwarding…
 JS: fields.js,dlcd.js
@@ -324,7 +324,7 @@ diffofsums:
 - sw adds: read rt on RD2 and write it to memory (MemWrite).
 - R-type adds: a mux for the ALU's second input (ALUSrc), a mux for the write data (MemtoReg), a mux for the destination register (RegDst).
 - beq adds: shift SignImm left 2, an adder for PC + 4 + offset, and a PC mux controlled by PCSrc = Branch AND Zero.
-@ Control signals by instruction | main decoder | The opcode sets the muxes and write enables; pick an instruction to see which blocks it uses. | datapath
+@ Control signals by instruction | main decoder | The opcode sets the muxes and write enables; the processor diagram below shows each row at work.
 | Instruction | Op | RegWrite | RegDst | ALUSrc | Branch | MemWrite | MemtoReg | ALUOp
 | R-type | 000000 | 1 | 1 | 0 | 0 | 0 | 0 | 10
 | lw | 100011 | 1 | 0 | 1 | 0 | 0 | 1 | 00
@@ -342,6 +342,7 @@ diffofsums:
 | 10 | 100100 and | 000
 | 10 | 100101 or | 001
 | 10 | 101010 slt | 111
+~ sc
 @ Extending: addi and j | new instructions | addi needs only a new decoder row; j needs a new mux and a Jump signal.
 - addi: the datapath can already add a register and an immediate and write rt.
 - j: PC′ = { (PC + 4)[31:28], Instr[25:0], 00 } selected when Jump = 1.
@@ -359,7 +360,7 @@ diffofsums:
 - Address mux (IorD): PC for fetch, ALUOut for data.
 - ALU input muxes: SrcA = PC or A; SrcB = B, 4, SignImm, or SignImm << 2.
 - PC is written when PCEn = PCWrite OR (Branch AND Zero).
-@ Control FSM | twelve states | A Moore machine walks each instruction through its states. | multi
+@ Control FSM | twelve states | A Moore machine walks each instruction through its states; the FSM helper below steps through them with every signal.
 - S0 Fetch and S1 Decode are common to every instruction.
 - During Decode the ALU is free, so it computes the branch target in advance.
 - The FSM replaces the main decoder; the ALU decoder is unchanged.
@@ -370,6 +371,7 @@ diffofsums:
 | beq | S0 → S1 → S8 | 3
 | addi | S0 → S1 → S9 → S10 | 4
 | j | S0 → S1 → S11 | 3
+~ mfsm
 @ Multicycle performance | CPI × T_c | The cycle shrinks to one memory access or one ALU operation, but the average instruction needs about four cycles. | mcalc tc2
 - T_c is limited by the longer of an ALU operation or a memory access, plus register overhead.
 - With the slides' numbers: 133.9 s against 92.5 s for single-cycle.
