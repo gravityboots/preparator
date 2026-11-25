@@ -369,7 +369,7 @@ V.r.mfsm=function(el){
  function pcs(v){return ext?bin(v,2):String(v)}
  function sig(k,n){var v=ST[k][6][n];if(v==null)return SEL.indexOf(n)>=0?'X':0;return n==='PCSrc'?pcs(v):v}
  /* ---- controls ---- */
- el.classList.add('scp');el.appendChild(V.H('h6',{},'Multicycle control FSM: pick an instruction and step through its cycles; click a state for its signals'));
+ el.classList.add('scp');el.appendChild(V.H('h6',{},'Multicycle processor: pick an instruction and step through its cycles; the datapath and the control FSM move together (click the Control Unit or a state)'));
  var c1=V.ctl(el),c2=V.ctl(el),es=V.sel(c1,'example',EX,function(){inp.value=es.value;load()}),inp=V.inp(c1,'or type','lw $t0, 8($s0)',19,load),
   xl=V.H('label',{},''),xb=V.H('input',{type:'checkbox','aria-label':'addi and j'});xb.checked=true;xl.appendChild(xb);xl.appendChild(document.createTextNode(' addi and j (S9–S11)'));c1.appendChild(xl);
  xb.addEventListener('change',function(){ext=xb.checked;load()});bigview(el,'Multicycle control FSM')(c1);
@@ -377,7 +377,101 @@ V.r.mfsm=function(el){
  V.btn(c2,'⏮',function(){stop();go(0)});V.btn(c2,'◀ Back',function(){stop();go(i-1)});V.btn(c2,'Next ▶',function(){stop();go(i+1)});
  var pb=V.btn(c2,'Play',function(){if(tm){stop();return}if(i>=path.length)go(0);pb.textContent='Pause';tm=setInterval(function(){if(i>=path.length)stop();else go(i+1)},1400)});
  var bd=V.H('div',{class:'scp-b'}),fg=V.H('div',{class:'scp-f'});pn=V.H('div',{class:'scp-p vo'});el.appendChild(bd);bd.appendChild(fg);bd.appendChild(pn);
- s=V.svg(fg,1070,505);s.classList.add('scd');s.classList.add('scm');s.classList.add('fsm');hv=V.H('div',{class:'scp-hv'});fg.appendChild(hv);
+ /* ---- multicycle datapath + control unit (slides' Fig. 7.27; PCJump input only with addi and j), driven by the same steps ---- */
+ var d=V.svg(fg,1090,600),DW={},DC={},DB={},DM={},DV=[],capt='';d.classList.add('scd');d.classList.add('scm');
+ function dw(id,pts,dots){var g=V.S('g',{class:'w'});g.appendChild(V.S('path',{d:P(pts),class:'wl'}));(dots||[]).forEach(function(q){g.appendChild(V.S('circle',{cx:q[0],cy:q[1],r:2.6,class:'dt'}))});
+  var h=V.S('path',{d:P(pts),class:'hit'});g.appendChild(h);d.appendChild(g);DW[id]=g;h.addEventListener('mouseenter',function(){hv.innerHTML=ddesc(id)});h.addEventListener('mouseleave',function(){hv.innerHTML=capt});h.addEventListener('click',function(){hv.innerHTML=ddesc(id)})}
+ function rect(x,y,w,h,rx){return V.S('rect',{x:x,y:y,width:w,height:h,rx:rx||3,class:'bx'})}
+ function poly(p){return V.S('polygon',{points:p.map(function(q){return q.join(',')}).join(' '),class:'bx'})}
+ function muxp(x,y,w,h){return poly([[x,y],[x+w,y+8],[x+w,y+h-8],[x,y+h]])}
+ function ck(x,y){return V.S('path',{d:'M'+x+','+y+' l5,7 l5,-7',class:'ck'})}
+ function db(id,shape,labs,clk){var g=V.S('g',{class:'blk'});g.appendChild(shape);if(clk)g.appendChild(ck(clk[0],clk[1]));d.appendChild(g);(labs||[]).forEach(function(l){tx(g,l[0],l[1],l[2],l[3]||'bn',l[4]||'middle')});DB[id]=g;
+  g.addEventListener('click',function(){hv.innerHTML=dinfo(id);if(id==='cu')s.scrollIntoView({behavior:'smooth',block:'center'})});return g}
+ function dmux(id,x,w,ins,out){DM[id]=ins.map(function(y){var p=V.S('path',{d:P([[x,y],[x+w,out]]),class:'mi'});DB[id].appendChild(p);return p})}
+ var DT={t_op:160,t_fn:185,t_rs:314,t_rt:340,t_rtd:380,t_rd:402,t_imm:520},DBUS=[[160,185],[185,314],[314,340],[340,380],[380,402],[402,520]];
+ [['pc',[[60,314],[90,314]],[[70,314]]],['pcA',[[70,314],[70,245],[632,245],[632,294],[640,294]]],['adr',[[104,326],[130,326]]],['rd',[[220,314],[240,314]],[[230,314]]],['rdd',[[230,314],[230,455],[240,455]]],
+  ['ins',[[258,314],[300,314]],[[300,314]]],['t_op',[[300,160],[330,160]]],['t_fn',[[300,185],[330,185]],[[300,185]]],['t_rs',[[300,314],[420,314]]],['t_rt',[[300,340],[420,340]],[[300,340]]],
+  ['t_rtd',[[300,380],[330,380]],[[300,380]]],['t_rd',[[300,402],[330,402]],[[300,402]]],['t_imm',[[300,520],[420,520]]],['wreg',[[344,391],[420,391]]],['wd3',[[384,443],[420,443]]],['datr',[[258,455],[370,455]]],
+  ['rd1',[[540,314],[560,314]]],['rd2',[[540,345],[560,345]]],['a',[[578,314],[640,314]]],['b',[[578,345],[690,345]],[[600,345]]],['bwd',[[600,345],[600,545],[118,545],[118,410],[130,410]]],
+  ['si',[[540,520],[660,520]],[[634,520]]],['si10',[[660,520],[660,391],[690,391]]],['sis',[[634,520],[634,426]]],['sh',[[652,414],[690,414]]],['four',[[676,368],[690,368]]],
+  ['srca',[[654,305],[740,305]]],['srcb',[[708,380],[740,380]]],['ar',[[790,350],[850,350]],[[850,350]]],['arO',[[850,350],[880,350]]],['ar0',[[850,350],[850,318],[930,318],[930,340],[940,340]]],
+  ['z',[[790,316],[815,316],[815,78],[860,78]]],['ao',[[898,350],[912,350]],[[912,350]]],['ao1',[[912,350],[912,362],[940,362]]],['aoL1',[[912,350],[912,565],[358,565]],[[358,565]]],
+  ['aoL2',[[358,565],[80,565],[80,338],[90,338]]],['aoM',[[358,565],[358,432],[370,432]]],['pj',[[925,422],[925,384],[940,384]]],['pcn',[[954,362],[970,362],[970,590],[15,590],[15,314],[40,314]]]].forEach(function(w){dw(w[0],w[1],w[2])});
+ DBUS.forEach(function(r,k){dw('bus'+k,[[300,r[0]],[300,r[1]]])});
+ /* control lines: name, points, value position, label position (null = none), rotate */
+ [['IorD',[[330,70],[97,70],[97,304]],[101,297],[326,66,'end']],['MemWrite',[[330,95],[185,95],[185,290]],[189,286],[326,91,'end']],['IRWrite',[[330,120],[253,120],[253,290]],[257,286],[326,116,'end']],
+  ['PCWrite',[[400,48],[903,48]],[897,44,'end'],[404,42]],['Branch',[[400,68],[860,68]],[856,64,'end'],[404,62]],['PCSrc',[[400,96],[947,96],[947,334]],[951,328],[404,90]],
+  ['ALUControl',[[400,116],[765,116],[765,292]],[769,288],[404,110,0,'ALUControl_2:0']],['ALUSrcB',[[400,136],[699,136],[699,335]],[703,329],[404,130,0,'ALUSrcB_1:0']],['ALUSrcA',[[400,156],[647,156],[647,284]],[651,280],[404,150]],
+  ['RegWrite',[[400,176],[480,176],[480,290]],[484,286],[404,170]],['RegDst',[[337,215],[337,374]],[341,366],[341,222,'rot']],['MemtoReg',[[377,215],[377,426]],[381,418],[381,222,'rot']],
+  ['PCEn',[[934,57],[960,57],[960,12],[55,12],[55,290]],[59,286],[964,62]]].forEach(function(c){var g=V.S('g',{class:'c'});g.appendChild(V.S('path',{d:P(c[1]),class:'cwl'}));d.appendChild(g);
+  var L=c[3];if(L){var t=tx(d,L[0],L[1],L[3]||c[0],'cl',L[2]==='end'?'end':'start');if(L[2]==='rot')t.setAttribute('transform','rotate(90 '+L[0]+' '+L[1]+')')}DC[c[0]]={g:g,t:tx(d,c[2][0],c[2][1],'','cv',c[2][2])}});
+ DC.Zero={g:null,t:tx(d,820,300,'','cv')};tx(d,795,310,'Zero','lb');
+ /* blocks */
+ db('pc',rect(40,290,20,48),0,[41,290]);db('iord',muxp(90,300,14,52),[[93,318,'0','bt','start'],[93,342,'1','bt','start']]);dmux('iord',90,14,[314,338],326);
+ db('mem',rect(130,290,90,140),[[136,330,'A','lb','start'],[214,318,'RD','lb','end'],[136,414,'WD','lb','start'],[185,306,'WE','lb'],[175,362,'Instr / Data'],[175,377,'Memory']],[134,290]);
+ db('ir',rect(240,290,18,48),0,[241,290]);db('data',rect(240,435,18,40),0,[241,435]);
+ db('cu',rect(330,40,70,175,10),[[365,90,'Control'],[365,105,'Unit'],[336,164,'Op','lb','start'],[336,189,'Funct','lb','start']],[360,40]);
+ db('mdst',muxp(330,370,14,42),[[333,384,'0','bt','start'],[333,406,'1','bt','start']]);dmux('mdst',330,14,[380,402],391);
+ db('mreg',muxp(370,422,14,43),[[373,436,'0','bt','start'],[373,459,'1','bt','start']]);dmux('mreg',370,14,[432,455],443);
+ db('rf',rect(420,290,120,180),[[426,318,'A1','lb','start'],[426,344,'A2','lb','start'],[426,395,'A3','lb','start'],[426,447,'WD3','lb','start'],[534,318,'RD1','lb','end'],[534,349,'RD2','lb','end'],[480,306,'WE3','lb'],[480,410,'Register'],[480,424,'File']],[424,290]);
+ db('se',poly([[420,510],[540,498],[540,542],[420,530]]),[[480,524,'Sign Extend']]);
+ db('ra',rect(560,298,18,32),0,[564,298]);db('rb',rect(560,331,18,28),0,[564,331]);
+ db('msa',muxp(640,280,14,50),[[643,298,'0','bt','start'],[643,318,'1','bt','start']]);dmux('msa',640,14,[294,314],305);
+ db('msb',muxp(690,330,18,100),[[692,349,'00','bt','start'],[692,372,'01','bt','start'],[692,395,'10','bt','start'],[692,418,'11','bt','start']]);dmux('msb',690,18,[345,368,391,414],380);
+ db('sl2',rect(616,402,36,24),[[634,418,'<<2']]);
+ db('alu',poly([[740,280],[790,310],[790,370],[740,400],[740,349.6],[751,340],[740,330.4]]),[[772,345,'ALU']]);
+ db('rao',rect(880,332,18,36),0,[884,332]);db('mpc',muxp(940,330,14,65),[[943,344,'0','bt','start'],[943,366,'1','bt','start']]);dmux('mpc',940,14,[340,362,384],362);
+ var pj2=tx(DB.mpc,943,388,'2','bt','start');
+ db('and',V.S('path',{d:'M860,60 H870 A12,12 0 0 1 870,84 H860 Z',class:'bx'}));db('or',V.S('path',{d:'M900,40 Q910,57 900,74 Q922,74 934,57 Q922,40 900,40 Z',class:'bx'}));
+ var andor=V.S('g',{class:'w'});andor.appendChild(V.S('path',{d:P([[882,72],[892,72],[892,66],[904,66]]),class:'wl'}));d.appendChild(andor);
+ [[22,308,'PC′'],[62,308,'PC'],[106,322,'Adr'],[262,308,'Instr'],[262,449,'Data'],[584,309,'A'],[584,341,'B'],[660,299,'SrcA'],[712,374,'SrcB'],[796,364,'ALUResult'],[868,388,'ALUOut'],[550,514,'SignImm'],[668,372,'4','lb','end'],
+  [925,436,'PCJump','lb','middle'],[304,156,'31:26','bt'],[304,181,'5:0','bt'],[304,310,'25:21','bt'],[304,336,'20:16','bt'],[304,376,'20:16','bt'],[304,398,'15:11','bt'],[304,516,'15:0','bt']].forEach(function(l){var t=tx(d,l[0],l[1],l[2],l[3]||'lb',l[4]);if(l[2]==='PCJump')DB.pjl=t});
+ /* live values: position, wire */
+ DV=[[110,240,'pcA'],[234,356,'rd'],[584,330,'a'],[584,362,'b'],[550,534,'si'],[712,394,'srcb'],[796,378,'ar'],[868,402,'ao'],[262,470,'datr'],[976,420,'pcn'],[175,397,'adr','middle'],[438,330,'t_rs'],[438,356,'t_rt'],[438,382,'wreg'],[438,460,'wd3']].map(function(v){return{t:tx(d,v[0],v[1],'','vl',v[3]),w:v[2]}});
+ /* what each state puts on the wires (keys = the wires it uses) */
+ function dvals(st){var A=rv(X.rs),B=rv(X.rt),si=X.si,p4=PC0+4,bt=(p4+si*4)>>>0,ad=(A+si)|0,dd=MEM[ad>>>0]||0,r=alu(X.F,A,B),h4=hex(X.w&0xffff,4);
+  return [{pc:hex(PC0),adr:hex(PC0),rd:hex(X.w),pcA:hex(PC0),srca:hex(PC0),four:'4',srcb:'4',ar:hex(p4),ar0:hex(p4),pcn:hex(p4)},
+   {ins:hex(X.w),t_op:bin(X.op,6),t_rs:RN[X.rs],t_rt:RN[X.rt],rd1:fm(A),rd2:fm(B),t_imm:h4,si:fm(si),sis:fm(si),sh:fm(si*4),pcA:hex(p4),srca:hex(p4),srcb:fm(si*4),ar:hex(bt),arO:hex(bt)},
+   {ins:hex(X.w),t_op:bin(X.op,6),a:fm(A),srca:fm(A),t_imm:h4,si:fm(si),si10:fm(si),srcb:fm(si),ar:fm(ad),arO:fm(ad)},
+   {ao:hex(ad),aoL1:hex(ad),aoL2:hex(ad),adr:hex(ad),rd:fm(dd),rdd:fm(dd)},
+   {datr:fm(dd),wd3:fm(dd),ins:hex(X.w),t_rtd:RN[X.rt],wreg:RN[X.rt]},
+   {ao:hex(ad),aoL1:hex(ad),aoL2:hex(ad),adr:hex(ad),b:fm(B),bwd:fm(B)},
+   {ins:hex(X.w),t_fn:bin(X.fn,6),a:fm(A),b:fm(B),srca:fm(A),srcb:fm(B),ar:fm(r),arO:fm(r)},
+   {ao:fm(r),aoL1:fm(r),aoM:fm(r),wd3:fm(r),ins:hex(X.w),t_rd:RN[X.rd],wreg:RN[X.rd]},
+   {a:fm(A),b:fm(B),srca:fm(A),srcb:fm(B),ar:fm(A-B),z:A===B?1:0,ao:hex(bt),ao1:hex(bt),pcn:hex(bt)},
+   {ins:hex(X.w),a:fm(A),srca:fm(A),t_imm:h4,si:fm(si),si10:fm(si),srcb:fm(si),ar:fm(ad),arO:fm(ad)},
+   {ao:fm(ad),aoL1:fm(ad),aoM:fm(ad),wd3:fm(ad),ins:hex(X.w),t_rtd:RN[X.rt],wreg:RN[X.rt]},
+   {pj:hex(((p4&0xF0000000)|((X.w&0x3ffffff)<<2))>>>0),pcn:hex(((p4&0xF0000000)|((X.w&0x3ffffff)<<2))>>>0)}][st]}
+ var WR=[['ir','pc'],['ra','rb','rao'],['rao'],['data'],['rf'],['mem'],['rao'],['rf'],[],['rao'],['rf'],['pc']],
+  DN={pc:'PC → IorD mux 0',pcA:'PC → ALUSrcA mux 0',adr:'Adr (memory address)',rd:'RD (memory output)',rdd:'RD → Data register',ins:'Instr (IR output)',t_op:'Instr<sub>31:26</sub> → Op',t_fn:'Instr<sub>5:0</sub> → Funct',
+   t_rs:'Instr<sub>25:21</sub> = rs → A1',t_rt:'Instr<sub>20:16</sub> = rt → A2',t_rtd:'Instr<sub>20:16</sub> = rt → RegDst mux 0',t_rd:'Instr<sub>15:11</sub> = rd → RegDst mux 1',t_imm:'Instr<sub>15:0</sub> → Sign Extend',wreg:'A3 (write register)',
+   wd3:'WD3 (write data)',datr:'Data register → MemtoReg mux 1',rd1:'RD1 → A',rd2:'RD2 → B',a:'A → ALUSrcA mux 1',b:'B → ALUSrcB mux 00',bwd:'B → memory WD',si:'SignImm',si10:'SignImm → ALUSrcB mux 10',sis:'SignImm → shift left 2',
+   sh:'SignImm × 4 → ALUSrcB mux 11',four:'constant 4 → ALUSrcB mux 01',srca:'SrcA',srcb:'SrcB',ar:'ALUResult',arO:'ALUResult → ALUOut register',ar0:'ALUResult → PCSrc mux 0',z:'Zero',ao:'ALUOut',ao1:'ALUOut → PCSrc mux 1',
+   aoL1:'ALUOut',aoL2:'ALUOut → IorD mux 1',aoM:'ALUOut → MemtoReg mux 0',pj:'PCJump {PC[31:28], addr, 00} → PCSrc mux 10',pcn:'PC′ → PC'};
+ function ddesc(id){var cur=path[i],v=cur==null?null:dvals(cur),nm=DN[id]||'Instr bus';if(/^bus/.test(id))return '<b>Instr bus</b>: IR bits fanned out to the register file, sign extend and control unit.';
+  return '<b>'+nm+'</b>'+(v&&v[id]!=null?' = <code>'+v[id]+'</code>':' <span class="dim">(not used this cycle)</span>')}
+ function dinfo(id){return {pc:'<b>PC</b>: loads PC′ only when PCEn = PCWrite + Branch · Zero is 1.',iord:'<b>IorD mux</b>: the one memory is addressed by PC (0, fetch) or ALUOut (1, data).',
+  mem:'<b>Instruction / data memory</b>: one memory for both; reads RD every cycle, writes WD when MemWrite = 1.',ir:'<b>Instruction register (IR)</b>: holds the instruction for the rest of its cycles; loads only when IRWrite = 1 (S0).',
+  data:'<b>Data register</b>: holds the word read in S3 for the write back in S4.',cu:'<b>Control unit</b> = the main controller FSM (drawn below; it scrolls into view) + the unchanged ALU decoder. It has a state register, hence the clock.',
+  mdst:'<b>RegDst mux</b>: write register = rt (0) or rd (1).',mreg:'<b>MemtoReg mux</b>: WD3 = ALUOut (0) or Data (1).',rf:'<b>Register file</b>: reads rs and rt every cycle; writes WD3 into A3 when RegWrite = 1.',
+  se:'<b>Sign extend</b>: Instr<sub>15:0</sub> → 32-bit SignImm.',ra:'<b>A register</b>: holds RD1 (rs) for the next cycle.',rb:'<b>B register</b>: holds RD2 (rt) for the next cycle.',
+  msa:'<b>ALUSrcA mux</b>: SrcA = PC (0) or A (1).',msb:'<b>ALUSrcB mux</b>: SrcB = B (00), 4 (01), SignImm (10) or SignImm × 4 (11).',sl2:'<b>Shift left 2</b>: word offset → byte offset.',
+  alu:'<b>ALU</b>: one ALU does everything: PC + 4 (S0), the branch target (S1), addresses, R-type work and the beq compare.',rao:'<b>ALUOut register</b>: holds the ALU result for the next cycle.',
+  mpc:'<b>PCSrc mux</b>: PC′ = ALUResult (0, PC + 4 in S0) or ALUOut (1, branch target in S8)'+(ext?' or PCJump (10, S11)':'')+'.',and:'<b>AND</b>: Branch · Zero.',or:'<b>OR</b>: PCEn = PCWrite + Branch · Zero.'}[id]}
+ function dgo(cur){var v=cur==null?{}:dvals(cur),on={},k;for(k in v)on[k]=1;if(on.t_rs||on.t_rt||on.t_rtd||on.t_rd||on.t_imm||on.t_op||on.t_fn)on.ins=1;
+  DBUS.forEach(function(r,j){for(var t in DT)if(on[t]&&((r[1]<=314&&DT[t]<=r[0])||(r[0]>=314&&DT[t]>=r[1])))on['bus'+j]=1});
+  for(k in DW)DW[k].setAttribute('class','w'+(on[k]?' on':''));DW.pj.style.display=ext?'':'none';DB.pjl.style.display=pj2.style.display=ext?'':'none';
+  var g=function(n){return cur==null?'X':sig(cur,n)},cv={IorD:g('IorD'),MemWrite:g('MemWrite'),IRWrite:g('IRWrite'),PCWrite:g('PCWrite'),Branch:g('Branch'),PCSrc:g('PCSrc'),ALUSrcB:g('ALUSrcB'),ALUSrcA:g('ALUSrcA'),RegWrite:g('RegWrite'),RegDst:g('RegDst'),MemtoReg:g('MemtoReg')},
+   op=g('ALUOp');cv.ALUControl=op==='00'?'010':op==='01'?'110':op==='10'?bin(X.F,3):'X';var z=v.z!=null?v.z:'';cv.PCEn=cur==null?'':(cv.PCWrite||(cv.Branch&&v.z)?1:0);
+  if(cur==null)for(k in cv)cv[k]='';
+  for(k in DC){var x=k==='Zero'?z:cv[k];if(DC[k].g)DC[k].g.setAttribute('class','c'+(x==='X'?' x':/1/.test(String(x))?' on':''));DC[k].t.textContent=String(x)}
+  andor.setAttribute('class','w'+(cv.Branch?' on':''));
+  var sel={iord:cv.IorD,mdst:cv.RegDst,mreg:cv.MemtoReg,msa:cv.ALUSrcA,msb:cv.ALUSrcB,mpc:cv.PCSrc};
+  for(k in DM){var n=sel[k]===''||sel[k]==='X'?-1:parseInt(String(sel[k]),ext&&k==='mpc'||k==='msb'?2:10);DM[k].forEach(function(p,j){p.setAttribute('class','mi'+(j===n?' on':''))})}
+  var wr=cur==null?[]:WR[cur].filter(function(b){return !(cur===8&&b==='pc'&&!v.z)});if(cur===8&&v.z)wr=['pc'];
+  for(k in DB)if(DB[k].setAttribute&&k!=='pjl')DB[k].setAttribute('class','blk'+(wr.indexOf(k)>=0?' sel':'')+(k==='cu'?' key':''));
+  DV.forEach(function(x){x.t.textContent=v[x.w]!=null?v[x.w]:''})}
+ s=V.svg(fg,1070,505);s.classList.add('scd');s.classList.add('scm');s.classList.add('fsm');hv=V.H('div',{class:'scp-hv'});fg.appendChild(hv);fg.insertBefore(hv,s);
  s.appendChild(V.S('defs',{},[['a','mfa'],['g','mfg']].map(function(m){return V.S('marker',{id:uid+m[0],viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},[V.S('path',{d:'M0,1L10,5L0,9z',class:m[1]})])})));
  /* ---- drawing: return bus, edges, states ---- */
  var base=V.S('g',{class:'w'});s.appendChild(base);
@@ -417,7 +511,7 @@ V.r.mfsm=function(el){
   for(var k in RG){RG[k].b.style.display=ST[k][8]&&!ext?'none':'';RG[k].h.style.display=back&&+k===last?'':'none'}
   var c=back?null:snap[i],F=cur==null?0:sig(cur,'ALUOp'),ac=F==='00'?'010 (add)':F==='01'?'110 (subtract)':F==='10'?bin(X.F,3)+' ('+FU[X.fn][0]+', from funct)':'X',pe=back?0:(sig(cur,'PCWrite')||(sig(cur,'Branch')&&c.z)?1:0);
   hv.innerHTML=back?'<b>Back to S0</b>: '+(X.k==='R'?'R-type':X.k)+' took <b>'+path.length+' cycles</b> ('+path.map(function(p){return ST[p][0]}).join(' → ')+'); the next clock edge fetches the next instruction.':
-   '<b>Cycle '+(i+1)+' of '+path.length+' · '+ST[cur][0]+' '+ST[cur][1]+'</b>: '+DO[cur];
+   '<b>Cycle '+(i+1)+' of '+path.length+' · '+ST[cur][0]+' '+ST[cur][1]+'</b>: '+DO[cur];capt=hv.innerHTML;dgo(back?null:cur);
   var rows=ST.filter(function(st){return ext||!st[8]}).map(function(st){var k=ST.indexOf(st),on=path.indexOf(k)>=0;
    return '<tr><td class="'+(k===cur?'hi':on?'h2':'')+'">'+st[0]+' '+st[1]+'</td><td class="dim">'+bin(k,4)+'</td>'+SEL.concat(ENS).map(function(n){var v=sig(k,n);return '<td class="'+(k===cur?'hi':v==='X'||v===0&&ENS.indexOf(n)>=0?'dim':'')+'">'+v+'</td>'}).join('')+'<td class="'+(k===cur?'hi':'dim')+'">'+NX[k].replace(/ · S9.*/,'')+(k===1&&ext?' · S9 (addi) · S11 (j)':'')+'</td></tr>'}).join('');
   var regs=['PC','IR','A','B','ALUOut','Data'],sn=back?snap[snap.length-1]:c;

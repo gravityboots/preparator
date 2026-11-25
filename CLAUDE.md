@@ -106,7 +106,7 @@ Always run `python3 pipeline/dsacode.py check content/dsa/codeXX.txt` after edit
 Widgets are lazy: `<div class="viz" data-v="name" data-a="args">` → `V.r[name](el, arg)`. Use `V.svg(el,w,h)` (never raw
 `V.S('svg')`), `V.box`, `V.edge`, `V.tree`, `V.step`, `V.calc`. Text `.t` 12px / `.t.s` 10.5px; boxes `.b` stroke 1, rx 4.
 DLCD's two big helpers live in dlcd.js: `sc` (single-cycle processor, slides' Fig. 7.12 without j: clickable Control Unit / ALU,
-wire hover values, step phases) and `mfsm` (multicycle control FSM, Fig. 7.39 + optional S9–S11); both use `.scp` CSS in theme.css
+wire hover values, step phases) and `mfsm` (multicycle processor: Fig. 7.27 datapath + control above the Fig. 7.39 FSM, optional S9–S11, one stepper drives both); both use `.scp` CSS in theme.css
 and `bigview()` (the "Larger view" full-window overlay that moves the widget node and back).
 
 ## Gotchas (don't reintroduce)
