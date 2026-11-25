@@ -74,7 +74,12 @@ def build(src,out):
             close(); p=ln[2:].split(' | ',1); body.append('<div class="fx"><span class="lbl">%s</span>%s</div>'%(fmt(p[0]),fmt(p[1]).replace(' ;; ','<br>'))); continue
         if ln.startswith('!! '): close(); body.append('<div class="warnbox">%s</div>'%fmt(ln[3:])); continue
         if ln.startswith('! '): close(); body.append('<p class="note">%s</p>'%fmt(ln[2:])); continue
-        if ln.startswith('~ '): close(); body.append(vizdiv(ln[2:],True)); continue
+        if ln.startswith('~ '):
+            close(); p=ln[2:].split(' | ')
+            if len(p)==3:   # `~ viz args | Title | one-liner`: a big helper in its own collapsed, green-bordered card
+                body.append('<details class="card tk vbig"><summary><h5>%s</h5><span class="vz">interactive</span><span class="one">%s</span></summary><div class="tkb">%s</div></details>'%(fmt(p[1]),fmt(p[2]),vizdiv(p[0],True)))
+            else: body.append(vizdiv(ln[2:],True))
+            continue
         if ln.startswith('% '): close(); body.append(ln[2:]); continue
         if ln.startswith('```'):
             close(); t=ln[3:].strip(); code=[]

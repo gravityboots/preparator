@@ -342,7 +342,7 @@ diffofsums:
 | 10 | 100100 and | 000
 | 10 | 100101 or | 001
 | 10 | 101010 slt | 111
-~ sc
+~ sc | Single-cycle processor, interactive | The full datapath and control: pick an instruction, see its path, control values and wire values; click the Control Unit or the ALU.
 @ Extending: addi and j | new instructions | addi needs only a new decoder row; j needs a new mux and a Jump signal.
 - addi: the datapath can already add a register and an immediate and write rt.
 - j: PC′ = { (PC + 4)[31:28], Instr[25:0], 00 } selected when Jump = 1.
@@ -371,7 +371,7 @@ diffofsums:
 | beq | S0 → S1 → S8 | 3
 | addi | S0 → S1 → S9 → S10 | 4
 | j | S0 → S1 → S11 | 3
-~ mfsm
+~ mfsm | Multicycle processor and control FSM, interactive | The datapath and the FSM stepped together, cycle by cycle, with every control signal and register value.
 @ Multicycle performance | CPI × T_c | The cycle shrinks to one memory access or one ALU operation, but the average instruction needs about four cycles. | mcalc tc2
 - T_c is limited by the longer of an ALU operation or a memory access, plus register overhead.
 - With the slides' numbers: 133.9 s against 92.5 s for single-cycle.

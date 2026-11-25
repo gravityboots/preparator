@@ -174,7 +174,7 @@ V.r.sc=function(el){
   g.addEventListener('click',function(){if(id==='cu'||id==='alu'){tab=id;draw()}else hv.innerHTML=binfo(id)});return g}
  function mux(id,x,ins,out){var g=BL[id].g;MX[id]=ins.map(function(y){var p=V.S('path',{d:P([[x,y],[x+14,out]]),class:'mi'});g.appendChild(p);return p})}
  /* ---- controls ---- */
- el.classList.add('scp');el.appendChild(V.H('h6',{},'Single-cycle MIPS processor: pick an instruction, click the <u>Control Unit</u> or the <u>ALU</u>, hover a wire for its value'));
+ el.classList.add('scp');
  var c1=V.ctl(el),c2=V.ctl(el),es=V.sel(c1,'example',EX,function(){inp.value=es.value;run()}),inp=V.inp(c1,'or type','add $s0, $s1, $s2',19,run),fb=bigview(el,'Single-cycle MIPS processor')(c1),
   PB=['Whole cycle','1 Fetch','2 Decode','3 Execute','4 Memory','5 Write back'].map(function(l,i){return V.btn(c2,l,function(){ph=i;draw()})}),
   bd=V.H('div',{class:'scp-b'}),fg=V.H('div',{class:'scp-f'}),pn=V.H('div',{class:'scp-p'});el.appendChild(bd);bd.appendChild(fg);bd.appendChild(pn);
@@ -369,7 +369,7 @@ V.r.mfsm=function(el){
  function pcs(v){return ext?bin(v,2):String(v)}
  function sig(k,n){var v=ST[k][6][n];if(v==null)return SEL.indexOf(n)>=0?'X':0;return n==='PCSrc'?pcs(v):v}
  /* ---- controls ---- */
- el.classList.add('scp');el.appendChild(V.H('h6',{},'Multicycle processor: pick an instruction and step through its cycles; the datapath and the control FSM move together (click the Control Unit or a state)'));
+ el.classList.add('scp');
  var c1=V.ctl(el),c2=V.ctl(el),es=V.sel(c1,'example',EX,function(){inp.value=es.value;load()}),inp=V.inp(c1,'or type','lw $t0, 8($s0)',19,load),
   xl=V.H('label',{},''),xb=V.H('input',{type:'checkbox','aria-label':'addi and j'});xb.checked=true;xl.appendChild(xb);xl.appendChild(document.createTextNode(' addi and j (S9–S11)'));c1.appendChild(xl);
  xb.addEventListener('change',function(){ext=xb.checked;load()});bigview(el,'Multicycle control FSM')(c1);

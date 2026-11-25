@@ -61,7 +61,7 @@ Header lines `TITLE: COURSE: H1: INTRO: SPLIT: a | b ;; c | d  FILTER: FOOT: JS:
 - `## id | Section title | tag | rail label` section · `### sub` heading
 - `@ Title | when-tag | one-line summary | vizname args` card; then `- bullet` lines, `+ formula/html` lines
 - `:: topic :: remember` facts rows · `| a | b` table · `> lead` · `! note` · `!! warn` · `$ label | formula ;; line`
-- `~ vizname args` wide widget · `% raw html` · fenced ```` ```file label ```` code
+- `~ vizname args` wide widget (`~ vizname args | Title | one-liner` = collapsed full-width card with a green border, for the big helpers) · `% raw html` · fenced ```` ```file label ```` code
 - Inline: `` `code` `` `**bold**` `^(sup)` `_(sub)` `[[pill]]`. Don't use a bare `|` inside card text (use `∣`).
 Unit pages: hero = SUBJECTS unit name + the book's SPLIT blurb (the unit's own bar is dropped, its byline kept). Rail and
 page have two groups: **Content** (the unit's sections) and **Extras**. A book's "start" sections (last-minute sheet, formula

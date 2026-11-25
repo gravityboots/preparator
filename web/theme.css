@@ -283,7 +283,6 @@ details.q.dcw .body img.thumb{margin:0;width:auto;max-width:min(100%,560px);max-
 .lcp-lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:4vh 4vw;cursor:zoom-out;animation:lcpin .15s ease}
 .lcp-lb img{max-width:100%;max-height:100%;border-radius:10px;background:#fff;padding:10px;filter:invert(.88) hue-rotate(180deg)}
 /* single-cycle MIPS processor (dlcd.js V.r.sc): wires grey, used path green, control blue, live values amber */
-.scp h6 u{text-decoration:none;color:var(--green)}
 .scp .scd{font-family:var(--mono);overflow:visible}
 .scp .scd text{font-size:12px;fill:var(--ink-dim);paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
 .scp .scd .sb{font-size:9px}.scp .scd .bt{font-size:10px;fill:var(--ink-faint)}.scp .scd .bn{fill:var(--ink);stroke:var(--field)}
@@ -324,3 +323,10 @@ details.q.dcw .body img.thumb{margin:0;width:auto;max-width:min(100%,560px);max-
 .viz.scp label input[type=checkbox]{accent-color:var(--green)}
 .scp .fsm .blk.dim{opacity:.6}
 .scp-p>b{display:block;margin-top:10px}
+/* big helpers in their own collapsed card (DSL `~ viz | Title | one-liner`): green border marks them as key */
+details.tk.vbig{margin:14px 0;box-shadow:inset 0 0 0 1.5px var(--green-deep)}
+details.tk.vbig:hover,details.tk.vbig[open]{box-shadow:inset 0 0 0 1.5px var(--green)}
+details.tk.vbig>summary h5{color:var(--green)}
+details.tk.vbig>.tkb{padding:12px 14px 16px}
+details.tk.vbig .viz.wide{margin:0}
+@media (max-width:900px){details.tk.vbig>.tkb{padding:10px 8px 12px}}
