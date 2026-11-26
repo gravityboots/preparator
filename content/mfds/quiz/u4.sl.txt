@@ -1,0 +1,21 @@
+# MFDS Unit 4 slides: the worked ANOVA problem and the chi-square MCQs (transcribed; answers follow the slides).
+#! src: Slides | UE25MA242A_Unit_4_Merged_Slides.pdf | questions copied unmodified; answers and keys as given on the slides
+
+## Slides: One-way ANOVA
+? The execution time (in ms) of three sorting algorithms is recorded for five different inputs. A: 12, 14, 13, 15, 16; B: 18, 20, 19, 21, 22; C: 10, 11, 12, 13, 14. Test whether there is a significant difference in the mean execution time of the three algorithms at the 5% level of significance. {SL 10m}
+> H₀: μ_A = μ_B = μ_C; H₁: at least one mean differs. Group means 14, 20, 12; grand mean 15.33.
+> SSB = 5(14 − 15.33)² + 5(20 − 15.33)² + 5(12 − 15.33)² = 173.33, df 2, MSB = 86.67.
+> SSW = 10 + 10 + 10 = 30, df 12, MSW = 2.5.
+> F = 86.67 / 2.5 = 34.67 > F₀.₀₅(2, 12) = 3.89: reject H₀; the mean execution times differ.
+
+## Slides: Chi-square tests
+? The Chi-Square Test of Independence is used to: {SL}
+a) Compare means of two groups
+*b) Test whether two categorical variables are associated
+c) Compare medians of two groups
+d) Test whether variances are equal
+? The Chi-Square Test of Homogeneity is used to: {SL}
+a) Compare means of independent samples
+*b) Test whether the distribution of a categorical variable is the same across different populations
+c) Test relationship between two quantitative variables
+d) Compare paired observations

@@ -1,0 +1,160 @@
+# DLCD Unit 4: MCQs written here from the 2026 Unit 4 decks (the decks have no MCQ slides of their own).
+#! src: Written from the slides | 1. UE25CS251A_DLCO_Unit4_Introduction_Performance_Analysis.pptx; 2.UE25CS251A_DLCO_Unit4_Single_Cycle_Processor.pptx; 3. updated UE25CS251A_DLCO_Unit4_Single_Cycle_Processor_Control.pptx; 4.UE25CS251A_DLCO_Unit4_Multi_Cycle_Processor.pptx; 5.UE25CS251A_DLCO_Unit4_Multi_Cycle_Processor_Control_with_FSM.pptx; 6.UE25CS251A_DLCO_Unit4_Pipelined Processor .pptx | MCQs written here from the slide content, not official questions
+
+## Written from the slides: Performance analysis
+? Execution time of a program is given by: {SLW}
+*a) # instructions × CPI × clock period (Tc)
+b) # instructions × clock frequency
+c) CPI / clock period
+d) # instructions + CPI + Tc
+= Execution time = (#instructions)(cycles/instruction)(seconds/cycle). The architecture fixes the instruction count; the microarchitecture sets CPI and Tc.
+? A program of 100 billion instructions runs on a single-cycle MIPS with Tc = 925 ps. Its execution time is: {SLW}
+a) 9.25 s
+*b) 92.5 s
+c) 925 s
+d) 4.1 s
+= 100 × 10⁹ × 1 × 925 × 10⁻¹² s = 92.5 s (CPI = 1 for single-cycle).
+? For a multicycle MIPS with Tc = 325 ps and average CPI 4.12, the same 100-billion-instruction program takes: {SLW}
+a) 32.5 s
+*b) 134 s
+c) 92.5 s
+d) 412 s
+= 100 × 10⁹ × 4.12 × 325 × 10⁻¹² ≈ 133.9 s: slower than single-cycle here, because the sequencing overhead is paid every cycle.
+
+## Written from the slides: Single-cycle processor
+? In the single-cycle MIPS processor, the CPI is: {SLW}
+*a) 1, and the clock period is set by the slowest instruction (lw)
+b) 1, and the clock period is set by the fastest instruction
+c) 3 to 5 depending on the instruction
+d) Less than 1
+= Every instruction finishes in one long cycle, so Tc must fit the critical path of lw: instruction memory → register file → ALU → data memory → register write.
+? Why does the single-cycle datapath need separate instruction and data memories? {SLW}
+a) For security
+*b) Because lw/sw must read an instruction and access data in the same single cycle
+c) Data memory is faster
+d) Instruction memory is writable
+= One memory could serve only one access per cycle. The multicycle processor can use one combined memory, since fetch and data access happen in different cycles.
+? For an R-type instruction, the destination register number comes from: {SLW}
+a) The rt field (instr[20:16])
+*b) The rd field (instr[15:11]), selected when RegDst = 1
+c) The immediate field
+d) The opcode
+= lw writes rt (RegDst = 0); R-type writes rd (RegDst = 1).
+? For lw, the control signals MemtoReg, ALUSrc and RegWrite are: {SLW}
+a) 0, 0, 1
+*b) 1, 1, 1
+c) 0, 1, 0
+d) 1, 0, 0
+= ALUSrc = 1 (base + sign-extended offset), MemtoReg = 1 (write data from memory), RegWrite = 1. sw has RegWrite = 0 and MemWrite = 1.
+? The branch target address of beq is computed as: {SLW}
+a) PC + imm
+*b) (PC + 4) + (SignImm << 2)
+c) {PC[31:28], addr, 00}
+d) rs + imm
+= The offset counts words from the next instruction. j uses the pseudo-direct address {(PC + 4)[31:28], addr, 2'b00}.
+? PCSrc, which selects the branch target, is: {SLW}
+a) Branch OR Zero
+*b) Branch AND Zero
+c) RegWrite AND Zero
+d) Always 1 for beq
+= beq is taken only when the instruction is a branch and the ALU subtraction gives zero (rs == rt).
+? In the main decoder / ALU decoder split, ALUOp = 10 means: {SLW}
+a) Add (for lw/sw)
+b) Subtract (for beq)
+*c) Look at the funct field to choose the ALU operation (R-type)
+d) Disable the ALU
+= ALUOp 00 → add, 01 → subtract, 10 → decode funct (add, sub, and, or, slt).
+? Adding addi to the single-cycle processor needs: {SLW}
+*a) Only a new row in the main decoder (RegWrite = 1, RegDst = 0, ALUSrc = 1, ALUOp = 00, MemtoReg = 0)
+b) A new ALU
+c) A second register file
+d) A new memory
+= The datapath already supports base + immediate addition for lw; addi just writes the ALU result into rt.
+
+## Written from the slides: Multicycle processor
+? The main advantage of the multicycle processor over single-cycle is that: {SLW}
+a) Every instruction takes one cycle
+*b) Simpler instructions take fewer cycles, and hardware (one memory, one adder/ALU) is reused across steps
+c) It needs no control unit
+d) It has no registers
+= Each instruction is broken into short steps; non-architectural registers (IR, MDR, A, B, ALUOut) hold values between steps.
+? In the multicycle MIPS, beq, R-type/sw and lw take how many cycles respectively? {SLW}
+a) 1, 1, 1
+*b) 3, 4, 5
+c) 5, 4, 3
+d) 4, 4, 4
+= Fetch and decode are common to all; beq finishes in the third cycle, R-type and sw in the fourth, lw in the fifth (memory read, then register write).
+? During the Fetch state (S0) of the multicycle FSM, the control: {SLW}
+a) Reads the register file
+*b) Reads memory at PC into IR (IRWrite) and computes PC + 4 with the ALU, writing it to PC (PCWrite)
+c) Writes data memory
+d) Computes the branch target
+= The ALU is free during fetch, so it increments the PC. In Decode (S1) the registers are read and the ALU computes the branch target into ALUOut.
+? With instruction mix 25% lw, 10% sw, 11% branches, 2% jumps and 52% R-type, the average CPI of the multicycle processor is: {SLW}
+a) 4.00
+*b) 4.12
+c) 3.50
+d) 5.00
+= 0.25·5 + 0.10·4 + 0.11·3 + 0.02·3 + 0.52·4 = 1.25 + 0.40 + 0.33 + 0.06 + 2.08 = 4.12.
+? In the multicycle datapath, why is the branch target computed during the Decode state? {SLW}
+a) Because branches are always taken
+*b) The ALU is otherwise idle then, so computing PC + 4 + offset early lets beq finish in its third cycle
+c) The register file is not ready
+d) To save a register
+= The target is put in ALUOut before the comparison; in S8 the ALU subtracts rs − rt and PCWrite is asserted if Zero.
+? The multicycle controller is implemented as: {SLW}
+a) Purely combinational logic, like the single-cycle main decoder
+*b) A finite state machine (main controller FSM) plus the combinational ALU decoder
+c) A microprogrammed ROM only
+d) The register file
+= The FSM's state sequence produces the enables and select signals for each step.
+
+## Written from the slides: Pipelined processor
+? A five-stage pipelined MIPS ideally achieves: {SLW}
+a) CPI = 5
+*b) CPI close to 1 with a clock about 5 times shorter than single-cycle, ignoring hazards and register overhead
+c) CPI = 0.2
+d) No improvement in throughput
+= Pipelining overlaps instructions: latency per instruction does not drop (it rises slightly), but throughput improves.
+? The five stages of the MIPS pipeline, in order, are: {SLW}
+*a) Fetch, Decode, Execute, Memory, Writeback
+b) Decode, Fetch, Execute, Writeback, Memory
+c) Fetch, Execute, Decode, Memory, Writeback
+d) Fetch, Memory, Decode, Execute, Writeback
+= Pipeline registers sit between the stages (F/D, D/E, E/M, M/W).
+? In the pipelined register file, registers are written in the first half of the cycle and read in the second half so that: {SLW}
+a) Two writes can happen per cycle
+*b) An instruction in Writeback and one in Decode can use the same register in the same cycle without a hazard
+c) The clock can be faster
+d) Branches are resolved earlier
+= This removes one cycle of RAW hazard between Writeback and Decode.
+? A read-after-write (RAW) data hazard between add $s0,… and a following sub …,$s0,… is usually solved by: {SLW}
+a) Flushing the pipeline
+*b) Forwarding the ALU result from the Memory or Writeback stage to the Execute stage
+c) Using a second ALU
+d) Stalling for 5 cycles
+= The hazard unit compares the Execute-stage source registers (rsE, rtE) with the destination registers in the Memory and Writeback stages and sets the forwarding mux selects.
+? Why does lw followed immediately by an instruction using its result still need a stall even with forwarding? {SLW}
+a) Because lw has no destination register
+*b) The loaded value is available only at the end of the Memory stage, too late to forward to the next instruction's Execute stage in the same cycle
+c) Forwarding is disabled for loads
+d) The register file is busy
+= A one-cycle stall (bubble) is inserted: StallF and StallD freeze Fetch and Decode, and FlushE clears the Execute stage.
+? A control hazard occurs because: {SLW}
+a) Two instructions write the same register
+*b) The next instruction's address is not known until the branch is resolved, while later instructions have already been fetched
+c) Memory is too slow
+d) The ALU is shared
+= Remedies: predict not taken and flush wrongly fetched instructions, resolve the branch early in Decode (with an equality comparator), or use branch prediction.
+? If beq is resolved in the Memory stage and predicted not taken, a taken branch costs: {SLW}
+a) 0 cycles
+b) 1 cycle
+*c) 3 cycles (three instructions flushed)
+d) 5 cycles
+= Instructions in Fetch, Decode and Execute must be flushed. Moving the comparison to Decode cuts the misprediction penalty to 1 cycle, at the cost of new forwarding and stall cases.
+? A structural hazard in a pipeline is caused by: {SLW}
+a) A data dependency
+*b) Two instructions needing the same hardware resource in the same cycle (e.g. a single shared memory)
+c) A branch
+d) An exception
+= The pipelined MIPS avoids this with separate instruction and data memories and a register file written and read in different halves of the cycle.

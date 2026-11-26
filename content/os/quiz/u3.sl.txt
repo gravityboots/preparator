@@ -1,0 +1,105 @@
+# OS Unit 3: the question slides at the end of each Unit 3 lecture, transcribed (not solved).
+#! src: Slides | UE25CS242A_Unit_3__Memory_Management_Merged_Slides.pdf | questions copied unmodified from the slides' Questions slides; the slides give no answers
+
+## Slides: Memory protection, linking & address binding
+? Why must memory protection checks (like base and limit) be implemented in hardware rather than by the OS software? {SL}
+
+? What happens if a user process attempts to access a memory address that is greater than its limit register? {SL}
+
+? Can a user process modify its own base and limit registers to access more memory? Why or why not? {SL}
+
+? What is the primary disadvantage of static linking? {SL}
+
+? What is a "stub" in the context of dynamic linking? {SL}
+
+? Explain the concept of "Execution-time address binding.” {SL}
+
+? If a system uses a relocation (base) register set to 14000, what physical address is accessed if the program requests logical address 346? {SL}
+
+## Slides: Memory-mapped files (mmap)
+? Explain the difference between MAP_SHARED and MAP_PRIVATE flags when used with the mmap() system call. What happens to modifications made on disk in each case? {SL}
+
+? In the code segment map[0] = 'Z';, how does the operating system handle writing this modification back to storage without a standard write() system call? {SL}
+
+? Why is it necessary to open the file with O_RDWR if you plan to use PROT_WRITE inside mmap()? {SL}
+
+? Suppose two independent processes use MAP_SHARED to map the exact same file region. If Process A changes map[0] to 'Z', how does Process B find out about the change? Does it require an explicit message-passing mechanism? Explain your answer. {SL}
+
+? What would happen if you ran the mmap_write program shown on the slide, but the file data.txt did not exist or was completely empty (0 bytes) before execution? {SL}
+
+## Slides: Swapping & contiguous allocation
+? In early systems, standard swapping involved moving entire processes between main memory and a backing store. Why is this specific technique rarely used in modern operating systems like Linux? {SL}
+
+? What is the primary problem with swapping out a process that is currently waiting for an I/O operation to complete? {SL}
+
+? In contiguous memory allocation, what is the role of the Limit Register? {SL}
+
+? A process requests 400KB of memory, but the OS allocates a fixed 512KB partition for it. What specific type of problem does this cause? {SL}
+
+? A system has 500MB of total free memory, but a process requesting 300MB cannot be loaded. What is occurring here? {SL}
+
+## Slides: Segmentation
+? In a segmented memory system, what two components make up a logical address? {SL}
+
+? When the CPU translates a logical address in a segmented system, what causes a "trap to the operating system" (a Segmentation Fault)? {SL}
+
+? Why is it advantageous to separate the Stack and the Code into different segments? {SL}
+
+? What is the "Flat Memory Model" used by modern Linux on x86-64 architectures? {SL}
+
+? During process execution, which hardware component performs the addition of the segment base and the logical offset? {SL}
+
+## Slides: Paging, TLB & page tables
+? In a paging system, what is the difference between a Page and a Frame? {SL}
+
+? Why is the page offset (d) not translated by the Memory Management Unit (MMU)? {SL}
+
+? What is the "two-memory-access problem" in a basic paging system? {SL}
+
+? What is the purpose of an ASID (Address-Space Identifier) in a TLB? {SL}
+
+? A system has a TLB hit rate of 90%. It takes 5ns to access the TLB, and 100ns to access main memory. What is the Effective Access Time (EAT)? {SL}
+
+? What specific type of fragmentation does Paging eliminate, and which type does it not? {SL}
+
+? How does a paging architecture implement shared memory (like sharing the C standard library)? {SL}
+
+? Why do modern 64-bit operating systems use hierarchical (multi-level) page tables rather than a single contiguous page table? {SL}
+
+? Why did Inverted Page Tables largely fall out of favour compared to Hierarchical Page Tables in modern computing? {SL}
+
+? Consider a paging system where the page table is stored in main memory. Given: A memory access takes 80 nanoseconds. A TLB (Translation Lookaside Buffer) is added. The TLB lookup time is 5 nanoseconds. 90% of page-table references are found in the TLB. Answer the following: a. If there is no TLB, how long does one paged memory reference take? b. With the TLB, what is the effective memory access time (EAT)? {SL}
+
+## Slides: Virtual memory & demand paging
+? What is the fundamental definition of Virtual Memory? {SL}
+
+? In a virtual address space, why is it beneficial that the Stack and Heap grow towards each other from opposite ends? {SL}
+
+? What does the term "Pure Demand Paging" mean? {SL}
+
+? How does the Memory Management Unit (MMU) differentiate between a page that is in RAM and a page that is swapped to disk? {SL}
+
+? What is the immediate hardware response when a CPU attempts to access a page marked with an 'i' (invalid) bit? {SL}
+
+? Why is a "Minor Page Fault" much faster to resolve than a "Major Page Fault"? {SL}
+
+? Describe the architectural difficulty of "Instruction Restart" during a page fault. {SL}
+
+? What is the difference between File-backed memory and Anonymous memory? {SL}
+
+? Why do mobile operating systems (like iOS/Android) typically avoid traditional swapping to a disk partition? {SL}
+
+## Slides: Copy-on-write & page replacement
+? In a Copy-on-Write (COW) system, what hardware permission does the OS apply to the shared pages immediately after a fork()? {SL}
+
+? What specific problem necessitates the use of a Page Replacement algorithm? {SL}
+
+? What is a "Victim Frame"? {SL}
+
+? What is the purpose of the "Dirty Bit" (Modify bit) in a page table entry? {SL}
+
+? Why does replacing a dirty victim page effectively double the page-fault service time? {SL}
+
+? What must the OS do to the page table of the process whose page was just evicted as a victim? {SL}
+
+? In modern systems like Linux, does the OS wait until there are exactly 0 free frames before executing page replacement? {SL}

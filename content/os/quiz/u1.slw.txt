@@ -1,0 +1,264 @@
+# OS Unit 1: MCQs written here from the Unit 1 slides (the slides and notes have no questions of their own).
+#! src: Written from the slides | UE25CS242A_Unit_1___Introduction_and_Process_Management_Merged_Slides.pdf | MCQs written here from the slide content, not official questions
+
+## Written from the slides: OS basics & architecture
+? From the user's point of view an OS is mainly a convenience layer; from the system's point of view it is best described as a: {SLW}
+a) Compiler for user programs
+*b) Resource allocator and control program
+c) Graphical user interface
+d) Collection of application programs
+= The system view: the OS allocates CPU, memory and I/O among competing programs and controls their execution to prevent errors and misuse.
+? Which part of the OS runs at all times on the computer? {SLW}
+a) The shell
+b) System programs
+*c) The kernel
+d) The bootstrap loader
+= The kernel is the one program running at all times; system programs and applications come and go. The bootstrap program runs only at power-on.
+? Symmetric multiprocessing (SMP) means: {SLW}
+a) One master CPU assigns work to slave CPUs
+*b) Every processor performs all tasks, including OS functions, sharing one memory
+c) Each CPU has its own OS and memory
+d) Computers are linked over a LAN
+= In SMP all CPUs are peers sharing physical memory; asymmetric multiprocessing has a boss processor. Separate machines on a network are clustered systems.
+? Clustered systems differ from multiprocessor systems because they: {SLW}
+a) Share a single memory bus
+*b) Are separate computers joined by a network, often sharing storage, for high availability
+c) Always run one process at a time
+d) Cannot run parallel programs
+= Clusters couple two or more independent nodes (usually via a LAN and shared storage); if one fails, another can take over (high availability).
+? Multiprogramming increases CPU utilization by: {SLW}
+a) Running one program faster
+*b) Keeping several jobs in memory so the CPU switches to another when one waits for I/O
+c) Giving each user a separate CPU
+d) Compiling programs ahead of time
+= When the running job waits (e.g. for I/O), the OS switches the CPU to another ready job instead of idling. Time-sharing extends this with frequent switches for interactivity.
+? Dual-mode operation (user mode and kernel mode) is provided so that: {SLW}
+a) Two programs can run at once
+*b) Privileged instructions can run only in kernel mode, protecting the OS from user programs
+c) The CPU can use two clock speeds
+d) Interrupts are disabled in user mode
+= A mode bit in hardware marks the mode; a system call or interrupt switches to kernel mode, where privileged instructions are allowed.
+
+## Written from the slides: Interrupts, storage & I/O
+? An interrupt vector is: {SLW}
+a) The list of processes waiting for the CPU
+*b) A table of addresses of the interrupt service routines, indexed by interrupt number
+c) The register that holds the next instruction
+d) The disk's request queue
+= On an interrupt the hardware uses the interrupt number to index the vector and jump to the matching handler, after saving the state of the interrupted code.
+? Direct Memory Access (DMA) is used for high-speed devices so that: {SLW}
+a) The CPU copies every byte itself
+*b) The device controller moves a whole block between the device and memory, interrupting the CPU once per block
+c) Memory is bypassed completely
+d) The device runs in kernel mode
+= Without DMA the CPU would be interrupted for every byte; with DMA there is one interrupt per block, freeing the CPU.
+? In the storage hierarchy, moving from registers towards magnetic disks: {SLW}
+a) Speed and cost per bit increase
+*b) Capacity increases while speed and cost per bit decrease
+c) All levels are volatile
+d) Access time stays constant
+= Registers and cache are fastest and costliest; disks and tape are slowest, cheapest per bit and largest. Main memory and above are volatile.
+? A software-generated interrupt caused by an error or a user request for an OS service is called a: {SLW}
+a) Signal
+*b) Trap (exception)
+c) Polling loop
+d) DMA request
+= Traps or exceptions come from software (division by zero, invalid memory access, system call); hardware interrupts come from devices.
+
+## Written from the slides: OS services & system calls
+? A system call is: {SLW}
+a) A call from one user function to another
+*b) The programmatic interface through which a process requests a service from the kernel
+c) A hardware interrupt from a device
+d) A shell command
+= System calls (usually reached through an API such as POSIX via libc wrappers) switch to kernel mode to run the requested service.
+? Which is the most common way to pass more than a few parameters to a system call? {SLW}
+a) Through the program counter
+*b) Store them in a block (table) in memory and pass its address in a register
+c) Through a file on disk
+d) Parameters cannot be passed
+= Three methods: registers, a block in memory whose address is in a register (Linux, Solaris), or pushing on the stack. The block and stack methods allow any number of parameters.
+? fork(), exec() and wait() belong to which category of system calls? {SLW}
+a) File manipulation
+b) Device manipulation
+*c) Process control
+d) Communication
+= Process control covers creating, loading, executing, waiting for and terminating processes.
+? Which of these is an OS service mainly for the efficient operation of the system itself rather than for the user? {SLW}
+a) Program execution
+b) File-system manipulation
+*c) Resource allocation and accounting
+d) User interface
+= User-helping services: UI, program execution, I/O, files, communication, error detection. System-efficiency services: resource allocation, accounting (logging), protection and security.
+
+## Written from the slides: Processes & the PCB
+? A process differs from a program because a process is: {SLW}
+a) Stored on disk
+*b) A program in execution, with a program counter, stack, data and resources
+c) Always a system program
+d) A compiled file
+= A program is a passive file on disk; it becomes an active process when loaded into memory and executed.
+? Which of these is NOT part of a process's memory layout? {SLW}
+a) Text section
+b) Stack
+c) Heap
+*d) Interrupt vector
+= A process has text (code), data (globals), heap (dynamic allocation) and stack (calls, locals). The interrupt vector belongs to the system.
+? A process that is waiting for an I/O operation to complete is in the: {SLW}
+a) Ready state
+b) Running state
+*c) Waiting (blocked) state
+d) Terminated state
+= Running → waiting on an I/O request or event; waiting → ready when it completes; ready → running when the scheduler dispatches it.
+? Which transition is NOT possible in the five-state process model? {SLW}
+a) Running → Ready
+b) Running → Waiting
+c) Waiting → Ready
+*d) Waiting → Running
+= A process whose event completes goes back to ready and must be dispatched again; it never jumps straight from waiting to running.
+? The Process Control Block (PCB) contains all of the following EXCEPT: {SLW}
+a) Process state and program counter
+b) CPU registers and scheduling information
+c) Memory-management and open-file information
+*d) The source code of the program
+= The PCB (task_struct in Linux) holds the state, PC, registers, scheduling and memory info, accounting and I/O status. The code lives in the process's text section.
+? A context switch involves: {SLW}
+a) Changing the user's login session
+*b) Saving the state of the running process in its PCB and loading the saved state of the next process
+c) Compiling a new program
+d) Swapping the whole disk
+= Context-switch time is pure overhead: the system does no useful work while switching.
+
+## Written from the slides: Process scheduling queues & schedulers
+? The long-term (job) scheduler mainly controls: {SLW}
+a) Which ready process gets the CPU next
+*b) The degree of multiprogramming (which jobs are admitted into memory)
+c) Disk arm movement
+d) Interrupt handling
+= The short-term (CPU) scheduler picks from the ready queue very often; the long-term scheduler admits jobs and runs much less often.
+? The medium-term scheduler is associated with: {SLW}
+a) Creating threads
+*b) Swapping processes out of memory and back in to reduce the degree of multiprogramming
+c) Choosing the next instruction
+d) Allocating file blocks
+= It removes a process from memory (swaps it out) and later swaps it back in to continue.
+? A process that mostly issues I/O and uses the CPU in short bursts is called: {SLW}
+a) CPU-bound
+*b) I/O-bound
+c) Zombie
+d) Orphan
+= A good mix of I/O-bound and CPU-bound processes keeps both the devices and the CPU busy.
+? The dispatcher's job includes all of these EXCEPT: {SLW}
+a) Switching context
+b) Switching to user mode
+c) Jumping to the right location in the user program
+*d) Choosing which process runs next
+= The short-term scheduler chooses the process; the dispatcher hands the CPU to it. The time this takes is the dispatch latency.
+
+## Written from the slides: Process creation & termination
+? After pid = fork(); succeeds, which statement is true? {SLW}
+a) fork returns 0 in the parent
+*b) fork returns 0 in the child and the child's PID in the parent
+c) Both processes receive the same positive PID
+d) The child starts executing from main()
+= The child is a copy of the parent and continues from the point of fork; only the return value tells them apart (−1 means fork failed).
+? How many processes exist (including the original) after this code runs? fork(); fork(); fork(); {SLW}
+a) 3
+b) 6
+*c) 8
+d) 4
+= Every fork doubles the number of processes: 2³ = 8 (7 new processes).
+? After exec() (e.g. execlp) succeeds in a process: {SLW}
+a) A new child process is created
+*b) The process's memory image is replaced by the new program; the PID stays the same
+c) The parent is terminated
+d) Control returns to the line after exec()
+= exec does not create a process; it overlays the caller. Code after a successful exec never runs.
+? A child that has terminated but whose parent has not yet called wait() is a: {SLW}
+a) Orphan process
+*b) Zombie process
+c) Daemon
+d) Thread
+= Its PCB entry stays in the process table until the parent collects the exit status. A child whose parent terminated first is an orphan; init/systemd adopts it.
+? The parent uses wait() mainly to: {SLW}
+a) Create a child
+*b) Block until a child terminates and collect its exit status
+c) Send a signal to the child
+d) Replace its own code
+= wait() (or waitpid()) returns the PID of the finished child and its status, which also removes the zombie.
+? Cascading termination means: {SLW}
+a) The parent waits for all children
+*b) When a parent terminates, all its children are terminated too (on systems that do not allow orphans)
+c) Processes terminate in FIFO order
+d) A process is killed by the user
+= Some systems do not allow a child to outlive its parent, so the OS terminates the children as well.
+
+## Written from the slides: CPU scheduling criteria & algorithms
+? Which scheduling criterion should be minimized? {SLW}
+a) CPU utilization
+b) Throughput
+*c) Waiting time
+d) Number of processes completed per second
+= Maximize CPU utilization and throughput; minimize turnaround, waiting and response time.
+? Three processes arrive at time 0 in the order P1 (24 ms), P2 (3 ms), P3 (3 ms). The average waiting time under FCFS is: {SLW}
+a) 3 ms
+*b) 17 ms
+c) 27 ms
+d) 10 ms
+= Waiting times 0, 24, 27 → (0 + 24 + 27)/3 = 17 ms. Short jobs stuck behind a long one is the convoy effect.
+? For the same processes P1 (24), P2 (3), P3 (3), all arriving at time 0, the average waiting time under non-preemptive SJF is: {SLW}
+*a) 3 ms
+b) 17 ms
+c) 6 ms
+d) 9 ms
+= Order P2, P3, P1: waiting times 0, 3, 6 → 9/3 = 3 ms. SJF gives the minimum average waiting time.
+? Shortest-Remaining-Time-First (SRTF) is: {SLW}
+a) Non-preemptive SJF
+*b) The preemptive version of SJF
+c) Round robin with a large quantum
+d) Priority scheduling with aging
+= A newly arrived process with a shorter remaining burst preempts the running process.
+? The main difficulty in implementing SJF is: {SLW}
+a) It causes the convoy effect
+*b) The length of the next CPU burst is not known in advance; it must be predicted
+c) It needs a time quantum
+d) It cannot be preemptive
+= The next burst is usually estimated with exponential averaging: τₙ₊₁ = α·tₙ + (1 − α)·τₙ.
+? In priority scheduling, the problem of low-priority processes never running is called ___ and is solved by ___. {SLW}
+a) Deadlock, preemption
+*b) Starvation, aging
+c) Thrashing, swapping
+d) Convoy effect, FCFS
+= Aging gradually raises the priority of processes that have waited a long time.
+? In round robin, if the time quantum is made very large, RR behaves like: {SLW}
+a) SJF
+*b) FCFS
+c) Priority scheduling
+d) SRTF
+= With a huge quantum every process finishes its burst within one quantum, so the order is plain FCFS. A very small quantum gives too many context switches.
+? Processes P1 (burst 5), P2 (burst 3) and P3 (burst 1) arrive at time 0 in that order. With round robin and quantum 2, when does P1 finish? {SLW}
+a) 5
+b) 7
+*c) 9
+d) 8
+= Gantt chart: P1 0–2, P2 2–4, P3 4–5, P1 5–7, P2 7–8, P1 8–9. P1 completes at 9.
+? A multilevel feedback queue differs from a plain multilevel queue because: {SLW}
+a) It has only one queue
+*b) Processes can move between queues (e.g. demoted after using a full quantum, promoted by aging)
+c) It never preempts
+d) It schedules only batch jobs
+= Feedback lets the scheduler separate processes by their CPU-burst behaviour: interactive jobs stay in high-priority queues, CPU-bound jobs sink.
+
+## Written from the slides: Shell basics, bash & cron
+? In a crontab entry "30 2 * * 1 /home/u/backup.sh", when does the script run? {SLW}
+a) Every day at 1:30
+*b) Every Monday at 02:30
+c) On the 2nd of every month at 1:30
+d) Every 30 minutes
+= Fields: minute (30), hour (2), day of month (*), month (*), day of week (1 = Monday).
+? In bash, what does $? hold? {SLW}
+a) The number of arguments
+b) The PID of the shell
+*c) The exit status of the last command
+d) The name of the script
+= $# is the argument count, $$ the shell's PID, $0 the script name and $? the last exit status (0 means success).

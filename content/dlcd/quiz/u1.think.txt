@@ -1,0 +1,13 @@
+# DLCD Unit 1 slides: the "Think About It" exercises in the 2026 K-Maps deck (transcribed; answers worked here).
+#! src: Slides | 3 K -Maps.pptx | exercises copied unmodified from the slide; answers worked out here
+
+## Slides: K-maps (Think About It)
+? Minimize using K-Maps: f(a, b, c) = Σ(0, 3, 5). {SL}
+> Minterms 000, 011, 101: no two are adjacent, so nothing combines.
+> f = a'b'c' + a'bc + ab'c
+? Minimize using K-Maps: f(a, b, c) = Σ(0, 1, 2, 4, 5, 6). {SL}
+> The only 0s are m3 (011) and m7 (111), i.e. where b = c = 1. Groups of four: b' (m0, m1, m4, m5) and c' (m0, m2, m4, m6).
+> f = b' + c'
+? Minimize using K-Maps: f(a, b, c) = Σ(0, 2, 3, 4, 6, 7). {SL}
+> The only 0s are m1 (001) and m5 (101), where b = 0, c = 1. Groups of four: c' (m0, m2, m4, m6) and b (m2, m3, m6, m7).
+> f = b + c'

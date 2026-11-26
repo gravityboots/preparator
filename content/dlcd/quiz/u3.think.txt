@@ -1,0 +1,15 @@
+# DLCD Unit 3 slides: the "Think About It" questions in the 2026 MIPS decks (transcribed; answers follow the slides).
+#! src: Slides | UE25CS251A_DLCD_U3_L4_Assembly-Language.pptx; UE25CS251A_DLCD_U3_L5_Machine_Language.pptx; UE25CS251A_DLCD_U3_L6_Programming.pptx | questions copied unmodified; answers follow the slides' own answer slides where given
+
+## Slides: MIPS (Think About It)
+? Using the instructions learnt so far (add and sub), can you write a program (sequence of instructions) that would left shift a number (stored in some register) by three bit positions? How many registers do you need? {SL}
+> Adding a number to itself doubles it, i.e. shifts it left by one place; do it three times (× 8):
+    add $s0, $s0, $s0     # × 2
+    add $s0, $s0, $s0     # × 4
+    add $s0, $s0, $s0     # × 8  = shifted left by 3
+> One register is enough (the number is shifted in place); use a second register only if the original value must be kept.
+? MIPS instruction set has an or instruction as well as a nor instruction, and also an ori instruction, but no nori instruction. Why? How can nori functionality be implemented? {SL}
+> MIPS leaves out instructions that existing ones already build: nori would be NOT(rs OR imm), which takes two instructions.
+    ori  $t0, $s1, 0x00FF
+    nor  $t0, $t0, $zero      # nor with $zero acts as bitwise NOT
+> Result: $t0 = ~($s1 | 0x00FF).

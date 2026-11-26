@@ -1,0 +1,6 @@
+# CN Unit 1 slides: questions posed on the slides (transcribed; answers follow the following slides).
+#! src: Slides | UE25CS243A_Unit_1__Computer_Networks_and_the_Internet,_Application_Layer_Merged_Slides.pdf | questions copied unmodified; answers follow the slides
+
+## Slides: Internet structure
+? Question: given millions of access ISPs, how to connect them together? {SL}
+> Connecting each access ISP to every other does not scale (O(N²) links). Instead access ISPs connect to a few global transit ISPs (customer–provider), which compete and interconnect by peering links and at Internet exchange points (IXPs); regional ISPs sit between access and global ISPs, and content-provider networks (e.g. Google) run their own networks close to users. The result is a "network of networks".

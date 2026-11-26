@@ -1,0 +1,8 @@
+# DSA Unit 2 notes: exercises and questions the notes leave to the reader (transcribed, not solved).
+#! src: Notes | UE25CS252A_Unit_2__Queues_and_Trees_Merged_Notes.pdf | exercises copied unmodified from the notes; not solved
+
+## Notes: Circular lists and queues
+? Deinitialize a circular list: this requires a traversal and freeing of each node. We should always delete the node which succeeds the node to which we have a pointer. This is left to the reader as an exercise to implement it. {NT}
+? The notes trace a circular list (Josephus-style elimination: 1→4→5, 1→4→1, 4 …). "This is an interesting exercise to program." Write the program. {NT}
+? Deinitialize a queue: one way is to deque each element until the queue becomes empty. As deque is a costly operation, we could do it better. Can you try it out? {NT}
+? Priority queue deque on a linked list (removing the max node using max_pres and its previous node): can we remove the prev pointer from this algorithm? {NT}

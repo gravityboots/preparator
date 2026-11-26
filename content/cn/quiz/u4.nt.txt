@@ -1,0 +1,55 @@
+# CN Unit 4 notes: the exercise and "Interactive Question" items in the Unit 4 merged notes, transcribed with the notes' answers.
+#! src: Notes | UE25CS243A_Unit_4__Network_Layer_and_Internet_Protocol,_Link_Layer_and_WLAN_Merged_Notes.pdf | questions copied unmodified; answers are the notes' worked answers, shortened
+
+## Notes: Distance-vector routing
+? Compute the updated distance vector Dₑ(·) at node e at time t = 1 after node e receives the t = 0 distance vectors from all four of its immediate neighbors (b, d, f, and h), each connected to e by a link of cost 1 (c(e,b) = c(e,d) = c(e,f) = c(e,h) = 1). At t = 0: D_b = [a=8, b=0, c=1, e=1, others ∞]; D_d = [a=1, d=0, e=1, g=1, others ∞]; D_f = [e=1, f=0, i=1, others ∞]; D_h = [e=1, g=1, h=0, i=1, others ∞]. {NT 5m}
+> Apply Dₑ(y) = min over v ∈ {b, d, f, h} of { c(e,v) + D_v(y) }:
+    y   via b    via d    via f    via h    Dₑ(y) at t = 1
+    a   1+8=9    1+1=2    ∞        ∞        2 (via d)
+    b   1+0=1    ∞        ∞        ∞        1 (direct)
+    c   1+1=2    ∞        ∞        ∞        2 (via b)
+    d   ∞        1+0=1    ∞        ∞        1 (direct)
+    e   0        0        0        0        0
+    f   ∞        ∞        1+0=1    ∞        1 (direct)
+    g   ∞        1+1=2    ∞        1+1=2    2 (via d or h)
+    h   ∞        ∞        ∞        1+0=1    1 (direct)
+    i   ∞        ∞        1+1=2    1+1=2    2 (via f or h)
+> Dₑ(1) = [a=2, b=1, c=2, d=1, e=0, f=1, g=2, h=1, i=2].
+
+## Notes: Error detection
+? A sender transmits the 8-bit data byte 1011 0110 using single-bit even parity. What parity bit is appended, and what happens if two bits flip during transmission across the link? {NT}
+a) The error is detected and corrected
+b) The error is detected, not corrected
+*c) No error is detected
+d) The frame is resent
+= The byte has five 1s, so the even-parity bit is 1 (codeword 1011 0110 ∣ 1, six 1s). Any two flips keep the count of 1s even (4, 6 or 8), so the parity check passes: single-bit parity catches only an odd number of flipped bits.
+
+## Notes: Multiple access links
+? Classify each of the following four everyday links as Private (point-to-point) or Shared (broadcast), and explain whether a Medium Access Control (MAC) protocol is needed: (1) laptop cable to a switch port, (2) classroom Wi-Fi, (3) cable-TV Internet upstream, (4) phone to a 4G/5G cell tower. {NT}
+> (1) Private (point-to-point): a dedicated full-duplex cable joins only the laptop NIC and one switch port, so no collisions and no MAC protocol needed.
+> (2) Shared (broadcast): all devices on the channel transmit through the same air; simultaneous transmissions collide at the AP, so a MAC protocol (CSMA/CA) is needed.
+> (3) Shared (broadcast): hundreds of homes share one coaxial trunk upstream to the CMTS; upstream transmissions collide without coordination (DOCSIS schedules them).
+> (4) Shared, scheduled by the tower: the radio spectrum in a cell is shared; it feels private only because the base station assigns each phone its own time/frequency resource blocks.
+
+## Notes: ARP
+? Given a destination node's IP address, how does the sending node determine that interface's 48-bit MAC address so it can construct the Layer-2 Ethernet frame header? {NT}
+> With ARP (RFC 826). Each node keeps an ARP table of <IP; MAC; TTL> entries. If B's MAC is not cached, A broadcasts an ARP query (destination MAC FF-FF-FF-FF-FF-FF) carrying B's IP and A's own IP and MAC; every node reads it, only B replies, by unicast to A; A caches the mapping (TTL ≈ 20 min) and sends the datagram. ARP is plug-and-play: no administrator configuration.
+? Node A broadcasts an ARP request for 137.196.7.14 (B). Four nodes (A, B, C, D) are on the LAN. What happens: who receives the query and who answers? {NT}
+> All nodes read the ARP query (the frame goes to the broadcast MAC); C and D see the IP is not theirs and drop it; only B answers, with a unicast reply to A (A's MAC is inside the query).
+? Before the exchange, all ARP tables on the LAN were completely empty. After A's broadcast ARP request and B's unicast ARP reply finish, whose ARP table has a new entry? {NT}
+> Both A's and B's. A learns B's mapping from the reply; B caches A's <IP, MAC> from the query itself, since it will soon reply to A. C and D only refresh an entry for A if they already had one.
+
+## Notes: Switches and Ethernet
+? Suppose 8 PCs are connected to (Case 1) an 8-port Ethernet Hub (Layer-1 physical repeater) versus (Case 2) an 8-port Ethernet Switch (Layer-2 store-and-forward bridge). How many collision domains and how many broadcast domains exist in each case? {NT}
+> Hub: 1 collision domain and 1 broadcast domain (it repeats every bit out of all other ports, so any two senders collide).
+> Switch: 8 collision domains (each port is its own link; no collisions at full duplex) but still 1 broadcast domain, because broadcast frames are flooded out of all ports (unless VLANs or a router split it).
+? Excluding the 8-byte physical-layer preamble, what are the smallest and largest legal Ethernet frame sizes in bytes, what happens if a sender has only 20 bytes of data to send, and why is there a strict 64-byte minimum? {NT}
+> Header + trailer = 18 bytes (6 dest MAC + 6 src MAC + 2 type + 4 CRC). Smallest frame 64 bytes (46-byte minimum payload); largest 1518 bytes (1500-byte MTU), or 1522 with an 802.1Q tag.
+> 20 bytes of data are padded with 26 bytes to the 46-byte minimum.
+> The 64-byte minimum makes a frame last long enough that a collision anywhere on a maximum-size shared segment is detected (CSMA/CD) before the sender finishes transmitting it.
+? A laptop downloads a file over TCP across three routers and four Ethernet links. One Ethernet frame fails its CRC check at the second router. How does the missing piece get recovered? {NT}
+> Ethernet is connectionless and unreliable by design: the frame is silently dropped, with no link-level ACK or retransmission. TCP at the original sender times out (or gets duplicate ACKs) and resends the lost segment end-to-end.
+? Why does switch S2 know where C is, yet have no entry for I after C and I finish talking? {NT}
+> During C → I, I was unknown, so S4 flooded C's frame into S2, teaching S2 about C. When I replied, S3 and S4 already knew the port toward C, so I's reply was forwarded directly and never flooded into S2. Switches learn lazily, only from frames they actually receive.
+? In an institutional network with three departmental switches connected to a central aggregation switch and a border router, a laptop sends an ARP broadcast (FF-FF-FF-FF-FF-FF). Which devices receive it? {NT}
+> Every device on every switch, up to the router's interface. The router may process it on that LAN interface but never forwards a Layer-2 broadcast to other interfaces or the Internet: routers bound broadcast domains.

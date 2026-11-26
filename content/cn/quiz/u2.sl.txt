@@ -1,0 +1,6 @@
+# CN Unit 2 slides: the quiz question on the TCP slides (transcribed; answer follows the linked explanation on the slide).
+#! src: Slides | UE25CS243A_Unit_2__Application_Layer,_Transport_Layer_-_UDP,_TCP_Merged_Slides.pdf | question copied unmodified; answer written here from the slide's reference
+
+## Slides: TCP connections
+? Quiz: How many TCP connections can a server handle? {SL}
+> Not just 65,536. A TCP connection is identified by the 4-tuple (source IP, source port, destination IP, destination port); a server listening on one port can accept connections from many client IP/port pairs, so the limit comes from memory, file descriptors and CPU, not from the 16-bit port number.

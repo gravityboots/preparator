@@ -160,6 +160,9 @@ def to_dsl(b, tag, hp, opt):
         L += ['> Solution, as given in the official Q&A:'] + ['    ' + x[ind:] for x in sol]
     return L, re.sub(r'\W+', '', qtext[0].lower())[:60]
 
+# keys the extraction loses (answer line split across a page break in the sheet), checked against the PDF
+KEYFIX = {'If the smallest eigenvalues of a covariance matrix are close to zero': 'b'}
+
 def run(dry):
     for unit, kind, label, tag, hp, files, opt in SETS:
         if kind != 'mcq': opt = dict(opt, mcq=False)
@@ -171,6 +174,8 @@ def run(dry):
                 r = to_dsl(b, tag, hp, opt)
                 if not r: continue
                 L, k = r
+                fx = next((v for q, v in KEYFIX.items() if L[0][2:].startswith(q)), None)
+                if fx and not any(x.startswith('*') for x in L): L = [('*' + x) if x.startswith(fx + ') ') else x for x in L]
                 if k in seen or any(difflib.SequenceMatcher(None, k, x).ratio() > 0.85 for x in seen): dup += 1; continue
                 seen.add(k); n += 1; nk += any(x.startswith('*') for x in L)
                 if b[0] != topic: topic = b[0]; out.append('## ' + topic)

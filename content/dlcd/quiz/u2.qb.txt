@@ -548,7 +548,7 @@ d) Sum, Carry-in, Carry-out
 
 ? What is the main function of a divide-by-3 FSM? {QB}
 a) To multiply the clock frequency by 3
-b) To generate an output frequency equal to one-third of the input clock frequency
+*b) To generate an output frequency equal to one-third of the input clock frequency
 c) To divide the input voltage by 3
 d) To generate three independent clock signals
 = A divide-by-3 circuit produces an output frequency f_out = f_in / 3. For example, a 30 MHz input produces a 10 MHz output.
@@ -556,12 +556,12 @@ d) To generate three independent clock signals
 ? How many states are required for a basic divide-by-3 FSM? {QB}
 a) 1
 b) 2
-c) 3
+*c) 3
 d) 4
 = The FSM cycles through three states: S0 → S1 → S2 → S0. Therefore, three states are required.
 
 ? What is the next state after S2 in a divide-by-3 FSM? {QB}
-a) S0
+*a) S0
 b) S1
 c) S2
 d) S3
@@ -569,27 +569,27 @@ d) S3
 
 ? What is the minimum number of bits required to encode three FSM states? {QB}
 a) 1 bit
-b) 2 bits
+*b) 2 bits
 c) 3 bits
 d) 4 bits
 = One bit represents only two states, while two bits represent four states. Thus, two bits are sufficient for three states.
 
 ? Which Verilog statement is commonly used to update the state at the rising edge of the clock? {QB}
 a) always @(*)
-b) always @(posedge clk)
+*b) always @(posedge clk)
 c) always @(clk)
 d) always @(negedge reset)
 = always @(posedge clk) executes when the clock changes from 0 to 1. FSM state registers are commonly updated at this edge.
 
 ? What is the purpose of the reset signal in a divide-by-3 FSM? {QB}
 a) To increase the clock frequency
-b) To initialize the FSM to a known state
+*b) To initialize the FSM to a known state
 c) To generate an output pulse
 d) To add a new state
 = Reset initializes the FSM to a known starting state, usually S0, preventing an unknown starting condition.
 
 ? Which Verilog code correctly describes the state transitions? {QB}
-a) S0→S1, S1→S2, S2→S0
+*a) S0→S1, S1→S2, S2→S0
 b) S0→S0, S1→S1, S2→S2
 c) S0→S2, S1→S0, S2→S1
 d) S0→S3, S1→S4, S2→S5
@@ -597,14 +597,14 @@ d) S0→S3, S1→S4, S2→S5
 
 ? What is the purpose of next_state in a two-process FSM? {QB}
 a) It stores the previous state
-b) It represents the state to be loaded at the next clock edge
+*b) It represents the state to be loaded at the next clock edge
 c) It stores the output frequency
 d) It acts as the reset signal
 = next_state is calculated by combinational logic. At the next active clock edge, it is copied into the state register.
 
 ? Why is a default case included in FSM transition logic? {QB}
 a) To increase the number of states
-b) To handle invalid or undefined states safely
+*b) To handle invalid or undefined states safely
 c) To increase the output frequency
 d) To remove the need for reset
 = A default case provides a recovery path. For example, default: next_state = S0; returns the FSM to a known state.
@@ -612,20 +612,20 @@ d) To remove the need for reset
 ? If the present state is S1 in the following sequence S0→S1→S2→S0, what is the next state? {QB}
 a) S0
 b) S1
-c) S2
+*c) S2
 d) Unknown
 = According to the transition sequence, S1 is followed by S2. The FSM enters S2 at the next active clock edge. Sample Verilog Code: Divide-by-3 FSM module divide_by_3_fsm ( input wire clk, input wire reset, output reg div_out ); localparam S0 = 2'b00, S1 = 2'b01, S2 = 2'b10; reg [1:0] state, next_state; // State register always @(posedge clk or posedge reset) begin if (reset) state <= S0; else state <= next_state; end // Next-state logic always @(*) begin case (state) S0: next_state = S1; S1: next_state = S2; S2: next_state = S0; default: next_state = S0; endcase end // Output logic always @(*) begin if (state == S0) div_out = 1'b1; else div_out = 1'b0; end endmodule Note: This simple FSM repeats every three clock cycles. A true 50% duty-cycle divide-by-3 clock generally requires additional logic using both clock edges.
 
 ## MCQs on Moore Pattern Recognizer FSM and Verilog Code
 ? What is the main purpose of a pattern recognizer FSM? {QB}
 a) To increase clock frequency
-b) To detect a specified sequence of input bits
+*b) To detect a specified sequence of input bits
 c) To divide the input voltage
 d) To store unlimited data
 = A pattern recognizer FSM monitors a serial input stream and asserts an output when the required bit pattern is detected.
 
 ? In a Moore FSM, the output depends on: {QB}
-a) Only the present state
+*a) Only the present state
 b) Only the current input
 c) Both present state and current input
 d) The clock frequency only
@@ -634,7 +634,7 @@ d) The clock frequency only
 ? For recognizing the pattern 1011, which state usually produces output 1? {QB}
 a) Initial state
 b) State representing that no bits are matched
-c) Final detection state
+*c) Final detection state
 d) Any state when input is 1
 = A dedicated final state represents successful recognition of 1011. The Moore output is asserted in this detection state.
 
@@ -642,18 +642,18 @@ d) Any state when input is 1
 a) 2
 b) 3
 c) 4
-d) 5
+*d) 5
 = A typical Moore recognizer uses five states: no match, matched 1, matched 10, matched 101, and matched 1011.
 
 ? What is the correct progression when the input sequence 1, 0, 1, 1 is received? {QB}
-a) S0 → S1 → S2 → S3 → S4
+*a) S0 → S1 → S2 → S3 → S4
 b) S0 → S2 → S1 → S4 → S3
 c) S0 → S1 → S1 → S1 → S1
 d) S0 → S4 → S3 → S2 → S1
 = Each state represents the portion of 1011 matched so far. After receiving all four bits, the FSM reaches S4, the detection state.
 
 ? Which Verilog construct is commonly used to describe next-state transitions? {QB}
-a) case
+*a) case
 b) assign only
 c) initial
 d) generate only
@@ -661,13 +661,13 @@ d) generate only
 
 ? Why is a separate output block used in a Moore FSM? {QB}
 a) To make output depend directly on input
-b) To generate output only from the present state
+*b) To generate output only from the present state
 c) To remove the clock
 d) To avoid defining states
 = Moore output logic is based only on the current state. For example, detect = 1 when state is S4; otherwise detect = 0.
 
 ? What is the purpose of the reset signal? {QB}
-a) To force the FSM into a known initial state
+*a) To force the FSM into a known initial state
 b) To detect the pattern immediately
 c) To change 0 into 1
 d) To increase the number of states
@@ -675,14 +675,14 @@ d) To increase the number of states
 
 ? What does overlapping detection mean for the pattern 1011? {QB}
 a) The FSM ignores repeated bits
-b) A bit from one detected pattern may also be used as the start of another pattern
+*b) A bit from one detected pattern may also be used as the start of another pattern
 c) The pattern can be detected only once
 d) The input must be reset after every bit
 = Overlapping detection preserves useful suffix bits. For example, after detecting 1011, the final 1 can serve as the first 1 of a possible new pattern.
 
 ? Why is a default case included in the next-state logic? {QB}
 a) To increase the output frequency
-b) To handle invalid or undefined states safely
+*b) To handle invalid or undefined states safely
 c) To make the output depend on input
 d) To eliminate reset
 = A default transition, such as next_state = S0, provides a safe recovery path if the FSM enters an unexpected state. Sample Verilog Code: Moore Pattern Recognizer for 1011 module moore_pattern_1011 ( input wire clk, input wire reset, input wire x, output reg detect ); localparam S0 = 3'b000, // No match S1 = 3'b001, // Matched: 1 S2 = 3'b010, // Matched: 10 S3 = 3'b011, // Matched: 101 S4 = 3'b100; // Matched: 1011 reg [2:0] state, next_state; // State register always @(posedge clk or posedge reset) begin if (reset) state <= S0; else state <= next_state; end // Next-state logic always @(*) begin case (state) S0: begin if (x) next_state = S1; else next_state = S0; end S1: begin if (x) next_state = S1; else next_state = S2; end S2: begin if (x) next_state = S3; else next_state = S0; end S3: begin if (x) next_state = S4; else next_state = S2; end S4: begin if (x) next_state = S1; else next_state = S2; end default: next_state = S0; endcase end // Moore output logic always @(*) begin if (state == S4) detect = 1'b1; else detect = 1'b0; end endmodule Note: The code detects the pattern 1011 with overlapping recognition. Since this is a Moore FSM, detect becomes 1 only after the FSM enters the final detection state S4.
@@ -690,7 +690,7 @@ d) To eliminate reset
 ## MCQs on Mealy Pattern Recognizer FSM and Verilog Code
 ? What is the main purpose of a Mealy pattern recognizer FSM? {QB}
 a) To multiply the clock frequency
-b) To detect a specified sequence in a serial input stream
+*b) To detect a specified sequence in a serial input stream
 c) To store all input bits permanently
 d) To divide the input voltage
 = A pattern recognizer monitors incoming bits and produces an output when the specified sequence is detected.
@@ -698,20 +698,20 @@ d) To divide the input voltage
 ? In a Mealy FSM, the output depends on: {QB}
 a) Only the present state
 b) Only the current input
-c) Both the present state and the current input
+*c) Both the present state and the current input
 d) Only the reset signal
 = In a Mealy machine, output is a function of the present state and the current input. Therefore, the output may change immediately when the input changes.
 
 ? For detecting the pattern 1011, how many states are commonly required in a Mealy FSM? {QB}
 a) 2
 b) 3
-c) 4
+*c) 4
 d) 5
 = A typical Mealy recognizer uses four states representing: no match, matched 1, matched 10, and matched 101. Detection occurs on the transition caused by the final input 1.
 
 ? In a Mealy recognizer for 1011, when is detect asserted? {QB}
 a) Only after entering a separate final state
-b) When the FSM is in the matched-101 state and the current input is 1
+*b) When the FSM is in the matched-101 state and the current input is 1
 c) Whenever the input is 1
 d) Only during reset
 = When the previous bits have matched 101 and the current input is 1, the complete pattern 1011 is recognized. The output is asserted on that transition.
@@ -719,12 +719,12 @@ d) Only during reset
 ? Which statement best describes a key difference between Mealy and Moore FSMs? {QB}
 a) Mealy FSMs have no states
 b) Moore outputs depend on input and state, while Mealy outputs depend only on state
-c) Mealy outputs depend on state and input, while Moore outputs depend only on state
+*c) Mealy outputs depend on state and input, while Moore outputs depend only on state
 d) Both always use the same number of states
 = A Mealy output uses both state and input. A Moore output uses only the present state. Mealy machines often require fewer states for the same pattern.
 
 ? Which Verilog construct is commonly used to describe state transitions? {QB}
-a) case
+*a) case
 b) initial only
 c) generate only
 d) task only
@@ -732,20 +732,20 @@ d) task only
 
 ? What is the purpose of next_state in a two-process FSM design? {QB}
 a) It stores the output permanently
-b) It represents the state to be loaded at the next clock edge
+*b) It represents the state to be loaded at the next clock edge
 c) It replaces the input signal
 d) It acts as the reset signal
 = Combinational logic calculates next_state. The state register loads next_state on the active clock edge.
 
 ? What does overlapping pattern detection mean? {QB}
 a) A detected pattern cannot share bits with another pattern
-b) A bit from one detected pattern can also be part of the next pattern
+*b) A bit from one detected pattern can also be part of the next pattern
 c) The input is ignored after detection
 d) The FSM resets after every input bit
 = Overlapping detection allows useful suffix bits to become the beginning of another possible pattern. This improves continuous pattern recognition.
 
 ? What is the purpose of the reset signal? {QB}
-a) To initialize the FSM to a known state
+*a) To initialize the FSM to a known state
 b) To force detect permanently high
 c) To add a new state
 d) To increase input frequency
@@ -753,7 +753,7 @@ d) To increase input frequency
 
 ? Why is a default case included in the FSM logic? {QB}
 a) To increase the number of states
-b) To handle invalid or undefined states safely
+*b) To handle invalid or undefined states safely
 c) To make the clock faster
 d) To remove the input signal
 = A default assignment provides a safe recovery path, usually returning the FSM to the initial state. Sample Verilog Code: Mealy Pattern Recognizer for 1011 module mealy_pattern_1011 ( input wire clk, input wire reset, input wire x, output reg detect ); localparam S0 = 2'b00, // No match S1 = 2'b01, // Matched: 1 S2 = 2'b10, // Matched: 10 S3 = 2'b11; // Matched: 101 reg [1:0] state, next_state; // State register always @(posedge clk or posedge reset) begin if (reset) state <= S0; else state <= next_state; end // Next-state and Mealy output logic always @(*) begin next_state = S0; detect = 1'b0; case (state) S0: begin if (x) next_state = S1; else next_state = S0; end S1: begin if (x) next_state = S1; else next_state = S2; end S2: begin if (x) next_state = S3; else next_state = S0; end S3: begin if (x) begin detect = 1'b1; next_state = S1; end else begin next_state = S2; end end default: begin next_state = S0; detect = 1'b0; end endcase end endmodule Note: This Verilog design detects the pattern 1011 with overlapping recognition. In the S3 state, receiving x = 1 completes the pattern and immediately asserts detect = 1. The next state is S1 because the final 1 can also be the first bit of a new pattern.

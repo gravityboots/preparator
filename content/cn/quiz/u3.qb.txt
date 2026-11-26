@@ -9,10 +9,11 @@ b) The process will require exactly 15 transmissions.
 d) The process will require exactly 21 transmissions.
 
 ? In a GBN protocol, the window size is 4. The sender transmits packets 0, 1, 2, and 3. Packet 1 is lost in transit, but packets 0, 2, and 3 arrive successfully. What acknowledgments does the receiver send? {QB}
-a) The receiver sends ACK0, ACK0, and ACK0.
+*a) The receiver sends ACK0, ACK0, and ACK0.
 b) The receiver sends ACK0, ACK2, and ACK3.
 c) The receiver sends ACK1, ACK2, and ACK3.
 d) The receiver sends ACK0, ACK1, and ACK2.
+= GBN uses cumulative ACKs and discards out-of-order packets: after 1 is lost, packets 2 and 3 are discarded and ACK0 (the last in-order packet) is repeated. (Key worked out here; the bank gives none.)
 
 ? Why does GBN use a single timer? {QB}
 a) To simplify receiver logic

@@ -1,0 +1,10 @@
+# DSA Unit 1 notes: exercises the notes leave to the reader (transcribed, not solved).
+#! src: Notes | UE25CS252A_Unit_1__Linked_List_and_Stacks_Merged_Notes.pdf | exercises copied unmodified from the notes; not solved
+
+## Notes: Arrays (programming assignments)
+? You may try a few interesting programming assignments (two-dimensional arrays): addition of two matrices. {NT}
+? Programming assignment: multiplication of two matrices. {NT}
+? Programming assignment: generate a magic square. {NT}
+? Programming assignment: generate Pascal's triangle. {NT}
+? Programming assignment: find the biggest element (of a two-dimensional array). {NT}
+? Programming assignment: search for an element (in a two-dimensional array). {NT}

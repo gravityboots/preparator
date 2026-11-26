@@ -4,6 +4,8 @@ Everything here except this README is git-ignored: slides, notes, question banks
 machine. The build never reads `materials/`; the one-off extractors in `tools/` turn files into text under `content/`:
 
 - `tools/qx.py` + `tools/qx_files.py`: `<SUBJ>/QA`, `QB`, `Assignments` → `content/<subj>/quiz/uN.qa|qb|as.txt`
+- `tools/mfx.py`: `MFDS/Extras` official MCQ / QB / Q&A sheets → `content/mfds/quiz/uN.mcq|qb|qa.txt`
+- `tools/sx.py dsa|dlcd`: quiz/MCQ slides (`DSA/Slides`, `DLCD/Extras/*/*.pptx`) → `content/<subj>/quiz/uN.sl.txt`
 - `tools/esax.py`: `<SUBJ>/PYQs/*.pdf` → `content/<subj>/esa.txt` + figure crops in `content/<subj>/img/`
 
 Layout used by those tools (one folder per subject, upper case):

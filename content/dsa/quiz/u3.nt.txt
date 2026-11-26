@@ -1,0 +1,7 @@
+# DSA Unit 3 notes: exercises the notes leave to the reader (transcribed, not solved).
+#! src: Notes | UE25CS252A_Unit_3__Application_of_Trees_and_Introduction_to_Graphs_Merged_Notes.pdf | exercises copied unmodified from the notes; not solved
+
+## Notes: Trees
+? Building a binary tree from its inorder and postorder traversals: the notes build the first steps ("next to the right of A in postorder is C … C is the root of the right subtree of A"). The rest of it is left as an exercise: complete the construction. {NT}
+? The copy function for an array-implemented tree copies element by element. Can you make this recursive, similar to the insert or compare functions? (Left as an exercise.) {NT}
+? In the threaded binary search tree insert loop, removing the break in the code is left as an exercise: rewrite the loop without the break. {NT}

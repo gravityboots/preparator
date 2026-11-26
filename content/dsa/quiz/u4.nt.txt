@@ -1,0 +1,6 @@
+# DSA Unit 4 notes: the small experiments the notes suggest on the graph representations (transcribed, not solved).
+#! src: Notes | UE25CS252A_Unit_4__Applications_of_Graphs,_Suffix_Tree_and_Hashing_Merged_Notes.pdf | exercises copied unmodified from the notes; not solved
+
+## Notes: Graph representations
+? You may try some small experiments on the adjacency-matrix representation: (a) find the number of edges, (b) find the degree of each node. {NT}
+? You may try the same small experiments on the adjacency-list representation: (a) find the number of edges, (b) find the degree of each node, (c) find the node with the maximum degree. {NT}

@@ -492,7 +492,7 @@ d) The cost of collecting data
 
 ? If the smallest eigenvalues of a covariance matrix are close to zero, this indicates {hp MCQ}
 a) High-variance directions that must be kept
-b) Near-redundant directions that can often be dropped with little information loss
+*b) Near-redundant directions that can often be dropped with little information loss
 c) That the dataset is completely uncorrelated
 d) That the mean of the dataset is zero
 
@@ -521,7 +521,7 @@ a) 1
 c) 3
 d) 4
 
-? For A= [[1, 0, 1], [1, 1, 2]] and b= (1,2,2), find the least squares solution x̂ = (c, d) fitting y= c+ dt. {hp hard MCQ}
+? For A= [[1, 0], [1, 1], [1, 2]] and b= (1,2,2), find the least squares solution x̂ = (c, d) fitting y= c+ dt. {hp hard MCQ}
 *a) (7/6,1/2)
 b) (1,1)
 c) (5/3,1/3)

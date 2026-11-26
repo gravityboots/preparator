@@ -1,0 +1,128 @@
+# OS Unit 4: MCQs written here from the Unit 4 slides (the slides and notes have no questions of their own).
+#! src: Written from the slides | UE25CS242A_Unit_4___File_Management,_Storage_Management_and_Security_Merged_Slides.pdf | MCQs written here from the slide content, not official questions
+
+## Written from the slides: Mass storage & disk scheduling
+? The time for the desired sector to rotate under the disk head is the: {SLW}
+a) Seek time
+*b) Rotational latency
+c) Transfer time
+d) Access bandwidth
+= Access time = seek time (moving the arm to the cylinder) + rotational latency; average latency is half a rotation.
+? The disk head is at cylinder 53; the queue is 98, 183, 37, 122, 14, 124, 65, 67. Total head movement under FCFS is: {SLW}
+a) 236
+*b) 640
+c) 208
+d) 299
+= 45 + 85 + 146 + 85 + 108 + 110 + 59 + 2 = 640 cylinders (the slides' FCFS illustration).
+? For the same queue starting at 53, SSTF gives a total head movement of: {SLW}
+*a) 236
+b) 640
+c) 208
+d) 382
+= Order 65, 67, 37, 14, 98, 122, 124, 183: 12 + 2 + 30 + 23 + 84 + 24 + 2 + 59 = 236.
+? A drawback of SSTF scheduling is that it: {SLW}
+a) Always gives the maximum head movement
+*b) Can starve requests far from the head
+c) Needs the arm to sweep end to end
+d) Ignores the current head position
+= SSTF picks the closest request each time, like SJF, so far-away requests can wait indefinitely while near ones keep arriving.
+? C-SCAN differs from SCAN because, after reaching one end, the head: {SLW}
+a) Reverses and serves requests on the way back
+*b) Returns to the other end immediately without serving requests, then sweeps again in the same direction
+c) Stops until a new request arrives
+d) Serves the closest request
+= C-SCAN treats the cylinders as a circular list, giving more uniform waiting times than SCAN (elevator). C-LOOK only goes as far as the last request.
+? NAND flash (SSDs) cannot overwrite data in place, so it: {SLW}
+a) Writes each byte twice
+*b) Writes new data to an erased page and erases whole blocks later, with a Flash Translation Layer, garbage collection and wear levelling
+c) Needs a seek time like disks
+d) Erases a single page at a time before each write
+= Pages are written; erasure works on whole blocks and wears cells out, so the FTL maps logical blocks to fresh pages and spreads erases evenly. TRIM tells the SSD which blocks are free.
+? RAID level 1 provides reliability by: {SLW}
+a) Striping data without redundancy
+*b) Mirroring every disk
+c) Storing parity on one dedicated disk
+d) Distributing parity across all disks
+= RAID 0: striping, no redundancy; RAID 1: mirroring; RAID 4: block striping with a dedicated parity disk; RAID 5: distributed parity; RAID 6: two parity blocks (P + Q).
+
+## Written from the slides: File systems & allocation
+? Contiguous allocation of file blocks: {SLW}
+*a) Supports fast sequential and direct access but suffers external fragmentation and makes growing files hard
+b) Has no fragmentation at all
+c) Supports only sequential access
+d) Needs a pointer in every block
+= A file is (start, length), so block i is at start + i. Free holes appear as files come and go (external fragmentation).
+? Linked allocation of file blocks: {SLW}
+a) Allows fast direct (random) access
+*b) Has no external fragmentation but supports only efficient sequential access, and a lost pointer breaks the chain
+c) Requires the file size up front
+d) Stores all pointers in an index block
+= Reaching block i needs i pointer reads. FAT keeps the chain in a table at the start of the volume, which can be cached for faster random access.
+? Indexed allocation (as in UNIX inodes) uses: {SLW}
+a) One pointer at the end of each data block
+*b) An index block (inode) holding pointers to the file's blocks, with single, double and triple indirect blocks for large files
+c) A single start address and a length
+d) A bitmap of all disk blocks
+= Direct access without external fragmentation, at the cost of the index-block overhead.
+? An inode has 12 direct pointers and one single-indirect pointer; blocks are 4 KB and pointers 4 bytes. The largest file reachable without double indirection is: {SLW}
+a) 48 KB
+*b) 4 MB + 48 KB
+c) 4 GB
+d) 1 MB
+= Direct: 12 × 4 KB = 48 KB. One indirect block holds 4096/4 = 1024 pointers → 1024 × 4 KB = 4 MB. Total 4 MB + 48 KB.
+? Free-space management with a bit vector: {SLW}
+a) Uses one byte per block
+*b) Uses one bit per block, so finding the first free block is fast, but the map must be kept in memory
+c) Links free blocks together
+d) Lists only the free block counts
+= Alternatives: a linked list of free blocks, grouping, and counting (start, run length).
+? The Virtual File System (VFS) layer in Linux: {SLW}
+a) Is a disk scheduling algorithm
+*b) Gives one interface (open, read, write …) over different file-system types through vnode/inode objects
+c) Encrypts files
+d) Replaces the page cache
+= The VFS lets ext4, NFS, FAT and others be used through the same system calls.
+? The open-file table entry for an open file keeps all of these EXCEPT: {SLW}
+a) The current file pointer
+b) The open count
+c) Access rights for this open
+*d) The file's entire contents
+= The system-wide table holds per-file data (FCB copy, open count); the per-process table holds the file pointer and access mode. Contents stay on disk or in the cache.
+? A hard link differs from a soft (symbolic) link because a hard link: {SLW}
+a) Can point to a directory on another file system
+*b) Is another directory entry for the same inode, so the file survives until its link count drops to zero
+c) Stores the target's path name
+d) Breaks when the original is renamed
+= A symbolic link is a small file holding a path; deleting the target leaves it dangling. Hard links cannot cross file systems.
+
+## Written from the slides: Protection & security
+? In an access matrix, the rows and columns represent: {SLW}
+a) Files and blocks
+*b) Domains (subjects) and objects; each entry lists the access rights
+c) Users and passwords
+d) Processes and threads
+= Stored by column it becomes access-control lists (per object); stored by row it becomes capability lists (per domain).
+? The principle of least privilege says that: {SLW}
+a) Every user should be an administrator
+*b) Programs, users and systems get only the privileges they need to do their task
+c) Privileges are never revoked
+d) Only the kernel has privileges
+= It limits the damage a bug or attacker can do.
+? Malware that encrypts a victim's files and demands payment for the key is: {SLW}
+a) Spyware
+*b) Ransomware
+c) A logic bomb
+d) A worm
+= Spyware secretly gathers information; a logic bomb triggers on a condition; a worm spreads itself over the network.
+? A buffer-overflow attack typically works by: {SLW}
+a) Guessing passwords
+*b) Writing past the end of a stack buffer to overwrite the return address and jump to injected code
+c) Flooding the network with packets
+d) Exploiting weak encryption
+= Defences include bounds checking, non-executable stacks (NX), stack canaries and address-space layout randomisation (ASLR).
+? A denial-of-service (DoS) attack aims to: {SLW}
+a) Steal data
+*b) Prevent legitimate use of a system or service by overloading it
+c) Escalate privileges
+d) Install a backdoor
+= A distributed DoS (DDoS) launches the attack from many compromised machines at once.

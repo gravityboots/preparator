@@ -1,0 +1,179 @@
+# CN Unit 4: MCQs written here from the Unit 4 slides (Unit 4 has the fewest MCQs in the course banks).
+#! src: Written from the slides | UE25CS243A_Unit_4__Network_Layer_and_Internet_Protocol,_Link_Layer_and_WLAN_Merged_Slides.pdf | MCQs written here from the slide content, not official questions
+
+## Written from the slides: Routing algorithms
+? A link-state routing algorithm such as Dijkstra's needs: {SLW}
+*a) The complete topology and all link costs at every node
+b) Only the distance vectors of the neighbours
+c) No information about link costs
+d) A central controller in every case
+= Link state is "global": every router floods its link states (OSPF) and runs Dijkstra. Distance vector is "decentralised": each node knows only its neighbours' vectors.
+? The distance-vector algorithm is based on which equation? {SLW}
+a) Dijkstra's shortest-path relaxation over a full map
+*b) The Bellman–Ford equation dₓ(y) = minᵥ { c(x, v) + dᵥ(y) }
+c) Little's law
+d) The Nyquist formula
+= Each node keeps its vector and updates it from neighbours' vectors; changes are sent only to neighbours (iterative, asynchronous, distributed).
+? The count-to-infinity problem in distance-vector routing arises when: {SLW}
+a) A link cost decreases
+*b) A link cost increases or a link fails, and nodes keep routing through each other with slowly growing costs
+c) All links have equal cost
+d) The network has no loops
+= "Good news travels fast, bad news travels slowly." Poisoned reverse (advertising ∞ back to the next hop) fixes two-node loops but not longer ones.
+? With n routers, Dijkstra's algorithm in its simple form has complexity: {SLW}
+a) O(n)
+*b) O(n²)
+c) O(log n)
+d) O(2ⁿ)
+= Each of n iterations scans all nodes not yet in N′ to find the minimum: n(n+1)/2 comparisons. A heap brings it to O(n log n) (plus edges).
+? OSPF is a(n): {SLW}
+a) Distance-vector protocol used between ISPs
+*b) Link-state intra-AS protocol that floods link-state advertisements and runs Dijkstra
+c) Path-vector inter-AS protocol
+d) Transport-layer protocol
+= OSPF supports authentication, multiple equal-cost paths and hierarchy (areas, backbone). RIP is intra-AS distance vector; BGP is inter-AS path vector.
+? BGP route advertisements carry the AS-PATH attribute mainly to: {SLW}
+a) Encrypt routes
+*b) Detect loops and let policy choose among routes by the list of ASes
+c) Measure link delay
+d) Assign IP addresses
+= eBGP runs between ASes and iBGP inside one. The NEXT-HOP attribute gives the router interface where the AS path begins. Route choice: local preference, shortest AS-PATH, closest NEXT-HOP (hot-potato), then other tie-breakers.
+? Hot-potato routing means a router: {SLW}
+a) Picks the route with the shortest AS-PATH
+*b) Sends traffic to the gateway router with the lowest intra-AS cost, getting it out of its own AS as soon as possible
+c) Floods packets on all links
+d) Drops packets when queues are full
+= It is selfish: it minimises cost inside the AS, ignoring the cost outside it.
+? Which ICMP message does traceroute rely on from intermediate routers? {SLW}
+a) Echo reply
+*b) TTL expired (type 11, code 0)
+c) Destination network unreachable
+d) Source quench
+= traceroute sends probes with TTL 1, 2, 3 …; each router that drops a probe at TTL 0 returns a type-11 message, revealing its address. The destination answers with port unreachable (type 3, code 3).
+? In SDN, the logically centralized controller: {SLW}
+a) Forwards every data packet itself
+*b) Computes and installs flow tables in the switches through a southbound API such as OpenFlow
+c) Replaces all hosts
+d) Is a link-layer protocol
+= The data plane (switches doing match + action) is separated from the control plane (controller and network-control apps on its northbound API).
+
+## Written from the slides: Link layer & error detection
+? The link-layer frame unit is transmitted by which component in a host? {SLW}
+a) The CPU directly
+*b) The network interface card (adapter), largely in hardware
+c) The transport layer
+d) The application
+= The NIC implements framing, link access, error detection and so on; it connects to the system bus.
+? Two-dimensional parity can: {SLW}
+a) Only detect single-bit errors
+*b) Detect and correct any single-bit error, and detect any two-bit error
+c) Correct every burst error
+d) Neither detect nor correct errors
+= The row and column with wrong parity cross at the flipped bit, so a single error can be located and corrected.
+? CRC with generator G of r + 1 bits detects all burst errors of length: {SLW}
+a) At most r/2 bits
+*b) At most r bits (and any odd number of bit errors if G has a factor x + 1)
+c) Exactly r + 1 bits only
+d) Any length, always
+= The sender appends r bits R so that the (d + r)-bit pattern is exactly divisible by G (modulo 2); the receiver divides and checks for a zero remainder.
+? Data D = 101110 with generator G = 1001 (r = 3). The CRC bits R are: {SLW}
+a) 001
+*b) 011
+c) 100
+d) 110
+= Divide 101110000 by 1001 in modulo-2 arithmetic: the remainder is 011, so 101110011 is sent (the textbook example).
+
+## Written from the slides: Multiple access protocols
+? The maximum efficiency of slotted ALOHA is about: {SLW}
+a) 18%
+*b) 37%
+c) 50%
+d) 100%
+= Slotted ALOHA: 1/e ≈ 0.37. Pure (unslotted) ALOHA: 1/(2e) ≈ 0.18, because the vulnerable period is twice as long.
+? In CSMA/CD, after detecting a collision on its m-th collision for a frame, an Ethernet adapter waits: {SLW}
+a) A fixed 1 ms
+*b) K × 512 bit times, with K chosen at random from {0, 1, …, 2ᵐ − 1} (binary exponential backoff)
+c) Until the channel has been idle for one hour
+d) It never retransmits
+= m is capped at 10. The more collisions, the larger the range, adapting to the load.
+? Why can't 802.11 WLANs use collision detection like wired Ethernet? {SLW}
+a) Radios are too fast
+*b) A radio cannot hear weak incoming signals while transmitting, and the hidden-terminal problem means some collisions are not heard at all
+c) Wireless frames have no CRC
+d) There is only one station
+= So 802.11 uses CSMA/CA: sense the channel, wait DIFS plus a random backoff, send the whole frame, and wait for a link-layer ACK.
+? In 802.11, RTS/CTS is used to: {SLW}
+a) Encrypt frames
+*b) Reserve the channel, reducing collisions caused by hidden terminals
+c) Assign IP addresses
+d) Measure signal strength
+= The sender sends a short RTS; the AP broadcasts a CTS heard by all stations, which defer. Collisions then involve only the short RTS frames.
+? Taking-turns protocols include: {SLW}
+a) ALOHA and CSMA
+*b) Polling and token passing
+c) TDMA and FDMA only
+d) ARP and DHCP
+= Channel partitioning: TDMA, FDMA, CDMA. Random access: ALOHA, CSMA/CD, CSMA/CA. Taking turns: polling (master node) and token passing (no collisions, but token loss or master failure is a single point of failure).
+
+## Written from the slides: Ethernet, switches & VLANs
+? An Ethernet switch learns its switch table by: {SLW}
+a) Asking the network administrator
+*b) Recording each incoming frame's source MAC address with the arrival interface and time
+c) Running Dijkstra
+d) Broadcasting ARP queries
+= If the destination is unknown it floods the frame; if the destination is on the same interface it drops the frame (filtering). Entries age out.
+? A MAC address is: {SLW}
+a) 32 bits and assigned by the ISP
+*b) 48 bits, burned into the adapter, with a flat (not hierarchical) structure
+c) 128 bits and hierarchical
+d) Changed whenever the host moves subnet
+= Like a national ID (portable), while an IP address is like a postal address (depends on the subnet). Broadcast MAC = FF-FF-FF-FF-FF-FF.
+? Switches compared with routers: {SLW}
+*a) Switches are plug-and-play link-layer devices using MAC addresses; routers are network-layer devices using IP addresses and routing algorithms
+b) Both operate only at the network layer
+c) Routers flood broadcasts between subnets
+d) Switches need routing tables configured by hand
+= Switches are self-learning and must form a loop-free tree; routers isolate traffic and broadcast domains.
+? In 802.1Q VLAN trunking, a frame crossing a trunk link carries: {SLW}
+a) An extra IP header
+*b) A 4-byte tag with the VLAN ID (12 bits) inserted after the source MAC address
+c) A new MAC address
+d) Nothing extra
+= The 12-bit VLAN ID allows up to 4094 usable VLANs; the CRC is recomputed. Traffic between VLANs still goes through a router.
+? An Ethernet frame's preamble serves to: {SLW}
+a) Carry the destination address
+*b) Synchronise the receiver's clock with the sender's (7 bytes 10101010 + start-of-frame delimiter 10101011)
+c) Detect errors
+d) Hold the payload type
+= The Type field tells which network-layer protocol is carried (e.g. IPv4, ARP); the CRC is at the end.
+
+## Written from the slides: Wireless LANs
+? An 802.11 station associates with an AP after: {SLW}
+a) Receiving a DHCP reply
+*b) Scanning (passive beacons or active probe requests), choosing an AP, and exchanging association request/response frames
+c) Sending an ARP query
+d) Setting up a TCP connection
+= Usually DHCP then runs to obtain an IP address in the AP's subnet.
+? An 802.11 data frame from a station to the Internet through an AP uses which addresses? {SLW}
+a) Only the destination host's MAC address
+*b) Address 1 = AP's MAC (receiver), Address 2 = station's MAC (transmitter), Address 3 = the router interface's MAC
+c) The IP addresses of both ends
+d) Four identical addresses
+= The AP turns it into an 802.3 frame with destination = router MAC and source = station MAC. Address 4 is used only in ad hoc/bridging mode.
+? Rate adaptation in 802.11 means: {SLW}
+a) The AP sets one fixed rate for all stations
+*b) A station lowers its transmission rate as the SNR drops (e.g. moving away from the AP), keeping the bit-error rate acceptable
+c) The station speeds up when frames are lost
+d) Rates change only at night
+= Higher-order modulation needs a higher SNR; lower rates are more robust at a low SNR.
+? The hidden-terminal problem occurs when: {SLW}
+a) Two stations are too close together
+*b) Stations A and C can both reach the AP B but cannot hear each other (distance or obstacles), so their transmissions collide at B
+c) The AP is turned off
+d) A station has no MAC address
+= Signal fading has the same effect. CSMA/CA with RTS/CTS addresses it.
+
+#! src: Slides | UE25CS243A_Unit_4__Network_Layer_and_Internet_Protocol,_Link_Layer_and_WLAN_Merged_Slides.pdf | question copied unmodified from the slide; answer follows the slide
+## Slides: Questions on the slides
+? Question (Unit 4 slides): how to determine an interface's MAC address, knowing its IP address? {SL}
+> ARP: each IP node keeps an ARP table of <IP; MAC; TTL> entries; if the entry is missing it broadcasts an ARP query and the owner of the IP replies with its MAC.

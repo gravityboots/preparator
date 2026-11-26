@@ -1,0 +1,19 @@
+# MFDS Unit 3 slides and notes: worked problems and "Think and Answer" questions (transcribed; answers follow the slides/notes).
+#! src: Slides | UE25MA242A_Unit_3_Merged_Slides.pdf | questions copied unmodified; answers follow the slides' own solutions
+
+## Slides: Maximum likelihood
+? Suppose you are given the following data from a sample assumed to be i.i.d. from a normal distribution: x = {9, 11, 13, 12, 10}. Estimate the MLE of mean (μ) and variance (σ²). {SL}
+> μ̂ = x̄ = 55/5 = 11; σ̂² = (1/n)Σ(xᵢ − x̄)² = (4 + 0 + 4 + 1 + 1)/5 = 2 (the MLE divides by n, not n − 1).
+? Suppose the weights of randomly selected female college students are normally distributed with unknown mean μ and standard deviation σ. A random sample of 10 female college students yielded the following weights (in pounds): 115 122 130 127 149 160 152 138 149 180. Identify the likelihood function and the maximum likelihood estimator of μ, the mean weight of all female college students. Using the given sample, find a maximum likelihood estimate of μ as well. {SL}
+> L(μ, σ) = Π (1/(σ√(2π))) e^(−(xᵢ − μ)²/(2σ²)); setting ∂ ln L/∂μ = Σ(xᵢ − μ)/σ² = 0 gives the estimator μ̂ = X̄.
+> Estimate: μ̂ = 1422/10 = 142.2 pounds.
+
+## Slides: Confidence intervals (Think and Answer)
+? Do you think we desire narrow confidence intervals or wide confidence intervals? {SL}
+> Narrow: a narrower interval pins down the parameter more precisely (more information).
+? Do you think we desire a low confidence level or a high confidence level? {SL}
+> High: a high confidence level makes it more reliable that the interval contains the parameter.
+? Do you think we desire narrow confidence intervals with high confidence level or wide confidence intervals with low confidence level? {SL}
+> Narrow intervals with high confidence: both precise and reliable. For a fixed sample size these pull against each other, so getting both needs more data (a larger n).
+? "We are 95% confident that the average GPA of all college students is between 1.0 and 4.0" versus "… between 2.7 and 2.9". Which of these two intervals is more informative? {SL}
+> The second, (2.7, 2.9): the narrower the interval at the same confidence level, the more it tells us about the population mean.

@@ -1,0 +1,307 @@
+# CN Unit 1 notes: the 15 delay numericals in the Unit 1 merged notes, with the notes' own worked solutions (transcribed).
+#! src: Notes | UE25CS243A_Unit_1__Computer_Networks_and_the_Internet,_Application_Layer_Merged_Notes.pdf | questions and worked solutions copied unmodified from the notes
+
+## Notes: Delay numericals
+? 100 Tera Bytes of data is to be transferred between two hosts, Host A in Bengaluru and Host B in Chennai, separated by a distance of 350 km. The transmission speed at Host A is 1 Gbps and the propagation speed of the dedicated link is 2 × 10⁸ m/s. Which one of these is better: • to transfer the data over the link or • to drive to Chennai to deliver the data and drive back to Bengaluru, if a one-way trip takes 7 hours Which component is dominant in the total time taken for the data transmission? Assume negligible processing and queuing delays. {NT 5m}
+> Solution, as given in the notes:
+    The end-to-end delay in transferring the data is given by
+    
+                                               dend−end = dtrans + dprop
+    
+                                                             L    d
+                                                    dend−end =  +
+                                                             R s
+                                               100 × 10¹² × 8 350 × 10³
+                                             =               +
+                                                  10 × 10⁹       2 × 10⁸
+                                                  = 80000 + 0.00175
+                                     dend−end = 80000.00175 seconds ≈ 22.2 hours
+    It approximately takes 22 hours to transfer all the data between the hosts. On the other hand, it only takes 14
+    hours (2 × 7 hours) to deliver the data by hand.
+> Note: the question gives 1 Gbps, but the notes divide by 10 × 10⁹. At 1 Gbps the transfer takes 8 × 10¹⁴ / 10⁹ = 800,000 s ≈ 222 hours; driving (14 hours) is still far better, and transmission delay dominates either way.
+
+? Host A is connected to Host B by two dedicated links, with transmission speeds 1 Gbps and 100 Mbps respectively. What is the minimum amount of time required for Host A to transfer 5.5 Giga Bytes of Data to Host B? Assume negligible queuing and propagation delays. {NT 5m}
+> Solution, as given in the notes:
+    Host B can transfer the data efficiently by using both the links. Given the transmission speeds of the links, the
+    amount of data transferred through each link must be divided in the ratio of their transmission speeds, which
+    is 10 : 1. The total data to be transmitted through each link is
+                                                   D1 =      × 5.5 = 5 GB
+                                                   D2 = 5.5 − 5 = 0.5 GB
+    The time taken to transmit the data through each link is
+    
+                                                    5 × 10⁹ × 8
+                                             t1 =               = 40 seconds
+                                                      1 × 10⁹
+                                             0.5 × 10⁹ × 8
+                                            t2 =           = 40 seconds
+                                               100 × 10⁶
+    Hence, the minimum amount of time taken to transmit all of the data is 40 seconds (maximum of t1 and t2 ).
+
+? Two hosts are separated by 10 nodes over a distance of 10,000 km. Starting from from the first node, every other node has no queuing delay but has a processing delay of 0.5µs for each packet. Starting from the second node every other node has no processing delay but has a queuing delay of 1.5µs for each packet. There are no processing or queuing delays at the hosts. Assume the transmission speeds of the hosts and all the nodes is 100 Gbps. Also assume the propagation speed of all dedicated links is 2 × 10⁸ m/s. What is the total time taken to transmit 10,000 packets each of size 64 Kilo Bytes between the hosts? {NT 5m}
+> Solution, as given in the notes:
+    The total end-to-end delay is given by
+    
+                                         dend−end = dproc + dque + dtrans + dprop
+    
+                                        dproc = 5 × (0.5 × 10−6 ) × 10000 = 25 ms
+                                        dque = 5 × (1.5 × 10−6 ) × 10000 = 75 ms
+                                                 L   10000 × 64 × 10³ × 8
+                                    dtrans =       =                      = 51.2 ms
+                                                 R        100 × 10⁹
+                                               d   10000 × 10³
+                                       dprop =   =              = 0.05 s = 50 ms
+                                               s     2 × 10⁸
+                                       dend−end = 25 + 75 + 51.2 + 50 = 201.2 ms
+
+? Suppose a huge file of size 500 Giga Bytes is to be transferred over a distance of 100,000 km. The file is broken into packets of size 64 Bytes each. If the transmission speed at the host is 8.192 Gbps and the propagation speed of the dedicated link is 2 × 10⁸ m/s, find the number of packets the link will contain at any point in time. {NT 5m}
+> Solution, as given in the notes:
+    As the propagation speed of the link is 2 × 10⁸ m/s, for a packet to reach the destination, it will take
+    
+                                                 d   100000 × 10³
+                                       dprop =     =              = 0.5 s = 500 ms
+                                                 s      2 × 10⁸
+    In 500 ms, the host can transmit
+                                                 D = 8.192 × 0.5 = 4.096 Gb
+    4.096 Giga bits of data can be broken down into
+    
+                                               4.096 × 10⁶
+                                                           = 8 × 10⁶ packets
+                                                  64 × 8
+    Therefore, the link will contain 8 × 10⁶ packets at any given time.
+
+? Hosts A and B are connected by a satellite, at distances 6400 km and 8000 km respectively from it. The uplink and downlink transmission speeds are 1 Mbps and 8 Mbps respectively and the propagation speed in air is 2.5 × 10⁸ m/s. If A and B send each other a packet that is 64 Kilo Bytes in size, calculate the extra end-to-end delay B experiences. Assume there are no processing and queuing delays. {NT 5m}
+> Solution, as given in the notes:
+    As both A and B must transmit and receive one packet, the total transmission speed is the same for both
+    of them. The only difference arises due to the fact that B is further away from the satellite than A is. There-
+    fore, the difference in propagation delay is
+    
+                                        ∆d   (8000 − 6400) × 10³   1600 × 10³
+                             ∆dprop =      =                     =            = 6.4 ms
+                                         s        2.5 × 10⁸         2.5 × 10⁸
+
+? Suppose you are watching a cricket match live on your computer. The provider offers a 1080p stream (1920×1080 pixels) at 24 frames per second. Each pixel requires 3 Bytes to represent the RGB color levels. If the processing, queuing and the propagation delays are absent and the data for the audio is negligible, what is the minimum transmission speed required at the server to have less than 1 second end-to-end delay for the stream? {NT 5m}
+> Solution, as given in the notes:
+    The total amount of data being transmitted in one second is
+    
+                                    D = 1920 × 10⁸⁰ × 3 × 8 × 24 ≈ 1.2 Giga bits
+    
+    We know
+                                                                 L
+                                                      dtrans =
+                                                                 R
+    To find R
+                                                 L   1.2 × 10⁹
+                                          R=          =        = 1.2 Gbps
+                                             dtrans       1
+    Therefore, the server must have a minimum transmission speed of 1.2 Gbps for an end-to-end delay of less than
+    1 second.
+
+? An ISP offers internet connections with transmission speeds of 10 Mbps. To attract customers, it promises less than 5 ms of end-to-end delay while playing online games, if the other players are also their customers and are no more than 10,000 km away. Assume an idle network with propagation speed of 2.5 × 10⁸ m/s and no processing and queuing delays. If the average amount of data generated per second is 100 Kilo Bytes, find out if the ISP can deliver on their promise. {NT 5m}
+> Solution, as given in the notes:
+    The end-to-end delay in transferring the data is given by
+    
+                                               dend−end = dtrans + dprop
+                                                             L     d
+                                                  dend−end =    +
+                                                             R s
+                                              100 × 10³ × 8 10000 × 10³
+                                            =              +
+                                                10 × 10⁶        2.5 × 10⁸
+                                                    = 0.08 + 0.04
+                                          dend−end = 0.12 seconds = 120 ms
+    In the worst-case scenario, the end-to-end delay is 120 ms. Therefore, the ISP is lying.
+
+? Suppose there are two networks, Network A and Network B, in mesh and star topology respectively. In Network A, the transmission speed of the hosts is 10 Mbps and the queuing delay of each packet is 5 ms. In Network B, the transmission speeds of the hosts and the hub are 100 Mbps and 1 Gbps respectively and the queuing delays are 5 ms and 1 ms respectively. If a packet of size 64 Kilo Bytes is to be sent from one host to another, which network has the least end-to-end delay? Assume negligible processing and propagation delays. {NT 5m}
+> Solution, as given in the notes:
+    In network A, the end-to-end delay in transferring the data is given by
+    
+                                         dend−end(A) = dque(host) + dtrans(host)
+    
+                                                                     64 × 10³ × 8
+                                       dend−end(A) = (5 × 10−3 ) +
+                                                                       10 × 10⁶
+                                                       = 5 + 51.2
+                                                dend−end(A) = 56.2 ms
+    In network B, the end-to-end delay in transferring the data is given by
+    
+                            dend−end(B) = dque(host) + dtrans(host) + dque(hub) + dtrans(hub)
+    
+                                                    64 × 10³ × 8                   64 × 10³ × 8
+                        dend−end(B) = (5 × 10−3 ) +              +  (1 × 10 −3
+                                                                               ) +
+                                                     100 × 10⁶                        1 × 10⁹
+                                                = 5 + 5.12 + 1 + 0.512
+                                               dend−end(B) = 11.632 ms
+    Hence, packet transmission is faster in Network B (star topology).
+
+? The Iridium constellation is a constellation of low-earth-orbit satellites, with 12 satellites orbiting along the circumference of the earth at any given time. If a call, with one packet of 64 Kilo bits in size generated every second, is to be made from the South Pole to the North Pole, what is the end-to-end delay experienced? Assume no delays at the hosts, queuing delay of 5 ms per packet and transmission speed of 10 Mbps at the satellites and propagation speed of 3 × 10⁸ m/s. Also assume the radius of the earth is 6400 km. {NT 5m}
+> Solution, as given in the notes:
+    As the North Pole and South Pole are at opposite ends of the earth, the distance between them is half the
+    circumference of the earth. Therefore, there are 6 satellites between them (on average) and the distance is
+    
+                                                d = π × 6400 ≈ 20106 km
+    
+    The end-to-end delay in transferring the packet is given by
+    
+                                            dend−end = dque + dtrans + dprop
+    
+                                                    dque = 6 × 5 = 30 ms
+                                                     L   64 × 10³ × 8
+                                         dtrans =      =              = 51.2 ms
+                                                     R     10 × 10⁶
+                                                  d    20106 × 10³
+                                            dprop =  =              ≈ 67 ms
+                                                   s     3 × 10⁸
+                                         dend−end = 30 + 51.2 + 67 = 148.2 ms
+    The end-to-end delay experienced is 142.8 ms.
+
+? Two hosts are separated by a distance of 5,000 km. Two packets that are 4 Mega Bytes in size must be sent from one host to the other. The queuing delay at the host is 10 ms and the the propagation speed of the link is 2.5 × 10⁸ m /s. Find the transmission speed at the source such that it finishes transmitting the second packet when the first packet just arrives at the destination. {NT 5m}
+> Solution, as given in the notes:
+    The propagation speed is given by
+    
+                                                      d   5000 × 10³
+                                            dprop =     =            = 20 ms
+                                                      s    2.5 × 10⁸
+    Given,
+                                                    dque + dtrans = dprop
+    To find dtrans
+                                        dtrans = dprop − dque = 20 − 10 = 10 ms
+    We know
+                                                                   L
+                                                        dtrans =
+                                                                   R
+    To find R
+                                                 L          4 × 10⁴ × 8
+                                         R=             =               = 3.2 Gbps
+                                               dtrans        20 × 10−3
+
+? A network has 4 hosts arranged in the ring topology. The queuing delay at a host is 10 ms per packet and the transmission speed is 1 Gbps. If a packet of size 4 Mega Bytes is to be transmitted between any two hosts, what is the average end-to-end delay? Assume there are no processing and propagation delays. {NT 5m}
+> Solution, as given in the notes:
+    Let the hosts in the network be A, B, C and D, such that B and C are adjacent to A and D is opposite
+    A. The average end-to-end delay is given by
+                                            dend−end(A−B) + dend−end(A−C) + dend−end(A−D)
+                          dend−end(avg) =
+    
+                                   dend−end(A−B) = dend−end(A−C) = dque + dtrans
+                                                            4 × 10⁶ × 8
+                                             = (10 × 10−3 ) +
+                                                              1 × 10⁹
+                                          dend−end(A−B) = 10 + 32 = 42 ms
+                        dend−end(A−D) = dque(A−B) + dtrans(A−B) + dque(B−D) + dtrans(B−D)
+                                               4 × 10⁶ × 8                  4 × 10⁶ × 8
+                              = (10 × 10−3 ) +          9
+                                                           + (10 × 10−3 ) +
+                                                 1 × 10                       1 × 10⁹
+                                     dend−end(A−D) = 10 + 32 + 10 + 32 = 84 ms
+    Therefore,
+                                                          42 + 42 + 84
+                                        dend−end(avg) =                = 56 ms
+
+? 100 packets each of size 16 Kilo Bytes must be transmitted from a server to two hosts, A and B, each at a distance of 5,000 km from the server. Transmission to host A occurs first and after its completion, transmission to host B starts. The link connecting the server and host A has a packet loss probability of 20%, while that connecting host B has a packet loss probability of 10%, and each lost packet is re-transmitted. If each link has propagation speed 2 × 10⁸ m/s and the transmission speed at the server is 1 Gbps, at what times are the transmissions to each host completed? Assume negligible processing and queuing delays. {NT 5m}
+> Solution, as given in the notes:
+    Since the link connecting host A and the server has a packet loss probability of 20%, the total number of
+    packets transmitted to host A is
+                                            100 + (20% of 100) = 120
+    The end-to-end delay in transferring the packets to host A is given by
+    
+                                              dend−end = dtrans + dprop
+    
+                                                            L    d
+                                                   dend−end = +
+                                                            R s
+                                           120 × 16 × 10³ × 8 5000 × 10³
+                                         =                   +
+                                                10 × 10⁹          2 × 10⁸
+                                         dend−end = 15.36 + 25 = 40.36 ms
+    As the link connecting host B and the server has a packet loss probability of 10%, the total number of packets
+    transmitted to host A is
+                                              100 + (10% of 100) = 110
+    The end-to-end delay in transferring the packets to host B is given by
+    
+                                              dend−end = dtrans + dprop
+    
+                                                            L    d
+                                                   dend−end = +
+                                                            R s
+                                           110 × 16 × 10³ × 8 5000 × 10³
+                                         =                   +
+                                                10 × 10⁹          2 × 10⁸
+                                         dend−end = 14.08 + 25 = 39.08 ms
+    Transmissions to hosts A and B are completed after 40.36 ms and 79.44 ms (40.36 + 39.08) respectively.
+
+? In the new 5G technology, the peak upload and download speeds are in the ratio 1:2. Find their values if a packet of size 2.5 Mega Bytes experiences an end-to-end delay of 3 ms. Assume the processing, queuing and propagation speeds are negligible. {NT 5m}
+> Solution, as given in the notes:
+                                      dend−end = dtrans(upload) + dtrans(download)
+                                                   2.5 × 10⁶ × 8 2.5 × 10⁶ × 8
+                                      3 × 10−3 =                +
+                                                         x            2x
+    
+    To find x
+                                               2.5 × 10⁶ × 8 + 2 × 2.5 × 10⁶ × 8
+                                          x=
+                                                           3 × 10−3
+                                         2.5 × 10⁶ × 8
+                                        x=             = 10 × 10⁹ = 10 Gbps
+                                           3 × 10−3
+    Therefore, the peak upload and download speeds are 10 Gbps and 20 Gbps respectively.
+
+? There are two paths to transmit 100 packets each of size 16 Mega Bytes from host A to host B: a lossy channel with loss probability of 50% and transmission speed of 20 Gbps; and a lossless channel with transmission speed of 10 Gbps. If both the channels have a propagation speed of 2 × 10⁸ m/s and the queuing delay at the host is 10 ms per packet, which path is better? Assume all lost packets are re-transmitted with no additional overhead. {NT 5m}
+> Solution, as given in the notes:
+    Since both paths have the same propagation speed and queuing delay, the only difference arises from the
+    transmission delays. For the lossy channel, the total number of packets that must be transmitted is
+    
+                                                100 + (50% of 100) = 150
+    
+    The transmission delay in the lossy channel is
+    
+                                                       L   150 × 16 × 10⁶ × 8
+                                            dtrans =     =
+                                                       R        20 × 10⁹
+                                                       dtrans = 960 ms
+    For the lossless channel, the total number of packets that must be transmitted is 100. The transmission delay
+    in the lossless channel is
+                                                    L     100 × 16 × 10⁶ × 8
+                                           dtrans =    =
+                                                    R          10 × 10⁹
+                                                   dtrans = 1280 ms
+    Therefore, transfer of the packets is faster in the lossy channel.
+
+? Suppose a circuit-switched network has a one-time setup delay of 500 ms and a transmission speed of 100 Mbps, with no additional queuing delay. Also, suppose a packetswitched network has a queuing delay of 10 ms per packet and transmission speed of 10 Mbps. After transmission of how many packets, each of size 16 Kilo Bytes, does the circuit-switched network seem like a better choice for data transmission in terms of end-to-end delay? Assume transmission is happening between hosts separated by the same distance and the propagation speed of the links is also the same in both the networks. {NT 5m}
+> Solution, as given in the notes:
+    As it is given that the hosts in both the cases are separated by the same distance, the propagation time
+    will be same. Hence, it need not be calculated. Let x packets be transmitted. In the circuit-switched network,
+    the end-to-end delay is given by
+                                             dend−end(1) = dsetup + dtrans
+                                                                         L
+                                                  dend−end(1) = 0.5 +
+                                                                         R
+                                                  x × 16 × 10³ × 8
+                                            = 0.5 +                 seconds
+                                                     100 × 10⁶
+    In the packet-switched network, the end-to-end delay is given by
+    
+                                               dend−end(2) = dque + dtrans
+    
+                                                                         L
+                                                 dend−end(2) = 0.01x +
+                                                                         R
+                                                   x × 16 × 10³ × 8
+                                           = 0.01x +                seconds
+                                                        10 × 10⁶
+       For the circuit switched network to be more efficient,
+    
+                                                dend−end(1) < dend−end(2)
+    
+                                         x × 16 × 10³ × 8           x × 16 × 10³ × 8
+                                 0.5 +               6
+                                                          < 0.01x +
+                                            100 × 10                     10 × 10⁶
+                                                             128x 12.8x
+                                              0.5 < 0.01x +       −
+                                                              104    104
+                                              100x + 128x − 12.8x > 5000
+                                                       x>
+                                                            215.2
+                                                        x >= 24
+    When at least 24 packets are transmitted, the circuit-switched network becomes more efficient than the packet-
+    switched network.

@@ -1,0 +1,216 @@
+# OS Unit 2: MCQs written here from the Unit 2 slides (the slides and notes have no questions of their own).
+#! src: Written from the slides | UE25CS242A_Unit_2___IPC,_Threads_and_Concurrency_Merged_Slides.pdf | MCQs written here from the slide content, not official questions
+
+## Written from the slides: IPC
+? Compared with message passing, shared-memory IPC is usually: {SLW}
+*a) Faster, because the kernel is involved only to set the region up
+b) Slower, because every access is a system call
+c) Unable to exchange large data
+d) Only possible between threads
+= After setup, processes read and write the shared region directly; message passing needs a system call per send/receive, but is easier to use for small messages and across machines.
+? In the bounded-buffer producer–consumer solution using in and out indices (no counter), the buffer is full when: {SLW}
+a) in == out
+*b) (in + 1) % BUFFER_SIZE == out
+c) out == 0
+d) in == BUFFER_SIZE
+= in == out means empty; one slot is left unused so that full and empty can be told apart, so at most BUFFER_SIZE − 1 items are held.
+? An ordinary (anonymous) pipe created with pipe(fd): {SLW}
+a) Is bidirectional and named in the file system
+*b) Is unidirectional; fd[0] is the read end and fd[1] the write end, usable between related processes
+c) Can connect any two unrelated processes
+d) Survives after both processes exit
+= Ordinary pipes need a parent–child relationship (the child inherits the descriptors). Named pipes (FIFOs, mkfifo) exist in the file system and can join unrelated processes.
+? A blocking send() means: {SLW}
+a) The sender continues immediately
+*b) The sender waits until the message is received (by the process or mailbox)
+c) The message is lost if no one is waiting
+d) Only the receiver can block
+= Blocking = synchronous; non-blocking = asynchronous. If both send and receive block, it is a rendezvous.
+? UNIX domain sockets (AF_UNIX) are used for: {SLW}
+a) Communication between machines over the Internet
+*b) Fast IPC between processes on the same host, addressed by a file-system path
+c) Disk I/O
+d) Sending signals
+= They use the socket API but skip the network stack; AF_INET sockets are for network communication.
+? Which signal cannot be caught, blocked or ignored? {SLW}
+a) SIGINT
+b) SIGTERM
+*c) SIGKILL
+d) SIGCHLD
+= SIGKILL and SIGSTOP cannot be handled. SIGINT (Ctrl-C) and SIGTERM can be given handlers with signal()/sigaction().
+? When a process with multiple threads receives a signal, POSIX lets it be delivered: {SLW}
+a) Only to the main thread, always
+*b) To the thread it applies to, to every thread, to certain threads, or to one thread designated to receive all signals, depending on the signal
+c) To the parent process
+d) Never; threads ignore signals
+= Synchronous signals (e.g. SIGSEGV) go to the thread that caused them; asynchronous ones (e.g. SIGINT) may go to any thread that does not block them.
+
+## Written from the slides: Threads
+? Threads of the same process share: {SLW}
+a) Program counter and registers
+b) Stack
+*c) Code, data and open files
+d) Thread ID
+= Each thread has its own thread ID, program counter, register set and stack; code, data, heap and open files are shared.
+? Which is NOT a benefit of multithreading listed in the slides? {SLW}
+a) Responsiveness
+b) Resource sharing
+c) Economy
+*d) Stronger isolation between tasks
+= The four benefits: responsiveness, resource sharing, economy (cheaper than processes) and scalability. Threads share memory, so isolation is weaker, not stronger.
+? In the many-to-one threading model: {SLW}
+a) Each user thread maps to its own kernel thread
+*b) Many user threads map to one kernel thread, so one blocking call blocks all of them and they cannot run in parallel
+c) Threads run on many cores at once
+d) The kernel schedules every user thread
+= One-to-one (Linux, Windows) gives true parallelism at the cost of one kernel thread per user thread; many-to-many multiplexes user threads over a smaller set of kernel threads.
+? Concurrency versus parallelism: {SLW}
+a) They mean the same thing
+*b) Concurrency is making progress on several tasks (possibly interleaved on one core); parallelism is running tasks at the same instant on multiple cores
+c) Parallelism is possible on a single core
+d) Concurrency needs a GPU
+= A single core can be concurrent by interleaving; parallelism needs several cores.
+? By Amdahl's law, if 25% of a program is serial, the maximum speed-up on 4 cores is about: {SLW}
+a) 4
+*b) 2.29
+c) 3
+d) 1.33
+= Speed-up ≤ 1 / (S + (1 − S)/N) = 1 / (0.25 + 0.75/4) = 1 / 0.4375 ≈ 2.29. As N → ∞ it approaches 1/S = 4.
+? Which Pthreads call makes the calling thread wait for a given thread to finish? {SLW}
+a) pthread_create()
+*b) pthread_join()
+c) pthread_exit()
+d) pthread_attr_init()
+= pthread_create starts a thread running a function; pthread_join waits for it (like wait() for processes); pthread_exit ends the calling thread.
+? Processor affinity means: {SLW}
+a) Running every thread on the fastest core
+*b) Keeping a process on the processor it has been running on, to reuse its warm cache
+c) Giving the kernel its own processor
+d) Balancing load equally at all costs
+= Migrating a process invalidates its cache contents on the old CPU. Soft affinity tries to keep it there; hard affinity (e.g. sched_setaffinity) guarantees it. Load balancing works against affinity.
+
+## Written from the slides: The critical-section problem
+? A race condition occurs when: {SLW}
+a) Two processes have different priorities
+*b) Several processes access shared data concurrently and the outcome depends on the order of execution
+c) A process waits forever
+d) The CPU is idle
+= E.g. counter++ and counter-- run concurrently: each is a load–modify–store, so interleavings can lose an update.
+? A solution to the critical-section problem must satisfy: {SLW}
+a) Mutual exclusion only
+*b) Mutual exclusion, progress and bounded waiting
+c) Deadlock and starvation
+d) Preemption and aging
+= Progress: if no one is in the critical section, the choice of who enters next cannot be postponed forever. Bounded waiting: a limit on how many times others can enter before a waiting process does.
+? Peterson's solution uses which shared variables? {SLW}
+a) A semaphore and a mutex
+*b) int turn and boolean flag[2]
+c) A test-and-set lock only
+d) A monitor
+= flag[i] = true says Pi wants to enter; turn = j gives way to the other. Pi waits while (flag[j] && turn == j). It is for two processes and may fail on modern hardware without memory barriers.
+? The test_and_set() instruction is useful for locks because it: {SLW}
+a) Disables all interrupts
+*b) Atomically returns the old value of a boolean and sets it to true
+c) Swaps two registers
+d) Blocks the process in the kernel
+= while (test_and_set(&lock)); spins until it reads false, and nobody else can slip in between the read and the write. compare_and_swap gives the same atomicity.
+? A spinlock (busy-waiting mutex) is reasonable when: {SLW}
+a) Locks are held for a long time on a single CPU
+*b) Locks are held only briefly on a multicore system, so spinning costs less than a context switch
+c) The process is I/O-bound
+d) Interrupts are disabled
+= Spinning wastes CPU cycles, but avoids two context switches; on one CPU it is pointless, since the holder cannot run while you spin.
+
+## Written from the slides: Semaphores & classic problems
+? A counting semaphore S is initialised to 3. After 5 wait() calls and 2 signal() calls (using the textbook blocking implementation, where the value may go negative), how many processes are blocked? {SLW}
+a) 2
+b) 1
+*c) 0
+d) 3
+= 3 − 5 + 2 = 0. The last two waits brought the value to −1 and −2, blocking two processes, but the two signals woke both: value 0, none blocked.
+? A binary semaphore initialised to 1 can be used to: {SLW}
+a) Count available resources greater than one
+*b) Provide mutual exclusion, like a mutex lock
+c) Replace the scheduler
+d) Prevent all deadlocks
+= wait(mutex); critical section; signal(mutex). A counting semaphore initialised to N controls access to N instances of a resource.
+? In the bounded-buffer problem with semaphores mutex = 1, empty = n, full = 0, the producer performs: {SLW}
+*a) wait(empty); wait(mutex); add item; signal(mutex); signal(full)
+b) wait(full); wait(mutex); add item; signal(mutex); signal(empty)
+c) wait(mutex); wait(empty); add item; signal(full); signal(mutex)
+d) signal(empty); add item; wait(full)
+= The consumer does wait(full); wait(mutex); remove; signal(mutex); signal(empty). Taking mutex before empty can deadlock when the buffer is full.
+? In the first readers–writers solution, read_count is protected by a mutex and rw_mutex is acquired by: {SLW}
+a) Every reader and every writer
+*b) Each writer, and only the first reader to enter (released by the last reader to leave)
+c) Only readers
+d) Nobody; readers and writers never conflict
+= Many readers can read together; writers need exclusive access. This version favours readers, so writers can starve.
+? In the dining-philosophers problem, each philosopher doing wait(chopstick[i]); wait(chopstick[(i+1) % 5]) can: {SLW}
+a) Never deadlock
+*b) Deadlock if all five pick up their left chopstick at the same time
+c) Only starve the first philosopher
+d) Deadlock only with 2 philosophers
+= Fixes include allowing at most 4 philosophers at the table, picking up both chopsticks only if both are free, or an asymmetric order (odd philosophers pick left first, even pick right first).
+? Priority inversion is solved by the priority-inheritance protocol, in which: {SLW}
+a) The high-priority process is aborted
+*b) A low-priority process holding a resource needed by a high-priority one temporarily inherits the higher priority
+c) All processes get equal priority
+d) The resource is duplicated
+= Without it a medium-priority process can preempt the low one and indefinitely delay the high one (the Mars Pathfinder bug).
+? Which POSIX call creates or opens a named semaphore? {SLW}
+a) sem_init()
+*b) sem_open()
+c) pthread_mutex_init()
+d) sem_wait()
+= sem_open() creates or opens a named semaphore (usable across processes by name); sem_init() initialises an unnamed one; sem_wait/sem_post are wait/signal.
+
+## Written from the slides: Deadlocks
+? Which is NOT one of the four necessary conditions for deadlock? {SLW}
+a) Mutual exclusion
+b) Hold and wait
+c) No preemption
+*d) Preemptive scheduling
+= The four: mutual exclusion, hold and wait, no preemption, circular wait. All must hold at once.
+? In a resource-allocation graph where every resource type has a single instance, a cycle means: {SLW}
+*a) A deadlock exists
+b) A deadlock may or may not exist
+c) No deadlock is possible
+d) The system is in a safe state
+= With multiple instances per resource type, a cycle is necessary but not sufficient for deadlock.
+? Requiring every process to request resources in increasing order of a global numbering prevents deadlock by breaking: {SLW}
+a) Mutual exclusion
+b) Hold and wait
+c) No preemption
+*d) Circular wait
+= A cycle would need some process to hold a higher-numbered resource while requesting a lower one, which the ordering forbids.
+? A system is in a safe state if: {SLW}
+a) No process holds any resource
+*b) There is some order (a safe sequence) in which every process can get its maximum need and finish
+c) There is a cycle in the graph
+d) All processes are waiting
+= Safe implies no deadlock; unsafe does not mean deadlocked, only that deadlock is possible. Avoidance (the banker's algorithm) never grants a request that leads to an unsafe state.
+? One resource type has 12 instances. P0 holds 5 (max 10), P1 holds 2 (max 4), P2 holds 2 (max 9). Is the state safe? {SLW}
+*a) Yes: the sequence ⟨P1, P0, P2⟩ works
+b) No: no process can finish
+c) Yes: only ⟨P2, P1, P0⟩ works
+d) It cannot be decided
+= Available = 12 − 9 = 3. P1 needs 2 ≤ 3 → finishes, available 5; P0 needs 5 ≤ 5 → available 10; P2 needs 7 ≤ 10. Safe.
+? In the banker's algorithm, Need is computed as: {SLW}
+a) Max + Allocation
+*b) Max − Allocation
+c) Available − Allocation
+d) Allocation − Max
+= Need[i][j] = Max[i][j] − Allocation[i][j]: what process i may still request.
+? Deadlock detection with a wait-for graph is used when every resource type has: {SLW}
+*a) A single instance
+b) Many instances
+c) No instances
+d) Unlimited instances
+= The wait-for graph collapses resource nodes; a cycle means deadlock. With several instances a banker-like detection algorithm is used.
+? Which is a way to recover from a detected deadlock? {SLW}
+a) Add more CPU cores
+*b) Abort one or more deadlocked processes, or preempt resources (with rollback)
+c) Increase the time quantum
+d) Turn off virtual memory
+= Victims are chosen to minimise cost; repeatedly picking the same victim leads to starvation, so the number of rollbacks is often counted in the cost.

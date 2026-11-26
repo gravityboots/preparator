@@ -88,14 +88,15 @@ def render_subject(S):
         side = site.rail_html(groups)
         style = '\n'.join(B['styles'])
         scripts = B['legacy_js'] + B['js'] + ['book.js']
-        write('%s/%s.html' % (S['id'], p), site.page(SUBJECTS, title='%s %s · Preparator 9000' % (S['label'], 'Unit ' + p[1] if p.startswith('u') else 'CWPs'),
+        write('%s/%s.html' % (S['id'], p), site.page(SUBJECTS, title='%s %s · Preparator 9000' % (S['label'], 'Unit ' + p[1] if p.startswith('u') else dict((e[0], e[1]) for e in S.get('extras', ())).get(p, 'CWPs')),
               cur_s=S['id'], cur_p=p, side=side, main=main,
               pre_style=style if B['legacy'] else '', inline_style='' if B['legacy'] else style,
               scripts=scripts, bid='%s-%s' % (S['id'], p)))
     return pages
 
 SRC_NAMES = {'PREP': 'already in the Preparator', 'MCQ': 'the official MCQs', 'PRAC': 'archived practice MCQs', 'CW': 'class work', 'NUM': 'worked numericals',
-             'QA': 'the Q&A banks', 'QB': 'the question banks', 'AS': 'assignments'}
+             'QA': 'the Q&A banks', 'QB': 'the question banks', 'AS': 'assignments', 'FAQ': 'the official FAQs', 'SL': 'the slides',
+             'NT': 'the notes', 'SLW': 'MCQs written from the slides'}
 
 def sources_html(srcs):
     """The quiz page's Sources list: every source file (grouped by its #! src: label) with its question count."""
@@ -106,7 +107,7 @@ def sources_html(srcs):
         fs = list(dict.fromkeys(f for sl in ss for f in sl['files']))
         notes = list(dict.fromkeys(sl['note'] for sl in ss if sl['note']))
         rows.append('<li><b>%s</b> <small>%d</small><span>%s</span>%s</li>' % (html.escape(lab), sum(sl['n'] for sl in ss),
-                    '; '.join(html.escape(f) for f in fs), '<em>%s</em>' % html.escape('; '.join(notes)) if notes else ''))
+                    '<br>'.join(html.escape(f) for f in fs), '<em>%s</em>' % html.escape('; '.join(notes)) if notes else ''))
     return ('<details class="qz-src"><summary>Sources <small>%d files</small></summary><p>Questions taken from official files (Q&amp;A, question banks, '
             'assignments, FAQs, MCQ sheets, slides and notes) are copied as given, not modified; each topic in the topic lists names its source. '
             'Answers come from the file where it has them; MCQs marked “written from the slides” were written here from the slide content.</p><ul>%s</ul></details>') % (
@@ -160,7 +161,7 @@ def landing():
         links = ''.join('<a href="%s/%s.html"><b>%s</b><span>%s</span></a>' % (S['id'], p, lab, html.escape(sm)) for p, lab, sm in site.nav_items(S))
         cards.append('<div class="lcp-subcard"><h2><span>%s</span>%s</h2><nav>%s</nav></div>' % (S['label'], html.escape(S['name']), links))
     main = ('<header class="hero home"><p class="course">PES University · B.Tech CSE · Semester 3</p><h1>Pick a subject.</h1>'
-            '<p>One-line takeaways that open into detail and interactive visuals, cheatsheets, worked class-work problems, a quiz built from the course question banks, and every end-semester paper.</p>'
+            '<p>One-line takeaways that open into detail and interactive visuals, cheatsheets, worked class-work problems and official FAQs, a quiz built from the course question banks, slides and notes, and every end-semester paper.</p>'
             '<p class="lcp-cont" hidden><a id="lcp-continue" href="#">Continue where you left off →</a></p></header>'
             '<div class="lcp-subgrid">%s</div>' % ''.join(cards))
     redirect = '<script>(function(){var M=%s,h=location.hash.slice(1);if(M[h])location.replace(M[h]+".html")})();</script>' % json.dumps(OLD)
