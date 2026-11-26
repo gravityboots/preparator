@@ -6,7 +6,7 @@ Each book in .build/books/<id>.html is cut by its unit bars:
   cwN                            → the subject's CWP page (MFDS)
   quiz* / qN*                    → dropped here (their questions live in content/<subj>/quiz/ and the quiz pages)
 """
-import re, os, html, json, copy
+import hashlib, re, os, html, json, copy
 from bs4 import BeautifulSoup
 import common as C
 from common import FONTS
@@ -41,13 +41,16 @@ def page(subjects, *, title, cur_s, cur_p, body_attrs='', side, main, pre_style=
     """Full HTML page. scripts: asset paths under assets/ or literal <script> tags. pre_style: CSS before vcore.css
     (an original book's own stylesheet), inline_style: CSS after it (per-book DSL CSS); theme.css always comes last."""
     A = root + 'assets/'
-    css = '<link rel="stylesheet" href="%sbase.css">' % A
+    def v(name):            # asset URL with a content hash, so browsers and the CDN never pair new HTML with stale CSS/JS
+        f = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web', name)
+        return '%s%s?v=%s' % (A, name, hashlib.sha1(open(f, 'rb').read()).hexdigest()[:8]) if os.path.isfile(f) else A + name
+    css = '<link rel="stylesheet" href="%s">' % v('base.css')
     if pre_style: css += '<style>%s</style>' % pre_style
-    css += '<link rel="stylesheet" href="%svcore.css">' % A
+    css += '<link rel="stylesheet" href="%s">' % v('vcore.css')
     if inline_style: css += '<style>%s</style>' % inline_style
-    css += '<link rel="stylesheet" href="%stheme.css">' % A
-    js = ''.join(s if s.startswith('<script') else '<script src="%s%s"></script>' % (A, s) for s in scripts)
-    js += '<script src="%sshell.js"></script>' % A
+    css += '<link rel="stylesheet" href="%s">' % v('theme.css')
+    js = ''.join(s if s.startswith('<script') else '<script src="%s"></script>' % v(s) for s in scripts)
+    js += '<script src="%s"></script>' % v('shell.js')
     side_html = ('<aside class="lcp-side"><details class="lcp-toc" open><summary>Contents</summary><div class="rail">%s</div></details>%s</aside>' % (side, CREDIT)) if side is not None else ''
     return ('<!DOCTYPE html>\n<html lang="en" data-theme="dark">\n<head>\n<meta name="color-scheme" content="dark">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             '<title>%s</title>\n<link rel="icon" type="image/png" sizes="64x64" href="%sfavicon.png"><link rel="icon" type="image/svg+xml" href="%sfavicon.svg">\n'
