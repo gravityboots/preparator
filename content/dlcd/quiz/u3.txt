@@ -1,3 +1,4 @@
 # DLCD Unit 3 quiz. Class-work problems are imported from the CWP page.
 
+#! src: CWPs | DLCD 2026 Unit 3 classwork deck (Unit 3 Classwork Problems.pptx) | solved here, see the CWP page
 %import dlcd34 cw3-* {hp CW}

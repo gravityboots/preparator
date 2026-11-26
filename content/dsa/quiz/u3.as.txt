@@ -1,4 +1,5 @@
 # DSA Unit 3 weekly assignments (materials/DSA/Assignments), transcribed, not solved.
+#! src: Assignments | 3.4.1_week7_8_assignments.txt | questions copied unmodified
 
 ## Assignment · trees
 ? Implement tree using an array of nodes. Provide a suitable {AS}

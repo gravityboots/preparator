@@ -1,4 +1,5 @@
 # OS Unit 1 quiz.
 
+#! src: Preparator programs | OS Units 1–2 book, programs and code sections | worked here
 %import os12 u1-prog {hp PREP}
 %import os12 u1-code {hp PREP}

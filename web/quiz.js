@@ -5,7 +5,7 @@ var root=document.getElementById('qz');if(!root)return;
 var D=JSON.parse(document.getElementById('qdata').textContent),Q=D.q,T=D.topics,KEY=root.dataset.key,MODE=root.dataset.mode;
 var BY={};Q.forEach(function(q){BY[q.id]=q});
 var UNITS=[];Q.forEach(function(q){if(UNITS.indexOf(q.u)<0)UNITS.push(q.u)});UNITS.sort();
-var DN={e:'Easy',m:'Medium',h:'Hard'},SRC={PREP:'Preparator',MCQ:'Official MCQ',PRAC:'Practice (archived)',CW:'Class work',QA:'Q&A',QB:'Question bank',AS:'Assignment',NUM:'Numerical'},L='ABCDEFGH';
+var DN={e:'Easy',m:'Medium',h:'Hard'},SRC={PREP:'Preparator',MCQ:'Official MCQ',PRAC:'Practice (archived)',CW:'Class work',QA:'Q&A',QB:'Question bank',AS:'Assignment',NUM:'Numerical',FAQ:'Official FAQ',SL:'Slides',NT:'Notes',SLW:'Written from the slides'},L='ABCDEFGH';
 function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 
@@ -46,7 +46,7 @@ function renderSetup(){
       '<button type="button" class="qz-tbtn" data-tu="'+u+'" aria-expanded="false" aria-label="Topics in unit '+u+'">▾</button>'+
       '<div class="qz-tops" data-for="'+u+'" hidden><div class="qz-tall"><button type="button" data-all="'+u+'">all</button><button type="button" data-none="'+u+'">none</button></div>'+
       tops.map(function(i){var c=Q.filter(function(q){return q.t===i}).length;
-        return '<label><input type="checkbox" data-t="'+i+'"'+(S.off.indexOf(i)<0?' checked':'')+'> <span>'+esc(T[i][1])+'</span> <small>'+c+'</small></label>'}).join('')+'</div></div>'});
+        return '<label><input type="checkbox" data-t="'+i+'"'+(S.off.indexOf(i)<0?' checked':'')+'> <span>'+esc(T[i][1])+(T[i][2]?' <em>'+esc(T[i][2])+'</em>':'')+'</span> <small>'+c+'</small></label>'}).join('')+'</div></div>'});
   h+='</div>';
   h+='<div class="qz-lab">Priority</div><div class="qz-seg">'+chip('All questions',!S.hp,'data-hp="0"')+chip('<span class="qz-star">★</span> High priority only',!!S.hp,'data-hp="1"')+'</div>';
   h+='<div class="qz-lab">Difficulty</div><div class="qz-seg">'+['e','m','h'].map(function(d){return chip('<i class="qz-dot d-'+d+'"></i>'+DN[d],S.d.indexOf(d)>=0,'data-d="'+d+'"')}).join('')+'</div>';

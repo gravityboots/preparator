@@ -35,7 +35,7 @@ SUBJECTS = [
          extras=(('cwp', 'CWPs', 'class-work problems'),)),
     dict(id='mfds', label='MFDS', name='Mathematical Foundation for AI and Data Science', books=('mfds12', 'mfds34'),
          units=('Linear systems and vector spaces', 'Orthogonality and matrix decompositions', 'Probability and statistical modelling', 'Hypothesis testing and regression'),
-         extras=(('cwp', 'CWPs', 'class-work problems'),)),
+         extras=(('cwp', 'Official Questions', 'CWPs & FAQs'),), cwp=('Official questions, worked', 'Every class-work problem (CWP) and every official FAQ for Units 1–4, each with a worked solution. Each unit has its CWPs, then its FAQs; a tag on each question names its topic. Open a question to see its solution.', 'CWPs & FAQs')),
 ]
 
 # Unit pages show two groups: Content (the unit's sections) and Extras (revision sheets, formula sheets, practice

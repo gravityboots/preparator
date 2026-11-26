@@ -1,3 +1,4 @@
 # DLCD Unit 4 quiz. Class-work problems are imported from the CWP page.
 
+#! src: CWPs | DLCD 2026 Unit 4 classwork deck (Unit4 Classwork Problems.pptx) | solved here, see the CWP page
 %import dlcd34 cw4-* {hp CW}

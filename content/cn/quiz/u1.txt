@@ -1,8 +1,10 @@
 # CN Unit 1 quiz.
 
+#! src: Preparator numericals | CN Units 1–2 book, practice numericals | worked here
 ## Numericals (worked)
 %import cn12 n-[!u]* {hp NUM}
 
+#! src: Preparator MCQs | CN Unit 1 MCQs written for the Preparator | written here
 ## Preparator MCQs
 ? The transmission rate of a communication link is formally called its… {hp PREP}
 *a) bandwidth

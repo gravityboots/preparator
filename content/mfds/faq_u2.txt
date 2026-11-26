@@ -1,0 +1,231 @@
+#T Orthogonality & projections
+#Q 1 | Let W = {(a, b, b) ∣ a, b are real} and let v = (3, 2, 6). (i) Find an orthonormal basis for W. (ii) Find the projection of v onto W, say v₁. (iii) Decompose v into a sum of two vectors v₁ + v₂ where v₂ is projection of v onto W⊥. [ESA Jan–May 2024]
+p: (i) (a, b, b) = a(1, 0, 0) + b(0, 1, 1). These two are already orthogonal; normalise.
+m: q₁ = (1, 0, 0),  q₂ = (0, 1, 1)/√2
+p: (ii) v₁ = (v·q₁)q₁ + (v·q₂)q₂ = 3(1, 0, 0) + (8/√2)(0, 1, 1)/√2 = (3, 0, 0) + (0, 4, 4).
+p: (iii) v₂ = v − v₁ = (0, −2, 2); check v₂·(1, 0, 0) = 0 and v₂·(0, 1, 1) = 0, so v₂ ∈ W⊥.
+a: Basis {(1, 0, 0), (0, 1/√2, 1/√2)}; v₁ = (3, 4, 4); v = (3, 4, 4) + (0, −2, 2)
+#Q 2 | What point on the plane x + y − z = 0 is closest to b = (2, 1, 0)? [ESA Dec 2024]
+p: Remove the component of b along the normal n = (1, 1, −1): b·n = 3, n·n = 3.
+m: p = b − (b·n / n·n) n = (2, 1, 0) − 1·(1, 1, −1) = (1, 0, 1)
+p: Check: 1 + 0 − 1 = 0, so p is on the plane.
+a: (1, 0, 1)
+#Q 3 | What matrix P projects every point in R³ onto the line of intersection of the planes x + y + z = 0 and x − z = 0? [ESA Jan–May 2024]
+p: The line's direction is perpendicular to both normals: a = (1, 1, 1) × (1, 0, −1) = (−1, 2, −1), or (1, −2, 1).
+m: P = aaᵀ / aᵀa = (1/6)[[1, −2, 1], [−2, 4, −2], [1, −2, 1]]
+a: P = (1/6)[[1, −2, 1], [−2, 4, −2], [1, −2, 1]]
+#Q 4 | Project b = (1, 0, 0) onto the lines through a₁ = (−1, 2, 2), a₂ = (2, 2, −1) and a₃ = (2, −1, 2). Add the three projections to get the sum b. Also find the corresponding projection matrices P₁, P₂ and P₃. [ESA July 2023]
+p: Each aᵢ has aᵢ·aᵢ = 9, and the three are mutually orthogonal. pᵢ = (aᵢ·b / 9) aᵢ.
+m: p₁ = (−1/9)(−1, 2, 2) = (1/9, −2/9, −2/9)
+m: p₂ = (2/9)(2, 2, −1) = (4/9, 4/9, −2/9)
+m: p₃ = (2/9)(2, −1, 2) = (4/9, −2/9, 4/9)        p₁ + p₂ + p₃ = (1, 0, 0) = b
+m: P₁ = (1/9)[[1, −2, −2], [−2, 4, 4], [−2, 4, 4]]
+m: P₂ = (1/9)[[4, 4, −2], [4, 4, −2], [−2, −2, 1]]
+m: P₃ = (1/9)[[4, −2, 4], [−2, 1, −2], [4, −2, 4]]
+p: P₁ + P₂ + P₃ = I, because the three lines are orthogonal and together span R³.
+a: Projections (1, −2, −2)/9, (4, 4, −2)/9, (4, −2, 4)/9, summing to b; Pᵢ = aᵢaᵢᵀ/9 as above, with P₁ + P₂ + P₃ = I
+#Q 5 | Find the point on the plane 2x + 5y + z = 0 that is nearest to (2, 0, 1). [ESA July 2023]
+m: n = (2, 5, 1), b·n = 5, n·n = 30:  p = (2, 0, 1) − (1/6)(2, 5, 1) = (5/3, −5/6, 5/6)
+p: Check: 10/3 − 25/6 + 5/6 = 0.
+a: (5/3, −5/6, 5/6)
+#Q 6 | If W is a subspace spanned by the orthogonal vectors (2, 5, −1) and (−2, 1, 1) find the point in W that is closest to (1, 2, 3). [ESA July 2023]
+p: With an orthogonal basis the projection is a sum of two line projections. y·u₁ = 2 + 10 − 3 = 9, u₁·u₁ = 30; y·u₂ = −2 + 2 + 3 = 3, u₂·u₂ = 6.
+m: ŷ = (9/30)(2, 5, −1) + (3/6)(−2, 1, 1) = (3/5, 3/2, −3/10) + (−1, 1/2, 1/2) = (−2/5, 2, 1/5)
+a: (−2/5, 2, 1/5)
+#T Least squares & Gram–Schmidt
+#Q 7 | Find ‖E‖² = ‖Ax − b‖² and solve the normal equations AᵀAx̂ = Aᵀb. Find the solution and the projection p = Ax̂ (use the least squares method). Given A = [[1, 0], [0, 1], [1, 1]], x = (u, v), b = (1, 3, 4). [ESA Jan–May 2024]
+m: ‖E‖² = (u − 1)² + (v − 3)² + (u + v − 4)²
+m: AᵀA = [[2, 1], [1, 2]],  Aᵀb = (5, 7)
+m: 2u + v = 5,  u + 2v = 7   →   u = 1, v = 3
+p: p = Ax̂ = (1, 3, 4) = b: here b already lies in C(A) (4 = 1 + 3), so the error is zero.
+a: x̂ = (1, 3); p = (1, 3, 4); ‖E‖² = 0
+#Q 8 | Fit a plane y = C + Dt + Ez to the four points by the method of least squares: y = 1 at z = 1, t = 1; y = −2 at z = 0, t = 1; y = 1 at z = 1, t = 0; and y = 0 at z = 0, t = 0. [ESA Dec 2023]
+m: Rows [1 t z]:  A = [[1, 1, 1], [1, 1, 0], [1, 0, 1], [1, 0, 0]],  b = (1, −2, 1, 0)
+m: AᵀA = [[4, 2, 2], [2, 2, 1], [2, 1, 2]],  Aᵀb = (0, −1, 2)
+p: Solve AᵀA x̂ = Aᵀb: C = −1/2, D = −1, E = 2.
+a: y = −1/2 − t + 2z
+#Q 9 | An ice-cream vendor records the number of hours of sunshine (x) versus the number of ice-creams sold in an hour (y) at his shop from Monday to Friday: x: 2, 3, 5, 7, 9 and y: 4, 5, 7, 10, 15. Find the best values of m and c that suit the equation y = mx + c. (The level-wise sheet adds: estimate the sales for 8 hours of sunshine.) [ESA July 2023]
+m: n = 5, Σx = 26, Σy = 41, Σx² = 168, Σxy = 263
+m: Normal equations:  168m + 26c = 263,   26m + 5c = 41
+m: m = (5·263 − 26·41)/(5·168 − 26²) = 249/164 ≈ 1.518,   c = (41 − 26m)/5 = 25/82 ≈ 0.305
+p: For x = 8: y ≈ 1.518·8 + 0.305 ≈ 12.45.
+a: y = 1.518x + 0.305; at 8 hours about 12.45 ice-creams
+#Q 10 | Use the Gram–Schmidt process to find a set of three orthonormal vectors from the independent vectors a₁ = (1, 1, 1, 1), a₂ = (1, 1, 2, 4) and a₃ = (1, 2, −4, −3). [ESA Dec 2024]
+m: v₁ = a₁ = (1, 1, 1, 1),  ‖v₁‖² = 4
+m: v₂ = a₂ − (8/4)v₁ = (−1, −1, 0, 2),  ‖v₂‖² = 6
+m: v₃ = a₃ − (−4/4)v₁ − (−9/6)v₂ = (1/2, 3/2, −3, 1) ∝ (1, 3, −6, 2),  ‖(1, 3, −6, 2)‖² = 50
+a: q₁ = (1, 1, 1, 1)/2, q₂ = (−1, −1, 0, 2)/√6, q₃ = (1, 3, −6, 2)/(5√2)
+#Q 11 | Apply Gram–Schmidt process to orthogonalize the basis {(1, −1, 1), (1, 0, 1), (1, 1, 2)}. [ESA Jan–May 2024]
+m: v₁ = (1, −1, 1)
+m: v₂ = (1, 0, 1) − (2/3)(1, −1, 1) = (1/3, 2/3, 1/3)
+m: v₃ = (1, 1, 2) − (2/3)(1, −1, 1) − (5/2)(1/3, 2/3, 1/3) = (−1/2, 0, 1/2)
+n: The official answer key works with (1, 1, 1) as the first vector; the sheet prints (1, −1, 1), used here. With (1, 1, 1) the result is (1, 1, 1), (1, −2, 1)/3, (−1, 0, 1)/2.
+a: Orthogonal basis (1, −1, 1), (1, 2, 1), (−1, 0, 1) (scaled); orthonormal: divide by √3, √6, √2
+#Q 12 | Use the Gram–Schmidt process to find a set of orthonormal vectors from the independent vectors a₁ = (1, −1, 0), a₂ = (0, 1, −1) and a₃ = (1, 0, −1). [ESA Jan–May 2024]
+m: v₁ = (1, −1, 0)
+m: v₂ = (0, 1, −1) − (−1/2)(1, −1, 0) = (1/2, 1/2, −1)
+m: v₃ = (1, 0, −1) − (1/2)v₁ − (1)v₂ = (0, 0, 0)
+p: The third vector vanishes because a₃ = a₁ + a₂: the three vectors are not actually independent (they span the plane x + y + z = 0).
+a: q₁ = (1, −1, 0)/√2, q₂ = (1, 1, −2)/√6; only two orthonormal vectors exist since a₃ = a₁ + a₂
+#Q 13 | Find an orthonormal set q₁, q₂, q₃ for which q₁ and q₂ span the column space of A = [[1, 1], [2, −1], [−2, 4]]. Which fundamental subspace contains q₃? [ESA Dec 2023]
+m: a₁ = (1, 2, −2), ‖a₁‖ = 3:  q₁ = (1, 2, −2)/3
+m: a₂ − (a₂·a₁/9)a₁ = (1, −1, 4) + (1, 2, −2) = (2, 1, 2):  q₂ = (2, 1, 2)/3
+m: q₃ ⟂ q₁, q₂:  q₁ × q₂ ∝ (6, −6, −3)  →  q₃ = (2, −2, −1)/3
+p: q₃ is orthogonal to both columns of A, so Aᵀq₃ = 0.
+a: q₁ = (1, 2, −2)/3, q₂ = (2, 1, 2)/3, q₃ = (2, −2, −1)/3; q₃ is in the left null space N(Aᵀ)
+#Q 14 | Use the Gram–Schmidt process to find a set of orthonormal vectors from the independent vectors a₁ = (1, 1, 1), a₂ = (0, 1, 1) and a₃ = (0, 0, 1). Also find the A = QR factorization. [ESA Dec 2023]
+m: v₁ = (1, 1, 1);  v₂ = (0, 1, 1) − (2/3)(1, 1, 1) = (−2/3, 1/3, 1/3);  v₃ = (0, 0, 1) − (1/3)v₁ − (1/2)v₂ = (0, −1/2, 1/2)
+m: q₁ = (1, 1, 1)/√3,  q₂ = (−2, 1, 1)/√6,  q₃ = (0, −1, 1)/√2
+m: R = QᵀA = [[√3, 2/√3, 1/√3], [0, 2/√6, 1/√6], [0, 0, 1/√2]]
+a: A = QR with Q = [q₁ q₂ q₃] and R as above
+#T Eigenvalues & diagonalization
+#Q 15 | Find the eigenvalues and the eigenvectors of A = [[2, 1, 2], [2, 2, −2], [3, 1, 1]]. [ESA Dec 2024]
+m: det(A − λI) = −(λ − 4)(λ − 2)(λ + 1)
+m: λ = 4: (A − 4I)x = 0 → x = (1, 0, 1)
+m: λ = 2: x = (1, −2, 1)
+m: λ = −1: x = (−8, 10, 7)
+a: λ = 4, 2, −1 with eigenvectors (1, 0, 1), (1, −2, 1), (−8, 10, 7)
+#Q 16 | Find the eigenvalues and the corresponding eigenvectors of A = [[2, 0, 1], [0, 2, 0], [1, 0, 2]]. [ESA July 2023]
+m: det(A − λI) = (2 − λ)[(2 − λ)² − 1] = (2 − λ)(1 − λ)(3 − λ)
+a: λ = 1: (1, 0, −1); λ = 2: (0, 1, 0); λ = 3: (1, 0, 1)
+#Q 17 | Check if the following symmetric matrix A = [[7, 4, 4], [4, 5, 0], [4, 0, 9]] is orthogonally diagonalizable. If so, orthogonally diagonalize it as A = SΛS⁻¹ = QΛQ⁻¹ = QΛQᵀ where Q is an orthogonal matrix. [ESA Jan–May 2024]
+p: Yes: every real symmetric matrix is orthogonally diagonalizable (spectral theorem).
+m: det(A − λI) = −(λ − 13)(λ − 7)(λ − 1)
+m: λ = 13: (2, 1, 2);  λ = 7: (−1, −2, 2);  λ = 1: (2, −2, −1)   (each has length 3)
+m: Q = (1/3)[[2, −1, 2], [1, −2, −2], [2, 2, −1]],  Λ = diag(13, 7, 1)
+a: A = QΛQᵀ with Q and Λ as above
+#Q 18 | Find the matrices S and S⁻¹ to diagonalize A = [[0.6, 0.4], [0.4, 0.6]]. What are the limits of Λᵏ and SΛᵏS⁻¹ as k → ∞? [ESA July 2023]
+m: λ = 1 (x = (1, 1)),  λ = 0.2 (x = (1, −1))
+m: S = [[1, 1], [1, −1]],  S⁻¹ = (1/2)[[1, 1], [1, −1]],  Λ = diag(1, 0.2)
+p: 0.2ᵏ → 0, so Λᵏ → diag(1, 0).
+m: SΛᵏS⁻¹ → [[1, 1], [1, −1]]·diag(1, 0)·(1/2)[[1, 1], [1, −1]] = [[0.5, 0.5], [0.5, 0.5]]
+a: Λᵏ → [[1, 0], [0, 0]]; Aᵏ = SΛᵏS⁻¹ → [[0.5, 0.5], [0.5, 0.5]]
+#Q 19 | Consider the quadratic form Q = 2x₁x₂ + 2x₁x₃ + 2x₂x₃. Write down the matrix A of the quadratic form and diagonalise A to get the sum of squares form of Q. [ESA Dec 2024]
+m: A = [[0, 1, 1], [1, 0, 1], [1, 1, 0]],  det(A − λI) = −(λ − 2)(λ + 1)²
+m: λ = 2: q₁ = (1, 1, 1)/√3;  λ = −1: q₂ = (1, −1, 0)/√2, q₃ = (1, 1, −2)/√6
+p: With x = Qy (Q = [q₁ q₂ q₃]): Q = xᵀAx = yᵀΛy.
+a: Q = 2y₁² − y₂² − y₃², with y₁ = (x₁ + x₂ + x₃)/√3, y₂ = (x₁ − x₂)/√2, y₃ = (x₁ + x₂ − 2x₃)/√6 (indefinite)
+#Q 20 | Find the matrix A whose eigenvalues are 2 and 5, and whose eigenvectors are (1, 0) and (1, 1) respectively, using SΛS⁻¹. [ESA July 2023]
+m: S = [[1, 1], [0, 1]],  Λ = diag(2, 5),  S⁻¹ = [[1, −1], [0, 1]]
+m: A = SΛS⁻¹ = [[2, 5], [0, 5]]·[[1, −1], [0, 1]] = [[2, 3], [0, 5]]
+a: A = [[2, 3], [0, 5]]
+#Q 21 | Diagonalize the matrix A = [[2, 0, 0], [1, 4, −1], [−2, −4, 4]]. [ESA Jan–May 2024]
+m: det(A − λI) = (2 − λ)[(4 − λ)² − 4] = (2 − λ)(2 − λ)(6 − λ)
+m: λ = 2 (twice): A − 2I = [[0, 0, 0], [1, 2, −1], [−2, −4, 2]] → x₁ + 2x₂ − x₃ = 0: (−2, 1, 0), (1, 0, 1)
+m: λ = 6: x = (0, −1, 2)
+p: Three independent eigenvectors, so A is diagonalizable.
+a: S = [[−2, 1, 0], [1, 0, −1], [0, 1, 2]], Λ = diag(2, 2, 6), A = SΛS⁻¹
+#T Definiteness, SVD & covariance
+#Q 22 | For what values of a will the matrix [[a, −1, −1], [−1, a, −1], [−1, −1, a]] become positive definite? [ESA Dec 2024]
+m: Leading minors: a > 0;  a² − 1 > 0;  det = a³ − 3a − 2 = (a − 2)(a + 1)² > 0
+p: Equivalently the eigenvalues are a − 2 and a + 1 (twice); all positive ⇔ a > 2.
+a: a > 2
+#Q 23 | For which a does the matrix A = [[a, 2, 2], [2, a, 2], [2, 2, a]] have all λ > 0 and is therefore positive definite? [ESA July 2023]
+m: Eigenvalues: a + 4 (eigenvector (1, 1, 1)) and a − 2 (twice)
+m: Minors: a > 0, a² − 4 > 0, det = (a − 2)²(a + 4) > 0
+a: a > 2
+#Q 24 | Test if AᵀA is positive definite or positive semi-definite given A = [[1, 1], [1, 2], [2, 1]]. [ESA Jan–May 2024]
+m: AᵀA = [[6, 5], [5, 6]]:  minors 6 > 0, 36 − 25 = 11 > 0;  eigenvalues 11 and 1
+p: A has independent columns, so Ax ≠ 0 for x ≠ 0 and xᵀAᵀAx = ‖Ax‖² > 0.
+a: AᵀA is positive definite
+#Q 25 | Verify the positive definiteness of the matrix [[2, −1, 0], [−1, 2, −1], [0, −1, 2]]. [ESA Jan–May 2024]
+m: Leading minors: 2,  4 − 1 = 3,  det = 4   (pivots 2, 3/2, 4/3)
+a: Positive definite (all leading minors positive)
+#Q 26 | The weights (lbs) and heights (in) of 5 boys: Weight 120, 125, 125, 135, 145; Height 61, 60, 64, 68, 72. Find the covariance matrix for the above data. [ESA July 2023]
+m: Means: W̄ = 130, H̄ = 65.  Deviations W: −10, −5, −5, 5, 15;  H: −4, −5, −1, 3, 7
+m: ΣdW² = 400,  ΣdH² = 100,  ΣdW·dH = 190
+m: Sample (÷ n − 1 = 4):  S = [[100, 47.5], [47.5, 25]]
+m: Population (÷ n = 5):  Σ = [[80, 38], [38, 20]]
+a: Sample covariance [[100, 47.5], [47.5, 25]] (population version [[80, 38], [38, 20]])
+#Q 27 | Find the SVD of the matrix A = [[1, 1], [0, 1], [−1, 1]]. [ESA Jan–May 2024]
+m: AᵀA = [[2, 0], [0, 3]]:  σ₁ = √3 (v₁ = (0, 1)),  σ₂ = √2 (v₂ = (1, 0))
+m: u₁ = Av₁/√3 = (1, 1, 1)/√3,  u₂ = Av₂/√2 = (1, 0, −1)/√2,  u₃ ⟂ both: (1, −2, 1)/√6
+a: A = UΣVᵀ with U = [u₁ u₂ u₃], Σ = [[√3, 0], [0, √2], [0, 0]], V = [[0, 1], [1, 0]]
+#Q 28 | Find the singular value decomposition of the matrix A = [[−4, −7], [1, 4]]. [ESA Dec 2024]
+m: AᵀA = [[17, 32], [32, 65]]:  λ² − 82λ + 81 = 0 → λ = 81, 1 → σ₁ = 9, σ₂ = 1
+m: v₁ = (1, 2)/√5,  v₂ = (2, −1)/√5
+m: u₁ = Av₁/9 = (−2, 1)/√5,  u₂ = Av₂/1 = (−1, −2)/√5
+a: U = (1/√5)[[−2, −1], [1, −2]], Σ = diag(9, 1), V = (1/√5)[[1, 2], [2, −1]]
+#Q 29 | Find SVD of the following matrix A = [[4, 4], [−3, 3]]. [ESA July 2023]
+m: AᵀA = [[25, 7], [7, 25]]:  λ = 32, 18  →  σ₁ = 4√2, σ₂ = 3√2
+m: v₁ = (1, 1)/√2,  v₂ = (−1, 1)/√2
+m: u₁ = Av₁/(4√2) = (1, 0),  u₂ = Av₂/(3√2) = (0, 1)
+a: U = I, Σ = diag(4√2, 3√2), V = (1/√2)[[1, −1], [1, 1]]
+#T Level-wise FAQs: orthogonality & least squares
+#Q 30 | Given vectors u = (1, 2, −1) and v = (2, −1, 0) in R³, verify whether they are orthogonal, and find a non-zero vector in R³ orthogonal to both. [ESA 2024]
+m: u·v = 2 − 2 + 0 = 0  → orthogonal
+m: u × v = (2·0 − (−1)(−1), (−1)·2 − 1·0, 1·(−1) − 2·2) = (−1, −2, −5)
+a: Orthogonal; (1, 2, 5) (any multiple) is orthogonal to both
+#Q 31 | Determine the cosine of the angle between vectors u = (2, −1, 3) and v = (1, 4, −2), and state whether the angle is acute or obtuse. [ESA 2024]
+m: u·v = 2 − 4 − 6 = −8,  ‖u‖ = √14,  ‖v‖ = √21
+m: cos θ = −8/√294 = −8/(7√6) ≈ −0.467
+a: cos θ ≈ −0.467: the angle is obtuse (≈ 117.8°)
+#Q 32 | Find a least-squares solution to the inconsistent system Ax = b where A = [[−1, 2], [2, −3], [−1, 3]] and b = (4, 1, 2). [ESA 2024]
+m: AᵀA = [[6, −11], [−11, 22]],  Aᵀb = (−4, 11)
+m: 6x₁ − 11x₂ = −4,  −11x₁ + 22x₂ = 11  →  x̂ = (3, 2)
+p: p = Ax̂ = (1, 0, 3); error b − p = (3, 1, −1), orthogonal to both columns.
+a: x̂ = (3, 2)
+#T Level-wise FAQs: eigenvalues & diagonalization
+#Q 33 | Find all eigenvalues and eigenvectors of the symmetric matrix A = [[0, 2, 2], [2, 0, 2], [2, −2, 0]]. [ESA 2024]
+n: The sheet calls A symmetric, but the entry in row 3, column 2 is printed as −2. It is solved as printed; with +2 there it would be the matrix 2·(FAQ 19's matrix), with eigenvalues 4, −2, −2.
+m: det(A − λI) = −λ³ + 4λ = −λ(λ − 2)(λ + 2)
+m: λ = 2: (1, 1, 0);  λ = 0: (1, 1, −1);  λ = −2: (1, 0, −1)
+a: λ = 2, 0, −2 with eigenvectors (1, 1, 0), (1, 1, −1), (1, 0, −1)
+#Q 34 | Diagonalize the matrix A = [[4, 3], [1, 2]] by finding S and Λ, and hence compute A⁵⁰. [ESA 2023]
+m: λ² − 6λ + 5 = 0 → λ = 5 (x = (3, 1)), λ = 1 (x = (−1, 1))
+m: S = [[3, −1], [1, 1]],  Λ = diag(5, 1),  S⁻¹ = (1/4)[[1, 1], [−1, 3]]
+m: A⁵⁰ = SΛ⁵⁰S⁻¹ = (1/4)[[3·5⁵⁰ + 1, 3·5⁵⁰ − 3], [5⁵⁰ − 1, 5⁵⁰ + 3]]
+a: A⁵⁰ = (1/4)[[3·5⁵⁰ + 1, 3·5⁵⁰ − 3], [5⁵⁰ − 1, 5⁵⁰ + 3]]
+#Q 35 | Find a 2 × 2 matrix A whose eigenvalues are λ₁ = 1, λ₂ = 3 and whose corresponding eigenvectors are v₁ = (1, −1) and v₂ = (1, 1), using the factorization A = SΛS⁻¹. [ESA 2024]
+m: S = [[1, 1], [−1, 1]],  S⁻¹ = (1/2)[[1, −1], [1, 1]],  Λ = diag(1, 3)
+m: A = [[1, 3], [−1, 3]]·(1/2)[[1, −1], [1, 1]] = [[2, 1], [1, 2]]
+a: A = [[2, 1], [1, 2]]
+#Q 36 | Calculate the first 4 iterations of the power method to find the numerically largest eigenvalue and corresponding eigenvector of A = [[6, −2, 2], [−2, 3, −1], [2, −1, 3]] using initial approximation x₀ = (1, 1, 1). [ESA 2023]
+p: Each step: y = Ax, take the entry of largest size as the estimate, divide y by it.
+m: Ax₀ = (6, 0, 4)            → 6,      x₁ = (1, 0, 0.6667)
+m: Ax₁ = (7.333, −2.667, 4)   → 7.333,  x₂ = (1, −0.3636, 0.5455)
+m: Ax₂ = (7.818, −3.636, 4)   → 7.818,  x₃ = (1, −0.4651, 0.5116)
+m: Ax₃ = (7.953, −3.907, 4)   → 7.953,  x₄ = (1, −0.4912, 0.5029)
+p: The estimates approach the exact values λ = 8, x = (1, −0.5, 0.5).
+a: After 4 iterations λ ≈ 7.95, x ≈ (1, −0.491, 0.503); limit λ = 8, x = (2, −1, 1)
+#T Level-wise FAQs: definiteness, quadratic forms, SVD & PCA
+#Q 37 | Test whether the matrix A = [[5, 2, 1], [2, 2, 2], [1, 2, 5]] is positive definite using leading principal minors. [ESA 2023]
+m: D₁ = 5,  D₂ = 10 − 4 = 6,  D₃ = det A = 16
+a: All leading minors positive: A is positive definite
+#Q 38 | Determine the range of values for b such that the quadratic form Q(x) = x₁² + bx₂² + 7x₃² + 4x₁x₂ + 16x₂x₃ + 8x₁x₃ is positive definite. [ESA 2023]
+m: A = [[1, 2, 4], [2, b, 8], [4, 8, 7]]
+m: D₁ = 1,  D₂ = b − 4,  D₃ = 1(7b − 64) − 2(14 − 32) + 4(16 − 4b) = 36 − 9b
+p: Need b > 4 (D₂ > 0) and b < 4 (D₃ > 0) at the same time.
+a: No value of b: Q is never positive definite (for b > 4, D₃ < 0, so Q is indefinite)
+#Q 39 | Write the quadratic form of the matrix A = [[2, −1, −1], [−1, 2, −1], [−1, −1, 2]] and express it as a sum of squares using LDU factorization. [ESA 2024]
+m: Q = 2x₁² + 2x₂² + 2x₃² − 2x₁x₂ − 2x₁x₃ − 2x₂x₃
+m: L = [[1, 0, 0], [−1/2, 1, 0], [−1/2, −1, 1]],  D = diag(2, 3/2, 0),  U = Lᵀ
+m: Q = 2(x₁ − x₂/2 − x₃/2)² + (3/2)(x₂ − x₃)²
+p: The third pivot is 0 (A is singular: rows add to zero), so Q ≥ 0 with Q = 0 at x = (1, 1, 1).
+a: Q = 2(x₁ − ½x₂ − ½x₃)² + (3/2)(x₂ − x₃)²: positive semi-definite
+#Q 40 | Find the SVD of the matrix A = [[1, −1], [−2, 2], [2, 2]]. [ESA 2023]
+m: AᵀA = [[9, −1], [−1, 9]]:  λ = 10, 8  →  σ₁ = √10, σ₂ = 2√2
+m: v₁ = (1, −1)/√2,  v₂ = (1, 1)/√2
+m: u₁ = Av₁/√10 = (1, −2, 0)/√5,  u₂ = Av₂/(2√2) = (0, 0, 1),  u₃ = (2, 1, 0)/√5
+a: A = UΣVᵀ, U = [u₁ u₂ u₃], Σ = [[√10, 0], [0, 2√2], [0, 0]], V = (1/√2)[[1, 1], [−1, 1]]
+#Q 41 | A covariance matrix of a 3-variable dataset has eigenvalues λ₁ = 12, λ₂ = 5, λ₃ = 3. Calculate the total variance, the proportion of variance explained (PVE) by each principal component, and determine how many components are required to retain at least 80% of the total variance. [ESA 2023]
+m: Total variance = 12 + 5 + 3 = 20
+m: PVE: 12/20 = 60%, 5/20 = 25%, 3/20 = 15%;  cumulative 60%, 85%, 100%
+a: Total 20; PVE 60%, 25%, 15%; 2 components keep 85% ≥ 80%
+#Q 42 | Let a dataset have a covariance matrix Σ = [[6, 2], [2, 3]]. Find the exact directions (eigenvectors) and variances (eigenvalues) of the first and second principal components, and calculate the percentage of variance captured by the first principal component. [ESA 2023]
+m: λ² − 9λ + 14 = 0 → λ₁ = 7, λ₂ = 2
+m: PC1: (2, 1)/√5 (variance 7);  PC2: (1, −2)/√5 (variance 2)
+a: PC1 = (2, 1)/√5 with variance 7, PC2 = (1, −2)/√5 with variance 2; PC1 captures 7/9 ≈ 77.8%
+#T Level-wise FAQs: QR & PCA by SVD
+#Q 43 | Given independent vectors a₁ = (1, 0, 1), a₂ = (1, 0, 0), and a₃ = (2, 1, 0), construct an orthonormal basis using Gram–Schmidt and write the QR factorization of matrix A = [a₁ a₂ a₃]. [ESA 2024]
+m: q₁ = (1, 0, 1)/√2
+m: a₂ − (1/2)(1, 0, 1) = (1/2, 0, −1/2)  →  q₂ = (1, 0, −1)/√2
+m: a₃ − (a₃·q₁)q₁ − (a₃·q₂)q₂ = (2, 1, 0) − (1, 0, 1) − (1, 0, −1) = (0, 1, 0)  →  q₃ = (0, 1, 0)
+m: R = QᵀA = [[√2, 1/√2, √2], [0, 1/√2, √2], [0, 0, 1]]
+a: Q = [[1/√2, 1/√2, 0], [0, 0, 1], [1/√2, −1/√2, 0]], R as above, A = QR
+#Q 44 | Given a centered data matrix X of size 100 × 4, explain how Singular Value Decomposition (SVD) can be used to extract principal component scores and loading vectors without explicitly calculating the 4 × 4 covariance matrix. [ESA 2024]
+p: Take the SVD X = UΣVᵀ (U 100 × 4, Σ = diag(σ₁ … σ₄), V 4 × 4 orthogonal).
+p: Then XᵀX = VΣ²Vᵀ, so the covariance S = XᵀX/(n − 1) = V·(Σ²/(n − 1))·Vᵀ: the columns of V are its eigenvectors.
+p: Loading vectors = columns of V (PC directions). Variance of PC k = σₖ²/(n − 1) = σₖ²/99.
+p: Scores = XV = UΣ (row i, column k = σₖ·uᵢₖ). Keep the first k columns to reduce to k dimensions.
+a: Loadings = right singular vectors V; PC variances σₖ²/99; scores = XV = UΣ, with no 4 × 4 covariance matrix formed

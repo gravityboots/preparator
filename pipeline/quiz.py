@@ -13,9 +13,12 @@ Files: content/<subj>/quiz/*.txt (unit = the N in uN.txt unless set by `=== N`),
     >> <raw html>                           answer as HTML
     ! img/name.png                          figure (content/<subj>/img/, copied to dist/<subj>/img/)
     %import <book> <section-glob> {meta}    every worked question (details.q) in those sections of a built book
+    #! src: Label | file; file | note       where this file's questions come from (shown beside each topic and in the
+                                            quiz page's Sources list); a later #! src: line starts a new source
     # comment
 
-Source tags: PREP (already in the Preparator), MCQ (official PESU MCQ quizzes), PRAC (archived practice MCQs), CW (class work), QA, QB, AS (assignment), NUM.
+Source tags: PREP (already in the Preparator), MCQ (official PESU MCQ quizzes), PRAC (archived practice MCQs), CW (class work), QA, QB, AS (assignment), NUM,
+FAQ (official FAQ sheets, solved on the CWP page), SL (slides), NT (notes), SLW (MCQs written here from the slides and notes).
 """
 import re, os, json, hashlib, fnmatch, html, glob
 from bs4 import BeautifulSoup
@@ -60,16 +63,17 @@ def imported(src, book, pat, md):
             if label: label.extract()
             k = sm.select_one('.k'); kt = k.get_text(' ', strip=True) if k else ''
             if k: k.extract()
+            for x in sm.select('.ctop'): x.extract()
             for x in sm.select('.t'): x.unwrap()
             q = sm.decode_contents().strip()
             if lab: q = '<span class="qn">%s</span> %s' % (html.escape(lab), q)
-            out.append(dict(topic=topic, q=q, ans=body.decode_contents().strip() if body else '', **md))
+            out.append(dict(topic=el.get('data-topic') or topic, q=q, ans=body.decode_contents().strip() if body else '', **md))
     if not out: raise SystemExit('%%import %s %s matched nothing' % (book, pat))
     return out
 
 def parse(path, unit, src):
     """→ list of question dicts (unit, topic, q, c, o, a, e, ans, img, meta)."""
-    qs, topic, cur = [], 'General', None
+    qs, topic, cur, sl = [], 'General', None, None
     lines = open(path, encoding='utf8').read().split('\n')
     def flush():
         nonlocal cur
@@ -81,16 +85,19 @@ def parse(path, unit, src):
     def close_apre():
         if cur and cur['apre']: cur['ans_parts'].append('<pre class="m">%s</pre>' % esc('\n'.join(cur['apre']))); cur['apre'] = []
     for n, ln in enumerate(lines, 1):
-        if not ln.strip() or ln.startswith('# '): continue
+        if ln.startswith('#! src:'):
+            flush(); p = [x.strip() for x in ln[7:].split('|')]
+            sl = dict(label=p[0], files=[f.strip() for f in p[1].split(';')] if len(p) > 1 and p[1] else [], note=p[2] if len(p) > 2 else '', path=os.path.basename(path)); continue
+        if not ln.strip() or ln.startswith('# ') or ln == '#': continue
         if ln.startswith('=== '): flush(); unit = int(ln[4:].split()[0]); continue
         if ln.startswith('## '): flush(); topic = ln[3:].strip(); continue
         if ln.startswith('%import '):
             flush(); body, md = meta(ln[8:]); book, pat = body.split()
-            for q in imported(src, book, pat, md): q.update(unit=unit); qs.append(q)
+            for q in imported(src, book, pat, md): q.update(unit=unit, src=sl); qs.append(q)
             continue
         if ln.startswith('? '):
             flush(); text, md = meta(ln[2:])
-            cur = dict(unit=unit, topic=topic, q=fmt(text.strip()), code=[], o=[], a=None, e='', ans_parts=[], apre=[], img=[], seen_ans=False, **md)
+            cur = dict(unit=unit, topic=topic, q=fmt(text.strip()), code=[], o=[], a=None, e='', ans_parts=[], apre=[], img=[], seen_ans=False, src=sl, **md)
             continue
         if cur is None: raise SystemExit('%s:%d: line outside a question: %s' % (path, n, ln))
         if ln.startswith('    '):
@@ -122,12 +129,15 @@ def guess_diff(q):
 def finish(qs, files_label=''):
     """Assign ids, topics index, default difficulty. Every question is kept, so counts match the sources exactly;
     a repeat of an earlier question gets its own id (hash + occurrence number), the first copy keeps the plain hash."""
-    seen, out, topics = {}, [], []
+    seen, out, topics, srcs = {}, [], [], []
     for q in qs:
+        sl = q.get('src')
+        if sl is None: raise SystemExit('a question in topic %r has no #! src: line above it' % q['topic'])
+        if sl not in srcs: srcs.append(sl)
         i = qid(re.sub(r'<[^>]+>', ' ', q['q']), [re.sub(r'<[^>]+>', ' ', o) for o in q.get('o', [])])
         k = seen.get(i, 0); seen[i] = k + 1
         if k: i = hashlib.sha1(('%s#%d' % (i, k)).encode()).hexdigest()[:10]
-        key = (q['unit'], q['topic'])
+        key = (q['unit'], q['topic'], sl['label'])
         if key not in topics: topics.append(key)
         d = dict(id=i, u=q['unit'], t=topics.index(key), q=q['q'])
         if q.get('c'): d['c'] = q['c']
@@ -141,7 +151,8 @@ def finish(qs, files_label=''):
         if q.get('d'): d['d'] = q['d']
         else: d['d'] = guess_diff(q); d['de'] = 1
         out.append(d)
-    return dict(topics=[[u, t] for u, t in topics], q=out)
+    for sl in srcs: sl['n'] = sum(1 for q in qs if q.get('src') is sl)
+    return dict(topics=[[u, t, l] for u, t, l in topics], q=out), srcs
 
 def load(subj_dir, books_dir, files):
     src = Src(books_dir); qs = []

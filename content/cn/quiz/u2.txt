@@ -1,8 +1,10 @@
 # CN Unit 2 quiz.
 
+#! src: Preparator numericals | CN Units 1–2 book, practice numericals | worked here
 ## Numericals (worked)
 %import cn12 n-u2 {hp NUM}
 
+#! src: Preparator MCQs | CN Unit 2 MCQs written for the Preparator | written here
 ## Preparator MCQs
 ? DNS is implemented as… {hp PREP}
 *a) an application-layer protocol

@@ -1,4 +1,5 @@
 # DSA Official MCQs: the 14 PESU Academy MCQ quizzes for Units 1–4 (source tag MCQ), answers worked out here.
+#! src: Official MCQs | the 14 PESU Academy MCQ quizzes, Units 1–4 (U1–U4 MCQs.txt) | questions and options unmodified; keys worked out here
 # Where an unofficial compiled PDF key disagreed, the explanation carries a disclaimer. All high priority. Also part of the DSA quiz.
 
 === 1

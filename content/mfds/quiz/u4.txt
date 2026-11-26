@@ -1,3 +1,6 @@
-# MFDS Unit 4 quiz. Class-work problems are imported from the CWP page.
+# MFDS Unit 4 quiz. Class-work problems and FAQs are imported from the Official Questions page.
 
-%import mfds34 cw4-* {hp CW}
+#! src: CWPs | Unit 4 CW Problems.pdf; Unit 4 CW Solutions.pdf | worked from the official solution key, see Official Questions
+%import mfds34 cw4-cwp {hp CW}
+#! src: Official FAQs | FAQs_Updated_pdf.pdf | solved here, see Official Questions
+%import mfds34 cw4-faq {hp FAQ}

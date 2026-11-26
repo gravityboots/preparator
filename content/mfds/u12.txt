@@ -217,7 +217,9 @@ $ Factorisations | A = LU (elimination) ;; A = QR (Gram–Schmidt) ;; A = SΛS�
 | 4 | uᵢ = Avᵢ / σᵢ for each nonzero σᵢ; complete U with an orthonormal basis of N(Aᵀ)
 | 5 | Check: A = UΣVᵀ
 ~ matrix four
-=== cw1 | Unit 1 — class-work problems | Questions 1–31 with worked solutions, grouped by topic. HW marks the homework parts.
+=== cw1 | Unit 1 — official questions | Class-work problems 1–31 (HW marks the homework parts), then the 27 Unit 1 FAQs (most-asked PYQs), all with worked solutions
 %%OLD:cw1%%
-=== cw2 | Unit 2 — class-work problems | 39 questions across seven topics, each with a worked solution
+%%FAQ:mfds/faq_u1.txt:1%%
+=== cw2 | Unit 2 — official questions | The 39 class-work questions, then 44 FAQs: the topic-wise sheet (29) and the level-wise sheet's other 15, all worked
 %%OLD:cw2%%
+%%FAQ:mfds/faq_u2.txt:2%%

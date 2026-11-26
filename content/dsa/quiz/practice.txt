@@ -1,4 +1,5 @@
 # DSA practice questions (archived): Unit 3–4 MCQs written in the pattern of the official sheets before the official
+#! src: Practice (archived) | DSA Unit 3–4 practice MCQs written for the Preparator | written here
 # Unit 3–4 quizzes were available. Kept for extra practice; not high priority. Source tag PRAC.
 
 === 3

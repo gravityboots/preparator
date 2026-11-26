@@ -1,0 +1,148 @@
+#T Type I & II errors
+#Q 1 | A test is made of the hypotheses H₀: μ ≤ 15 versus H₁: μ > 15. For each of the following situations, determine whether the decision was correct, a type I error occurred, or a type II error occurred. i. μ = 13, H₀ is rejected. ii. μ = 15, H₀ is not rejected. iii. μ = 19, H₀ is not rejected. iv. μ = 17, H₀ is rejected. v. μ = 10, H₀ is not rejected. (May 2024)
+p: Type I = rejecting a true H₀; type II = not rejecting a false H₀. H₀ is true when μ ≤ 15.
+a: i. Type I · ii. Correct · iii. Type II · iv. Correct · v. Correct
+#Q 2 | A test is made of the hypotheses H₀: μ ≤ 10 versus H₁: μ > 10. For each of the following situations, determine whether the decision was correct, a type I error occurred, or a type II error occurred. a. μ = 8, H₀ is rejected. b. μ = 10, H₀ is not rejected. c. μ = 14, H₀ is not rejected. d. μ = 12, H₀ is rejected. (Jul 2024)
+a: a. Type I · b. Correct · c. Type II · d. Correct
+#T P-values & significance
+#Q 3 | A hypothesis test is performed, and the P-value is 0.03. True or false: a. H₀ is rejected at the 5% level. b. H₀ is rejected at the 2% level. c. H₀ is not rejected at the 10% level. (Jul 2024)
+p: Reject at level α exactly when P ≤ α.
+a: a. True (0.03 ≤ 0.05) · b. False (0.03 > 0.02) · c. False (it is rejected at 10%)
+#Q 4 | True or false: If P = 0.02, then a. The result is statistically significant at the 5% level. b. The result is statistically significant at the 1% level. c. The null hypothesis is rejected at the 5% level. d. The null hypothesis is rejected at the 1% level. (July 2023, May 2025)
+a: a. True · b. False · c. True · d. False
+#T Type I & II errors
+#Q 5 | A vendor claims that no more than 10% of the parts she supplies are defective. Let p denote the actual proportion of parts that are defective. A test is made of the hypotheses H₀: p ≤ 0.10 versus H₁: p > 0.10. For each of the following situations, determine whether the decision was correct, a type I error occurred, or a type II error occurred. i. The claim is true, and H₀ is rejected. ii. The claim is false, and H₀ is rejected. iii. The claim is true, and H₀ is not rejected. iv. The claim is false, and H₀ is not rejected. (Dec 2020)
+p: The claim is H₀ (p ≤ 0.10).
+a: i. Type I · ii. Correct · iii. Correct · iv. Type II
+#Q 6 | A test is made of the hypotheses H₀: μ ≤ 25 versus H₁: μ > 25. For each of the following situations, determine whether the decision was correct, a type I error occurred, or a type II error occurred. i. μ = 23, H₀ is rejected. ii. μ = 29, H₀ is not rejected. iii. μ = 20, H₀ is not rejected. (May 2022)
+a: i. Type I · ii. Type II · iii. Correct
+#T P-values & significance
+#Q 7 | The mean wear in a sample of 45 steel balls was X̄ = 673.2 μm, and the standard deviation was s = 14.9 μm. Let μ denote the population mean wear. A test of H₀: μ ≥ 675 versus H₁: μ < 675 yielded a P-value of 0.209. Can we reject H₀ at the 25% level? Can we reject H₀ at the 5% level? (July 2023, May 2025, July 2024)
+a: 25% level: yes, reject (0.209 ≤ 0.25) · 5% level: no (0.209 > 0.05)
+#T Large-sample tests for a mean
+#Q 8 | A simple random sample consists of 65 lengths of piano wire that were tested for the amount of extension under a load of 30 N. The average extension for the 65 lines was 1.102 mm and the standard deviation was 0.020 mm. Let μ represent the mean extension for all specimens of this type of piano wire. Find the P-value for testing H₀: μ ≤ 1.1 versus H₁: μ > 1.1. (July 2024)
+m: z = (1.102 − 1.1)/(0.020/√65) = 0.002/0.002481 = 0.81
+m: P = P(Z > 0.81) = 0.2090
+a: P ≈ 0.209: no evidence that μ > 1.1 (H₀ plausible)
+#T Small-sample tests (t and signed-rank)
+#Q 9 | The nickel content for six welds was measured to be 9.3, 0.9, 9.0, 21.7, 11.5, and 13.9. Use these data to test H₀: μ ≤ 16 versus H₁: μ > 16. Can you conclude that the mean of the welds is greater than 16? Compute the appropriate test statistic and find the P-value. (July 2024)
+m: x̄ = 66.3/6 = 11.05,  s = 6.812,  n = 6 (t with 5 df)
+m: t = (11.05 − 16)/(6.812/√6) = −4.95/2.781 = −1.78
+m: P = P(t₅ > −1.78) ≈ 0.93
+p: The sample mean is below 16, so it cannot support μ > 16. (FAQ 19 notes these data have outliers, so a t test is shaky anyway.)
+a: t = −1.78, P ≈ 0.93: cannot conclude that the mean exceeds 16
+#T Tests for proportions
+#Q 10 | A quality control technician wants to estimate the proportion of soda cans that are underfilled. He randomly samples 200 cans and finds that 10 of them are underfilled. (a) Find a point estimate for the true proportion of underfilled soda cans. (b) Interpret the confidence interval in the context of the problem with 95% confidence. (Jul 2024)
+m: (a) p̂ = 10/200 = 0.05
+m: (b) 0.05 ± 1.96·√(0.05·0.95/200) = 0.05 ± 1.96·0.01541 = 0.05 ± 0.030  →  (0.020, 0.080)
+p: Interpretation: we are 95% confident that between about 2% and 8% of all cans are underfilled; 95% of intervals built this way contain the true proportion.
+a: p̂ = 0.05; 95% CI ≈ (0.020, 0.080)
+#Q 11 | A commonly prescribed drug for relieving nervous tension is believed to be only 60% effective. Experimental results with a new drug administered to a random sample of 100 adults who were suffering from nervous tension show that 70 received relief. Is this sufficient evidence to conclude that the new drug is superior to the one commonly prescribed? Use a 0.05 level of significance. (May 2025)
+m: H₀: p ≤ 0.6  vs  H₁: p > 0.6;  p̂ = 0.70
+m: z = (0.70 − 0.60)/√(0.6·0.4/100) = 0.10/0.04899 = 2.04
+m: P = P(Z > 2.04) = 0.0207 < 0.05   (or z = 2.04 > 1.645)
+a: Reject H₀: yes, the new drug is superior at the 5% level
+#Q 12 | A marketing company claims that it receives 8% responses from its mailing. To test this claim, a random sample of 500 were surveyed with 30 responses. Test at the α = 0.05 significance level. (May 2022)
+m: H₀: p = 0.08  vs  H₁: p ≠ 0.08;  p̂ = 30/500 = 0.06
+m: z = (0.06 − 0.08)/√(0.08·0.92/500) = −0.02/0.01213 = −1.65
+m: P = 2·P(Z < −1.65) = 0.099 > 0.05   (|z| < 1.96)
+a: Do not reject H₀: the 8% claim is plausible
+#T Small-sample tests (t and signed-rank)
+#Q 13 | The article "Abyssal Peridotites > 3,800 Ma from Southern West Greenland" presents silicon dioxide (SiO₂) concentrations (in weight percent) for 10 dunites: 40.57 41.48 40.76 39.68 43.68 43.53 43.76 44.86 43.06 46.14. Can you conclude that the mean concentration is greater than 41? Compute the appropriate test statistic and find the P-value. (July 2024)
+m: H₀: μ ≤ 41  vs  H₁: μ > 41;  x̄ = 42.752,  s = 2.0625,  n = 10 (9 df)
+m: t = (42.752 − 41)/(2.0625/√10) = 1.752/0.6522 = 2.69
+m: P = P(t₉ > 2.69) ≈ 0.012   (table: between 0.01 and 0.025)
+a: t ≈ 2.69, P ≈ 0.012: yes, the mean concentration is greater than 41 (at 5%)
+#T Large-sample tests for a mean
+#Q 14 | The article "Wear in Boundary Lubrication" discusses several experiments involving various lubricants. In one experiment, 45 steel balls lubricated with purified paraffin were subjected to a 40 kg load at 600 rpm for 60 minutes. The average wear, measured by the reduction in diameter, was 673.2 μm, and the standard deviation was 14.9 μm. Assume that the specification for a lubricant is that the mean wear be less than 675 μm. Perform hypothesis testing with significance level α = 0.05. (July 2023)
+m: H₀: μ ≥ 675  vs  H₁: μ < 675 (left-tailed)
+m: z = (673.2 − 675)/(14.9/√45) = −1.8/2.221 = −0.81
+m: P = P(Z < −0.81) = 0.209 > 0.05
+a: Do not reject H₀: we cannot conclude the lubricant meets the specification (mean wear < 675 μm)
+#Q 15 | At one firm employees have taken a mean of 5.4 sick days over the past few years. This year the firm introduced telecommuting. A simple random sample of 80 employees had 4.5 sick days with a standard deviation of 2.7 days. Let μ represent the mean number of sick days for all employees of the firm. Find the P-value for testing H₀: μ ≥ 5.4 versus H₁: μ < 5.4. (July 2023, May 2025, May 2022)
+m: z = (4.5 − 5.4)/(2.7/√80) = −0.9/0.3019 = −2.98
+m: P = P(Z < −2.98) = 0.0014
+a: P ≈ 0.0014: strong evidence that telecommuting reduced the mean sick days
+#T Two-sample tests
+#Q 16 | A new postsurgical treatment is being compared with a standard treatment. Seven subjects receive the new treatment, while seven others (the controls) receive the standard treatment. Recovery times in days: Treatment (X): 12 13 15 19 20 21 27; Control (Y): 18 23 24 30 32 35 40. Can you conclude that the mean recovery time differs between the treatment and control? (Dec 2023)
+m: x̄ = 18.143, s_X = 5.242;  ȳ = 28.857, s_Y = 7.625;  n = 7 each
+m: SE = √(5.242²/7 + 7.625²/7) = 3.497;  t = (18.143 − 28.857)/3.497 = −3.06
+m: Welch df: ν = 10.6 → 10;  P = 2·P(t₁₀ < −3.06) ≈ 0.012
+a: t ≈ −3.06, P ≈ 0.01: yes, the mean recovery times differ (treatment is faster)
+#Q 17 | In a sample of 413 male college students, the average number of energy drinks consumed per month was 2.49 with a standard deviation of 4.87, and in a sample of 382 female college students, the average was 1.22 with a standard deviation of 3.24. Can you conclude that the mean number of energy drinks is greater for male students than for female students? (July 2024)
+m: H₀: μ_M − μ_F ≤ 0  vs  H₁: μ_M − μ_F > 0
+m: SE = √(4.87²/413 + 3.24²/382) = 0.2914;  z = (2.49 − 1.22)/0.2914 = 4.36
+m: P = P(Z > 4.36) ≈ 0.00001
+a: P ≈ 0: yes, male students drink more energy drinks on average
+#T Large-sample tests for a mean
+#Q 18 | The pH of an acid solution used to etch aluminium varies somewhat from batch to batch. In a sample of 50 batches, the mean pH was 2.6, with a standard deviation of 0.3. Let μ represent the mean pH for batches of this solution. Find the P-value for testing H₀: μ ≤ 2.5 versus H₁: μ > 2.5. (July 2024)
+m: z = (2.6 − 2.5)/(0.3/√50) = 0.1/0.04243 = 2.36
+m: P = P(Z > 2.36) = 0.0091
+a: P ≈ 0.0091: reject H₀; the mean pH is greater than 2.5
+#T Small-sample tests (t and signed-rank)
+#Q 19 | The nickel content, in parts per thousand by weight, is measured for six welds: 9.3, 0.9, 9.0, 21.7, 11.5, and 13.9. It is desired to test H₀: μ ≥ 12 versus H₁: μ < 12. The Student's t-test is not appropriate, because there are two outliers, 0.9 and 21.7, which indicate that the population is not normal. Is H₀ accepted? (July 2024)
+p: Use the Wilcoxon signed-rank test. Differences x − 12, ranked by size:
+m: x − 12:  −2.7, −11.1, −3.0, 9.7, −0.5, 1.9
+m: |d| rank: 0.5→1, 1.9→2, 2.7→3, 3.0→4, 9.7→5, 11.1→6   (signed: −1, +2, −3, −4, +5, −6)
+m: S₊ = 2 + 5 = 7  (n = 6; H₁: μ < 12, so small S₊ is evidence against H₀)
+p: From the signed-rank table, P(S₊ ≤ 7) ≈ 0.28 for n = 6 (well above 0.10).
+a: P ≈ 0.28: do not reject H₀; μ ≥ 12 is plausible (H₀ is not rejected)
+#T Power & sample size
+#Q 20 | A tire company claims that the lifetimes of its tires average 50,000 miles. The standard deviation of tire lifetimes is known to be 5000 miles. You sample 100 tires and will test the hypothesis that the mean tire lifetime is at least 50,000 miles against the alternative that it is less. Assume, in fact, that the true mean lifetime is 49,500 miles. i. State the null and alternate hypotheses. Which hypothesis is true? ii. It is decided to reject H₀ if the sample mean is less than 49,400. Find the level and power of this test. (May 2025, July 2024, Dec 2023, Nov 2023, Dec 2020)
+m: i. H₀: μ ≥ 50,000  vs  H₁: μ < 50,000.  True μ = 49,500, so H₁ is true.
+m: σ_X̄ = 5000/√100 = 500
+m: ii. Level = P(X̄ < 49,400 ∣ μ = 50,000) = P(Z < −1.2) = 0.1151
+m:     Power = P(X̄ < 49,400 ∣ μ = 49,500) = P(Z < −0.2) = 0.4207
+a: H₁ is true; level ≈ 0.115, power ≈ 0.421
+#Q 21 | Find the power of the 5% level test of H₀: μ ≤ 80 versus H₁: μ > 80 for the mean yield of the new process under the alternative μ = 82, assuming n = 50 and σ = 5. (July 2023, May 2025, July 2024, June 2024, May 2022)
+m: σ_X̄ = 5/√50 = 0.7071;  reject if X̄ ≥ 80 + 1.645·0.7071 = 81.16
+m: Power = P(X̄ ≥ 81.16 ∣ μ = 82) = P(Z ≥ (81.16 − 82)/0.7071) = P(Z ≥ −1.18) = 0.881
+a: Power ≈ 0.88
+#Q 22 | A copper smelting process is supposed to reduce the arsenic content of the copper to less than 1000 ppm. σ = 100 ppm. The sample mean arsenic content X̄ of 75 copper specimens will be computed, and H₀: μ ≥ 1000 will be tested against H₁: μ < 1000. i) A decision is made to reject H₀ if X̄ ≤ 980. Find the level of this test. ii) Find the power of the test in part (i) if the true mean content is 965 ppm. (May 2022)
+m: σ_X̄ = 100/√75 = 11.547
+m: i) Level = P(X̄ ≤ 980 ∣ μ = 1000) = P(Z ≤ −1.73) = 0.0416
+m: ii) Power = P(X̄ ≤ 980 ∣ μ = 965) = P(Z ≤ 1.30) = 0.903
+a: Level ≈ 0.042; power ≈ 0.90
+#Q 23 | A certain type of seed has always grown to a mean height of 9.5 inches, with a standard deviation of 1 inch, approximately normal. A researcher wishes to find out whether some new enriched conditions would improve the mean height. He wants to use an α = 0.01 test and would like to have a 96% chance of rejecting the null hypothesis if the mean height is 10.5 inches. Determine the sample size for the test. (May 2024)
+m: H₀: μ ≤ 9.5 vs H₁: μ > 9.5;  z_α = z₀.₀₁ = 2.326,  power 0.96 → z_β = z₀.₀₄ = 1.751
+m: n = ((z_α + z_β)·σ/(μ₁ − μ₀))² = ((2.326 + 1.751)·1/1)² = 16.62
+a: n = 17 seeds
+#Q 24 | The population mean for the concentration of copper in blood of llamas was taken as 8.72 μmol/litre with the population standard deviation as 1.3825. What would be the probability of a two-tailed Z-test correctly rejecting the null hypothesis at 5% level of significance, when comparing a mean of sample size 4 drawn from a population with a mean of 9.59 μmol/litre? Find the power of the test using z-test. (May 2024)
+m: σ_X̄ = 1.3825/√4 = 0.6913;  reject if X̄ < 8.72 − 1.96·0.6913 = 7.365 or X̄ > 8.72 + 1.96·0.6913 = 10.075
+m: Under μ = 9.59:  P(X̄ > 10.075) = P(Z > 0.70) = 0.2420;  P(X̄ < 7.365) = P(Z < −3.22) ≈ 0.0006
+a: Power ≈ 0.242
+#T Two-sample tests
+#Q 25 | A sample of 544 inclusions in welds made using argon shielding averaged 0.37 μm in diameter, with a standard deviation of 0.25 μm. A sample of 581 inclusions in welds made using carbon dioxide shielding averaged 0.40 μm in diameter, with a standard deviation of 0.26 μm. Can you conclude that the mean diameters of inclusions differ between the two shielding gases? (July 2024)
+m: H₀: μ₁ = μ₂  vs  H₁: μ₁ ≠ μ₂
+m: SE = √(0.25²/544 + 0.26²/581) = 0.01521;  z = (0.37 − 0.40)/0.01521 = −1.97
+m: P = 2·P(Z < −1.97) = 0.049
+a: P ≈ 0.049: at the 5% level we can conclude the mean diameters differ (only just)
+#T Chi-square tests
+#Q 26 | At an assembly plant for light trucks, weld quality by shift (High / Moderate / Low): Day 467, 191, 42; Evening 445, 171, 34; Night 254, 129, 17. Can you conclude that the quality varies among shifts? a. State the appropriate null hypothesis. b. Compute the expected values under the null hypothesis. c. Compute the value of the chi-square statistic. d. Find the P-value. What do you conclude? (July 2023, May 2025)
+m: a. H₀: weld quality is independent of shift (same quality proportions on every shift)
+m: b. Eᵢⱼ = (row total)(column total)/1750:  row totals 700, 650, 400;  column totals 1166, 491, 93
+m:    Day 466.40, 196.40, 37.20;  Evening 433.09, 182.37, 34.54;  Night 266.51, 112.23, 21.26
+m: c. χ² = Σ(O − E)²/E = 5.76  (df = (3 − 1)(3 − 1) = 4)
+m: d. P = P(χ²₄ > 5.76) ≈ 0.22
+a: χ² ≈ 5.76, P ≈ 0.22: do not reject H₀; no evidence that quality varies among shifts
+#Q 27 | For the data given in the table below, test the null hypothesis that the proportions of pins that are too thin, OK, or too thick are the same for all the machines. Machine 1: 10, 102, 8 (120); Machine 2: 34, 161, 5 (200); Machine 3: 12, 79, 9 (100); Machine 4: 10, 60, 10 (80); totals 66, 402, 32 (500). (July 2023)
+m: Eᵢⱼ = (row total)(column total)/500:  M1 15.84, 96.48, 7.68;  M2 26.4, 160.8, 12.8;  M3 13.2, 80.4, 6.4;  M4 10.56, 64.32, 5.12
+m: χ² = Σ(O − E)²/E = 15.58,  df = (4 − 1)(3 − 1) = 6
+m: P = P(χ²₆ > 15.58) ≈ 0.016
+a: P ≈ 0.016: reject H₀ at 5%; the proportions differ among machines
+#Q 28 | For the given table of observed values (rows A, B, C; columns 1, 2, 3): A 25, 4, 11; B 3, 3, 4; C 42, 3, 5. i. Construct the corresponding table of expected values. ii. If appropriate, perform the chi-square test for the null hypothesis that the row and column outcomes are independent. If not appropriate, explain why. (May 2022)
+m: Totals: rows 40, 10, 50; columns 70, 10, 20; n = 100
+m: i. Expected: A 28, 4, 8;  B 7, 1, 2;  C 35, 5, 10
+p: ii. Not appropriate: several expected counts are below 5 (4, 1, 2), so the chi-square approximation is unreliable. (Mechanically χ² would be 14.43 with 4 df, but it should not be trusted.)
+a: Expected table as above; the chi-square test is not appropriate because expected values are less than 5
+#Q 29 | Suppose we wish to determine if there is a relationship between a voter's opinion concerning a new tax reform bill and their level of income. For: Low 213, Medium 203, High 182 (598); Against: 138, 110, 154 (402). Can we conclude that voters' opinion concerning a new tax reform and level of income are independent? a. State the appropriate null hypothesis. b. Compute the expected values under the null hypothesis. c. Compute the value of the chi-square statistic. d. Find the P-value. What do you conclude? (Dec 2023)
+m: a. H₀: opinion is independent of income level
+m: b. Column totals 351, 313, 336; n = 1000.  For: 209.90, 187.17, 200.93;  Against: 141.10, 125.83, 135.07
+m: c. χ² = 7.88,  df = (2 − 1)(3 − 1) = 2
+m: d. P = P(χ²₂ > 7.88) ≈ 0.019
+a: χ² ≈ 7.88, P ≈ 0.019: reject H₀ at 5%; opinion and income level are not independent
+#Q 30 | The article "Inconsistent Health Perceptions for US Women and Men with Diabetes" presents results of a survey of adults with diabetes, by gender and income level (Poor, Near Poor, Low Income, Middle Income, High Income): Men 156, 77, 253, 513, 604; Women 348, 152, 433, 592, 511. Can you conclude that the proportions in the various income categories differ between men and women? (July 2023)
+m: Row totals: men 1603, women 2036; n = 3639
+m: Expected: Men 222.01, 100.88, 302.19, 486.76, 491.16;  Women 281.99, 128.12, 383.81, 618.24, 623.84
+m: χ² = 108.35,  df = (2 − 1)(5 − 1) = 4,  P ≈ 0 (far below 0.001)
+a: χ² ≈ 108.4, P ≈ 0: yes, the income proportions differ between men and women

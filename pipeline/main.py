@@ -69,8 +69,8 @@ def subject_pages(S, books):
         B = cw[0][1]
         els = [e for u, Bk in cw for e in Bk['parts'][('cwp', u)]]
         groups = [g for u, Bk in cw for g in Bk['rail'].get(('cwp', u), [])]
-        h = site.hero(B['course'], 'Every class-work problem, worked',
-                      'All four units of class-work problems with their worked solutions, in the order of the sheets. Open a problem to see its solution.', 'Class-work problems')
+        h1, blurb, kick = S.get('cwp', ('Every class-work problem, worked', 'All four units of class-work problems with their worked solutions, in the order of the sheets. Open a problem to see its solution.', 'Class-work problems'))
+        h = site.hero(B['course'], h1, blurb, kick)
         pages['cwp'] = (B, els, groups, h)
     return pages
 
@@ -97,6 +97,21 @@ def render_subject(S):
 SRC_NAMES = {'PREP': 'already in the Preparator', 'MCQ': 'the official MCQs', 'PRAC': 'archived practice MCQs', 'CW': 'class work', 'NUM': 'worked numericals',
              'QA': 'the Q&A banks', 'QB': 'the question banks', 'AS': 'assignments'}
 
+def sources_html(srcs):
+    """The quiz page's Sources list: every source file (grouped by its #! src: label) with its question count."""
+    by = {}
+    for sl in srcs: by.setdefault(sl['label'], []).append(sl)
+    rows = []
+    for lab, ss in by.items():
+        fs = list(dict.fromkeys(f for sl in ss for f in sl['files']))
+        notes = list(dict.fromkeys(sl['note'] for sl in ss if sl['note']))
+        rows.append('<li><b>%s</b> <small>%d</small><span>%s</span>%s</li>' % (html.escape(lab), sum(sl['n'] for sl in ss),
+                    '; '.join(html.escape(f) for f in fs), '<em>%s</em>' % html.escape('; '.join(notes)) if notes else ''))
+    return ('<details class="qz-src"><summary>Sources <small>%d files</small></summary><p>Questions taken from official files (Q&amp;A, question banks, '
+            'assignments, FAQs, MCQ sheets, slides and notes) are copied as given, not modified; each topic in the topic lists names its source. '
+            'Answers come from the file where it has them; MCQs marked “written from the slides” were written here from the slide content.</p><ul>%s</ul></details>') % (
+            sum(len(set(f for sl in ss for f in sl['files'])) for ss in by.values()), ''.join(rows))
+
 def quiz_pages(S):
     course = site.split_book(os.path.join(WORK, 'books', S['books'][0] + '.html'), 1)['course']
     files = quiz.subject_files(CONTENT, S['id'])
@@ -105,7 +120,7 @@ def quiz_pages(S):
     sets = [('quiz', files)]
     if any(p == 'mcq' for p, _, _ in site.nav_items(S)): sets.append(('mcq', [f for f in files if f.endswith('mcq.txt')]))
     for p, fs in sets:
-        data = quiz.finish(quiz.load(S['id'], os.path.join(WORK, 'books'), fs))
+        data, files_src = quiz.finish(quiz.load(S['id'], os.path.join(WORK, 'books'), fs))
         qs = data['q']; hp = sum(1 for q in qs if q.get('hp'))
         by = {}
         for q in qs: by[q['s']] = by.get(q['s'], 0) + 1
@@ -115,7 +130,7 @@ def quiz_pages(S):
                 len(qs), len({q['u'] for q in qs}), hp, srcs[0].upper() + srcs[1:] if srcs else ''), S['label'])
         else:
             h = site.hero(course, 'Official MCQs', '%d MCQs from the %d official PESU Academy quizzes for Units 1–4, all solved and explained. Where an unofficial compiled answer key disagreed, the explanation says so. All high priority; your answers count in the DSA quiz too.' % (len(qs), len(data['topics'])), S['label'])
-        main = h + quiz.app_html(data, 'prep-quiz-' + S['id'], p)
+        main = h + sources_html(files_src) + quiz.app_html(data, 'prep-quiz-' + S['id'], p)
         write('%s/%s.html' % (S['id'], p), site.page(SUBJECTS, title='%s %s · Preparator 9000' % (S['label'], 'Quiz' if p == 'quiz' else 'Official MCQs'),
               cur_s=S['id'], cur_p=p, side='', main=main, scripts=['quiz.js'], bid='%s-%s' % (S['id'], p)))
         print('%s/%s: %d questions, %d hp, %s' % (S['id'], p, len(qs), hp, by))

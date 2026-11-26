@@ -1,3 +1,6 @@
-# MFDS Unit 1 quiz. Class-work problems are imported from the CWP page.
+# MFDS Unit 1 quiz. Class-work problems and FAQs are imported from the Official Questions page.
 
-%import mfds12 cw1-* {hp CW}
+#! src: CWPs | Unit 1 CW Problems.pdf; Unit 1 CW Solutions.pdf | worked from the official solution key, see Official Questions
+%import mfds12 cw1-cwp {hp CW}
+#! src: Official FAQs | MFAD_Unit1_FAQ.pdf | solved here, see Official Questions
+%import mfds12 cw1-faq {hp FAQ}

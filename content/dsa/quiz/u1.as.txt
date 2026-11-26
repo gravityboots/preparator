@@ -1,4 +1,5 @@
 # DSA Unit 1 weekly assignments (materials/DSA/Assignments), transcribed, not solved.
+#! src: Assignments | 1.4.1_week1_assignment.txt; 1.8.1_week2_assignment.txt; 1.12.1_week3_assignment.txt | questions copied unmodified
 
 ## Assignment · Stack
 ? Given the type of stack of int, develop the following functions. {AS}

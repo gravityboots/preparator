@@ -1,4 +1,5 @@
 # DSA Unit 2 weekly assignments (materials/DSA/Assignments), transcribed, not solved.
+#! src: Assignments | 2.3.1_assignment_4.txt; 2.7.1_Week5_assignments.txt; 2.13.1_assignment_6.txt | questions copied unmodified
 
 ## Assignment · Week 6 Assignments
 ? topics: priority queue : experiential learning {AS}
