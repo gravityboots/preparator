@@ -32,7 +32,7 @@ body.lcp::before{content:"";position:fixed;inset:-15%;z-index:-1;pointer-events:
              radial-gradient(30% 32% at 36% 40%,rgba(34,70,52,.5),transparent 70%),
              radial-gradient(28% 26% at 66% 64%,rgba(52,84,70,.42),transparent 70%)}
 /* headings: Golos Text medium */
-.lcp-brand,.lcp-s,.lcp-menu a b,.hero h1,.unitbar h2,.sec-head h3,h4.sub,details.tk>summary h5,.card h5,.ex h5,.lcp-subcard h2,.qz-h,.qz-score .big,.scorebar .big,.qz-hl b,.lcp-side .rail h2,.lcp-toc>summary{font-family:var(--head-font);font-weight:500}
+.lcp-brand,.lcp-s,.lcp-menu a b,.hero h1,.unitbar h2,.sec-head h3,h4.sub,details.tk>summary h5,.card h5,.ex h5,.lcp-subcard h2,.qz-h,.qz-score .big,.qz-hl b,.lcp-side .rail h2,.lcp-toc>summary{font-family:var(--head-font);font-weight:500}
 .hero h1,.unitbar h2,.sec-head h3,details.tk>summary h5,.card h5,.lcp-subcard h2{letter-spacing:-.012em}
 
 /* ---- the bar ---- */
@@ -243,8 +243,7 @@ img.fig,img.thumb{display:block;max-width:100%;height:auto;margin:10px 0;border-
 @media (max-width:640px){.qz-grid{grid-template-columns:1fr;gap:6px}.qz-lab{margin-top:8px}.qz-head{grid-template-columns:1fr}.qz-hb{justify-content:flex-start;grid-column:1;grid-row:auto}}
 
 /* ---- ESA papers ---- */
-details.esa>summary .esa-m,details.esa>summary .esa-f{display:inline-block;font:500 10.5px/1.6 var(--mono);color:var(--ink-faint);background:var(--field);border-radius:999px;padding:0 8px;margin-left:8px;vertical-align:1px;white-space:nowrap}
-details.esa>summary .esa-f{color:var(--blue);background:var(--blue-wash)}
+details.esa>summary .esa-m{display:inline-block;font:500 10.5px/1.6 var(--mono);color:var(--ink-faint);background:var(--field);border-radius:999px;padding:0 8px;margin-left:8px;vertical-align:1px;white-space:nowrap}
 details.esa .body img.fig{max-width:min(100%,760px)}
 /* widgets never widen the page on phones: wide output scrolls inside the widget */
 .viz{max-width:100%;overflow-x:auto}
@@ -259,7 +258,7 @@ details.esa>summary .esa-q p{margin:0 0 8px;color:var(--ink);font-size:14.5px}
 details.esa>summary .esa-q p:last-child{margin-bottom:0}
 details.esa>summary .esa-q pre.m{margin:8px 0;font-size:12.5px}
 details.esa>summary .esa-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin-bottom:6px}
-details.esa>summary .esa-top .esa-m,details.esa>summary .esa-top .esa-f{margin-left:0}
+details.esa>summary .esa-top .esa-m{margin-left:0}
 details.esa>summary .esa-figs{display:flex;flex-direction:column;gap:8px;width:180px}
 details.esa>summary img.thumb{margin:0;width:100%;max-height:150px;object-fit:contain;cursor:zoom-in;transition:transform .15s}
 details.esa>summary img.thumb:hover{transform:scale(1.02)}

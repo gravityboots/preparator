@@ -8,7 +8,6 @@
 """
 import sys, os, re, shutil, runpy, html, json
 sys.dont_write_bytecode = True
-import common as C
 from common import P, CONTENT, WEB, WORK
 import dsl, patch, mfds, dsacode, favicon, pages as site, quiz, esa
 from bs4 import BeautifulSoup
@@ -147,10 +146,6 @@ def esa_page(S):
     write('%s/esa.html' % S['id'], site.page(SUBJECTS, title='%s ESA PYQs · Preparator 9000' % S['label'], cur_s=S['id'], cur_p='esa',
           side=rail, main=main, scripts=['book.js'], bid='%s-esa' % S['id']))
     print('%s/esa: %d questions, %d solved, %d missing' % (S['id'], n, solved, n - solved))
-
-def stub(S, p, label, text):
-    main = site.hero(S['name'], label, text, S['label'])
-    write('%s/%s.html' % (S['id'], p), site.page(SUBJECTS, title='%s %s · Preparator 9000' % (S['label'], label), cur_s=S['id'], cur_p=p, side='', main=main))
 
 OLD = {'os12': 'os/u1', 'os34': 'os/u3', 'dsa12': 'dsa/u1', 'dsa34': 'dsa/u3', 'cn12': 'cn/u1', 'cn34': 'cn/u3',
        'dlcd12': 'dlcd/u1', 'dlcd34': 'dlcd/u3', 'mfds12': 'mfds/u1', 'mfds34': 'mfds/u3'}

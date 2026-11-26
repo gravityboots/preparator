@@ -1,8 +1,8 @@
 """Rewrite an existing prep book: new type, one-line expandable cards, interactive visuals."""
 import re, html
-from bs4 import BeautifulSoup, NavigableString
+from bs4 import BeautifulSoup
 import common as C
-from common import FONTS, rd, widget
+from common import FONTS, widget
 def auto_one(card):
     li=card.find('li')
     t=li.get_text(' ',strip=True) if li else ''

@@ -1,7 +1,7 @@
 """Build a prep book from a compact text source (the line DSL in content/*/*.txt; see CLAUDE.md)."""
-import re, json, html, sys
+import re, html, sys
 import common as C
-from common import FONTS, rd, widget
+from common import FONTS, widget
 def esc(s): return s.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')
 def fmt(s):
     s=esc(s)
@@ -17,8 +17,8 @@ def vizdiv(spec,wide=False):
     return '<div class="viz%s" data-v="%s"%s%s></div>'%(' wide' if wide else '',name,' id="%s"'%vid if wide else '',' data-a="%s"'%attr(arg) if arg else '')
 def build(src,out):
     L=open(src,encoding='utf8').read().split('\n')
-    meta={}; body=[]; rail=[]; quiz=[]; i=0
-    state={'cards':False,'facts':False,'table':False,'ul':False,'sec':None,'qn':0,'card':None,'quizsec':False}
+    meta={}; body=[]; rail=[]; i=0
+    state={'cards':False,'facts':False,'table':False,'ul':False,'sec':None,'card':None}
     def close(to=None):
         if state['card'] is not None: flush_card()
         if state['cards'] and to!='card': body.append('</div>'); state['cards']=False
@@ -32,8 +32,7 @@ def build(src,out):
     def endsec():
         close()
         if state['sec']:
-            if state['quizsec']: body.append('<div class="quiz" data-sec="%s"></div>'%state['sec'])
-            body.append('</section>'); state['sec']=None; state['quizsec']=False
+            body.append('</section>'); state['sec']=None
     while i<len(L):
         ln=L[i]; i+=1
         if not ln.strip(): 
@@ -47,8 +46,8 @@ def build(src,out):
             rail.append(('grp',p[1])); continue
         if ln.startswith('## '):
             endsec(); p=[x.strip() for x in ln[3:].split('|')]
-            state['sec']=p[0]; state['qn']=0
-            body.append('<section id="%s"><div class="sec-head"><h3>%s</h3><span class="tag" data-tag="%s">%s</span></div>'%(p[0],fmt(p[1]),p[0],fmt(p[2]) if len(p)>2 else ''))
+            state['sec']=p[0]
+            body.append('<section id="%s"><div class="sec-head"><h3>%s</h3><span class="tag">%s</span></div>'%(p[0],fmt(p[1]),fmt(p[2]) if len(p)>2 else ''))
             rail.append(('a',p[0],p[3] if len(p)>3 else p[1])); continue
         if ln.startswith('### '):
             close(); body.append('<h4 class="sub">%s</h4>'%fmt(ln[4:])); continue
@@ -88,22 +87,6 @@ def build(src,out):
             if t: body.append('<p class="file">%s</p>'%fmt(t))
             c=esc('\n'.join(code)); c=re.sub(r'(//[^\n]*|/\*.*?\*/|(?m:^#(?!include|define)[^\n]*))',r'<span class="c">\1</span>',c)
             body.append('<pre class="m">%s</pre>'%c); continue
-        if ln.startswith('? '):
-            close(); state['qn']+=1; state['quizsec']=True
-            q={'s':state['sec'],'n':state['qn'],'q':ln[2:],'o':[],'a':0,'e':''}; code=[]
-            while i<len(L) and L[i].strip() and not L[i].startswith(('? ','## ','=== ')):
-                x=L[i]; i+=1
-                if x.startswith('    '): code.append(x[4:])
-                elif x.startswith('= '): q['e']=x[2:]
-                else:
-                    mm=re.match(r'^(\*?)[a-e]\) (.*)$',x)
-                    if mm:
-                        if mm.group(1): q['a']=len(q['o'])
-                        q['o'].append(mm.group(2))
-                    else: raise SystemExit('bad MCQ line %d: %s'%(i,x))
-            if code: q['c']='\n'.join(code)
-            assert len(q['o'])>=2,(q['q'])
-            quiz.append(q); continue
         close(); body.append('<p>%s</p>'%fmt(ln))
     endsec()
     # rail
@@ -113,11 +96,10 @@ def build(src,out):
             if open_: r.append('</nav></div>')
             r.append('<div class="grp"><h2>%s</h2><nav>'%fmt(it[1])); open_=True
         else:
-            r.append('<a href="#%s">%s <span class="sc" data-sc="%s"></span></a>'%(it[1],fmt(it[2]),it[1]))
+            r.append('<a href="#%s">%s</a>'%(it[1],fmt(it[2])))
     if open_: r.append('</nav></div>')
     split=''.join('<div><b>%s</b><span>%s</span></div>'%tuple(fmt(y.strip()) for y in x.split(' | ',1)) for x in meta.get('SPLIT','').split(' ;; ') if x.strip())
     tools='<button class="btn" id="openAll" type="button">Open all</button><button class="btn" id="closeAll" type="button">Close all</button>'
-    if quiz: tools+='<button class="btn" id="revealAll" type="button">Reveal answers</button><button class="btn" id="resetAll" type="button">Reset quiz</button>'
     js=[f.strip() for f in meta.get('JS','').split(',') if f.strip()]
     files=['vcore.js']+[widget(f) for f in js]+['book.js']
     # shared files linked from ../assets/; the <style> stays for per-book CSS (dsacode.py appends to it)
@@ -127,9 +109,9 @@ def build(src,out):
     doc=('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>%s</title>\n%s\n%s</style>\n</head>\n<body data-book="%s">\n<div class="shell">\n<aside class="rail">%s</aside>\n<main>\n'
          '<header class="hero"><p class="course">%s</p><h1>%s</h1><p>%s</p><div class="split">%s</div></header>\n'
          '<div class="tools"><input id="find" type="search" placeholder="%s" aria-label="Filter the book">%s<span class="count" id="count"></span></div>\n%s\n<footer><p>%s</p></footer>\n</main></div>\n'
-         '<script>var QUIZ=%s;</script>\n%s\n</body>\n</html>')%(
+         '%s\n</body>\n</html>')%(
         esc(meta['TITLE']),FONTS,css,bid,''.join(r),fmt(meta.get('COURSE','')),meta.get('H1',''),fmt(meta.get('INTRO','')),split,
-        attr(meta.get('FILTER','Filter…')),tools,'\n'.join(body),fmt(meta.get('FOOT','')),json.dumps(quiz,ensure_ascii=False).replace('</','<\\/'),scripts)
+        attr(meta.get('FILTER','Filter…')),tools,'\n'.join(body),fmt(meta.get('FOOT','')),scripts)
     open(out,'w',encoding='utf8').write(doc)
-    print(out,len(doc),'cards',doc.count('class="card tk"'),'mcq',len(quiz),'viz',doc.count('data-v='))
+    print(out,len(doc),'cards',doc.count('class="card tk"'),'viz',doc.count('data-v='))
 if __name__=='__main__': build(sys.argv[1],sys.argv[2])

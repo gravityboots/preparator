@@ -4,11 +4,9 @@ Each book in .build/books/<id>.html is cut by its unit bars:
   start / unitN / uN / practice  → unit pages. A unit page = Content (its unit's sections) + Extras (that unit's share of
                                    the book's "start" sections, its practice numericals and cheatsheet; see EXTRAS in books.py)
   cwN                            → the subject's CWP page (MFDS)
-  quiz* / qN*                    → dropped here (their questions live in content/<subj>/quiz/ and the quiz pages)
 """
-import hashlib, re, os, html, json, copy
+import re, os, html, copy
 from bs4 import BeautifulSoup
-import common as C
 from common import FONTS
 
 SITE_TITLE = 'The Low Cholesterol Preparator 9000™'
@@ -41,16 +39,13 @@ def page(subjects, *, title, cur_s, cur_p, body_attrs='', side, main, pre_style=
     """Full HTML page. scripts: asset paths under assets/ or literal <script> tags. pre_style: CSS before vcore.css
     (an original book's own stylesheet), inline_style: CSS after it (per-book DSL CSS); theme.css always comes last."""
     A = root + 'assets/'
-    def v(name):            # asset URL with a content hash, so browsers and the CDN never pair new HTML with stale CSS/JS
-        f = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web', name)
-        return '%s%s?v=%s' % (A, name, hashlib.sha1(open(f, 'rb').read()).hexdigest()[:8]) if os.path.isfile(f) else A + name
-    css = '<link rel="stylesheet" href="%s">' % v('base.css')
+    css = '<link rel="stylesheet" href="%sbase.css">' % A
     if pre_style: css += '<style>%s</style>' % pre_style
-    css += '<link rel="stylesheet" href="%s">' % v('vcore.css')
+    css += '<link rel="stylesheet" href="%svcore.css">' % A
     if inline_style: css += '<style>%s</style>' % inline_style
-    css += '<link rel="stylesheet" href="%s">' % v('theme.css')
-    js = ''.join(s if s.startswith('<script') else '<script src="%s"></script>' % v(s) for s in scripts)
-    js += '<script src="%s"></script>' % v('shell.js')
+    css += '<link rel="stylesheet" href="%stheme.css">' % A
+    js = ''.join(s if s.startswith('<script') else '<script src="%s%s"></script>' % (A, s) for s in scripts)
+    js += '<script src="%sshell.js"></script>' % A
     side_html = ('<aside class="lcp-side"><details class="lcp-toc" open><summary>Contents</summary><div class="rail">%s</div></details>%s</aside>' % (side, CREDIT)) if side is not None else ''
     return ('<!DOCTYPE html>\n<html lang="en" data-theme="dark">\n<head>\n<meta name="color-scheme" content="dark">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             '<title>%s</title>\n<link rel="icon" type="image/png" sizes="64x64" href="%sfavicon.png"><link rel="icon" type="image/svg+xml" href="%sfavicon.svg">\n'
@@ -77,31 +72,11 @@ def bucket_of(bar_id, first_unit):
     m = re.match(r'^cw(\d)$', bar_id)
     if m: return ('cwp', int(m.group(1)))
     if bar_id == 'practice': return ('extra', first_unit)
-    if bar_id.startswith('quiz'): return ('quiz', None)
     raise SystemExit('unknown unit bar #%s' % bar_id)
 
-LEGACY_CUT = ('// ---------- quiz ----------', '// ---------- filter, open/close ----------')
-# A unit page carries only its own unit's calculators, so the legacy wiring must skip calculators that aren't on it.
-LEGACY_FIX = (
-    ("function watch(ids, fn) { ids.forEach(",                                   # CN 1–2: one watch() per calculator
-     "function watch(ids, fn) { if (!ids.every(function (id) { return $(id); })) return; ids.forEach("),
-    ("var tab = document.getElementById('ptab');",                               # OS 1–2: scheduling calculator (Unit 1)
-     "var tab = document.getElementById('ptab'); if (!tab) return;"),
-)
-
 def legacy_scripts(soup):
-    """Inline scripts of an original hand-made book that drive its calculators, minus its quiz data, quiz and filter code."""
-    out = []
-    for sc in soup.find_all('script'):
-        if sc.get('src'): continue
-        t = sc.get_text()
-        if not t.strip() or 'scrollIntoView' in t or re.match(r'\s*var QUIZ\s*=', t) or re.match(r'\s*(//[^\n]*\n)?\s*var QB\s*=', t): continue
-        if "getElementById('revealAll')" in t and 'SECS' in t: continue          # dsa12: quiz engine only
-        cut = min([t.index(m) for m in LEGACY_CUT if m in t] or [None]) if any(m in t for m in LEGACY_CUT) else None
-        if cut is not None: t = t[:cut] + '})();\n'
-        for a, b in LEGACY_FIX: t = t.replace(a, b)
-        out.append('<script>%s</script>' % t)
-    return out
+    """Inline scripts of an original hand-made book (they drive its calculators; quiz code and data were removed from the sources)."""
+    return ['<script>%s</script>' % sc.get_text() for sc in soup.find_all('script') if not sc.get('src') and sc.get_text().strip()]
 
 def split_book(path, first_unit, spec=None):
     """→ dict: course, placeholder, foot, styles(list of css text), legacy(bool), js(list), parts{key:[html…]}, rail{key:[(group,[links])]}, split{unit:blurb}"""
@@ -136,7 +111,6 @@ def split_book(path, first_unit, spec=None):
             tgt = s.find(id=tid); sec = tgt if tgt is None or tgt.name == 'section' else tgt.find_parent('section')
             key = place.get(sec['id']) if sec is not None and sec.get('id') else None
             if key is None: continue
-            for sp in a.select('.sc'): sp.decompose()
             labels.setdefault(tid, a.decode_contents().strip())
             lst = rail.setdefault(key, [])
             if not lst or lst[-1][0] != name: lst.append((name, []))

@@ -126,7 +126,7 @@ def guess_diff(q):
     if q.get('o'): return 'e' if n < 110 else 'm' if n < 260 else 'h'
     return 'e' if n < 80 else 'm' if n < 200 else 'h'
 
-def finish(qs, files_label=''):
+def finish(qs):
     """Assign ids, topics index, default difficulty. Every question is kept, so counts match the sources exactly;
     a repeat of an earlier question gets its own id (hash + occurrence number), the first copy keeps the plain hash."""
     seen, out, topics, srcs = {}, [], [], []

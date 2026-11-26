@@ -56,14 +56,13 @@ tools/mfx.py             official MFDS MCQ/QB/Q&A sheets → content/mfds/quiz/u
 tools/sx.py              slide quizzes → uN.sl.txt: dsa (key = option coloured on the answer copy), dlcd (2026 pptx decks)
 tools/esax.py            ESA PDFs → esa.txt + crops (needs pymupdf + pillow, e.g. in .build/venv)
 tools/esa_todo.py        lists unsolved ESA questions (deduped): python3 tools/esa_todo.py <subj> [start] [count] / --count
-tools/cw.py              slice a PDF into per-question PNGs (unused)
 materials/               raw course files, git-ignored (README only); only tools/ read it, never the build
 ```
 dist: `index.html` (landing), `<subj>/u1…u4.html`, `quiz.html`, `esa.html`, `dsa/mcq.html`, `mfds/cwp.html` (Official Questions), `dlcd/cwp.html`, `<subj>/img/`, `assets/` (= web/).
 
 ## Book DSL (content/*/u*.txt, compiled by pipeline/dsl.py)
 Header lines `TITLE: COURSE: H1: INTRO: SPLIT: a | b ;; c | d  FILTER: FOOT: JS: x.js,y.js (from web/widgets/)  CSS:`
-- `=== id | Unit heading | blurb` unit bar: `start` = both units, `unitN`/`uN` = unit, `cwN` = CWP page, `quiz*` = dropped
+- `=== id | Unit heading | blurb` unit bar: `start` = both units, `unitN`/`uN` = unit, `cwN` = CWP page
 - `## id | Section title | tag | rail label` section · `### sub` heading
 - `@ Title | when-tag | one-line summary | vizname args` card; then `- bullet` lines, `+ formula/html` lines
 - `:: topic :: remember` facts rows · `| a | b` table · `> lead` · `! note` · `!! warn` · `$ label | formula ;; line`
@@ -74,7 +73,7 @@ page have two groups: **Content** (the unit's sections) and **Extras**. A book's
 sheet, calculators) are written once per book but split per unit at build time (`unit_extras` in pages.py): "h4 Unit N: …"
 subheadings split the sheets, EXTRAS in books.py assigns each widget/formula/calculator (the build fails on an unassigned
 one). CN practice numericals and DSA/MFDS cheatsheets also go to Extras. Cross-page `#id` links are rewritten.
-Legacy calculator scripts are guarded (LEGACY_FIX in pages.py) so a page without a given calculator doesn't break the rest.
+Legacy calculator scripts carry guards (an early return when the calculator's element is missing) so a page without a given calculator doesn't break the rest.
 
 ## Quiz DSL (content/<subj>/quiz/*.txt, content/dsa/mcq.txt; pipeline/quiz.py)
 `=== N` unit · `## Topic` · `? question {hp easy|medium|hard SRC 5m}` · `+ more text` · 4-space = code/table
@@ -125,8 +124,9 @@ and `bigview()` (the "Larger view" full-window overlay that moves the widget nod
   stats, track, analytics, pixel, counter, ads.
 - `site` is a stdlib module: the page module is `pipeline/pages.py` (imported as `site` in main.py).
 - Book ids (os12 … mfds34) are file names in .build/books and the `data-book` of their pages.
-- Legacy books' inline scripts are kept for calculators; pages.py cuts them at `// ---------- quiz ----------` /
-  `// ---------- filter, open/close ----------` (book.js does filtering) and drops quiz-data scripts.
+- Legacy books (content/<subj>/u12.legacy.html) hold only content + calculator scripts: their old in-book quiz (data, engine, markup,
+  rail links) and the CSS copied from base.css were removed; pages.py passes their inline scripts through unchanged (book.js does
+  filtering). The DSA book keeps an empty `<style>` for dsacode.py.
 - dsl.py always emits a `<style>` because dsacode.py appends its CSS to the first `<style>`.
 - The window scrolls (no inner scroll container); the bar is fixed and content passes under it. book.js highlights the
   outline from the viewport. bg.js is gone (the glow is pure CSS).
