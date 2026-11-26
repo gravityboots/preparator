@@ -1,4 +1,4 @@
-/* probability and statistics widgets */
+/* probability and statistics widgets (file named prob.js, not stat.js: tracker blocklists such as EasyPrivacy block "stat.js") */
 (function(){var S=V.S,H=V.H,plot=V.plot;
 function redo(el,fields,fn,sels){var c=V.ctl(el),d=H('div',{}),ins,ss;el.appendChild(d);
  function run(){d.innerHTML='';try{fn(d,ins.map(function(i){return i.value}),(ss||[]).map(function(x){return x.value}))}catch(e){d.innerHTML='<div class="cap"><span class="bad">Check the input.</span></div>'}}

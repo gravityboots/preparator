@@ -4,7 +4,7 @@ H1: Two more units, one book:<br>estimation, confidence intervals, tests and reg
 INTRO: Key takeaways as one-liners that open into the detail and a calculator or picture you can change, a cheatsheet for each unit, and every class-work problem with a typed, searchable worked solution. The calculators compute z, t, χ² and F probabilities directly, so they give exact P-values where the tables only give a range.
 SPLIT: Unit 3 | Sampling, random variables, binomial and normal distributions, central limit theorem, point estimation, bias and MSE, maximum likelihood, multivariate normal, MAP, confidence intervals. ;; Unit 4 | Hypothesis tests for a mean and a proportion, P-values, small-sample t tests, tests and confidence intervals, chi-squared tests, ANOVA, fixed-level testing, errors and power, simple linear regression. ;; How to use it | Read the one-liners. Open a card when the line isn't enough. Then work the class-work problems and open each solution to check.
 FILTER: Filter — try bias, CLT, likelihood, margin, P-value, power, ANOVA, slope…
-JS: la.js,stat.js
+JS: la.js,prob.js
 FOOT: Built from the Unit 3 and Unit 4 combined slides and notes (UE25MA242A; text: Navidi) and the class-work problem and solution sheets. The class-work solutions are typed from the official keys, so they are searchable; Unit 3 problems 13–22 are kept and tagged "excluded". The calculators were checked against table values (z 1.96, t 2.262 for 9 df, χ² 9.488 for 4 df, F 3.239 for 3 and 16 df).
 === u3 | Unit 3 — reference | Probability and statistical modelling
 ## u3-take | Key takeaways | from the slides and notes

@@ -120,6 +120,9 @@ wire hover values, step phases) and `mfsm` (multicycle processor: Fig. 7.27 data
 and `bigview()` (the "Larger view" full-window overlay that moves the widget node and back).
 
 ## Gotchas (don't reintroduce)
+- Asset file names must not look like trackers: tracker blocklists (EasyPrivacy, used by Brave Shields and uBlock) block e.g. `/stat.js?`
+  (and asset URLs carry `?v=<hash>`), which silently killed the MFDS stats widgets — hence `widgets/prob.js`. Avoid names like stat,
+  stats, track, analytics, pixel, counter, ads.
 - `site` is a stdlib module: the page module is `pipeline/pages.py` (imported as `site` in main.py).
 - Book ids (os12 … mfds34) are file names in .build/books and the `data-book` of their pages.
 - Legacy books' inline scripts are kept for calculators; pages.py cuts them at `// ---------- quiz ----------` /
