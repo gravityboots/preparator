@@ -50,8 +50,11 @@ V.r.seq=function(el,a){var p=a.split('|'),who=p[0].split(','),ms=p.slice(1).map(
 V.r.trace=function(el,a){var rows=a.split('|').map(function(r){return r.split('~')}),caps=[],t=V.H('table',{class:'vt'});el.appendChild(t);
  var trs=rows.map(function(r,i){var c=r[r.length-1].split('::');r[r.length-1]=c[0];caps.push(c[1]||'');var tr=V.H('tr',{},r.map(function(x){return(i?'<td>':'<th>')+V.esc(x)+(i?'</td>':'</th>')}).join(''));t.appendChild(tr);return tr});
  V.step(el,rows.length-1,function(i){trs.forEach(function(tr,j){if(j)tr.className=j-1===i?'on':j-1<i?'':'off'});return V.esc(caps[i+1])}).go(0)};
-V.init=function(root){(root||document).querySelectorAll('.viz[data-v]').forEach(function(el){if(el._v||el.offsetParent===null)return;el._v=1;var f=V.r[el.getAttribute('data-v')];if(!f){el.textContent='';return}
+V.init=function(root){(root||document).querySelectorAll('.viz[data-v]').forEach(function(el){if(el._v||el.offsetParent===null)return;var f=V.r[el.getAttribute('data-v')];
+ if(!f){if(!el.querySelector('.cap'))el.appendChild(V.H('div',{class:'cap'},'This visual did not load. Reload the page (Ctrl+Shift+R).'));return}   /* its widget script is missing: say so, retry on the next open */
+ el.textContent='';el._v=1;
  try{f(el,el.getAttribute('data-a')||'')}catch(e){el.appendChild(V.H('div',{class:'cap'},'Visual failed to load.'));if(window.console)console.error('viz',el.getAttribute('data-v'),e)}})};
 document.addEventListener('toggle',function(e){if(e.target.open)V.init(e.target)},true);
 document.addEventListener('DOMContentLoaded',function(){var d=V.S('svg',{width:0,height:0,style:'position:absolute'},[V.S('defs',{},[V.S('marker',{id:'var',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},[V.S('path',{d:'M0,1L10,5L0,9z',class:'arh'})])])]);document.body.appendChild(d);V.init(document)});
+window.addEventListener('load',function(){V.init(document)});
 return V})();
