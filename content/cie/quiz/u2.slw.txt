@@ -1,0 +1,238 @@
+#! src: Written from the module slides | EIE1-M4, M5 module PDFs | MCQs written here for the Unit 2 points the self-evaluations, question bank and sample paper do not ask
+=== 2
+
+## M4 · Building and leading teams
+? In the CB Insights post-mortems shown in M4, the most common reason startups fail is: {SLW easy}
+*a) No market need (42%)
+b) Ran out of cash (29%)
+c) Not the right team (23%)
+d) Got outcompeted (19%)
+= M4: no market need 42%, ran out of cash 29%, not the right team 23% (#3), outcompeted 19%.
+? M4 says running out of cash is usually: {SLW medium}
+*a) The final symptom, with the team as the root cause behind it
+b) The root cause of failure
+c) Unrelated to the team
+d) Caused by poor marketing
+= M4: capital running out is the last symptom; the wrong team is often the cause.
+? In Alex Pentland's research, "Engagement" in a high-performing team means: {SLW medium}
+a) How much the team interacts at all
+*b) How evenly everyone talks with everyone, not just the boss
+c) How much they connect with people outside the team
+d) How many hours they work
+= M4 (MIT): energy = amount of interaction, engagement = evenness, exploration = connecting outside.
+? Which secret of high-performing teams means connecting with people outside the team? {SLW easy}
+a) Energy
+b) Engagement
+*c) Exploration
+d) Entertainment
+= M4: Pentland's three are energy, engagement, exploration.
+? A team member answers every concern with sarcasm and mockery. Which warning sign is this? {SLW medium}
+*a) Contempt
+b) Criticism
+c) Defensiveness
+d) Stonewalling
+= M4: criticism attacks the person, contempt is sarcasm and mockery, defensiveness deflects blame, stonewalling shuts down.
+? Kevin Hale's (Y Combinator) advice on building teams is that: {SLW medium}
+a) A perfect team exists if you hire well
+b) Founders should avoid conflict at all costs
+*c) There is no perfect team: plan for fights, set roles and process early, start hard conversations now
+d) Roles should be decided after the product launches
+= M4: the better question is how do we work together; pay down emotional debt regularly.
+? For an entrepreneurial team, M4 says expertise diversity should be ____ and power diversity ____. {SLW medium}
+a) low; high
+*b) high; low
+c) moderate; high
+d) high; high
+= M4: expertise high, opinion moderate, power (uneven influence) low.
+? In Apple's founding team, who was "the builder"? {SLW easy}
+a) Steve Jobs
+*b) Steve Wozniak
+c) Mike Markkula
+d) Tim Cook
+= M4: visionary Steve Jobs, builder Steve Wozniak, seller Mike Markkula.
+? M4's three contributions every founding team needs are: {SLW easy}
+a) CEO, CFO, CTO
+b) Hustler, hacker, balloon popper
+c) Founder, investor, mentor
+*d) Visionary, builder, seller
+= M4 (2026): visionary, builder, seller; one person can cover more than one. (The 2025 bank used hustler/hacker.)
+? In 2026's M4, the "S" in DISC stands for: {SLW easy}
+a) Stabilize
+b) Stubborn
+*c) Steadiness
+d) Strategy
+= M4: Dominance, Influence, Steadiness, Conscientiousness. (The self-evaluation's key uses the older "Stabilize, Cautious".)
+? In DISC, a person who is precise and analytical is high in: {SLW medium}
+*a) Conscientiousness
+b) Influence
+c) Steadiness
+d) Dominance
+= M4: D direct and results-driven, I outgoing and people-focused, S patient and supportive, C precise and analytical.
+? Which is NOT one of Daniel Goleman's five parts of emotional intelligence? {SLW easy}
+a) Self-regulation
+*b) Technical expertise
+c) Social skills
+d) Empathy
+= M4: self-awareness, self-regulation, motivation, empathy, social skills.
+? "Pause before you react" describes which part of emotional intelligence? {SLW easy}
+a) Self-awareness
+*b) Self-regulation
+c) Motivation
+d) Social skills
+= M4: self-awareness knows your moods; self-regulation pauses before reacting.
+? M4 says leadership in a startup is: {SLW easy}
+*a) A behaviour that can come from anyone on the team
+b) A title reserved for the founder
+c) Only needed after scaling
+d) The CFO's job
+= M4: leadership is a behaviour, not a title.
+? Which four traits does M4 list for a founder? {SLW medium}
+a) Charisma, wealth, luck, IQ
+b) Perfectionism, control, certainty, risk avoidance
+c) Isolation, caution, secrecy, speed
+*d) Perseverance, resilience, optimism, adaptability
+= M4: founders handle failure, uncertainty, isolation and rejection with perseverance, resilience, optimism and adaptability.
+? Assertion (A): A team should keep opinion diversity at a moderate level. {SLW hard}
++ Reason (R): Some difference of views improves decisions, but too much makes agreement hard.
+*a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+d) A is false, but R is true
+= M4: high expertise, moderate opinion difference, flat power.
+? Assertion (A): Face-to-face communication is the most valuable form of team communication. {SLW hard}
++ Reason (R): High-performing teams communicate only through formal written reports.
+a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+*c) A is true, but R is false
+d) A is false, but R is true
+= M4 (Pentland): face to face still wins; strong teams interact a lot, evenly, and outside the team.
+
+## M5 · Human-centred innovation
+? Who coined the term "design thinking"? {SLW easy}
+a) Tim Brown
+b) Tom Kelley
+c) Saras Sarasvathy
+*d) David Kelley
+= M5: David Kelley, founder of IDEO and Stanford's d.school.
+? In design thinking's three circles, "Can we build it with what we have?" is: {SLW easy}
+*a) Feasibility
+b) Desirability
+c) Viability
+d) Usability
+= M5: desirability (user wants it), feasibility (tech can build it), viability (business sense).
+? Which circle does design thinking say to start with? {SLW easy}
+a) Viability
+b) Feasibility
+*c) Desirability
+d) Profitability
+= M5: desirability (user) is where you start.
+? In the d.school's five modes, which comes right after Define? {SLW easy}
+a) Empathize
+*b) Ideate
+c) Prototype
+d) Test
+= M5: Empathize → Define → Ideate → Prototype → Test.
+? IDEO's five-stage version of the process ends with: {SLW medium}
+a) Testing
+b) Launch
+c) Interpretation
+*d) Evolution
+= M5: Discovery → Interpretation → Ideation → Experimentation → Evolution; a loop, not a line.
+? Which is a rule of brainstorming in M5? {SLW easy}
+*a) Go for quantity over quality and build on others' ideas
+b) Judge each idea immediately
+c) Only the leader suggests ideas
+d) Stop after three good ideas
+= M5: quantity over quality, defer judgement, go wide and fast, "yes, and".
+? In 1999, ABC Nightline asked IDEO to redesign which object in five days? {SLW easy}
+a) A computer mouse
+b) A toothbrush
+*c) A shopping cart
+d) A chair
+= M5 case study: the Deep Dive, IDEO's shopping cart.
+? Mileha Soneji's no-spill cup for her uncle with Parkinson's shows that: {SLW medium}
+a) Every problem needs electronics
+*b) Watching a real person closely can matter more than technology
+c) Prototypes must be polished
+d) Design thinking is only for startups
+= M5: a curved rim and floor stripes, no electronics: human-centred design.
+? In the cooking analogy, the effectual cook: {SLW easy}
+a) Picks a dish and shops for its exact ingredients
+b) Orders takeaway
+*c) Opens the fridge and makes a good meal from what is there
+d) Follows a famous chef's recipe
+= M5: causal cook follows a recipe (fixed goal); effectual cook starts from the means in hand.
+? Causal logic says: {SLW medium}
+*a) To the extent we can predict the future, we can control it
+b) To the extent we can control the future, we need not predict it
+c) The future cannot be predicted or controlled
+d) Surprises should be leveraged
+= M5: (b) is effectual logic; causal logic predicts to control.
+? In causation, others are seen as competitors to beat. In effectuation, they are: {SLW easy}
+*a) Partners to recruit
+b) Customers only
+c) Threats to avoid
+d) Irrelevant
+= M5 side-by-side table.
+? In the prediction–control framework, effectuation corresponds to: {SLW medium}
+*a) Co-create (high control, low prediction)
+b) Visionary (high prediction, high control)
+c) Plan (high prediction, low control)
+d) Adapt (low control, low prediction)
+= M5 (Wiltbank and Sarasvathy): causal = plan; effectual = co-create.
+? Paytm leaning into the 2016 demonetization is an example of which effectuation principle? {SLW easy}
+*a) Lemonade
+b) Crazy Quilt
+c) Bird-in-Hand
+d) Affordable Loss
+= M5: Zerodha = bird-in-hand, Paytm = lemonade, Swiggy = crazy quilt, Zepto = affordable loss.
+? Swiggy owned no restaurants but signed up restaurant partners and a delivery fleet. Which principle? {SLW easy}
+a) Bird-in-Hand
+b) Lemonade
+*c) Crazy Quilt
+d) Pilot-in-the-Plane
+= M5: crazy quilt builds the market with self-selected partners who pre-commit.
+? Zerodha's Nithin Kamath built from his own trading skill and network with no outside funding. Which principle? {SLW easy}
+a) Lemonade
+b) Affordable Loss
+*c) Bird-in-Hand
+d) Crazy Quilt
+= M5: bird-in-hand starts with who I am, what I know, whom I know.
+? Which principle says "the future is neither found nor predicted, it is created"? {SLW easy}
+*a) Pilot-in-the-Plane
+b) Lemonade
+c) Crazy Quilt
+d) Bird-in-Hand
+= M5: focus on what you can control.
+? According to M5, when should a venture lead with effectuation? {SLW medium}
+*a) Early, under high uncertainty, with little money and no proven model
+b) Only after an IPO
+c) When the model is repeatable and needs forecasts
+d) Never; causation is always better
+= M5: start effectual, then shift toward causal planning once the model is repeatable.
+? Effectual reasoning runs on imagination, spontaneity, salesmanship and: {SLW medium}
+*a) Small, affordable risk-taking
+b) Detailed forecasting
+c) Avoiding partners
+d) Large irreversible bets
+= M5: these are learnable behaviours, not fixed traits.
+? In the effectual cycle, after starting from your means and taking an affordable step, you: {SLW medium}
+a) Write a business plan
+*b) Interact with people you know and invite them in, gathering commitments that bring new means and goals
+c) Raise venture capital
+d) Stop and predict the market
+= M5: means → act → ask → commitments → new means and goals; it runs on commitments, not forecasts.
+? Assertion (A): Effectuation is how you start a venture; causation is how you scale it. {SLW hard}
++ Reason (R): Once the model is repeatable, forecasts, plans and budgets help it grow reliably.
+*a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+d) A is false, but R is true
+= M5: the same person can use both, at different times.
+? Assertion (A): In the affordable loss principle, the amount risked on the next step can be zero. {SLW hard}
++ Reason (R): Effectuation maximises expected return.
+a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+*c) A is true, but R is false
+d) A is false, but R is true
+= M5: affordable loss protects the downside (extreme case $0); maximising expected return is causation.

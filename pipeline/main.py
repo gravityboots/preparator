@@ -39,8 +39,8 @@ def ids_in(els):
 def subject_pages(S, books):
     """books: [split of the 1–2 book, split of the 3–4 book] → {page: (book, [elements], rail groups, hero html)}"""
     pages = {}
-    for u in (1, 2, 3, 4):
-        B = books[(u - 1) // 2]
+    for u in range(1, len(S['units']) + 1):
+        B = next((b for b in books if ('unit', u) in b['parts']), books[min((u - 1) // 2, len(books) - 1)])
         els = list(B['parts'].get(('unit', u), []))
         by = ''
         if els and els[0].name == 'div' and 'unitbar' in els[0].get('class', []) and re.match(r'^(unit|u)%d$' % u, els[0].get('id', '')):
@@ -63,7 +63,7 @@ def subject_pages(S, books):
             groups.append(('Extras', ['<a href="#%s">%s</a>' % (e['id'], n) for e, n in zip(extras, names)]))
         h = site.hero(B['course'], html.escape(S['units'][u - 1]), B['blurbs'].get(u, ''), 'Unit %d' % u, by)
         pages['u%d' % u] = (B, els, groups, h)
-    cw = [(u, books[(u - 1) // 2]) for u in (1, 2, 3, 4) if ('cwp', u) in books[(u - 1) // 2]['parts']]
+    cw = [(u, b) for u in range(1, len(S['units']) + 1) for b in books if ('cwp', u) in b['parts']]
     if cw:
         B = cw[0][1]
         els = [e for u, Bk in cw for e in Bk['parts'][('cwp', u)]]
@@ -95,7 +95,7 @@ def render_subject(S):
 
 SRC_NAMES = {'PREP': 'already in the Preparator', 'MCQ': 'the official MCQs', 'PRAC': 'archived practice MCQs', 'CW': 'class work', 'NUM': 'worked numericals',
              'QA': 'the Q&A banks', 'QB': 'the question banks', 'AS': 'assignments', 'FAQ': 'the official FAQs', 'SL': 'the slides',
-             'NT': 'the notes', 'SLW': 'MCQs written from the slides'}
+             'NT': 'the notes', 'SLW': 'MCQs written from the slides', 'SE': 'the self-evaluations', 'SP': 'the sample paper'}
 
 def sources_html(srcs):
     """The quiz page's Sources list: every source file (grouped by its #! src: label) with its question count."""
@@ -121,19 +121,20 @@ def quiz_pages(S):
     if any(p == 'mcq' for p, _, _ in site.nav_items(S)): sets.append(('mcq', [f for f in files if f.endswith('mcq.txt')]))
     for p, fs in sets:
         data, files_src = quiz.finish(quiz.load(S['id'], os.path.join(WORK, 'books'), fs))
-        qs = data['q']; hp = sum(1 for q in qs if q.get('hp'))
+        qs = data['q']; hp = sum(1 for q in qs if q.get('hp')); of = sum(1 for q in qs if q.get('of'))
         by = {}
         for q in qs: by[q['s']] = by.get(q['s'], 0) + 1
         srcs = ', '.join('%d from %s' % (n, SRC_NAMES.get(k, k or 'other')) for k, n in sorted(by.items(), key=lambda x: -x[1]))
         if p == 'quiz':
-            h = site.hero(course, 'Quiz', '%d questions across %d units, %d of them high priority. Pick units and topics, filter by priority, difficulty and type, then practise or sit it as an exam. %s.' % (
-                len(qs), len({q['u'] for q in qs}), hp, srcs[0].upper() + srcs[1:] if srcs else ''), S['label'])
+            h = site.hero(course, 'Quiz', '%d questions across %d units, %d of them high priority%s. Pick units and topics, filter by priority, difficulty and type, then practise or sit it as an exam. %s.' % (
+                len(qs), len({q['u'] for q in qs}), hp, ' and %d official' % of if of else '', srcs[0].upper() + srcs[1:] if srcs else ''), S['label'])
+            if S.get('quiz_note'): h = h.replace('</header>', '<p class="qz-note">%s</p></header>' % S['quiz_note'], 1)
         else:
             h = site.hero(course, 'Official MCQs', '%d MCQs from the %d official PESU Academy quizzes for Units 1–4, all solved and explained. Where an unofficial compiled answer key disagreed, the explanation says so. All high priority; your answers count in the DSA quiz too.' % (len(qs), len(data['topics'])), S['label'])
         main = h + sources_html(files_src) + quiz.app_html(data, 'prep-quiz-' + S['id'], p)
         write('%s/%s.html' % (S['id'], p), site.page(SUBJECTS, title='%s %s · Preparator 9000' % (S['label'], 'Quiz' if p == 'quiz' else 'Official MCQs'),
               cur_s=S['id'], cur_p=p, side='', main=main, scripts=['quiz.js'], bid='%s-%s' % (S['id'], p)))
-        print('%s/%s: %d questions, %d hp, %s' % (S['id'], p, len(qs), hp, by))
+        print('%s/%s: %d questions, %d hp, %d official, %s' % (S['id'], p, len(qs), hp, of, by))
 
 def esa_page(S):
     course = site.split_book(os.path.join(WORK, 'books', S['books'][0] + '.html'), 1)['course']
@@ -172,7 +173,7 @@ def build():
     for S in SUBJECTS:
         render_subject(S)
         quiz_pages(S)
-        esa_page(S)
+        if S.get('esa', True): esa_page(S)
     landing()
 
 if __name__ == '__main__':

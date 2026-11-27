@@ -4,7 +4,7 @@ Files: content/<subj>/quiz/*.txt (unit = the N in uN.txt unless set by `=== N`),
 
     === 3                                   switch unit
     ## Topic name                           topic for the questions that follow
-    ? Question text {hp easy QA 5m}         new question; trailing {meta}: hp · easy|medium|hard · source tag · marks (5m)
+    ? Question text {hp easy QA 5m}         new question; trailing {meta}: hp · of (official) · easy|medium|hard · source tag · marks (5m)
     + more question text                    another paragraph of the question
         indented (4 spaces) lines           code / table block (in the answer once an answer line has been seen)
     a) option   *b) correct option          MCQ options (* marks the key; none starred = no key in the source)
@@ -18,7 +18,9 @@ Files: content/<subj>/quiz/*.txt (unit = the N in uN.txt unless set by `=== N`),
     # comment
 
 Source tags: PREP (already in the Preparator), MCQ (official PESU MCQ quizzes), PRAC (archived practice MCQs), CW (class work), QA, QB, AS (assignment), NUM,
-FAQ (official FAQ sheets, solved on the CWP page), SL (slides), NT (notes), SLW (MCQs written here from the slides and notes).
+FAQ (official FAQ sheets, solved on the CWP page), SL (slides), NT (notes), SLW (MCQs written here from the slides and notes),
+SE (CIE self-evaluation quizzes from the course website), SP (sample question paper).
+`of` marks an official question: a subject with any gets an "Official only" chip beside "High priority" in the quiz.
 """
 import re, os, json, hashlib, fnmatch, html, glob
 from bs4 import BeautifulSoup
@@ -37,6 +39,7 @@ def meta(line):
     for tok in m.group(1).split():
         tl = tok.lower()
         if tl == 'hp': d['hp'] = 1
+        elif tl == 'of': d['of'] = 1
         elif tl in DIFF: d['d'] = DIFF[tl]
         elif re.fullmatch(r'\d+(\.\d+)?m', tl): d['m'] = float(tl[:-1]) if '.' in tl else int(tl[:-1])
         elif re.fullmatch(r'[A-Z]{2,5}', tok): d['s'] = tok
@@ -146,6 +149,7 @@ def finish(qs):
         if q.get('ans'): d['ans'] = q['ans']
         if q.get('img'): d['img'] = q['img']
         if q.get('hp'): d['hp'] = 1
+        if q.get('of'): d['of'] = 1
         d['s'] = q.get('s', '')
         if q.get('m'): d['m'] = q['m']
         if q.get('d'): d['d'] = q['d']

@@ -1,0 +1,365 @@
+#! src: Written from the module slides | EIE1-M9, M10 module PDFs; M10 guest speaker | MCQs written here to cover every Unit 4 point (the M9 self-evaluation repeats M10's pool, so M9's own content is only asked here)
+=== 4
+
+## M9 · Finance for startups I
+? "Cash flow is more important than your mother" is attributed to: {SLW easy}
+*a) Alan Shugart, founder of Seagate
+b) Warren Buffett
+c) Paul Graham
+d) Steve Jobs
+= M9: Buffett called accounting the language of business; Paul Graham warned against leaving finances for later.
+? In the CB Insights post-mortems, "ran out of cash" ranks: {SLW easy}
+a) First
+b) Third
+*c) Second (29%)
+d) Tenth
+= M9: no market need 42%, ran out of cash 29%, not the right team 23%.
+? According to M9, what share of 431 VC-backed startups shut down since 2023 ran out of capital? {SLW medium}
+a) 29%
+b) 42%
+*c) 70%
+d) 90%
+= M9, reasons startups fail.
+? In the canteen chai example, ₹12 of milk, tea, sugar, cup and gas is the: {SLW easy}
+*a) Cost
+b) Price
+c) Value
+d) Profit
+= Cost ₹12, price ₹20 on the menu, value = ten warm minutes with friends.
+? Who alone decides the value of a product, per M9? {SLW easy}
+a) The seller
+b) The suppliers
+*c) The buyer
+d) Buyer and seller together
+= Price: buyer and seller agree. Cost: seller and suppliers. Value: buyer alone.
+? A chai costs ₹12 to make and sells for ₹20. 250 cups are sold a day. What is the daily revenue? {SLW easy}
+a) ₹2,000
+b) ₹3,000
+*c) ₹5,000
+d) ₹8,000
+= Revenue = price × customers = ₹20 × 250 = ₹5,000. Profit per cup = ₹8.
+? A customer pays ₹1,000 for something that feels worth ₹800 to them. The net value is: {SLW medium}
+a) +₹200
+b) ₹1,800
+c) ₹800
+*d) −₹200
+= Net value = value − price; it can be negative, and that customer does not return.
+? Customers paying a small delivery fee on quick commerce at midnight shows that value can be: {SLW medium}
+a) The experience
+b) The deadline
+*c) Time
+d) Brand status
+= M9: iPhone = experience, quick commerce = time, a 24/7 print shop = the deadline.
+? AWS charging for hours, gigabytes or calls is which revenue model? {SLW easy}
+a) Subscription
+*b) Usage
+c) Advertising
+d) Transaction fee
+= M9: product sales (boAt), subscription (Netflix), usage (AWS), advertising (YouTube), transaction fee (Razorpay).
+? Razorpay earning a small cut of every payment is which revenue model? {SLW easy}
+a) Product sales
+*b) Transaction fee
+c) Advertising
+d) Usage
+= M9's five common revenue models.
+? A company has assets of ₹1,00,000 and liabilities of ₹40,000. Owner's equity is: {SLW easy}
+a) ₹1,40,000
+*b) ₹60,000
+c) ₹40,000
+d) ₹1,00,000
+= Assets − Liabilities = Equity (or Assets = Liabilities + Equity).
+? Money owed to a company by its customers (accounts receivable) is a: {SLW medium}
+a) Liability
+b) Fixed asset
+*c) Current asset
+d) Owner's equity
+= M9: current assets are cash, financial instruments, inventory and receivables. Payables are liabilities.
+? Which is part of COGS? {SLW medium}
+a) Stall rent
+b) Staff salaries
+c) Marketing
+*d) Tea, milk, pearls, cups and straws
+= COGS = direct cost of what you sell; rent, salaries and marketing are operating expenses.
+? A bubble tea stall sells 500 cups at ₹80 with COGS of ₹20,000 and operating expenses of ₹8,000. What is its operating profit margin? {SLW medium}
+a) 20%
+*b) 30%
+c) 50%
+d) 70%
+= Revenue ₹40,000 − COGS ₹20,000 = ₹20,000 gross; − ₹8,000 = ₹12,000 operating; 12,000 ÷ 40,000 = 30%.
+? Net income is: {SLW easy}
+a) Revenue − COGS
+b) Gross profit − operating expenses
+*c) Operating profit − taxes, interest and other charges
+d) Revenue − operating expenses
+= The bottom line, also called net earnings or net profit.
+? Which financial statement is described as "a photo" of one moment? {SLW easy}
+a) Income statement
+*b) Balance sheet
+c) Cash flow statement
+d) Budget
+= Balance sheet = photo; income statement (P&L) = a video over a period; cash flow = real cash in and out.
+? Which statement answers "Do we have enough money to keep going?" {SLW easy}
+a) Balance sheet
+*b) Cash flow statement
+c) Income statement
+d) Cap table
+= M9: revenue is not cash; cash keeps you alive.
+? Swiggy reported FY25 revenue of ₹15,227 crore. What else does M9 note about that year? {SLW medium}
+a) A record profit
+b) It stopped Instamart
+c) No revenue growth
+*d) A net loss of ₹3,117 crore, while it held about ₹6,695 crore in cash
+= Big revenue can still mean a loss; Zepto: ₹9,669 cr sales, ₹3,367 cr loss.
+? Stufone's total budget before the first sale (design ₹5 L + prototyping ₹3 L + manufacturing 1,000 phones ₹1 Cr) is: {SLW easy}
+a) ₹1 Cr
+*b) ₹1.08 Cr
+c) ₹1.2 Cr
+d) ₹8 L
+= M9 Stufone step 1: financial planning.
+? Stufone costs ₹10,000 per phone and is priced with a 20% markup. Its selling price is: {SLW easy}
+a) ₹10,200
+*b) ₹12,000
+c) ₹12,500
+d) ₹20,000
+= ₹10,000 + 20% = ₹12,000; 1,000 phones → ₹1.2 Cr revenue.
+? Stufone's fixed costs are ₹8,00,000, price ₹12,000 and cost per phone ₹10,000. How many phones to break even? {SLW medium}
+a) 80
+*b) 400
+c) 667
+d) 800
+= Break-even = fixed costs ÷ (price − cost per unit) = 8,00,000 ÷ 2,000 = 400.
+? A startup has fixed costs of ₹6,00,000, sells at ₹500 and spends ₹300 per unit. Its break-even point is: {SLW medium}
+a) 1,200 units
+*b) 3,000 units
+c) 2,000 units
+d) 1,500 units
+= 6,00,000 ÷ (500 − 300) = 3,000 units.
+? Stufone sells 1,000 phones (revenue ₹1.2 Cr, COGS ₹1 Cr) with ₹3 L of operating expenses. Net profit is: {SLW medium}
+a) ₹20 L
+*b) ₹17 L
+c) ₹9 L
+d) ₹12 L
+= ₹1.2 Cr − ₹1 Cr − ₹3 L = ₹17 L (₹9 L if the ₹8 L design and prototype cost is charged to the same period).
+? Which is NOT included in Stufone's COGS? {SLW easy}
+*a) Design and prototyping
+b) The battery and case
+c) Manufacturing cost
+d) The screen and chip
+= COGS covers materials and manufacturing; design, rent, salaries and marketing come later.
+? A campus tutoring app has 200 users paying ₹99 a month. Its revenue for Year 1 is: {SLW medium}
+a) ₹19,800
+b) ₹59,400
+*c) ₹2,37,600
+d) ₹1,18,800
+= ₹19,800 a month → ₹59,400 a quarter → ₹2,37,600 a year.
+? Assertion (A): A startup can report large revenue and still make a loss. {SLW hard}
++ Reason (R): Profit is what remains after COGS, operating expenses, interest and taxes are subtracted.
+*a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+d) A is false, but R is true
+= M9: Swiggy and Zepto FY25.
+? Assertion (A): Great products compete mainly on price. {SLW hard}
++ Reason (R): Customers buy when what they get feels worth more than what they pay.
+a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+*d) A is false, but R is true
+= M9: great products do not compete on price; they win on value.
+
+## M10 · Finance for startups II
+? In the funding-versus-stage chart, the dip in revenue before break-even, funded by angels and friends and family, is called the: {SLW easy}
+a) Mezzanine
+b) Secondary offer
+c) Series A
+*d) Valley of death
+= M10: seed capital (angels, F&F) → valley of death → break-even → early stage (VCs, Series A, B) → later stage → IPO.
+? Which comes earliest in a startup's funding rounds? {SLW easy}
+*a) Angel / pre-seed
+b) Series A
+c) Series C
+d) IPO
+= M10: bootstrapping → angel/pre-seed → seed → Series A, B, C…
+? Which is a non-equity form of financing? {SLW easy}
+a) Angel financing
+b) Venture capital
+*c) Debt / bank finance
+d) Public stock markets
+= M10: non-equity = self-finance/bootstrapping and debt; equity = angels, VC, private equity, public markets.
+? Private equity, in M10's categories, is investment in: {SLW medium}
+a) Ideas before a prototype
+b) Government projects
+c) Friends' startups
+*d) Mature companies, often to restructure
+= M10 equity financing: angels, venture capital, private equity, public stock markets.
+? Which is NOT one of M10's five checks before raising funds? {SLW medium}
+a) A fully committed team
+*b) A celebrity on the board
+c) A clear plan for how the money will be used
+d) Evidence of traction
+= M10 also lists market validation and realistic financial projections.
+? For a bootstrapped startup, M10 says the constraint, the validation and the strategy are: {SLW medium}
+a) Loans, banks and interest
+b) Investors, press and speed
+c) Team, patents and scale
+*d) Cash, customers and disciplined prioritization
+= Bootstrapping uses personal resources and operating income (Investopedia).
+? Crowdfunding = Financing + ____ + Community building. {SLW easy}
+a) Debt
+*b) Market validation
+c) Equity dilution
+d) Government grants
+= M10: small contributions from many people online.
+? Angel investment brings early-stage capital plus: {SLW easy}
+a) A bank guarantee
+*b) Expertise and network, in exchange for equity
+c) Interest payments
+d) Government subsidies
+= M10: angels are individuals investing their own money early.
+? How does M10 contrast an incubator with an accelerator? {SLW medium}
+a) An accelerator is for ideas; an incubator is for IPOs
+*b) An incubator helps you build the startup; an accelerator helps you grow it faster in a structured, time-bound program
+c) Both are lenders
+d) An incubator always gives more money
+= Incubators support longer and more flexibly; accelerators are time-bound, often with seed funding.
+? Government grants are attractive mainly because they are often: {SLW easy}
+a) Equity investments
+b) Loans with high interest
+*c) Non-dilutive: no equity given up
+d) Only for large companies
+= M10: relevant for R&D, deep-tech, social-impact startups, subject to eligibility.
+? Which usually has interest and a maturity date? {SLW easy}
+*a) A convertible note
+b) A SAFE
+c) Founders' equity
+d) A crowdfunding pledge
+= M10: a convertible note is debt that can convert to equity; a SAFE is generally not debt and has neither.
+? A convertible note is summed up in M10 as: {SLW medium}
+a) Investment now + equity later, without a loan
+*b) Money now + valuation later + conversion into equity
+c) Grant now + no equity ever
+d) Loan now + repayment only
+= (a) describes a SAFE.
+? An angel invests ₹10 lakh for 10% of a company the founder fully owned. The founder now owns: {SLW easy}
+a) 100%
+*b) 90%
+c) 80%
+d) 10%
+= M10: founder 90%, angel 10%; both benefit if the company's value rises.
+? Two founders own 50% each. Investor 1 gets 20% in Round 1, then Investor 2 gets 25% in Round 2. Each founder now owns: {SLW medium}
+a) 40%
+*b) 30%
+c) 25%
+d) 37.5%
+= Each round multiplies existing stakes by (1 − new stake): 50 × 0.8 = 40, then 40 × 0.75 = 30. Investor 1 falls from 20% to 15%.
+? In the same dilution example, the founders' combined holding goes: {SLW medium}
+a) 100% → 75% → 50%
+b) 100% → 90% → 80%
+c) 100% → 80% → 55%
+*d) 100% → 80% → 60%
+= M10 key takeaway: dilution is about percentage ownership, not necessarily loss of value.
+? Equity given to employees to attract and keep talent is: {SLW easy}
+a) Founders' equity
+b) Investor equity
+c) Debt
+*d) Employee equity (ESOPs)
+= M10: founders', investor and employee equity.
+? An engineer holds 0.5% of a startup through ESOPs. The company is acquired for ₹1,000 crore. The engineer's stake is worth: {SLW medium}
+a) ₹50 lakh
+*b) ₹5 crore
+c) ₹50 crore
+d) ₹0.5 crore
+= 0.5% × ₹1,000 Cr = ₹5 Cr (before taxes): an employee exit.
+? A VC invested ₹10 crore for 20%. The company is acquired for ₹500 crore. The VC receives: {SLW medium}
+a) ₹10 crore
+b) ₹50 crore
+*c) ₹100 crore
+d) ₹500 crore
+= 20% × ₹500 Cr = ₹100 Cr (before taxes). VCs exit by acquisition (trade sale) or IPO.
+? A company buying back shares from founders, employees and early investors is a: {SLW easy}
+a) Dilution
+*b) Share buyback
+c) SAFE conversion
+d) Down round
+= M10 exit paths: employee exits, share buyback, VC exits.
+? A startup spent ₹1,00,000 on marketing and gained 1,000 new customers. Its CAC is: {SLW easy}
+*a) ₹100
+b) ₹1,000
+c) ₹10
+d) ₹1,00,000
+= CAC = marketing spend ÷ new customers.
+? A customer pays ₹200 a month and stays 2 years on average. Their LTV is: {SLW medium}
+a) ₹400
+b) ₹2,400
+*c) ₹4,800
+d) ₹200
+= LTV = ₹200 × 12 × 2 = ₹4,800; with CAC ₹100, LTV : CAC = 48 : 1.
+? Which LTV : CAC ratio does M10 call generally healthy? {SLW easy}
+a) 1 : 1
+*b) 3 : 1 or more
+c) 1 : 3
+d) Exactly 48 : 1
+= A higher LTV compared with CAC indicates a sustainable business.
+? A startup starts the month with 100 customers and ends with 85. Its churn rate is: {SLW easy}
+a) 85%
+*b) 15%
+c) 8.5%
+d) 115%
+= Retention = 85 ÷ 100 = 85%; churn = 100% − 85% = 15%.
+? 1,000 people visit a website and 50 sign up. The conversion rate is: {SLW easy}
+a) 50%
+b) 0.5%
+*c) 5%
+d) 20%
+= Conversion = conversions ÷ visitors × 100.
+? Monthly expenses are ₹15 lakh and monthly revenue ₹5 lakh. With ₹60 lakh in the bank, the runway is: {SLW medium}
+a) 4 months
+*b) 6 months
+c) 10 months
+d) 12 months
+= Burn = ₹15 L − ₹5 L = ₹10 L/month; runway = ₹60 L ÷ ₹10 L = 6 months.
+? In NPS, customers who answer 7 or 8 are: {SLW easy}
+a) Promoters
+*b) Passives
+c) Detractors
+d) Churned
+= Promoters 9–10, passives 7–8, detractors 0–6. Passives do not count in the score.
+? 50% promoters, 30% passives and 20% detractors give an NPS of: {SLW medium}
+a) +80
+b) +50
+*c) +30
+d) −30
+= NPS = % promoters − % detractors = 50 − 20.
+? M10's guest speaker Murli Thirumale was CEO of: {SLW easy}
+*a) Portworx
+b) Infosys
+c) Zepto
+d) Swiggy
+= IIT BHU, Kellogg MBA, GM at HP, roles at Net6, Citrix, Dell; CEO of Portworx; GM at Pure Storage.
+? Which of these is a YC fundraising myth from M10's mind map? {SLW medium}
+a) Valuation affects ownership
+b) Investors read decks
+c) Traction helps fundraising
+*d) Raising money means losing control
+= Myths: raising is glamorous, raise before starting, must be impressive, complicated and slow, losing control, need a fancy network, rejection = bad startup.
+? Assertion (A): Dilution always reduces the value of a founder's holding. {SLW hard}
++ Reason (R): Dilution reduces an existing shareholder's percentage when new shares are issued.
+a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+*d) A is false, but R is true
+= M10: dilution is about percentage, not necessarily value; a smaller share of a more valuable company can be worth more.
+? Assertion (A): Vesting encourages long-term commitment. {SLW hard}
++ Reason (R): Under vesting, equity is earned over time or on reaching milestones.
+*a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+d) A is false, but R is true
+= M10 equity.
+? Assertion (A): A SAFE is a loan that must be repaid with interest. {SLW hard}
++ Reason (R): A SAFE gives the investor the right to equity in a future priced round.
+a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+*d) A is false, but R is true
+= M10: a SAFE is not normally debt and generally has no interest or maturity date.

@@ -1,0 +1,44 @@
+#! src: Sample question paper (ISAs and ESA) | EIE1-Sample-Question-Paper-ISAs-and-ESA.docx; Sample MCQs -EIE-1 ISA-1 (1).docx | official; the paper's format: 10 easy, 5 case-study (medium), 4 assertion–reasoning (hard). It gives no key: keys worked out here
+=== 2
+
+## M5 · Human-centred innovation
+? Which of the following is NOT a principle of design thinking? {of SP easy}
+a) Empathy
+b) Ideation
+c) Experimentation
+*d) Profitability
+= Key worked out here. M5: the three key principles are empathy, ideation and experimentation.
+? Paul and his team are working on a new online learning platform. During development, they engage their potential users through surveys and interviews to ensure their platform addresses the right pain points. After testing an early prototype, the team identifies features that need to be redesigned to improve the user experience. {of SP medium}
++ By testing the prototype and gathering feedback, which key entrepreneurial concept are they applying?
+a) Causal Logic
+*b) Iteration
+c) Market Analysis
+d) Visionary Leadership
+= Key worked out here. Prototype → test → redesign is the design-thinking loop: iteration.
+? Assertion (A): A startup founder may begin developing a venture using the skills, knowledge, and relationships already available. {of SP hard}
++ Reason (R): Effectuation encourages entrepreneurs to begin with available means rather than depending entirely on a predetermined goal.
+*a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+d) A is false, but R is true
+= Key worked out here. Both true, and R explains A: the Bird-in-Hand principle (who I am, what I know, whom I know).
+
+## M4 · Building and leading teams
+? What trait is NOT associated with effective startup leadership? {of SP easy}
+a) Trust-building
+*b) Micromanagement
+c) Emotional intelligence
+d) Visionary thinking
+= Key worked out here. M4 lists micromanaging under "what you do not need".
+? Scenario 1: A startup team has developed a new software product, but they're struggling with internal team conflicts. There's a lack of trust between team members, and communication is poor, leading to frequent delays in decision-making. What is the most critical issue the team needs to address to improve performance? {of SP medium}
+a) Lack of funding
+*b) Poor communication and trust issues
+c) Inadequate product-market fit
+d) Lack of technical expertise
+= Key worked out here. Trust is the base of an effective team (M4); the scenario names no funding, market or skill problem.
+? A co-founder is highly skilled technically but struggles with communication and often creates conflict. What should the founding team prioritize? {of SP medium}
+a) Ignore it, since technical skills matter more in early stages
+b) Replace the co-founder immediately
+*c) Provide coaching and feedback to improve team collaboration
+d) Assign them as CEO to leverage authority
+= Key worked out here. M4 (Kevin Hale): start hard conversations early and give honest feedback without criticism.

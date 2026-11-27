@@ -1,0 +1,113 @@
+TITLE: CIE Prep Book Unit 5
+COURSE: EIE-1 · Essentials of Innovation and Entrepreneurship I · PESU CIE
+H1: Unit 5:<br>AI, and your own action plan.
+INTRO: Every point of modules M11 and M12, cut down to what the MCQs ask. Each card is one line; click it for the detail.
+SPLIT: Unit 5 | M11 AI: reimagining how we innovate. M12 the Entrepreneurial Action Plan (EAP), its ten steps and mind map, and the EIE-II preview.
+FILTER: Filter — try agentic, vibe-coding, wrapper, moat, front-page test, Step 7, Lao Tzu…
+FOOT: Written from the 2026 EIE-1 module slides M11 and M12 and the EAP mind map.
+=== start | Start here | Names, numbers and lists the MCQs pick from
+## facts | Names, numbers and lists | last-minute sheet
+> One row per point a question can turn on.
+### Unit 5: M11 AI
+:: 2024 → 2026 :: 2024: you prompt, AI responds, it waits. 2026: you assign a goal, AI plans, acts, uses tools, iterates, asks clarifying questions
+:: Three shifts :: **Chatbot → agent** (agentic AI) · **vibe-coding** for all · **multimodal** AI
+:: Vibe-coding tools :: Lovable, Bolt, Cursor, Replit. Idea → prototype cost down **10–100×** (₹50 lakh team → ₹5,000 solo)
+:: AI wrapper :: A thin interface on a general AI model with no unique value beneath: easy to build, easy to kill
+:: Real moats :: Proprietary data, domain expertise in the system, unique workflows and integrations, network effects, trust and brand
+:: AI Coach (CIE) :: Agentic coach embedding **TIPSC, JTBD, VPC, DFV and ethics**; moat = pedagogy, frameworks and institutional trust, not the model
+:: Human edge :: Judgment and taste, the right questions, trust and empathy, ethical reasoning, cross-domain synthesis
+:: Risks :: Deepfakes and trust erosion, bias and fairness, IP and ownership, job displacement, regulation (EU AI Act)
+:: Five ethics questions :: Who benefits? Who could be harmed? What happens when it is wrong? Is the user aware AI is involved? The front-page test
+:: AI audit :: Q1 using AI to **build**? · Q2 AI in your **value proposition**? · Q3 your **moat** when everyone has AI?
+:: Closing line :: Everything changes in how you build, nothing in why. **AI without frameworks is just noise**
+### Unit 5: M12 action plan
+:: Ten EAP steps :: 1 identify opportunity · 2 understand audience · 3 brainstorm and refine · 4 validate · 5 business model · 6 team and roles · 7 finance and funding · 8 technology · 9 develop and pitch · 10 create your EAP
+:: Quotes :: Lao Tzu: journey of a thousand miles · Michelangelo: aim too low · Newton: shoulders of giants · Robert Schuller: imperfectly vs nothing flawlessly
+:: Summary groups :: Opportunity & audience · Ideation & validation · Business model (VP, BMC, IP) · Team & finance · Tech, pitch & EAP
+:: Mind map :: 0 self-discovery (COP canvas, failure resume) → 1 problem (TIPSC + DFV) → 2 solution (NABC + napkin pitch) → 3 customer discovery → 4 MVP → 5 validation metrics → 6 six-week timeline → 7 resources → 8 team roles → 9 risks → 10 learning outcomes
+:: Validation target :: 60–70% of interviewees confirming the problem; interviews with 10–15 participants
+:: EIE-II (Jan 2027) :: JTBD, customer discovery, disruptive innovation, market research, prototyping and pitching, business models, Startup Finance 201, Legal 101 + IP, AI tools, **CIE Ignite 2027**
+
+=== unit5 | Unit 5 · AI for innovation and the action plan | M11–M12
+## u5-m11 | M11 · AI: reimagining how we innovate | AI | M11 AI
+> How AI changed what a small team can build, what that does to the business model, where the moat is, and what stays human.
+@ The shift | 2024 → 2026 | From "you prompt, it responds" to "you assign a goal, it plans and acts"
+- 2024: you type a prompt, evaluate and iterate; the AI waits and answers.
+- 2026: AI reasons, plans, uses tools, iterates and asks clarifying questions; it works for you.
+- The provocation: an AI co-founder that knows VPC, BMC, JTBD and challenges you like a mentor.
+@ Agentic AI | shift 1 | Goal-directed: plans multi-step work, uses tools, asks when stuck, iterates until done
+- Defining trait: it is assigned a goal, then plans, acts, uses tools (search, code, APIs) and iterates autonomously.
+- Not just for coders: law (contract review), marketing (competitor research, positioning), research (synthesise 50 papers).
+- Information desk vs an intern who does the work and comes back. A small team can now do far more.
+@ Vibe-coding | shift 2 | Build working software by describing it in plain language; AI writes the code
+- Tools: Lovable, Bolt, Cursor, Replit. You iterate by talking, not coding.
+- A BBA, psychology or law student can build an MVP; you no longer need a tech co-founder to start.
+- Idea → prototype cost down 10–100× (₹50 lakh team → one person, ₹5,000).
+@ Multimodal AI | shift 3 | Text, image, video, voice and code in one model
+- Create (demo videos, visuals, music, decks), understand (photos, handwriting, meetings, invoices), combine ("turn this sketch into an app").
+- A solo founder can produce what used to need designers, writers, developers and editors, at near-zero cost.
+@ AI on your BMC | playbook | Every block changes; competitors get the same advantages
+- Value proposition: embed intelligence anywhere (personalised learning paths, AI cake designs).
+- Customer relationships: 1-to-1 at scale, 24/7 support via a well-designed agent.
+- Key resources: unique data, domain expertise, proprietary workflows may matter more than a big team or capital.
+- Cost structure (double-edged): ₹50 lakh → ₹5 lakh to build, but your competitors' costs dropped too.
+- Channels: distribution democratised; a one-person team runs agency-scale campaigns, but so does everyone.
+@ AI wrapper trap | defensibility | A thin interface on a general model with no unique value beneath has no moat
+- Weak (wrapper): generic chatbot with a nice UI, no proprietary data or workflow, copied in a weekend, competes on marketing spend ("ask AI about cooking").
+- Strong (AI-native): AI in a unique workflow, trained on proprietary domain data, deep user context, network effects or trust (an AI pathology tool on 10 lakh Indian scans).
+- Real defensibility: proprietary data, encoded domain expertise, unique workflows and integrations, network effects (more users = better AI), trusted relationships and brand.
+@ The AI Entrepreneurship Coach | case study | CIE's own agentic coach: the frameworks are the product, the AI is the engine
+- Problem: students lack mentors who can stress-test ideas at any hour with structured frameworks.
+- Embeds TIPSC (Byers et al.), JTBD (Jobs To Be Done interviews), VPC, DFV and an ethics layer (should it exist, not just can it earn).
+- Moat: not the model (anyone can use it) but the pedagogy, curated frameworks and institutional trust.
+- BMC: students, early founders and incubators; institutional licensing (B2B2C) plus freemium. A thinking partner, not a mentor replacement.
+@ The human edge | what stays | Judgment, the right questions, trust, ethical reasoning, cross-domain synthesis
+- AI raises the floor for everyone and the ceiling for people with depth.
+- Judgment and taste (choosing), asking the right questions, trust and empathy (investors back founders), ethical reasoning, cross-domain synthesis.
+- Processing data faster than humans is not part of the human edge. Domain expertise is the new moat, even for individuals: experts ask better questions.
+@ Risks and ethics | design constraints | Deepfakes, bias, IP, jobs and regulation are design constraints, not afterthoughts
+- Deepfakes erode trust (fraud, elections); 42 VC-backed startups detect AI fakes (CB Insights).
+- Bias: historical data carries historical bias (hiring, loans, healthcare). Ask whose perspective is missing.
+- IP: who owns AI-generated logos, code, copy? Law is evolving.
+- Jobs: some eliminated, many transformed; the opportunity is in the transition.
+- Regulation (EU AI Act operational, India drafting): a design constraint like cost or technology; design for it early.
+@ Five ethics questions | before shipping | Who benefits, who is harmed, what if it's wrong, does the user know, front-page test
+- Who benefits? Who could be harmed (beyond users)? What happens when it is wrong (cost of an error)? Is the user aware AI is involved (transparency)? Would you be fine seeing it in the news?
+@ AI audit | ideathon | Using AI to build? AI in the value proposition? Your moat when everyone has AI?
+- Q1: use AI as a toolkit (research, prototype, pitch content, financials, messaging), or you work at a disadvantage.
+- Q2: only if AI delivers something not possible before; vague "we use AI" claims won't survive a pitch.
+- Q3: data, customer understanding, distribution, regulatory knowledge, community trust.
+- Using AI is leverage, not cheating; passing off AI work as your own thinking is not OK. Can you defend every decision?
+- Closing: everything changes in how you build, nothing in why. AI without frameworks is just noise; frameworks powered by AI build what matters.
+
+## u5-m12 | M12 · Entrepreneurial Action Plan | action plan | M12 EAP
+> Ties the EIE-1 journey into one personal, actionable plan in ten steps.
+@ Getting started | EAP | A personal roadmap from learning to action; the hard part is starting
+- M12 ties everything together into your personal action plan. Not everyone wants to be an innovator; if you do, make a plan meaningful to you, as a fun project.
+- Identify (what moves you: vision, mission, purpose), a moonshot idea, seek help (CIE, mentors), create a one-pager.
+- Lao Tzu: "A journey of a thousand miles begins with a single step." Michelangelo: the danger is aiming too low and hitting it. Newton: "standing on the shoulders of giants". Robert Schuller: "better to do something imperfectly than to do nothing flawlessly".
+@ Steps 1–5 | EAP | Identify, understand the audience, brainstorm, validate, build the business model
+- **1 Identify an opportunity/problem** where passions, skills and demand meet (M1, M3).
+- **2 Understand your audience** with empathy (M5 design thinking, M6 value proposition).
+- **3 Brainstorm and refine**: narrow ideas by **feasibility, desirability, viability**; build on others (M2 mindset; effectuation).
+- **4 Validate** with prototypes, surveys or interviews (idea-to-market, pitching for feedback).
+- **5 Build your business model**: how the idea creates, delivers and captures value, on a BMC (M7; IP protection).
+@ Steps 6–10 | EAP | Team, finance, technology, pitch, then compile the plan
+- **6 Form a team, define roles**: diverse, complementary skills (M4).
+- **7 Financial planning and funding**: costs, revenue potential, funding needs (M9, M10).
+- **8 Leverage technology**: AI, digital tools, unique features (M11).
+- **9 Develop and pitch** a compelling story to different audiences (M8).
+- **10 Create your EAP**: a structured plan with goals and timelines (M12).
+- Summary groups: opportunity & audience · ideation & validation · business model (VP, BMC, IP) · team & finance · tech, pitch & EAP.
+@ EAP mind map | for students | Self-discovery → problem → solution → discovery → MVP → validation → timeline, resources, roles, risks
+- 0 Self-discovery: COP canvas (capability, opportunity, passion) and a failure resume.
+- 1 Problem identification: TIPSC + DFV; target segment by demographics, psychographics, behaviour.
+- 2 Proposed solution: NABC + napkin pitch, 2–3 essential features, VPC.
+- 3 Market and customer discovery: 10–15 interviews; ask pains, alternatives, willingness to pay; test severity, usage, price.
+- 4 MVP: low-fidelity (paper, Figma, WhatsApp flows, landing pages), built in 1–2 weeks.
+- 5 Validation metrics: 60–70% confirming the problem, interest in trying the MVP, ease of use, adoption intent.
+- 6 Six-week timeline: interviews → synthesis (VPC, DFV, TIPSC) → MVP plan → MVP + user testing → viability check → final pitch (NABC + BMC).
+- 7 Resources (Figma, Canva, Google Forms), 8 team roles (hacker–hustler–designer + DISC), 9 risks and mitigation (weak problem → broaden interviews; poor feedback → iterate fast), 10 learning outcomes.
+@ EIE-II preview | January 2027 | Customer discovery, JTBD, disruptive innovation, finance 201, legal and IP, CIE Ignite
+- Customers, problems and discovery (JTBD: why customers "hire" products), disruptive innovation (how small ideas beat big companies), market research, prototyping and pitching.
+- Business models, Startup Finance 201 (unit economics, funding), Legal 101 + IP, AI tools and guest lectures, CIE Ignite 2027.

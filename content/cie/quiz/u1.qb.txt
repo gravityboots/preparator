@@ -1,0 +1,20 @@
+#! src: Professors' question bank | Mixed (prolly all units).pdf; Unit 1 and 2_.pdf | official, from the professors (2025); 71 of its 84 questions repeat a self-evaluation question and are kept there only
+=== 1
+
+## M1 · Introduction to entrepreneurship
+? If you are entrepreneurial, you must create a startup {of QB easy}
+a) True
+*b) False
+= Key worked out here (the bank gives none for this block). M1: being entrepreneurial is a mindset you can use anywhere, even inside a big firm; only an entrepreneur builds a venture.
+? Which of the following is NOT a Course Objective of EIE {of QB easy}
+a) Building your Business knowledge
+b) Embracing an Innovation and Entrepreneurship mindset
+*c) Understanding GST Laws
+d) Preparing yourself for a post-university journey
+= Key worked out here. M0's objectives: embrace the mindset, apply it broadly, navigate technology shifts, build business acumen, develop life skills. Tax law is not among them.
+? As of Dec 2024, how many Startups did India have? {of QB easy}
+a) ~1 Lakh
+*b) ~1.5 Lakh
+c) ~1500
+d) ~500
+= Key worked out here. M1: 1.57 lakh DPIIT-recognised startups in 2024 (502 in 2016, 2.2+ lakh in 2026).

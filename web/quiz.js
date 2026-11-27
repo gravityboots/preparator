@@ -4,8 +4,9 @@
 var root=document.getElementById('qz');if(!root)return;
 var D=JSON.parse(document.getElementById('qdata').textContent),Q=D.q,T=D.topics,KEY=root.dataset.key,MODE=root.dataset.mode;
 var BY={};Q.forEach(function(q){BY[q.id]=q});
+var HASOF=Q.some(function(q){return q.of});
 var UNITS=[];Q.forEach(function(q){if(UNITS.indexOf(q.u)<0)UNITS.push(q.u)});UNITS.sort();
-var DN={e:'Easy',m:'Medium',h:'Hard'},SRC={PREP:'Preparator',MCQ:'Official MCQ',PRAC:'Practice (archived)',CW:'Class work',QA:'Q&A',QB:'Question bank',AS:'Assignment',NUM:'Numerical',FAQ:'Official FAQ',SL:'Slides',NT:'Notes',SLW:'Written from the slides'},L='ABCDEFGH';
+var DN={e:'Easy',m:'Medium',h:'Hard'},SRC={PREP:'Preparator',MCQ:'Official MCQ',PRAC:'Practice (archived)',CW:'Class work',QA:'Q&A',QB:'Question bank',AS:'Assignment',NUM:'Numerical',FAQ:'Official FAQ',SL:'Slides',NT:'Notes',SLW:'Written from the slides',SE:'Self-evaluation',SP:'Sample paper'},L='ABCDEFGH';
 function $(s,r){return (r||document).querySelector(s)}function $$(s,r){return [].slice.call((r||document).querySelectorAll(s))}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 
@@ -19,13 +20,14 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify({r:st.r,rt:st.rt,set
 function dflt(k,v){if(S[k]===undefined)S[k]=v}
 dflt('units',UNITS.slice());dflt('off',[]);dflt('hp',0);dflt('d',['e','m','h']);dflt('ty',['mcq','wr']);dflt('show','all');dflt('n',20);dflt('exam',0);dflt('hpf',1);
 if(MODE==='mcq')S.ty=['mcq','wr'];
+if(S.hp===2&&!HASOF)S.hp=0;
 S.units=S.units.filter(function(u){return UNITS.indexOf(u)>=0});if(!S.units.length)S.units=UNITS.slice();
 function diff(q){return st.rt[q.id]||q.d}
 function isMcq(q){return !!q.o}
 function wrong(id){var r=st.r[id];return r&&r.l==='w'}
 function pool(ignoreShow){return Q.filter(function(q){
   if(S.units.indexOf(q.u)<0||S.off.indexOf(q.t)>=0)return false;
-  if(S.hp&&!q.hp)return false;if(S.d.indexOf(diff(q))<0)return false;
+  if(S.hp===1&&!q.hp)return false;if(S.hp===2&&!q.of)return false;if(S.d.indexOf(diff(q))<0)return false;
   if(S.ty.indexOf(isMcq(q)?'mcq':'wr')<0)return false;
   if(!ignoreShow){if(S.show==='new'&&st.r[q.id])return false;if(S.show==='wrong'&&!wrong(q.id))return false}
   return true})}
@@ -48,7 +50,7 @@ function renderSetup(){
       tops.map(function(i){var c=Q.filter(function(q){return q.t===i}).length;
         return '<label><input type="checkbox" data-t="'+i+'"'+(S.off.indexOf(i)<0?' checked':'')+'> <span>'+esc(T[i][1])+(T[i][2]?' <em>'+esc(T[i][2])+'</em>':'')+'</span> <small>'+c+'</small></label>'}).join('')+'</div></div>'});
   h+='</div>';
-  h+='<div class="qz-lab">Priority</div><div class="qz-seg">'+chip('All questions',!S.hp,'data-hp="0"')+chip('<span class="qz-star">★</span> High priority only',!!S.hp,'data-hp="1"')+'</div>';
+  h+='<div class="qz-lab">Priority</div><div class="qz-seg">'+chip('All questions',!S.hp,'data-hp="0"')+chip('<span class="qz-star">★</span> High priority only',S.hp===1,'data-hp="1"')+(HASOF?chip('Official only',S.hp===2,'data-hp="2"'):'')+'</div>';
   h+='<div class="qz-lab">Difficulty</div><div class="qz-seg">'+['e','m','h'].map(function(d){return chip('<i class="qz-dot d-'+d+'"></i>'+DN[d],S.d.indexOf(d)>=0,'data-d="'+d+'"')}).join('')+'</div>';
   if(MODE!=='mcq')h+='<div class="qz-lab">Type</div><div class="qz-seg">'+chip('MCQ',S.ty.indexOf('mcq')>=0,'data-ty="mcq"')+chip('Written',S.ty.indexOf('wr')>=0,'data-ty="wr"')+'</div>';
   h+='<div class="qz-lab">Show</div><div class="qz-seg">'+[['all','Everything'],['new','Not answered yet'],['wrong','My mistakes']].map(function(s){return chip(s[1],S.show===s[0],'data-show="'+s[0]+'"')}).join('')+'</div>';
@@ -59,7 +61,7 @@ function renderSetup(){
   h+='</div><div class="qz-go"><button type="button" class="btn pri" id="qz-start"></button><span class="qz-match" id="qz-match"></span></div>';
   setup.innerHTML=h;count()}
 function count(){var p=pool(),n=Math.min(S.n,p.length);var b=$('#qz-start');b.textContent=p.length?'Start '+n+' question'+(n===1?'':'s'):'Nothing matches';b.disabled=!p.length;
-  $('#qz-match').textContent=p.length+' match · '+p.filter(function(q){return q.hp}).length+' high priority'}
+  $('#qz-match').textContent=p.length+' match · '+p.filter(function(q){return q.hp}).length+' high priority'+(HASOF?' · '+p.filter(function(q){return q.of}).length+' official':'')}
 function toggle(arr,v){var i=arr.indexOf(v);if(i<0)arr.push(v);else arr.splice(i,1)}
 setup.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
   if(d.u){toggle(S.units,+d.u);if(!S.units.length)S.units.push(+d.u)}
@@ -82,7 +84,7 @@ function start(ids,exam){
   st.cur={ids:ids,exam:exam===undefined?S.exam:exam,ans:{},done:0};save();renderRun();run.scrollIntoView({behavior:'smooth',block:'start'})}
 function pills(q,i){var d=diff(q),h='<div class="qz-pills"><span class="qz-n">'+(i+1)+'</span>';
   h+='<span class="qp d-'+d+'" title="'+(st.rt[q.id]?'your rating':q.de?'estimated difficulty':'difficulty from the source')+'">'+DN[d]+(st.rt[q.id]?' · you':'')+'</span>';
-  if(q.hp)h+='<span class="qp hp">★ High priority</span>';
+  if(q.hp)h+='<span class="qp hp">★ High priority</span>';else if(q.of)h+='<span class="qp">Official</span>';
   h+='<span class="qp">U'+q.u+' · '+esc(T[q.t][1])+'</span>';if(q.s)h+='<span class="qp src">'+(SRC[q.s]||q.s)+'</span>';if(q.m)h+='<span class="qp">'+q.m+' mark'+(q.m==1?'':'s')+'</span>';
   var r=st.r[q.id];if(r)h+='<span class="qp last '+r.l+'">'+(r.l==='r'?'last: right':'last: wrong')+'</span>';
   return h+'</div>'}

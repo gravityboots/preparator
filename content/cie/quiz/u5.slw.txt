@@ -1,0 +1,267 @@
+#! src: Written from the module slides | EIE1-M11, M12 module PDFs; EAP mind map | MCQs written here to cover every Unit 5 point, in the style of the self-evaluations
+=== 5
+
+## M11 · AI: reimagining how we innovate
+? Which are M11's three shifts in AI? {SLW easy}
+a) Search, cloud, mobile
+b) Big data, IoT, blockchain
+*c) Chatbot to agent, vibe-coding, multimodal AI
+d) Robotics, AR, VR
+= M11 segment 1: the ground has shifted.
+? In 2024, M11 says, you typed a prompt and the AI answered. In 2026, you: {SLW easy}
+a) Still type prompts and wait
+b) Cannot use AI for non-technical work
+c) Must write code for every task
+*d) Assign a goal, and the AI plans, acts, uses tools, iterates and asks clarifying questions
+= M11: the AI works for you; it reasons and delivers.
+? M11 compares a chatbot and an agent to: {SLW medium}
+a) A car and a bicycle
+b) A teacher and a student
+c) A book and a library
+*d) An information desk and an intern who does the work and comes back with results
+= Agents don't just answer; they work.
+? Which is an example of agentic AI outside coding, from M11? {SLW medium}
+*a) An agent that reviews a contract against regulations and flags issues
+b) A spell checker
+c) A calculator app
+d) A static FAQ page
+= M11: law (contract review), marketing (competitor research, positioning), research (synthesise 50 papers).
+? Which tools does M11 name for vibe-coding? {SLW easy}
+a) Excel, Word, PowerPoint
+b) Figma, Canva, Miro
+*c) Lovable, Bolt, Cursor, Replit
+d) Tally, SAP, Zoho
+= M11 shift 2: describe what you want in plain language; AI builds and deploys.
+? By how much does M11 say vibe-coding has cut the cost of going from idea to working prototype? {SLW medium}
+a) 2×
+b) 1,000×
+*c) 10–100×
+d) It has not changed
+= M11: work that took a developer team and ₹50 lakh can be done by one person for ₹5,000.
+? "Look at this sketch and turn it into a working app" is an example of which shift? {SLW medium}
+a) Agentic AI only
+*b) Multimodal AI: combining understanding and creation across formats
+c) Vibe-coding only
+d) AI regulation
+= M11 shift 3: create, understand, combine.
+? According to M11, how does AI change the Key Resources block? {SLW medium}
+a) Large teams and capital matter more than ever
+b) Physical assets become the only resource
+*c) The key resource may be unique data, domain expertise or proprietary workflows
+d) Key resources disappear
+= M11: AI on your BMC.
+? According to M11, how does AI change Customer Relationships? {SLW medium}
+a) It removes the need for customers
+b) It makes relationships purely face to face
+*c) It enables 1-to-1 relationships at scale: personalised communication and 24/7 support through a well-designed agent
+d) It ends after-sales support
+= What once needed a large support team now needs a well-designed agent.
+? An AI pathology tool trained on 10 lakh Indian scans is M11's example of: {SLW easy}
+*a) An AI-native product with a strong moat
+b) An AI wrapper
+c) Vibe-coding
+d) A deepfake detector
+= Strong moat: proprietary domain data, unique workflow. "Ask AI about cooking" is the wrapper example.
+? Which is a sign of a weak moat (an AI wrapper)? {SLW easy}
+a) Trained on proprietary data
+*b) Competes only on marketing spend and can be copied in a weekend
+c) Network effects
+d) Deep integration with user context
+= M11: wrappers are easy to build and easy to kill.
+? "More users = better AI" describes which source of defensibility? {SLW easy}
+a) Proprietary data
+*b) Network effects
+c) Brand
+d) Regulation
+= M11: data, domain expertise, workflows and integrations, network effects, trust and brand.
+? Which frameworks does CIE's AI Entrepreneurship Coach embed? {SLW medium}
+a) SWOT, PESTLE, Porter's five forces
+b) DISC and Tuckman
+c) 4Ps, TAM-SAM-SOM, NPS
+*d) TIPSC, JTBD, VPC, DFV and an ethics layer
+= M11 case study: built at CIE, PES University.
+? What revenue model does M11 give for the AI Coach? {SLW medium}
+a) Advertising only
+*b) Institutional licensing (B2B2C) and freemium for individual founders
+c) Pay-per-question
+d) Selling student data
+= M11 BMC walkthrough; its customers are students, early founders and incubators.
+? The ethics layer in the AI Coach asks: {SLW medium}
+a) Only whether the idea can make money
+*b) Whether the idea should exist, not just whether it can make money
+c) Whether the founder is qualified
+d) Whether the idea is patentable
+= M11: the Coach is a thinking partner, not a replacement for mentors.
+? "AI raises the floor but also raises the ceiling" means: {SLW medium}
+a) AI makes everyone equally good
+b) Only coders benefit
+c) AI replaces experts
+*d) Everyone gets more capable, and people with depth, judgment and human skills gain the most
+= M11 human edge: become someone AI makes more powerful.
+? "Customers sign contracts with people; investors back founders, not algorithms" illustrates which human edge? {SLW easy}
+a) Judgment and taste
+b) The right questions
+c) Cross-domain synthesis
+*d) Trust and empathy
+= M11's five: judgment and taste, the right questions, trust and empathy, ethical reasoning, cross-domain synthesis.
+? Connecting psychology with product design, or law with technology, is: {SLW easy}
+*a) Cross-domain synthesis
+b) Vibe-coding
+c) Multimodal AI
+d) An AI wrapper
+= M11: combinatorial thinking that is deeply human.
+? For AI bias, M11 suggests asking: {SLW medium}
+a) How fast is the model?
+b) Which cloud hosts the model?
+c) How much did the data cost?
+*d) Whose perspective is missing from the data?
+= Historical data carries historical bias (hiring, loans, healthcare).
+? How does M11 treat AI risks such as bias, deepfakes and IP? {SLW medium}
+*a) As design constraints, like cost or technology, to design for early
+b) As afterthoughts to fix after launch
+c) As reasons not to use AI
+d) As purely legal matters for lawyers
+= M11: responsible innovation is a core entrepreneurial competency.
+? Which is M11's "front-page test"? {SLW easy}
+*a) Would you be comfortable if this were reported in the news?
+b) Would the feature appear on your homepage?
+c) Is the feature the first thing users see?
+d) Does it rank first on Google?
+= The fifth of the five questions to ask before shipping an AI feature.
+? "Is the user aware AI is involved?" is about: {SLW easy}
+*a) Transparency, which builds trust
+b) Speed
+c) Cost
+d) Accuracy
+= M11: hidden AI erodes trust.
+? On job displacement, M11 says the entrepreneurial opportunity lies: {SLW medium}
+*a) In the transition: helping people, industries and institutions adapt
+b) In stopping AI
+c) Only in replacing workers
+d) Nowhere; jobs are unaffected
+= M11: some jobs go, many transform, new categories emerge.
+? Using AI to research your market and prototype is AI-audit question 1. Passing off AI work as your own thinking is: {SLW medium}
+a) Encouraged as leverage
+b) Allowed if the AI is paid
+c) Required for CIE Spark
+*d) Not acceptable: you must be able to defend every decision
+= M11: using AI as a tool is leverage, not cheating; the difference is whether you can defend your decisions.
+? M11's summary of what changes with AI: {SLW easy}
+a) Nothing changes at all
+b) Everything changes, including why
+*c) Everything changes in how you build; nothing changes in why you build
+d) Frameworks are now obsolete
+= You still need real problems, real customers, real value, built ethically.
+? Assertion (A): Adding a generic ChatGPT-style chatbot to a product gives a strong moat. {SLW hard}
++ Reason (R): Anyone can access the same general AI model.
+a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+*d) A is false, but R is true
+= Because everyone can use the same model, the moat comes from data, domain, workflow and trust, not the model.
+? Assertion (A): AI lowers a startup's cost structure. {SLW hard}
++ Reason (R): Competitors' costs fall too, so lower cost alone is not an advantage.
+a) Both A and R are true, and R is the correct explanation of A
+*b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+d) A is false, but R is true
+= M11: the cost structure is a double-edged sword. R is true but explains why the advantage is not lasting, not why costs fall.
+
+## M12 · Entrepreneurial Action Plan
+? "The greatest danger for most of us lies not in setting our aim too high and falling short, but in setting our aim too low and achieving our mark" is attributed in M12 to: {SLW easy}
+a) Newton
+b) Robert Schuller
+*c) Michelangelo
+d) Lao Tzu
+= M12 getting started: what is your moonshot idea?
+? "If I have seen further, it is by standing on the shoulders of giants" (seek help) is attributed to: {SLW easy}
+a) Robert Schuller
+b) Michelangelo
+*c) Newton
+d) Steve Jobs
+= M12: ask CIE, PESU, friends, teachers and mentors to help.
+? "It's better to do something imperfectly than to do nothing flawlessly" (create a one-pager) is attributed to: {SLW easy}
+a) Lao Tzu
+b) Newton
+*c) Robert Schuller
+d) Michelangelo
+= M12: take a playful approach.
+? Step 3 of the EAP, brainstorm and refine, draws on which modules? {SLW medium}
+a) M9 and M10
+b) M11 only
+*c) M2 (mindset) and effectuation
+d) M4 only
+= M12 maps each step to modules: step 3 → M2 mindset, effectuation principles.
+? Which EAP step lays out how your idea creates, delivers and captures value on a BMC, with IP protection? {SLW easy}
+a) Step 3
+*b) Step 5
+c) Step 4
+d) Step 7
+= Step 5: build your business model (M7, IP).
+? EAP Step 7 draws on which modules? {SLW easy}
+a) M5 and M6
+*b) M9 and M10 (finance)
+c) M4
+d) M11
+= Step 7: financial planning and funding.
+? In the "what to carry forward" summary, IP protection appears under: {SLW medium}
+a) Team & Finance
+b) Opportunity & Audience
+c) Tech, Pitch & EAP
+*d) Business Model
+= Business model: value proposition, Business Model Canvas, IP protection.
+? In the EAP mind map, the self-discovery pre-step uses: {SLW medium}
+a) TIPSC and DFV
+b) NABC and a napkin pitch
+*c) The COP canvas and a failure resume
+d) BMC and NPS
+= Then 1 problem identification (TIPSC + DFV), 2 proposed solution (NABC + napkin pitch).
+? In the mind map, how many customer interviews does market and customer discovery suggest? {SLW medium}
+*a) 10–15 across segments
+b) 2–3
+c) 100+
+d) None; use surveys only
+= Key questions: their pains, current alternatives, willingness to adopt or pay.
+? What validation target does the mind map set for people confirming the problem? {SLW medium}
+*a) 60–70%
+b) 30–40%
+c) 10–20%
+d) 100%
+= Also: interest in trying the MVP, ease of use, adoption intent, feedback for iteration.
+? The mind map's MVP stage recommends: {SLW medium}
+*a) Low-fidelity prototypes (paper, Figma, WhatsApp flows, landing pages) built in 1–2 weeks
+b) A polished app before any testing
+c) A six-month build
+d) Waiting for funding
+= Focus on essential features only; show alignment with DFV.
+? In the mind map's six-week timeline, what happens in week 6? {SLW medium}
+a) Interviews
+*b) Final pitch (NABC + BMC + insights)
+c) MVP development
+d) Synthesis with VPC
+= Week 1 interviews → 2 synthesis → 3 MVP planning → 4 MVP and user testing → 5 improvements and viability → 6 final pitch.
+? "Weak problem → broaden interviews" belongs to which branch of the mind map? {SLW medium}
+a) Resources
+b) Learning outcomes
+*c) Risks and mitigation
+d) Team roles
+= Others: technical limits → simplify; time constraints → prioritise; poor feedback → iterate fast.
+? Which topic is part of EIE-II (from January 2027) according to M12? {SLW easy}
+*a) Jobs-To-Be-Done and customer discovery
+b) Carnatic music
+c) Compiler design
+d) Organic chemistry
+= Also disruptive innovation, market research, prototyping and pitching, business models, Startup Finance 201, Legal 101 + IP, AI tools, CIE Ignite 2027.
+? CIE's ideathon in EIE-II is called: {SLW easy}
+*a) CIE Ignite
+b) CIE Spark
+c) Smart India Hackathon
+d) CIE Yantra
+= EIE-I has CIE Spark; EIE-II has CIE Ignite ("turn sparks into breakthroughs").
+? Assertion (A): Step 4 of the EAP validates the solution with potential users. {SLW hard}
++ Reason (R): Prototypes, surveys and interviews test whether the problem and solution fit the audience.
+*a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+d) A is false, but R is true
+= M12 step 4.

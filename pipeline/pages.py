@@ -17,7 +17,8 @@ def nav_items(S):
     """Dropdown entries for a subject: (page id, label, small text)."""
     it = [('u%d' % (i + 1), 'Unit %d' % (i + 1), n) for i, n in enumerate(S['units'])]
     it += [(e[0], e[1], e[2]) for e in S.get('extras', ())]
-    it += [('quiz', 'Quiz', 'practice by unit and topic'), ('esa', 'ESA PYQs', 'end-semester papers')]
+    it += [('quiz', 'Quiz', 'practice by unit and topic')]
+    if S.get('esa', True): it.append(('esa', 'ESA PYQs', 'end-semester papers'))
     return it
 
 def bar(subjects, cur_s, cur_p, root):

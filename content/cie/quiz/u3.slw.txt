@@ -1,0 +1,524 @@
+#! src: Written from the module slides | EIE1-M6, M7, M8 module PDFs; M7 guest speaker | MCQs written here to cover every Unit 3 point, in the style of the self-evaluations
+=== 3
+
+## M6 · Value proposition
+? For a value proposition, M6 uses the word "value" in which sense? {SLW easy}
+a) Economic and social
+*b) Business: what the offer is worth to the person paying for it
+c) Artistic
+d) Political
+= M6: value has many senses; the module uses only the business one.
+? Building something new inside a company that already exists is called: {SLW easy}
+*a) Intrapreneurship
+b) Bootstrapping
+c) Effectuation
+d) Franchising
+= M6's business settings: startup, enterprise, SME and intrapreneurship.
+? Zepto's ten-minute delivery is worth a lot to a hosteller at 1 am but almost nothing to a shopkeeper next to a market. This shows that value: {SLW medium}
+a) Equals price
+*b) Varies from customer to customer, so a canvas starts with one segment
+c) Is fixed for a product
+d) Depends only on cost
+= M6: one product, one price, three very different values.
+? "Fuel prices change every few weeks, but the value of reaching class on time does not." This illustrates: {SLW medium}
+*a) Price moves with the market; value can stay where it is
+b) Value is limited to money
+c) Value always rises with price
+d) Perceived value equals desired value
+= M6's fourth point about customer value.
+? The gap between desired and perceived value is where M6 says ____ come from. {SLW easy}
+*a) Bad reviews and churn
+b) Patents
+c) Investor interest
+d) Economies of scale
+= Desired before the purchase, perceived after; a gap loses customers.
+? "A value proposition for everybody is a value proposition for nobody" stresses which part of the definition? {SLW easy}
+a) Bundle
+*b) Specific customer segment
+c) Create value
+d) Products and services
+= Bundle: rarely one feature. Create value: removes a pain or produces a gain. Specific segment: never everyone.
+? For a student practising music at 6 am in a hostel room, which offers the most value per M6? {SLW medium}
+a) An acoustic tanpura, the most expensive
+*b) A phone app, the cheapest
+c) An e-tanpura
+d) An e-tabla box
+= M6: highest price is not highest value; the seller sets the price, the buyer's situation sets the value.
+? An electric toothbrush is of large value mainly to: {SLW medium}
+*a) Someone with braces, arthritis or receding gums
+b) Everyone, since it costs more
+c) Children only
+d) Dentists
+= M6: for most people it only adds convenience; for some it does a job they cannot do by hand.
+? M6 says Zepto does not sell groceries; it sells: {SLW easy}
+a) Discounts
+b) Dark stores
+*c) Ten minutes
+d) Subscriptions
+= Zepto's value proposition is time: groceries in about ten minutes.
+? Lenskart grinding lenses to your exact prescription is which source of value? {SLW easy}
+*a) Customization
+b) Newness
+c) Design
+d) Accessibility
+= M6's eleven sources with Indian examples.
+? Spinny's buyback promise on a used car is which source of value? {SLW easy}
+a) Price
+*b) Risk reduction
+c) Cost reduction
+d) Brand and status
+= M6: risk reduction.
+? Zerodha putting the stock market on a college student's phone is which source of value? {SLW easy}
+a) Performance
+b) Newness
+c) Getting the job done
+*d) Accessibility
+= M6: accessibility. UPI = newness; Urban Company = getting the job done; Jio = price.
+? Royal Enfield buyers paying partly for the badge illustrates: {SLW easy}
+a) Customization
+b) Design
+c) Performance
+*d) Brand and status
+= M6: brand and status.
+? Which of M6's five value proposition questions is the hardest, and the one investors ask first? {SLW medium}
+*a) Why should the customer choose your solution?
+b) What value do we deliver?
+c) Which customer needs are we satisfying?
+d) What products do we offer each segment?
+= M6: question four is the hardest.
+? In the Value Proposition Canvas, which side should you fill first? {SLW easy}
+a) The value map
+b) Both at once
+*c) The customer profile, without mentioning your product
+d) The pricing grid
+= M6: describe the customer first; if you cannot do it without your product, you are guessing.
+? An item in the value map that points at nothing in the customer profile is, per M6: {SLW medium}
+*a) A feature you built for yourself
+b) A pain reliever
+c) A gain creator
+d) Proof of fit
+= M6: fit is a line you can draw from left to right.
+? Who created the Value Proposition Canvas used in M6? {SLW easy}
+*a) Strategyzer (Osterwalder and team)
+b) Steve Blank
+c) IDEO
+d) Bill Aulet
+= M6: canvas by Strategyzer, redrawn for the module.
+? In the positioning statement template, which blank do most founders get stuck on? {SLW easy}
+*a) Unlike
+b) Who
+c) That
+d) For
+= M6: if you cannot name the primary competitive alternative, you do not know your market.
+? In the Tesla Roadster positioning statement, the "Unlike" names: {SLW easy}
+a) Toyota and Hyundai
+*b) Ferrari and Porsche
+c) BMW and Audi
+d) Ola and Ather
+= M6: unlike Ferrari and Porsche, fantastic mileage, unparalleled performance and no direct emissions.
+? On a positioning map, switching the axes from style and performance to price and reliability: {SLW medium}
+*a) Changes which car leads, though the cars are the same
+b) Leaves the leader unchanged
+c) Makes the map invalid
+d) Always favours the most expensive car
+= M6: the axes are the argument; pick the ones your buyer decides on.
+? Zepto, Instamart and Blinkit sit on the same square of a positioning map. M6 says the contest then moves to: {SLW medium}
+a) Value proposition wording
+b) Government policy
+c) Product design
+*d) Execution and capital
+= M6: same square, different fight. Blinkit holds about 45–50% of quick commerce order value.
+? In the Namma Blend Cafe case, who is the primary customer segment? {SLW easy}
+a) Families on weekends
+b) College students
+*c) Young professionals aged 22–35 working nearby
+d) Tourists
+= M6: one canvas per segment; the canvas is built for the primary segment.
+? Which is a pain, not a gain, in Namma Blend's customer profile? {SLW medium}
+a) Free Wi-Fi and charging points
+b) A friendly, cozy vibe
+*c) Long wait times in busy restaurants
+d) Familiar and experimental dishes in one place
+= M6: pains include long waits, repetitive menus, pricey cafes, hygiene worries and noise.
+? Assertion (A): A strong value proposition directly relieves key pains and creates meaningful gains. {SLW hard}
++ Reason (R): Problem–solution fit means the offer answers what the customer actually needs.
+*a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+d) A is false, but R is true
+= M6 summary: customer first, problem–solution fit, clarity, differentiation, foundation for growth.
+? Assertion (A): The value of a product is decided by its price. {SLW hard}
++ Reason (R): The same product can carry very different value for two customers.
+a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+*d) A is false, but R is true
+= M6: the seller sets the price; the buyer's situation sets the value.
+
+## M7 · Business model canvas
+? M7 defines a business model as how an organization: {SLW easy}
+a) Competes with rivals
+b) Writes its business plan
+c) Raises funds
+*d) Creates, delivers and captures value
+= Osterwalder and Pigneur. Miss one verb and it is not a model.
+? How does M7 separate a business model from strategy? {SLW medium}
+a) They are the same thing
+b) Strategy is the nine blocks; the model is the plan
+*c) The model is the value-creating system; strategy is your choice of how to compete within it
+d) The model is for investors; strategy is for customers
+= M7, watch-first segment (HBR Explainer).
+? In Zepto's worked example, retail margin and Zepto Pass subscriptions are how it: {SLW easy}
+*a) Captures value
+b) Delivers value
+c) Creates value
+d) Positions value
+= Creates a network of dark stores; delivers in ten minutes with its own riders; captures through fees, margin and subscriptions.
+? Business Model Generation (2010) was written with a community of: {SLW medium}
+a) 45 practitioners from 470 countries
+b) 100 professors
+*c) 470 practitioners from 45 countries
+d) Stanford students only
+= M7: Osterwalder and Pigneur with 470 practitioners from 45 countries.
+? On the canvas, which part shows desirability? {SLW easy}
+a) The bottom row
+b) The left side (operational)
+*c) The right side (customer facing)
+d) Key partners only
+= M7: right = desirability, left = feasibility, bottom = viability.
+? Key partners, key activities and key resources together answer which question? {SLW easy}
+a) Do people want it?
+b) What should we charge?
+c) Is it sustainable?
+*d) Can we deliver it? (feasibility)
+= M7: the left side is the operation.
+? Which ideal stage does M7 give for a Business Model Canvas, as against a business plan? {SLW medium}
+a) Execution to scaling, while a plan suits ideation
+*b) Ideation to validation, while a plan suits execution to scaling
+c) Only after an IPO
+d) Only for bank loans
+= M7 summary: BMC = design thinking, lean, clarity; plan = strategic planning, formal, persuasion.
+? A typical business plan is how long, according to M7? {SLW easy}
+a) One page
+b) 5 pages
+*c) 20–50 pages
+d) 200 pages
+= M7: the canvas is one page drafted in hours; the plan is 20–50 pages of narrative.
+? Zomato serves diners and restaurants, two unrelated groups, on one platform. Which customer-segment shape is this? {SLW medium}
+a) Mass market
+b) Niche market
+*c) Diversified market
+d) Segmented market
+= M7: segmented = related groups with slightly different needs; diversified = unrelated groups.
+? Toothpaste and telecom companies serving one broad group are examples of a: {SLW easy}
+*a) Mass market
+b) Niche market
+c) Segmented market
+d) Diversified market
+= M7's four customer-segment shapes.
+? Swiggy One is mainly which customer relationship purpose? {SLW easy}
+a) Get
+b) Co-create
+c) Upsell
+*d) Keep
+= M7: a paid membership that removes delivery fees is a keep (retention) mechanism.
+? Which is the most scalable customer-relationship type listed in M7 (least hands-on)? {SLW medium}
+*a) Communities and co-creation
+b) Personal assistance
+c) Dedicated personal assistant
+d) Face-to-face sales
+= M7 orders them from most hands-on to most scalable: personal, dedicated, self service, automated, communities and co-creation.
+? Which are the five phases every channel has to carry? {SLW medium}
+*a) Awareness, evaluation, purchase, delivery, after sales
+b) Product, price, place, promotion, people
+c) Get, keep, upsell, refer, renew
+d) Ideate, concept, commit, validate, scale
+= M7: a gap in any phase leaks customers.
+? Flipkart owning its app, warehouses and Ekart is a channel choice that gives: {SLW medium}
+*a) More control, but more fixed cost
+b) Less control and lower cost
+c) No effect on cost
+d) An indirect, partner-run channel
+= M7 channels example.
+? Amul's processing plants and its trusted brand are which kinds of key resource? {SLW medium}
+a) Human and financial
+b) Physical and human
+c) Financial and intellectual
+*d) Physical and intellectual
+= M7: physical, intellectual (brand, patents, software, data), human, financial.
+? Swiggy's crucial key activity, per M7, is: {SLW easy}
+a) Cooking food
+b) Owning restaurants
+*c) Dispatch: which rider takes which order on which route
+d) Printing menus
+= Key activities fall into production, problem solving, platform or network.
+? Consulting firms and hospitals mainly perform which family of key activities? {SLW medium}
+a) Production
+*b) Problem solving
+c) Platform or network
+d) Distribution
+= M7: problem solving = new solutions for one client at a time.
+? Which is NOT one of M7's three reasons for key partnerships? {SLW medium}
+a) Economy of scale
+b) Resources you lack
+*c) Avoiding all competition
+d) Less risk and uncertainty
+= M7 also lists four kinds: strategic co-operation, joint venture, buyer–supplier, partnering with competitors.
+? Commission on each order is which kind of revenue stream? {SLW medium}
+a) Recurring
+*b) Transaction
+c) Licensing
+d) Lending
+= M7: revenue is transaction or recurring; subscriptions are recurring.
+? A company that accepts higher costs to deliver a premium experience has a ____ cost structure. {SLW easy}
+*a) Value-driven
+b) Cost-driven
+c) Variable
+d) Scope-based
+= M7: cost driven = low price is the proposition; value driven = premium.
+? Zepto's dark-store rent and its rider payouts are, respectively: {SLW medium}
+*a) Fixed and variable costs
+b) Variable and fixed costs
+c) Both variable
+d) Both fixed
+= M7: rent is paid whether or not you order; payouts are one per delivery.
+? One activity serving several products is called: {SLW medium}
+a) Economies of scale
+b) Variable cost
+*c) Economies of scope
+d) Cost driven
+= Economies of scale: unit cost falls as volume grows. Scope: one activity, several products.
+? How many revenue streams does M7 count for Netflix, Amazon and Swiggy respectively? {SLW medium}
+*a) 1, 3, 5
+b) 3, 1, 5
+c) 1, 5, 3
+d) 5, 3, 1
+= Netflix: tiered subscription. Amazon: Prime, seller commission, transaction fees. Swiggy: commission, delivery fees, Swiggy One, ads, Instamart margin.
+? A canvas whose key partners include homeowners, and whose customer segments also include homeowners, with booking fees from both sides, belongs to: {SLW medium}
+a) Uber
+b) Swiggy
+*c) Airbnb
+d) Amazon
+= M7 guess-the-company: the giveaway is homeowners as both partner and segment.
+? A canvas with NASA as a partner, launch pads and autonomous barges as resources, and launch fees as revenue belongs to: {SLW easy}
+a) ISRO
+b) Tesla
+*c) SpaceX
+d) Boeing
+= M7: harder; read the resources first.
+? According to M7, going digital changes the cost structure because: {SLW medium}
+a) Rent always rises
+*b) The cost of serving one more customer approaches zero
+c) Salaries disappear
+d) Channels become physical
+= M7 video: costs, channels and revenue (subscriptions at any scale) all change.
+? In Bill Gross's TED study of 200+ companies, the single biggest reason startups succeed was: {SLW medium}
+a) Idea
+*b) Timing
+c) Funding
+d) Team
+= M7 asks you to rank idea, team, business model, funding, timing before watching; timing came first.
+? M7's guest speaker Suresh Narasimha is associated with: {SLW easy}
+a) Zerodha and Rainmatter
+b) Meridiona AI
+c) Infosys and Narayana Health
+*d) telibrahma, CoCreate Ventures and PESU Venture Labs
+= PESIT 1996 alumnus who builds and funds deep-tech startups.
+? Assertion (A): Every key resource, activity and partner should exist to deliver the value proposition. {SLW hard}
++ Reason (R): The left side of the canvas serves the right side.
+*a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+d) A is false, but R is true
+= M7 segment 3 recap.
+? Assertion (A): A business plan is easier to change than a business model canvas. {SLW hard}
++ Reason (R): A canvas is a one-page, living document meant to be iterated.
+a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+*d) A is false, but R is true
+= M7: the plan is rigid once written; the canvas is easy to change.
+
+## M8 · Selling your idea and pitching
+? Which is a "logical" market, per M8? {SLW easy}
+a) A weekly sandhe
+*b) An online marketplace like Flipkart
+c) DMart
+d) KR Market
+= M8: physical (street market, retail store) vs logical (online marketplace, digital goods such as NFTs).
+? Zepto buys from farmers and FMCG brands and sells to you at 11 pm. M8 uses this to show that: {SLW medium}
+*a) Most companies are a buyer on one side and a seller on the other, in a value-exchange chain
+b) Zepto is only a seller
+c) Markets are always physical
+d) Farmers set the retail price
+= M8: a market facilitates a value-exchange chain (Apple too).
+? The four-box business model in M8's reflection is by: {SLW medium}
+a) Osterwalder and Pigneur
+*b) Johnson, Christensen and Kagermann (HBR, 2008)
+c) Steve Blank
+d) Byers, Dorf and Nelson
+= Its boxes: customer value proposition, profit formula, key resources, key processes.
+? Which is NOT one of the four market types? {SLW easy}
+a) Existing
+b) Re-segmented
+c) Clone
+*d) Saturated
+= M8 (Steve Blank): existing, re-segmented, new, clone.
+? Organic baby food within the general baby food market is an example of a: {SLW easy}
+a) New market
+*b) Re-segmented market
+c) Clone market
+d) Existing market
+= M8: re-segmented targets an overlooked subset with a tailored offer.
+? Ola, the app-taxi model from the US rebuilt for Indian cities, autos and cash, is a: {SLW easy}
+a) New market
+b) Re-segmented market
+*c) Clone market
+d) Existing market
+= M8 check-yourself: Zepto = re-segmented, Ola = clone, Ather = new, a new phone brand vs Samsung and Apple = existing.
+? Ather launching a smart electric scooter when almost nobody in India rode one entered a: {SLW easy}
+a) Re-segmented market
+b) Clone market
+c) Existing market
+*d) New market
+= M8: a new market creates a new class of customer or product.
+? Telemedicine (Practo, Apollo 24|7) within healthcare is M8's example of: {SLW medium}
+a) A clone market
+*b) A re-segmented market
+c) An existing market
+d) A new market
+= M8: re-segmented examples include SUVs, natural foods, rural connectivity, telemedicine.
+? "Customers who prefer to buy organic food" is which basis of segmentation? {SLW medium}
+*a) Psychographic
+b) Demographic
+c) Behavioural
+d) Geographic
+= M8: psychographic covers lifestyles, attitudes, personality.
+? "Customers wanting value for money" or loyalty status are which basis of segmentation? {SLW medium}
+a) Geographic
+*b) Behavioural
+c) Demographic
+d) Psychographic
+= M8: behavioural covers usage rate, benefits sought, loyalty, readiness to purchase.
+? In M8, "complete segmentation" means: {SLW easy}
+a) No segments
+b) Three segments
+c) Two unrelated segments
+*d) Every buyer is their own segment
+= M8: no segmentation → partial → complete.
+? M8 says a "big" market means: {SLW easy}
+a) Large size only
+b) High growth only
+*c) Large size and high growth
+d) Many competitors
+= M8: target a big market opportunity; it also attracts investors.
+? Market size can be measured in: {SLW easy}
+a) Money only
+b) Units only
+*c) Money (₹, $) or units (people, kWh, litres, cups)
+d) Number of competitors
+= M8: market size is your financial potential.
+? Amul's witty, topical hoardings featuring the Amul girl belong to which P? {SLW easy}
+a) Product
+b) Price
+c) Place
+*d) Promotion
+= Amul: one trusted brand (product), affordable small packs (price), village-to-doorstep cooperative (place), the Amul girl since 1966 (promotion).
+? Channels, inventory and geographic coverage belong to which P of the marketing mix? {SLW easy}
+a) Product
+*b) Place
+c) Price
+d) Promotion
+= M8's 4Ps.
+? TAM is the revenue you would earn if you captured: {SLW medium}
+a) Your target segment
+*b) 100% of the market, assuming no competition
+c) What you can reach with your current model
+d) What you can win in the short term
+= TAM → SAM (what you can serve) → SOM (what you can realistically capture soon).
+? In the Campus Bubbles example, SOM = 12,000 students × 20% regulars × 30 cups × ₹150. What is it? {SLW medium}
+a) ₹15 Cr
+b) ₹300 Cr
+*c) ₹1.08 Cr
+d) ₹10.8 Cr
+= 12,000 × 0.2 = 2,400 × 30 × ₹150 = ₹1,08,00,000. TAM was ₹300 Cr, SAM ₹15 Cr.
+? "20% of students will become regulars" in a market sizing is labelled a(n): {SLW medium}
+*a) Assumption
+b) Fact
+c) Extrapolation
+d) Projection error
+= M8: fact (12,000 students on campus), assumption (20% regulars), extrapolation (5 campuses by year 3).
+? Which is NOT one of M8's market-sizing tips? {SLW medium}
+*a) Always use the largest available number to impress investors
+b) Be specific about the time frame
+c) Label facts, assumptions and extrapolations
+d) Run pessimistic, realistic and optimistic scenarios
+= M8 also says: find a study that fits your model, or build a market model.
+? "We are three students who ran the busiest stall at last year's college fest" appeals mainly to: {SLW easy}
+a) Kairos
+b) Pathos
+c) Logos
+*d) Ethos
+= M8: ethos builds credibility; pathos creates connection; logos proves the point.
+? "In a two-week trial we sold 1,800 cups, and 40% of buyers came back" appeals mainly to: {SLW easy}
+a) Ethos
+b) Pathos
+*c) Logos
+d) None
+= Logos: data, structure, evidence.
+? The three sentences of a WOW statement, in order, are: {SLW medium}
+a) Team, traction, market
+b) Problem, solution, ask
+*c) Paint the picture, name the pain, say what you do
+d) Ethos, pathos, logos
+= M8: "Picture a world where…", who it is for and what hurts, then your product in plain words.
+? In the pitch deck, "traction" means: {SLW easy}
+a) Why you are doing this
+b) Who is on your team
+c) What you want the audience to do next
+*d) Numbers or proof that people want your product
+= M8's eight elements: motivation, problem, solution, traction, market, revenue model, team, call to action.
+? Which text colour does M8 warn fades into a black background? {SLW easy}
+a) White
+b) Yellow
+c) Light grey
+*d) Blue
+= M8: dark text on a light background is best; avoid blue on black and colour-blind pairs (red–green, blue–yellow).
+? Colours side by side on the colour wheel, calm and harmonious, are called: {SLW medium}
+a) Complementary
+b) Triad
+*c) Analogous
+d) Monochrome contrast
+= Complementary = opposite (strong contrast); triad = three evenly spaced.
+? How many pictures per slide does M8 recommend? {SLW easy}
+a) None
+*b) One or two
+c) Four to five
+d) As many as fit
+= M8: complex images divert attention; keep one transition style and consistent fonts.
+? Before an important pitch, M8 recommends carrying your deck as: {SLW easy}
+a) PowerPoint only
+b) Printed handouts only
+*c) A PDF, with a backup copy such as a USB drive
+d) A cloud link only
+= M8: test on the machine, reboot, prefer PDF, carry a backup, be ready to present without slides.
+? Which is a delivery tip from M8? {SLW easy}
+a) Read every slide aloud
+b) Apologise for shortcomings first
+c) Skip spell-checking to save time
+*d) Talk to the audience, not the slides, and leave time for Q&A
+= M8: face them, don't just read, never apologise, smile and move ahead.
+? Assertion (A): A startup should know its market type before planning sales. {SLW hard}
++ Reason (R): Sales, marketing and funding all differ by market type.
+*a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+d) A is false, but R is true
+= M8 (Steve Blank): market type is everything.
+? Assertion (A): SOM is usually larger than SAM. {SLW hard}
++ Reason (R): SOM is the part of SAM a company can realistically capture in the short term.
+a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+*d) A is false, but R is true
+= SOM is a portion of SAM, which is a portion of TAM: TAM ≥ SAM ≥ SOM.

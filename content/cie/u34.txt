@@ -1,0 +1,316 @@
+TITLE: CIE Prep Book Units 3–4
+COURSE: EIE-1 · Essentials of Innovation and Entrepreneurship I · PESU CIE
+H1: Units 3 and 4:<br>the offer, the model, the pitch, the money.
+INTRO: Every point of modules M6–M10, cut down to what the MCQs ask. Each card is one line; click it for the detail and, where it helps, a canvas or calculator you can play with.
+SPLIT: Unit 3 | M6 value proposition, M7 business model canvas, M8 markets, sizing and pitching. ;; Unit 4 | M9 cost, price, value and the language of finance (Stufone), M10 funding, equity and startup metrics.
+FILTER: Filter — try VPC, channels, TAM, ethos, COGS, break-even, SAFE, churn…
+JS: cie.js
+FOOT: Written from the 2026 EIE-1 module slides M6–M10 and the M7 and M10 guest-speaker slides. Worked numbers are the slides' own (Campus Bubbles, Stufone, the M10 metrics and dilution examples).
+=== start | Start here | Names, numbers and frameworks the MCQs pick from
+## facts | Names, numbers and frameworks | last-minute sheet
+> One row per name, number or list that a question can turn on.
+### Unit 3: M6 value proposition
+:: Value proposition :: A **bundle** of products and services that create value for a **specific customer segment** (Osterwalder and Pigneur)
+:: Desired vs perceived :: Desired = what the customer wants before buying · Perceived = what they believe they got after
+:: VPC :: Strategyzer. Customer profile (circle): jobs, pains, gains. Value map (square): products and services, pain relievers, gain creators
+:: 11 sources :: Newness, performance, customization, design, brand/status, price, cost reduction, risk reduction, accessibility, convenience/usability, getting the job done
+:: Positioning statement :: For (target) · Who (need) · (Product) is a (category) · That (benefit) · Unlike (alternative) · Our product (differentiation)
+:: Tesla Roadster :: For wealthy car lovers… delivers **unprecedented performance without damaging the environment**. Unlike Ferrari and Porsche
+:: Apple :: "Think different": innovation, simplicity, user experience; a value proposition as an attitude
+:: Quick commerce share :: Blinkit ~45–50% · Instamart and Zepto ~20–25% each (Redseer, 2026)
+### Unit 3: M7 business model canvas
+:: Business model :: How an organization **creates, delivers and captures** value (Osterwalder and Pigneur, *Business Model Generation*, 2010; 470 practitioners, 45 countries)
+:: Nine blocks :: Key partners, key activities, key resources, value propositions, customer relationships, channels, customer segments, cost structure, revenue streams
+:: DFV on the canvas :: Desirability = right side · Feasibility = left side · Viability = bottom row
+:: BMC vs plan :: BMC: one page, hours, living, design-thinking mindset, ideation→validation · Plan: 20–50 pages, weeks, for investors and banks, execution→scaling
+:: Revenue streams :: Netflix 1 (tiered subscription) · Amazon 3 · Swiggy 5
+:: Bill Gross (TED) :: The single biggest reason startups succeed, of idea, team, business model, funding, **timing**
+:: Guest speaker :: **Suresh Narasimha** (PESIT 1996): founder-CEO telibrahma, CoCreate Ventures (pre-seed), PESU Venture Labs
+### Unit 3: M8 markets and pitching
+:: Market :: A logical or physical place where buyers and sellers interact
+:: Four market types :: Existing, re-segmented, new, clone (Steve Blank: market type is everything)
+:: Four-box model :: Customer value proposition, profit formula, key resources, key processes (Johnson, Christensen, Kagermann, HBR 2008)
+:: Segmentation bases :: Geographic, demographic, behavioural, psychographic
+:: 4Ps :: Product, Price, Place, Promotion. Amul girl hoardings since 1966
+:: TAM / SAM / SOM :: Total addressable · Serviceable addressable · Serviceable obtainable (target) market
+:: Big market :: Big = large size **and** high growth
+:: Ethos / pathos / logos :: Credibility · emotional connection · logic and data
+:: WOW statement :: ≤ 3 sentences, ≤ 30 seconds, visual language
+:: Pitch deck :: Motivation, problem, solution, traction, market, revenue model, team, call to action
+:: Guy Kawasaki :: 10-20-30: 10 slides, 20 minutes, 30-point font. Also 5×5: ≤ 5 bullets of ≤ 5 words (slides: 10 words)
+### Unit 4: M9 finance
+:: Quotes :: Buffett: "Price is what you pay, value is what you get"; "Accounting is the language of business" · Alan Shugart (Seagate): "Cash flow is more important than your mother" · Paul Graham (YC)
+:: Why startups fail :: No market need 42% · ran out of cash 29% (#2) · 70% of 431 VC-backed shutdowns since 2023 ran out of capital
+:: Who decides :: Price: buyer and seller · Cost: seller and suppliers · Value: buyer alone
+:: Revenue models :: Product sales (boAt), subscription (Netflix), usage (AWS), advertising (YouTube), transaction fee (Razorpay)
+:: Statements :: Balance sheet = a photo (one moment) · Income statement (P&L) = a video (a period) · Cash flow = real cash in and out
+:: FY25 losses :: Swiggy revenue ₹15,227 cr, net loss ₹3,117 cr · Zepto sales ₹9,669 cr, loss ₹3,367 cr
+:: Stufone :: Budget ₹1.08 Cr · COGS ₹10,000 × 1,000 = ₹1 Cr · price ₹12,000 (20% markup) · break-even **400** phones · net profit ₹17 L
+### Unit 4: M10 funding and metrics
+:: Funding stages :: Bootstrapping → angel / pre-seed → seed → Series A, B, C… → IPO
+:: Valley of death :: The early loss-making dip before break-even, funded by angels, friends and family
+:: Non-equity vs equity :: Non-equity: bootstrapping, debt/bank loans, (government grants: non-dilutive) · Equity: angels, VCs, private equity, public markets
+:: Convertible note :: Debt that can convert to equity: interest and maturity usually apply; valuation deferred
+:: SAFE :: Simple Agreement for Future Equity: not debt, generally no interest or maturity; equity at the next priced round (Y Combinator)
+:: Equity types :: Founders', investor, employee (ESOPs)
+:: Vesting / dilution / exit :: Earn equity over time · stake shrinks as new shares are issued · cash out through acquisition or IPO (or a buyback)
+:: Healthy LTV:CAC :: **3 : 1 or more**
+:: NPS bands :: Promoters 9–10 · passives 7–8 · detractors 0–6
+:: Guest speaker :: **Murli Thirumale**: IIT BHU, Kellogg MBA, HP, Citrix, Dell, Portworx CEO, Pure Storage; co-founder of The Well Spring Project
+
+=== unit3 | Unit 3 · Value proposition, business model and pitching | M6–M8
+## u3-m6 | M6 · Value proposition | value | M6 Value proposition
+> What value means to a customer, the canvas that designs an offer around it, and the statement that positions it.
+@ Value | definition | In business: what something is worth to the person paying for it
+- Value has economic, social, art, entertainment… senses; M6 uses only the business one.
+- Settings: startup (searching, Zepto 2021), enterprise (Tata, Infosys), SME (the cafe), intrapreneurship (new things inside an existing company).
+@ Desired vs perceived value | two faces | Desired before buying, perceived after; the gap drives bad reviews and churn
+- Desired: the value a customer wants (groceries before bed at 11 pm).
+- Perceived: the value they believe they received (arrived in 12 minutes, nothing missing: worth it).
+@ Customer value | four points | Useful to the customer, not only money, varies by customer, independent of price
+- Usefulness to the customer, not cleverness to build.
+- Not limited to money: time saved, effort, status, safety, peace of mind.
+- Varies by customer: Zepto at 1 am for a hosteller = very high; for a shopkeeper next to a market ≈ zero. So every canvas starts with one segment.
+- Price moves with the market; value can stay put (fuel price vs getting to class on time).
+@ Value proposition | definition | A bundle of products and services that create value for a specific customer segment
+- Bundle: rarely one feature. Create value: must remove a pain or produce a gain. Specific segment: a proposition for everybody is for nobody.
+- Price ≠ value: wood → ₹2000 toy (skill, design, story); tanpura vs app (app wins for a 6 am hostel practice); electric toothbrush (big value only for braces or arthritis).
+- Apple "Think different": the proposition can be an attitude (innovation, simplicity, user experience). Zepto sells **ten minutes**, not groceries.
+@ Eleven sources | Osterwalder | Newness, performance, customization, design, brand, price, cost and risk reduction, accessibility, convenience, job done
+- Newness (UPI) · performance (Ather, Ola) · customization (Lenskart) · design (Apple) · brand/status (Royal Enfield) · price (Jio).
+- Cost reduction (Zoho) · risk reduction (Spinny buyback) · accessibility (Zerodha) · convenience/usability (Swiggy) · getting the job done (Urban Company).
+- **Economies of scale** is not a source of value proposition (it is a cost-structure idea).
+@ Five builder questions | write it | Which problem, which needs, what value, why choose us, what offer per segment
+- Which one of our customer's problems are we helping to solve? (the key guiding question)
+- Which needs are we satisfying? What value do we deliver? **Why should the customer choose us?** (the hardest; investors ask it first) What do we offer each segment?
+@ Value Proposition Canvas | Strategyzer | Customer profile (jobs, pains, gains) on the right; value map on the left; fit between them | vpc
+- Fill the **right side first**: describe the customer without mentioning your product.
+- Customer jobs: what they are trying to get done (functional, social, personal, emotional). Pains: problems, risks, obstacles. Gains: outcomes and benefits wanted.
+- Value map: products and services; **pain relievers** (how the offer removes key pains); **gain creators** (how it creates gains).
+- Fit is checkable: every left item points at a right item. A left item pointing at nothing is a feature you built for yourself.
+- Examples: Tesla, Airbnb, Uber canvases; Namma Blend Cafe (the module's case).
+@ Positioning statement | template | For, Who, (Product) is a, That, Unlike, Our product
+- For (target customer) · Who (need) · (Product name) is a (category) · That (benefit) · Unlike (primary competitive alternative) · Our product (primary differentiation).
+- Most founders stall on **Unlike**; if you cannot name the alternative you don't know your market.
+- Tesla Roadster: for wealthy individuals and car lovers who want an eco-friendly high-end sports car; an electric automobile that delivers unprecedented performance without damaging the environment; unlike Ferrari and Porsche, fantastic mileage, performance and no direct emissions.
+@ Positioning map | two axes | Plot competitors on the two dimensions your buyer actually decides on
+- Axes = two important attributes you choose (style vs performance puts Ferrari top; price vs reliability flips it to Hyundai, Toyota).
+- Change the axes and the leader changes. Plot competitors first, then yourself.
+- Same square as a bigger player (Zepto, Instamart, Blinkit) means a fight on execution and capital, not value.
+@ Namma Blend Cafe | case | A 30-seat Banashankari cafe: South Indian comfort food plus light continental
+- Primary segment: young professionals 22–35 nearby; secondary: students; occasional: families. One canvas per segment.
+- Value proposition: a fusion of South Indian comfort food and continental dishes in a cozy, affordable cafe with Wi-Fi.
+- M6 takeaways: customer first, problem–solution fit, clarity, differentiation, a foundation for growth.
+
+## u3-m7 | M7 · Business model canvas | business model | M7 Business model canvas
+> How an organization creates, delivers and captures value, laid out on one page in nine blocks.
+@ Business model | definition | How an organization creates, delivers and captures value
+- Osterwalder and Pigneur, *Business Model Generation* (2010), written with 470 practitioners from 45 countries.
+- Business model = the system that creates value and captures some back as revenue. **Strategy** = your choice of how to compete, whom to serve, what to do differently.
+- Zepto: creates (dark stores) → delivers (10 minutes, own riders) → captures (fees, retail margin, Zepto Pass).
+@ Canvas vs business plan | contrast | Canvas: one living page in hours; plan: 20–50 pages for funders
+- BMC: visualise and design the logic; one page, nine blocks; hours; easy to change; for idea validation, pitches, classrooms; design-thinking mindset; ideation → validation.
+- Business plan: document and justify; 20–50 pages; weeks; rigid; for investors, banks, government; strategic planning; execution → scaling.
+- Complementary: start on the canvas, write the plan when someone with money asks.
+@ The nine blocks | layout | Right side is the customer, left side the operation, bottom row the money
+- Right: customer segments, value propositions (centre), customer relationships, channels → **desirability**.
+- Left: key partners, key activities, key resources → **feasibility**.
+- Bottom: cost structure, revenue streams → **viability**. Innovation needs all three.
+~ bmc | Business Model Canvas | Click a block for what it holds and an example; the lenses light up desirability, feasibility and viability
+@ Customer segments | block | Mass, niche, segmented or diversified market
+- Mass: one broad group (telecom, toothpaste). Niche: narrow group (gear for pro athletes). Segmented: related groups with slightly different needs. Diversified: two unrelated groups.
+- Zomato serves diners and restaurants, each needing its own value proposition.
+@ Value propositions | block | The eleven sources; strong propositions pick one or two
+- Zepto: same products, same shelves, no lower price: the proposition is convenience.
+@ Customer relationships | block | Get, keep, upsell; from personal assistance to co-creation
+- Get = acquisition, keep = retention, upsell = more sales per customer.
+- Types: personal assistance, dedicated personal assistant, self service, automated services, communities, co-creation.
+- Swiggy One: a membership that keeps you (retention).
+@ Channels | block | Five phases: awareness, evaluation, purchase, delivery, after sales
+- Direct or indirect, owned or partner-run. A gap in any phase leaks customers.
+- Flipkart owns its app, warehouses and Ekart: more control, more fixed cost.
+@ Key resources | block | Physical, intellectual, human, financial
+- Amul: plants and cold chain (physical) plus a trusted brand (intellectual). Test: remove it, does the proposition stand?
+@ Key activities | block | Production, problem solving, platform or network
+- Production (manufacturing), problem solving (consulting, hospitals), platform/network (marketplaces). Swiggy's crucial activity is dispatch.
+@ Key partners | block | Strategic co-operation, joint venture, buyer–supplier, partnering with competitors
+- Reasons: economy of scale, resources you lack, less risk and uncertainty.
+- Zepto doesn't own the brands, the buildings or the payment rails.
+@ Revenue streams | block | Product sale, usage, subscription, lending/renting, licensing, commission
+- Transaction or recurring. Zomato: commission, advertising, membership.
+- Netflix runs one stream (tiered subscription), Amazon three (Prime, seller commission, transaction fees), Swiggy five (commission, delivery fees, Swiggy One, ads, Instamart margin).
+@ Cost structure | block | Cost driven or value driven; fixed and variable; economies of scale and scope
+- Cost driven: low price is the proposition. Value driven: accept higher cost for a premium experience.
+- Fixed (rent, salaries) vs variable (per unit). Scale: unit cost falls with volume. Scope: one activity serves several products.
+- Zepto: dark-store rent fixed, rider payouts variable.
+@ Canvases in the wild | read them | Read right, then left, then bottom; the left side serves the right
+- The canvas is a living document: update it from customer discovery. Untouched for six months = untested.
+- Netflix: content, recommendation algorithm, subscriptions. Tesla: EV and battery know-how, Panasonic, galleries. Swiggy: rider network, dispatch tech.
+- Guess-the-company: homeowners as both partner and segment, booking fees from both sides → **Airbnb**; NASA, launch pads, barges, launch fees → **SpaceX**.
+- Going digital: cost to serve one more customer → near zero; channels stop being physical; subscriptions practical at any scale.
+- Bill Gross (TED, 200+ companies): **timing** beats team, idea, business model and funding.
+@ Guest speaker | M7 | Suresh Narasimha: builds and funds deep-tech startups
+- PESIT B.Tech 1996; Siemens, Wipro; founder-CEO of telibrahma (2004–15); Sensara, CoCreators, Just Books; CoCreate Ventures (pre-seed, 2016–); PESU Venture Labs (2020–).
+
+## u3-m8 | M8 · Selling your idea and pitching | markets, pitch | M8 Markets and pitching
+> Who your market is, how big it is, and how to persuade investors, customers and recruits.
+@ Market | definition | A logical or physical place where buyers and sellers interact
+- Physical: street market (sandhe, KR Market), retail store (DMart). Logical: online marketplace (Flipkart), digital goods (NFTs).
+- A market facilitates delivery of the value proposition; it is a value-exchange chain. Most firms are a buyer on one side and a seller on the other (Apple, Zepto).
+- Running case: Campus Bubbles, a bubble tea stall for students.
+- Reflection: four-box business model (customer value proposition, profit formula, key resources, key processes; Johnson, Christensen, Kagermann, HBR 2008).
+@ Four market types | Steve Blank | Existing, re-segmented, new, clone: the type changes sales, marketing and funding
+- **Existing**: established product, familiar customers (Apple vs Samsung, Starbucks vs local cafes; Jio vs Airtel, SBI vs HDFC).
+- **Re-segmented**: target an overlooked subset with a tailored offer (organic baby food, SUVs, telemedicine). Zepto: same groceries, 10 minutes.
+- **New**: a new category for an unmet need, first-mover advantage (Apple I, ride-sharing, EVs, online grocery). Ather when almost nobody rode e-scooters.
+- **Clone**: a proven model in a new geography (McDonald's abroad; Amazon → Flipkart, Uber → Ola, PayPal → Paytm). Adapt, don't copy (cash on delivery).
+- Market type affects market size, cost of entry, launch type, competitive barriers; sales model, margins, sales cycle; customer needs, adoption, positioning; capital and time to profitability.
+@ Segmentation | bases | Geographic, demographic, behavioural, psychographic
+- Geographic: region, urban/rural. Demographic: age, gender, occupation, socio-economic group. Behavioural: usage rate, benefits sought, loyalty, readiness. Psychographic: lifestyle, attitudes, personality.
+- No segmentation → partial → complete (every buyer a segment). Steve Blank: customers don't exist to buy; you exist for them.
+@ Market size | sizing | Target a big market: large size and high growth
+- Market size is your financial potential, in money (₹) or units (people, kWh, cups); it drives cost and revenue.
+- Sizing is part science, part art.
+@ Marketing mix | 4Ps | Product, Price, Place, Promotion: they should tell one story
+- Product (features, quality, branding, packaging), Price (strategy, competitor pricing, payment terms), Place (channels, inventory, coverage), Promotion (ads, PR, discounts).
+- Amul: one trusted brand, affordable small packs, village-to-doorstep cooperative chain, the Amul girl (since 1966).
+@ TAM, SAM, SOM | rings | Total addressable → serviceable addressable → serviceable obtainable
+- **TAM**: all revenue if you captured 100% of the market, no competition.
+- **SAM**: the part your model, products and geography can realistically serve.
+- **SOM** (target market): the part of SAM you can realistically capture soon; the most realistic estimate.
+- Example: mobile healthcare apps → for seniors → for seniors in retirement homes.
+- Campus Bubbles: TAM ₹300 Cr (10 lakh students × ₹3,000) → SAM ₹15 Cr (5 campuses, 50,000) → SOM ₹1.08 Cr (12,000 × 20% × 30 cups × ₹150).
+- Tips: find a matching study, run pessimistic/realistic/optimistic scenarios, state the time frame, label facts vs assumptions vs extrapolations.
++ SOM = 12,000 × 0.20 × 30 × ₹150 = ₹1,08,00,000
+@ Why pitch | pitching | To persuade: often the first impression of your business
+- Persuading and selling, first impression, building trust before a track record, engaging investors, customers and recruits.
+@ Modes of persuasion | Aristotle | Ethos (credibility), Pathos (connection), Logos (proof)
+- Ethos: expertise, trust, authority, values ("we ran the busiest fest stall").
+- Pathos: storytelling, emotion, needs, passion ("that 3 pm slump between labs").
+- Logos: data, structure, evidence, clarity ("1,800 cups in two weeks, 40% came back"). A strong pitch uses all three.
+@ WOW statement | one-liner | Answer "what does your startup do?" in ≤ 3 sentences, ≤ 30 seconds
+- Simple, visual language anyone understands. Paint the picture → name the pain → say what you do.
+- "Picture a world where diagnoses are more accurate… our AI-driven startup is the compass guiding us there." Zepto: groceries in minutes.
+@ Pitch deck | eight elements | Motivation, problem, solution, traction, market, revenue model, team, call to action
+- Traction: numbers or proof people want it. Market: customers, size, competitors. Call to action: what the audience should do next.
+@ Slides that work | design | 5×5 text, 10-20-30, dark on light, 1–2 pictures, face the audience
+- Text: no walls of text. 5×5 rule: ≤ 5 bullets, ≤ 5 (to 10) words each. Guy Kawasaki's **10-20-30**: 10 slides, 20 minutes, 30 pt minimum.
+- Colour: dark text on light background; avoid garish backgrounds, blue on black, colour-blind pairs (red–green, blue–yellow). Palettes: complementary, analogous, triad.
+- Pictures: 1–2 per slide, one transition style, consistent fonts, minimal animation.
+- Before going live: test on the machine, reboot, prefer PDF, carry a backup, be ready without slides.
+- Delivery: talk to the audience not the slides, don't just read, never apologise, check spelling, leave time for Q&A.
+
+=== unit4 | Unit 4 · Finance for startups | M9–M10
+## u4-m9 | M9 · Finance for startups I | finance | M9 Finance I
+> The language of numbers: cost, price and value, the core terms, the three statements, and one case to break-even.
+@ Why finance matters | numbers | Cash decides survival: running out of cash is the #2 failure reason
+- Buffett: accounting is the language of business. Shugart: cash flow matters more than your mother. Paul Graham: ignoring finances is the biggest founder mistake.
+- CB Insights: no market need 42%, ran out of cash 29%, not the right team 23%. 70% of 431 VC-backed shutdowns since 2023 ran out of capital.
+- Finance lets you decide with data, manage profitably, chart growth (new customers, repeat customers, more per customer).
+@ Cost, price, value | three words | Cost to make it, price the customer pays, value the customer gets
+- Canteen chai: cost ₹12, price ₹20, value = ten warm minutes with friends.
+- Price decided by buyer and seller; cost by seller and suppliers; **value by the buyer alone**.
+- Net value can be negative (pay ₹1,000 for something worth ₹800 → −₹200, they don't return). Raise value with quality, experience, service, deeper pain solved.
+- People pay above cost for experience (iPhone), time (quick commerce fees), deadlines (a 24/7 print shop).
++ Price = Cost + Profit · ₹12 + ₹8 = ₹20
++ Revenue = Price × Customers · ₹20 × 250 = ₹5,000 a day
++ Net value = Value − Price
+@ Revenue models | how | Product sales, subscription, usage, advertising, transaction fee
+- Product sales (boAt), subscription (Netflix), usage (AWS), advertising (YouTube: free for users), transaction fee (Razorpay). Most companies mix (Swiggy: commission, delivery fees, ads).
+@ Balance-sheet terms | equation | Assets − Liabilities = Owner's equity
+- Assets: current (cash, stocks/bonds, inventory, receivables) and fixed (property, plant, equipment).
+- Liabilities: debts: payables to suppliers, loans, income tax.
+- Equity: owners' capital plus retained earnings. ₹1,00,000 − ₹40,000 = ₹60,000.
+@ Income-statement terms | top to bottom | Revenue − COGS = gross profit − OPEX = operating profit − interest, tax = net income
+- Revenue: all sales before expenses. COGS: direct cost of what you sell (materials, labour, manufacturing).
+- OPEX: running costs (rent, salaries, utilities, marketing), not COGS.
+- Operating margin = operating profit ÷ revenue. Net income = the bottom line.
+- Bubble tea stall: ₹40,000 − ₹20,000 = ₹20,000 gross; − ₹8,000 OPEX = ₹12,000 operating; margin 30%.
++ Operating margin = ₹12,000 ÷ ₹40,000 = 30%
+@ Three statements | photo, video, cash | Balance sheet = position at a moment; income statement = profit over a period; cash flow = real cash
+- Balance sheet: assets, liabilities, equity at one point in time (a photo).
+- Income statement (P&L): revenue, expenses, profit or loss over a month or year (a video).
+- Cash flow statement: cash in and out for operations, investing, financing. Revenue is not cash; cash keeps you alive.
+- FY25: Swiggy revenue ₹15,227 cr with net loss ₹3,117 cr (but ₹6,695 cr cash); Zepto sales ₹9,669 cr, loss ₹3,367 cr. Big revenue can still mean a loss.
+@ Stufone | case study | A student phone from ₹1.08 Cr budget to break-even at 400 phones | bep
+- Budget: design ₹5 L + prototyping ₹3 L + manufacturing 1,000 phones ₹1 Cr = **₹1.08 Cr** before the first sale; own funds (bootstrapped) or investors (for a share).
+- COGS = ₹10,000 × 1,000 = ₹1 Cr (materials, manufacturing; not design, rent, salaries, marketing).
+- Price = ₹10,000 + 20% markup = ₹12,000 → revenue 1,000 × ₹12,000 = ₹1.2 Cr.
+- Break-even = ₹8,00,000 ÷ (₹12,000 − ₹10,000) = **400 phones**; phones 401–1,000 are profit.
+- Income statement: ₹1.2 Cr − ₹1 Cr = ₹20 L gross; − ₹3 L OPEX = **₹17 L net profit** (₹9 L if the ₹8 L design cost is charged to the same period).
++ Break-even units = Fixed costs ÷ (Selling price − Cost per unit)
+@ Your own forecast | activity | Revenue = units × price, then costs, then a 3-year forecast P&L
+- Tutoring app: 200 users × ₹99 = ₹19,800 a month = ₹59,400 a quarter = ₹2,37,600 in Year 1.
+- Costs = operational (rent, salaries, IT) + product/service (unit cost × units, delivery, marketing).
+- Then ask: profitable? how long to break even? what decisions follow?
+
+## u4-m10 | M10 · Finance for startups II | funding | M10 Finance II
+> Startup stages and where the money comes from, equity and what happens to it, and the metrics investors watch.
+@ Should you raise funds? | checklist | Committed team, traction, market validation, financial homework, a plan for the money
+- Yes to most of these → raise with confidence.
+- YC (Brad Flora) fundraising myths: raising is glamorous, must raise before starting, must be impressive, it is complicated, means losing control, needs a fancy network, rejection = bad startup.
+@ Funding vs stage | curve | Seed (angels, F&F) → valley of death → early stage (VCs, Series A, B) → later stage → IPO
+- Seed capital: angels, friends and family, through the **valley of death** to break-even.
+- Early stage: VCs (Series A, B). Later stage: Series C, mezzanine, acquisitions, mergers, strategic alliances. Then IPO and the public market (secondary offers).
+- Rounds: bootstrapping → angel/pre-seed → seed → Series A, B, C…
+@ Non-equity vs equity | categories | Bootstrapping and loans keep ownership; angels, VCs, PE and IPOs sell it
+- Non-equity: self-finance/bootstrapping, debt/bank finance (repaid with interest).
+- Equity: angel financing, venture capital, private equity (mature companies), public stock markets (IPO).
+@ Sources | six | Personal savings, crowdfunding, angels, VCs, incubators/accelerators, government grants
+- **Bootstrapping**: grow on personal resources and operating income; cash is the constraint, customers the validation.
+- **Crowdfunding**: small amounts from many people online = financing + market validation + community.
+- **Angels**: individuals investing their own money early for equity = capital + expertise + network.
+- **VCs**: professional firms, larger amounts for equity, active in strategy, expect high returns.
+- **Incubator** helps you build (longer, flexible: mentoring, space); **accelerator** helps you grow faster (structured, time-bound, often seed money).
+- **Government grants**: funding, subsidies, mentoring, often without giving up equity (non-dilutive); for R&D, deep tech, social impact.
+@ Convertible note vs SAFE | instruments | Both defer valuation; a note is debt with interest and maturity, a SAFE is not
+- Convertible note: starts as a loan, converts to equity later = money now + valuation later + conversion. Usually interest and a maturity date.
+- SAFE (Simple Agreement for Future Equity): money now for equity at the next priced round; **not debt**, generally no interest or maturity.
+@ Equity | ownership | A percentage of the company; founders', investor and employee equity
+- Own 100%; an angel invests ₹10 lakh for 10% → founder 90%, angel 10%; both gain if value rises.
+- Founders' equity (for IP, ideas, expertise), investor equity (for capital), employee equity (ESOPs, to attract and keep talent).
+- **Vesting**: equity earned over time or on milestones, for long-term commitment.
+@ Dilution | rounds | New shares shrink every existing percentage, not necessarily its value | dil
+- Founders 50/50 → Round 1 investor 20% (₹10 lakh) → founders 40/40 → Round 2 investor 25% → founders 30/30, investor 1 15%.
+- Founders collectively 100% → 80% → 60%. Each round multiplies existing stakes by (1 − new stake).
+- Balance raising enough capital against keeping meaningful ownership and control.
+@ Exit | cash out | Acquisition or IPO turns shares into cash; also buybacks and employee exits
+- Employee: 0.5% ESOPs, company acquired for ₹1,000 Cr → ₹5 Cr.
+- Share buyback: the company buys back shares (1% at ₹50/share) for early employees and investors.
+- VC exit: ₹10 Cr for 20%, acquired at ₹500 Cr → ₹100 Cr. Routes: acquisition (trade sale) or IPO.
+@ Unit economics | metrics | CAC, LTV and their ratio: healthy when LTV ≥ 3 × CAC | met
+- CAC = total marketing spend ÷ new customers = ₹1,00,000 ÷ 1,000 = ₹100.
+- LTV = revenue per month × 12 × years = ₹200 × 12 × 2 = ₹4,800.
+- LTV : CAC = 4,800 : 100 = 48 : 1 (3 : 1 or more is healthy).
+@ Retention, conversion, burn | metrics | Churn = 100% − retention; burn = expenses − revenue; runway = cash ÷ burn
+- Retention = customers at end ÷ at start × 100 = 85 ÷ 100 = 85% → churn 15%. Higher retention is better.
+- Conversion = conversions ÷ visitors × 100 = 50 ÷ 1,000 = 5%.
+- Monthly burn = ₹15 L expenses − ₹5 L revenue = ₹10 L. Runway = ₹60 L ÷ ₹10 L = 6 months (₹1 Cr → 10 months).
+@ NPS | metric | Net Promoter Score = % promoters − % detractors
+- "How likely are you to recommend us?" 0–10. Promoters 9–10, passives 7–8, detractors 0–6.
+- 50% − 20% = **+30**. Higher NPS = happier customers, more word of mouth.
+@ Guest speaker | M10 | Murli Thirumale: serial entrepreneur and tech executive
+- B.Tech IIT BHU, MBA Kellogg (1984); GM at Hewlett-Packard; Net6, Citrix, Dell, CEO of Portworx; GM at Pure Storage; co-founder of The Well Spring Project.
+
+## u4-sheet | Formula sheet | Unit 4 | Formulas
+> Every formula in M9 and M10 with the slides' own numbers.
+$ Price | Cost + Profit ;; ₹12 + ₹8 = ₹20
+$ Revenue | Price × units (customers) ;; ₹20 × 250 = ₹5,000
+$ Net value | Value − Price (buyer decides; can be negative)
+$ Balance sheet | Assets − Liabilities = Equity ;; ₹1,00,000 − ₹40,000 = ₹60,000
+$ Gross profit | Revenue − COGS ;; ₹40,000 − ₹20,000 = ₹20,000
+$ Operating profit | Gross profit − OPEX ;; ₹20,000 − ₹8,000 = ₹12,000
+$ Operating margin | Operating profit ÷ Revenue × 100 ;; 12,000 ÷ 40,000 = 30%
+$ Net income | Operating profit − interest − taxes − other charges
+$ Break-even | Fixed costs ÷ (Price − Cost per unit) ;; ₹8,00,000 ÷ ₹2,000 = 400 units
+$ Markup price | Cost × (1 + markup) ;; ₹10,000 × 1.2 = ₹12,000
+$ CAC | Marketing spend ÷ New customers ;; ₹1,00,000 ÷ 1,000 = ₹100
+$ LTV | Revenue per month × 12 × years ;; ₹200 × 12 × 2 = ₹4,800
+$ LTV : CAC | ≥ 3 : 1 is healthy ;; 4,800 : 100 = 48 : 1
+$ Retention / churn | End ÷ Start × 100; churn = 100% − retention ;; 85 ÷ 100 = 85%, churn 15%
+$ Conversion | Conversions ÷ Visitors × 100 ;; 50 ÷ 1,000 = 5%
+$ Burn | Monthly expenses − Monthly revenue ;; ₹15 L − ₹5 L = ₹10 L
+$ Runway | Cash ÷ Monthly burn ;; ₹60 L ÷ ₹10 L = 6 months
+$ NPS | % promoters (9–10) − % detractors (0–6) ;; 50 − 20 = +30
+$ Dilution | New stake = old stake × (1 − new investor %) ;; 40% × (1 − 0.25) = 30%
+$ Implied valuation | Investment ÷ stake (post-money) [[beyond slides]] ;; ₹10 L ÷ 10% = ₹1 Cr

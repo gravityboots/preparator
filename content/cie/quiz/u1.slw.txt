@@ -1,0 +1,362 @@
+#! src: Written from the module slides | EIE1-M0 … M3 module PDFs | MCQs written here for the Unit 1 points the self-evaluations, question bank and sample paper do not ask
+=== 1
+
+## M0 · CIE and the EIE course
+? What score must you get in a module's self-assessment to unlock the next module? {SLW easy}
+a) 50%
+b) 60%
+*c) 70%
+d) 100%
+= M0 course mechanics: clear 70% in the module-level self-assessment to unlock the next module.
+? How is EIE-1 graded? {SLW easy}
+a) ISA-1 25%, ISA-2 25%, ESA 50%
+b) ISA-1 10%, ISA-2 10%, ESA 50%, CIE Spark 30%
+c) ISA-1 20%, ISA-2 20%, ESA 60%
+*d) ISA-1 20%, ISA-2 20%, ESA 50%, CIE Spark 10%
+= M0: ISA-1 20%, ISA-2 20%, ESA 50%, CIE Spark 10%.
+? CIE Spark is: {SLW easy}
+a) EIE-II's prototype-building ideathon
+*b) EIE-I's department-level pitch event
+c) A national hackathon run by the Government of India
+d) PESU's seed-funding programme
+= M0: Spark is EIE-I's department pitch event (worth 10%). Ignite is EIE-II's; Smart India Hackathon is national; Venture Labs funds.
+? The weekly offline EIE sessions are best described as: {SLW easy}
+a) A repeat of the recorded lecture
+b) Only for the ISA revision
+*c) Case-study discussions, AMAs and peer sharing on modules already watched
+d) Optional coding labs
+= M0: all lecture content is pre-recorded; the 1-hour offline sessions are case studies, Ask Me Anything and peer sharing, not a repeat.
+? Juicero, which raised $120 million for a WiFi-connected juice press, is used in M0 to show that: {SLW medium}
+a) Hardware startups need more funding
+b) Investors avoid kitchen appliances
+*c) A solution nobody needs fails, however well funded: start from a real problem
+d) Subscription models always work
+= M0: a reporter squeezed the juice packet by hand. Talk to people who actually have the problem before building.
+? Which statement is a problem, not an idea, in the sense M0 uses? {SLW medium}
+*a) "Hostel first-years run out of money before month end"
+b) "An app that helps students track attendance"
+c) "A chatbot for the canteen"
+d) "A smart water bottle"
+= M0: a problem names people and a situation that goes wrong, with the solution still open; the others are solutions nobody asked for.
+? Which is NOT one of EIE's learning outcomes? {SLW easy}
+a) Master the idea-to-market process
+*b) Register a company with the Ministry of Corporate Affairs
+c) Understand venture business fundamentals
+d) Build a network of like-minded collaborators
+= M0 outcomes: practise the skillset, master idea-to-market, seize opportunities, understand venture fundamentals, build a network.
+
+## M1 · Introduction to entrepreneurship
+? "Doing much more than seems reasonable with much less than seems possible" is a definition of entrepreneurship from: {SLW easy}
+*a) Stanford Technology Ventures Program
+b) Steve Blank
+c) The EU EntreComp framework
+d) DPIIT
+= M1 quotes STVP for this line; EntreComp's definition is acting on ideas and opportunities to create value for others.
+? Bill Aulet's formula for innovation is: {SLW easy}
+*a) Innovation = Invention × Commercialization
+b) Innovation = Invention + Commercialization
+c) Innovation = Idea × Technology
+d) Innovation = Creativity + Entrepreneurship
+= M1 (MIT, Disciplined Entrepreneurship): multiplication, so if either side is zero the result is zero.
+? An inventor builds a brilliant device but finds no way to sell it to anyone. By Aulet's formula, its innovation value is: {SLW medium}
+*a) Zero, because commercialization is zero
+b) Half of its potential
+c) High, because the invention is brilliant
+d) Equal to its patent value
+= Innovation = Invention × Commercialization; a great invention nobody can buy is worth nothing.
+? Alex improves his company's processes using the company's money and the company's risk. Sarah quits to open her own fitness studio. Which is correct? {SLW medium}
+a) Both are entrepreneurs
+*b) Alex is entrepreneurial; Sarah is an entrepreneur
+c) Alex is an entrepreneur; Sarah is entrepreneurial
+d) Neither is entrepreneurial
+= M1: same mindset; the difference is who carries the risk. The founder owns the venture and the downside.
+? Which is true of an SME compared with an innovation-driven enterprise (IDE)? {SLW easy}
+*a) Its cash flow is positive early and its profit grows roughly linearly
+b) It is often loss-making at first
+c) It is global from day one
+d) Its profit is slow and then exponential
+= M1: SMEs are local, low-risk, positive cash flow early, quick linear profit; IDEs are global, loss-making first, slow then exponential.
+? Which pair are examples of innovation-driven enterprises in M1? {SLW easy}
+a) A restaurant and a salon
+b) A kirana store and a bakery
+*c) Flipkart and Zepto
+d) A tailor and a tea stall
+= M1: Flipkart, Zepto, Ola are IDEs; restaurant, kirana, salon are SMEs.
+? In Tina Seelig's inGenius model, which of these is an "around you" (outer) factor? {SLW medium}
+a) Attitude
+b) Imagination
+*c) Culture
+d) Knowledge
+= M1: inside you are attitude, imagination, knowledge; around you are culture, environment, resources. An incubator supplies the outer.
+? In the Invention Cycle, "applying imagination to solve a real problem" is: {SLW easy}
+a) Imagination
+*b) Creativity
+c) Innovation
+d) Entrepreneurship
+= M1: imagination envisions what doesn't exist; creativity applies it to a problem; innovation is the new useful solution; entrepreneurship takes it to market.
+? What does the YKK zipper painted across a road illustrate in M1? {SLW medium}
+a) Imagination
+b) Process innovation
+c) Commercialization
+*d) Creativity: a clever idea can beat a big budget
+= M1 Step 2 (creativity): guerrilla campaigns by Toyota, YKK and McDonald's.
+? Which is a myth about entrepreneurs, according to M1? {SLW easy}
+a) They build teams
+b) They manage risk deliberately
+*c) They must be charismatic extroverts
+d) They are organised and consistent
+= M1's five myths: lone genius, born not made, reckless gambler, charismatic extrovert, undisciplined free spirit.
+? In Steve Blank's definition, "temporary" means a startup: {SLW medium}
+a) Lasts exactly ten years
+b) Must be sold within five years
+c) Has temporary employees only
+*d) Either finds a working model and becomes a company, or ends
+= M1: a startup is not meant to stay a startup; it searches for a repeatable, scalable model.
+? Which is NOT part of the DPIIT definition of an eligible startup? {SLW medium}
+*a) A minimum annual revenue of ₹1 crore
+b) Registered and based in India
+c) Working on innovation or improvement of a product or process
+d) Up to 10 years from incorporation
+= M1: age up to 10 years, Indian, innovating, at least at prototype stage. There is no revenue floor.
+? India's DPIIT-recognised startups grew from about 502 in 2016 to: {SLW easy}
+a) about 20,000 in 2026
+b) about 50,000 in 2026
+*c) over 2.2 lakh in 2026
+d) about 10 lakh in 2026
+= M1: 502 (2016) → 1.57 lakh (2024) → 2.2+ lakh (2026), roughly 400-fold.
+? Which digital public infrastructure lets a small Indian startup plug into payments and identity almost for free? {SLW easy}
+a) GST and PAN
+b) ONDC and DigiLocker
+*c) UPI and Aadhaar
+d) FASTag and e-Way bill
+= M1, why India now: talent, consumption, UPI and Aadhaar, spread beyond the metros.
+? According to the slides, how much tech funding did Indian startups raise in 2025? {SLW easy}
+a) $2.3 billion
+b) $21 billion
+*c) $9.1 billion
+d) $160 million
+= M1 (NASSCOM–Zinnov): $9.1B in 2025, up 23%. $2.3B is deep-tech funding.
+? Skyroot's Vikram-S (2022) was: {SLW easy}
+a) India's first government satellite
+b) A drone delivery service
+c) ISRO's reusable launch vehicle
+*d) The first privately developed Indian rocket to reach space
+= M1 recent news: Mission Prarambh; engines Raman-1 and Dhawan-1; $1.1B valuation.
+? In Ikigai, what you love + what the world needs is your: {SLW medium}
+a) Passion
+b) Profession
+c) Vocation
+*d) Mission
+= M1: Passion = love + good at; Mission = love + world needs; Vocation = needs + paid for; Profession = good at + paid for.
+? Assertion (A): You can be entrepreneurial without ever being an entrepreneur. {SLW hard}
++ Reason (R): Being entrepreneurial is a mindset of spotting problems and driving change, which can be used inside any organisation.
+*a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+d) A is false, but R is true
+= M1: entrepreneurial is a mindset usable anywhere; every entrepreneur must be entrepreneurial, not the other way round.
+? Assertion (A): Selling an existing product with nothing new in it counts as innovation if it makes money. {SLW hard}
++ Reason (R): Innovation needs both an invention and a path to customers.
+a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+*d) A is false, but R is true
+= M1 (Aulet): with no invention the product is zero, so selling it is not innovation.
+
+## M2 · Entrepreneurial mindset
+? Who described the growth and fixed mindsets? {SLW easy}
+*a) Carol Dweck
+b) Tina Seelig
+c) Daniel Goleman
+d) Bruce Tuckman
+= M2: Carol Dweck, Mindset: The New Psychology of Success.
+? "The power of yet" in Dweck's talk means: {SLW easy}
+a) Waiting for the right time to start
+b) Measuring success only by results
+c) Postponing hard tasks
+*d) Seeing a failure as "not yet", a step on a learning curve
+= M2: "not yet" turns failure from a dead end into a path forward.
+? How does a person with a fixed mindset react to others' success? {SLW easy}
+a) Feels inspired
+b) Learns from it
+*c) Feels threatened
+d) Ignores it completely
+= M2 table: fixed mindset feels threatened; growth mindset feels inspired.
+? Bruce Tuckman's stages of team development, in order, are: {SLW easy}
+a) Forming, Norming, Storming, Performing, Adjourning
+*b) Forming, Storming, Norming, Performing, Adjourning
+c) Storming, Forming, Norming, Performing, Adjourning
+d) Forming, Storming, Performing, Norming, Adjourning
+= M2: forming (polite) → storming (friction) → norming (trust) → performing (flow) → adjourning (wrap up).
+? A new team keeps arguing over roles and how to split the work. Which Tuckman stage are they in? {SLW medium}
+*a) Storming
+b) Forming
+c) Norming
+d) Adjourning
+= M2: storming is when differences cause friction, like musicians disagreeing over tempo.
+? M2 calls creativity the intersection of: {SLW easy}
+*a) Something new and something that adds value
+b) Art and technology
+c) Imagination and money
+d) Speed and cost
+= M2: creative = new + value, e.g. a feature that makes things easier.
+? Zepto's founders first tried partnering with local stores (KiranaKart) before switching to their own dark stores. This shows: {SLW medium}
+*a) Adaptability: pivoting when assumptions stop matching reality
+b) Bird-in-hand
+c) A fixed mindset
+d) Lack of persistence
+= M2 trait 3: adaptability; KiranaKart → Zepto, 10-minute delivery.
+? Flipkart's Sachin and Binny Bansal are M2's example of: {SLW easy}
+a) A pivot
+b) Effectuation's lemonade principle
+*c) Complementary founders, teamwork
+d) A lone genius
+= M2 trait 2, teamwork: complementary strengths, a Bengaluru flat in 2007.
+? Which of these is one of VentureLab's entrepreneurial mindsets (not skills)? {SLW medium}
+a) Pitching
+*b) Resourcefulness
+c) Prototyping
+d) Market research
+= M2: VentureLab mindsets include curiosity, courage, grit, optimism, resourcefulness, empathy, adaptability; pitching, prototyping, market research are skills.
+? "The difference between average people and achieving people is their perception and response to failure" is a quote by: {SLW easy}
+a) Elon Musk
+b) Vinod Khosla
+c) Steve Jobs
+*d) John Maxwell
+= M2, dealing with failure.
+? Which founder's first three rockets exploded before reaching orbit? {SLW easy}
+*a) Elon Musk
+b) Steve Jobs
+c) Henry Ford
+d) Reed Hastings
+= M2: SpaceX's first three launches exploded; Ford went bankrupt twice; Jobs was forced out of Apple.
+? Western Union calling the telephone "a device with too many shortcomings" in 1876 illustrates: {SLW medium}
+a) The danger of copying competitors
+b) A successful pivot
+*c) An opportunity hiding behind a problem someone dismissed too fast
+d) Process innovation
+= M2: history is full of overlooked problems; reopen them with How Might We.
+? In M2, the mindset is to the skill set as: {SLW medium}
+a) A tool is to a box
+b) A map is to a road
+*c) A key is to a locked box of tools
+d) Fuel is to an engine
+= M2: skills are the locked box; the mindset is the key that opens it.
+? The NABC framework comes from: {SLW easy}
+a) Stanford d.school
+b) Harvard Business School
+c) MIT
+*d) Stanford Research Institute (SRI)
+= M2: NABC (Need, Approach, Benefit, Competition) is SRI's.
+? In NABC, "Benefit" means: {SLW easy}
+a) The client's need
+*b) The compelling, measurable payoff
+c) Your unique way of solving it
+d) How you beat the alternatives
+= M2: need, approach, benefit (payoff), competition (vs alternatives).
+
+## M3 · Opportunity identification and ethics
+? In Byers and Rice's model of the startup venture, what sits at the centre? {SLW easy}
+*a) Opportunity recognition
+b) Funding
+c) The founder's passion
+d) The business plan
+= M3: opportunity recognition at the centre of product, market, people and resources; its pursuit leads to venture creation.
+? In the idea-to-market process, which stage comes right after Committing (forming the team)? {SLW medium}
+a) Concepting
+b) Establishing
+c) Scaling
+*d) Validating
+= M3: Ideating → Concepting → Committing → Validating (MVP with real users) → Scaling → Establishing.
+? In M3's value of an opportunity, which factor makes an opportunity MORE valuable? {SLW medium}
+a) Customers are very satisfied with existing solutions
+b) Customers use the solution rarely
+*c) Customers are dissatisfied with existing solutions
+d) Fewer target customers
+= M3: value = target customers × frequency × willingness to pay, adjusted by satisfaction with existing solutions (dissatisfaction raises it).
+? In the scale quadrants, a scalable idea that is not yet market-validated is a: {SLW easy}
+*a) Startup
+b) Scaleup
+c) Small business
+d) No-go
+= M3: D Startup (scalable, unvalidated) → validates → B Scaleup. A small business is validated but non-scalable.
+? In TIPSC, "C" stands for: {SLW easy}
+a) Competition
+*b) Context
+c) Cost
+d) Customer
+= M3: Timing, Important, Profitable, Solvable, Context (you understand the industry, market and regulations).
+? A "personal flying scooter for college students" scores weak on TIPSC mainly because it fails: {SLW medium}
+a) Timing only
+b) Important only
+*c) Profitable, Solvable and Context
+d) None; it is a strong TIPSC idea
+= M3's indicative table: flying scooters ✓ T, ✓ I, ✗ P, ✗ S, ✗ C.
+? Which is one of M3's nine categories of opportunity? {SLW easy}
+a) Tax optimisation
+b) Predatory pricing
+*c) Convergence of industries
+d) Greenwashing
+= M3: value, new applications, mass markets, customization, reach, supply chain, convergence, process innovation, scale.
+? How did Flipkart overcome Indians' distrust of paying online in advance? {SLW easy}
+a) Free shipping
+b) Physical stores
+c) EMI loans
+*d) Cash on delivery
+= M3: cash on delivery unlocked a low-trust market; Walmart bought a majority stake in 2018.
+? Zepto's opening, per M3, was that: {SLW easy}
+a) Restaurants lacked delivery fleets
+b) People wanted cheaper phones
+*c) Grocery delivery took days while dense cities could support dark stores minutes away
+d) Online payments were hard
+= M3: Aadit Palicha and Kaivalya Vohra, both 19: 10-minute delivery.
+? "Every problem is an opportunity" is attributed to: {SLW easy}
+*a) Vinod Khosla
+b) Steve Blank
+c) Reed Hastings
+d) Brian Chesky
+= M3: Vinod Khosla, Khosla Ventures, founder of Sun Microsystems.
+? The napkin pitch has four parts: big idea, needs and benefits, execution and: {SLW medium}
+a) Valuation
+b) Team photos
+*c) Viable business (risks and key assumptions)
+d) Five-year forecast
+= M3 activity: the big idea, needs & benefits, execution, viable business?
+? What is the first step of M3's downward spiral of unethical practice? {SLW medium}
+*a) Pressure to win: competition, funding stress, urge to scale
+b) Cover-ups
+c) Legal trouble
+d) Rationalizing big compromises
+= M3: pressure → small rule-bending (overselling) → shifting compass → spiral → consequences (Enron, Theranos).
+? "We judge ourselves by our intentions, while others judge us by our actions" describes which obstacle to ethical decisions? {SLW medium}
+a) Complacency
+b) Rationalization
+*c) Self-delusion
+d) Survival mentality
+= M3: complacency = "can't happen here"; rationalization = excuses; survival mentality = "it was necessary".
+? Which is an Indian startup cited in M3 as an ethics failure? {SLW easy}
+a) Zerodha
+b) Swiggy
+*c) GoMechanic
+d) Zepto
+= M3: global startup Theranos, Indian startup GoMechanic; corporates Satyam and IL&FS.
+? M3's guest speaker Adithya Harish founded: {SLW easy}
+*a) Meridiona AI
+b) Meesho
+c) Sarvam AI
+d) Zerodha
+= M3 guest speaker: PES alumnus (B.Tech 2024), founder of Meridiona AI (2026), a private local timeline of your workday.
+? Assertion (A): New technology is always a business opportunity. {SLW hard}
++ Reason (R): A customer's pain is the source of value creation.
+a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+*d) A is false, but R is true
+= M3 fundamentals: new technology may or may not be an opportunity; the customer's pain is where value comes from.
+? Assertion (A): Founders should set non-negotiable values early. {SLW hard}
++ Reason (R): Competitive pressure can start a slow slide from small rule-bending to collapse.
+*a) Both A and R are true, and R is the correct explanation of A
+b) Both A and R are true, but R is not the correct explanation of A
+c) A is true, but R is false
+d) A is false, but R is true
+= M3: the spiral starts with pressure, so the founder's role is to set non-negotiable values: ethics is a survival strategy.

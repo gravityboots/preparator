@@ -1,0 +1,54 @@
+#! src: Professors' question bank | Mixed (prolly all units).pdf; Unit 1 and 2_.pdf | official, from the professors (2025); the M5 block, none of it in the self-evaluations
+=== 2
+
+## M5 · Human-centred innovation
+? What is the first stage of the design thinking process? {of QB easy}
+a) Ideation
+*b) Empathy
+c) Prototype
+d) Test
+? Which of the following is not a key component of empathy in design thinking? {of QB easy}
+a) Understanding the user's needs
+b) Identifying the user's pain points
+*c) Analyzing the user's competitors
+d) Perceiving the user's emotions
+? The "ideate" stage of design thinking involves: {of QB easy}
+a) Building a physical model of the solution
+b) Gathering feedback from users
+*c) Generating a large number of ideas
+d) Testing the feasibility of the solution
+? A prototype is: {of QB easy}
+a) A final, polished version of the product
+*b) A rough model or representation of the solution
+c) A detailed marketing plan
+d) A user research study
+? The "test" stage of design thinking involves: {of QB easy}
+a) Brainstorming new ideas
+b) Building a prototype
+*c) Gathering feedback from users
+d) Analyzing the user's needs
+? Which of the following principles of effectuation emphasizes starting with what you have rather than waiting for ideal conditions? {of QB easy}
+*a) Bird-in-Hand Principle
+b) Affordable Loss Principle
+c) Crazy Quilt Principle
+d) Pilot in the Plane Principle
+? What does the "Affordable Loss Principle" in effectuation suggest? {of QB easy}
+a) Avoid taking any risks.
+*b) Make small, calculated bets.
+c) Commit to large, irreversible investments.
+d) Focus on maximizing profits.
+? The "Crazy Quilt Principle" in effectuation refers to: {of QB easy}
+a) Creating a detailed business plan.
+*b) Leveraging existing networks and relationships.
+c) Focusing on a single market segment.
+d) Avoiding partnerships.
+? Which principle of effectuation highlights the importance of being adaptable and willing to change plans as circumstances evolve? {of QB easy}
+a) Bird-in-Hand Principle
+b) Affordable Loss Principle
+c) Crazy Quilt Principle
+*d) Pilot in the Plane Principle
+? The Lemonade Principle in effectuation emphasizes: {of QB easy}
+a) Planning and forecasting future outcomes.
+*b) Adapting to unexpected opportunities and challenges.
+c) Focusing on long-term goals and strategic planning.
+d) Minimizing risk by avoiding uncertain situations.

@@ -103,6 +103,7 @@ main.lcp-main{padding:0 clamp(4px,1.6vw,26px) 40px;min-width:0;outline:none}
 .hero h1{font-size:clamp(28px,3.8vw,42px);line-height:1.1;margin:0 0 14px;color:var(--head)}
 .hero p{margin:0 0 6px}
 .hero p.by{font-size:13px;color:var(--ink-faint)}
+.hero p.qz-note{font-size:13px;line-height:1.55;color:var(--ink-dim);max-width:78ch;margin-top:10px}
 .tools{position:static;margin:8px 0 0;padding:0;background:none}
 .tools input{background:var(--field);border:0;box-shadow:inset 0 0 0 1px var(--hair);border-radius:9px}
 .tools input:focus{box-shadow:inset 0 0 0 1px var(--green),0 0 0 3px var(--green-wash)}

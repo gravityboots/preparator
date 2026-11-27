@@ -18,6 +18,9 @@ BOOKS = [
     dict(id='dlcd34', subject='DLCD', units='Units 3–4', kind='mfds',  src='dlcd/u34.txt'),
     dict(id='mfds12', subject='MFDS', units='Units 1–2', kind='mfds',  src='mfds/u12.txt'),
     dict(id='mfds34', subject='MFDS', units='Units 3–4', kind='mfds',  src='mfds/u34.txt'),
+    dict(id='cie12',  subject='CIE',  units='Units 1–2', kind='dsl',   src='cie/u12.txt'),
+    dict(id='cie34',  subject='CIE',  units='Units 3–4', kind='dsl',   src='cie/u34.txt'),
+    dict(id='cie5',   subject='CIE',  units='Unit 5',    kind='dsl',   src='cie/u5.txt'),
 ]
 
 # The site: one dropdown per subject → Unit 1–4, extras, Quiz, ESA PYQs. Unit names show in the dropdown and page heroes.
@@ -36,6 +39,10 @@ SUBJECTS = [
     dict(id='mfds', label='MFDS', name='Mathematical Foundation for AI and Data Science', books=('mfds12', 'mfds34'),
          units=('Linear systems and vector spaces', 'Orthogonality and matrix decompositions', 'Probability and statistical modelling', 'Hypothesis testing and regression'),
          extras=(('cwp', 'Official Questions', 'CWPs & FAQs'),), cwp=('Official questions, worked', 'Every class-work problem (CWP) and every official FAQ for Units 1–4, each with a worked solution. Each unit has its CWPs, then its FAQs; a tag on each question names its topic. Open a question to see its solution.', 'CWPs & FAQs')),
+    # CIE: five units (one book per two units, the fifth on its own), no ESA papers
+    dict(id='cie', label='CIE', name='Essentials of Innovation and Entrepreneurship I', books=('cie12', 'cie34', 'cie5'), esa=False,
+         units=('Entrepreneurship, mindset, opportunity and ethics', 'Teams and human-centred innovation', 'Value proposition, business model and pitching', 'Finance for startups', 'AI for innovation and the action plan'),
+         quiz_note='Some questions were written here from the module slides; some are from the professors\' Unit 1–2 question banks and the sample paper (official, not high priority); the high-priority ones are the course website\'s self-evaluations, all 180 (12 modules × 15; M9 and M10 share one pool, so 165 distinct). Each module\'s quiz was reloaded until 15 loads in a row showed nothing new, so the chance a question was missed is about (1/3)<sup>15</sup>, roughly 1 in 14 million per module.'),
 ]
 
 # Unit pages show two groups: Content (the unit's sections) and Extras (revision sheets, formula sheets, practice
@@ -68,4 +75,5 @@ EXTRAS = {
                            'v:mcalc:perf': 4, 'v:mcalc:tc1': 4, 'v:mcalc:tc2': 4}},
     'dsa12': {'extra_ids': r'^u\d-sheet$'}, 'dsa34': {'extra_ids': r'^u\d-sheet$'},
     'mfds12': {'extra_ids': r'^u\d-sheet$'}, 'mfds34': {'extra_ids': r'^u\d-sheet$'},
+    'cie34': {'extra_ids': r'^u\d-sheet$'},
 }
