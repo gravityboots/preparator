@@ -89,6 +89,7 @@ a) Key Activity
 b) Channel
 c) Revenue Stream
 *d) Customer Relationship
+= PESU's key. The M7 slides also list after sales as the fifth channel phase (awareness, evaluation, purchase, delivery, after sales); here the expected answer is Customer Relationship.
 ? “Economies of scale” in the BMC context refers to: {hp of SE}
 *a) Cost advantages gained by increasing production
 b) Diversification of customer base

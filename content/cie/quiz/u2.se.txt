@@ -26,6 +26,7 @@ a) Hustler
 *b) Hacker
 c) Visionary
 d) Balloon Popper
+= PESU's key (2025 wording). The 2026 M4 slides call this role the builder (Steve Wozniak), beside the visionary and the seller.
 ? I have an initial idea but may or may not have a leadership role. Who am I? {hp of SE}
 *a) Founder(s)
 b) Founding Team
@@ -89,6 +90,7 @@ b) Optimism
 c) Adaptability
 d) Isolation
 *e) Laziness
+= PESU's key. Isolation is also not a trait: the M4 slide lists it among what founders must handle (failure, uncertainty, isolation, rejection).
 
 ## M5 · Design Thinking & Effectuation
 ? A startup founder begins by asking: What skills do I already have? What knowledge can I leverage? Who in my network can help me? Which Effectuation principle is the founder applying? {hp of SE}
@@ -131,6 +133,7 @@ a) Bird-in-Hand
 *b) Affordable Loss
 c) Crazy Quilt
 d) Pilot in the Plane
+= PESU's key. By the slides Bird-in-Hand fits as well or better: existing skills plus friends, no outside funding, is the slide's Zerodha example ('started from what he already had, his own trading skill and network'). Affordable Loss is the small, cheap test ('risk only what you can afford to lose'). In the self-evaluation, pick b).
 ? Design Thinking can be used only in Tech ventures {hp of SE}
 a) True
 *b) False

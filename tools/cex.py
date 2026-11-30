@@ -16,6 +16,10 @@ OUT = os.path.join(ROOT, 'content', 'cie', 'quiz')
 NOTES = {
     'M1.7': "PESU's key. The M1 slide's DPIIT definition is: up to 10 years from incorporation, registered in India, innovating on a product or process, and at least at prototype stage (the M2 recap says India expects a prototype or MVP), so d) matches the slides too. In the self-evaluation, pick c).",
     'M1.8': "PESU's key; a) is the only option that starts Imagination, Creativity. The M1 slide orders the cycle Imagination → Creativity → Innovation → Entrepreneurship.",
+    'M4.4': "PESU's key (2025 wording). The 2026 M4 slides call this role the builder (Steve Wozniak), beside the visionary and the seller.",
+    'M4.15': "PESU's key. Isolation is also not a trait: the M4 slide lists it among what founders must handle (failure, uncertainty, isolation, rejection).",
+    'M5.8': "PESU's key. By the slides Bird-in-Hand fits as well or better: existing skills plus friends, no outside funding, is the slide's Zerodha example ('started from what he already had, his own trading skill and network'). Affordable Loss is the small, cheap test ('risk only what you can afford to lose'). In the self-evaluation, pick b).",
+    'M7.1': "PESU's key. The M7 slides also list after sales as the fifth channel phase (awareness, evaluation, purchase, delivery, after sales); here the expected answer is Customer Relationship.",
     'M4.9': "PESU's key. The 2026 M4 slide spells DISC Dominance, Influence, Steadiness, Conscientiousness; this older wording is the only option with Dominance and Influence both right.",
 }
 

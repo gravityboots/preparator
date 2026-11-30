@@ -40,11 +40,13 @@ FOOT: Written from the 2026 EIE-1 module slides M11 and M12 and the EAP mind map
 +| Feels like | An information desk | An intern who does the work
 - The provocation: an AI co-founder that knows VPC, BMC, JTBD and challenges you like a mentor.
 @ Agentic AI | shift 1 | Goal-directed: plans multi-step work, uses tools, asks when stuck, iterates until done
-- Agentic = it acts on its own towards a goal. Defining trait: it is assigned a goal, then plans, acts, uses tools (search, code, APIs = Application Programming Interfaces, how software talks to other software) and iterates autonomously.
+- Agentic = it acts on its own towards a goal.
+- Defining trait: it is assigned a goal, then plans, acts, uses tools (search, code, APIs = Application Programming Interfaces, how software talks to other software) and iterates autonomously.
 - Not just for coders: law (contract review), marketing (competitor research, positioning), research (synthesise 50 papers).
 - Information desk vs an intern who does the work and comes back. A small team can now do far more.
 @ Vibe-coding | shift 2 | Build working software by describing it in plain language; AI writes the code
-- MVP = Minimum Viable Product. Tools: Lovable, Bolt, Cursor, Replit. You iterate by talking, not coding.
+- MVP = Minimum Viable Product.
+- Tools: Lovable, Bolt, Cursor, Replit. You iterate by talking, not coding.
 - A BBA, psychology or law student can build an MVP; you no longer need a tech co-founder to start.
 - Idea → prototype cost down 10–100× (₹50 lakh team → one person, ₹5,000).
 @ Multimodal AI | shift 3 | Text, image, video, voice and code in one model
@@ -63,7 +65,8 @@ FOOT: Written from the 2026 EIE-1 module slides M11 and M12 and the EAP mind map
 +| Copy it | In a weekend | Hard
 +| Competes on | Marketing spend | Data, context, network effects, trust
 +| Example | "Ask AI about cooking" | Pathology AI on 10 lakh Indian scans
-- Moat = what stops competitors copying you (like a castle's moat). Proprietary = owned by you, not public.
+- Moat = what stops competitors copying you (like a castle's moat).
+- Proprietary = owned by you, not public.
 - Real defensibility: proprietary data, encoded domain expertise, unique workflows and integrations, network effects (more users = better AI), trusted relationships and brand.
 @ The AI Entrepreneurship Coach | case study | CIE's own agentic coach: the frameworks are the product, the AI is the engine
 - Problem: students lack mentors who can stress-test ideas at any hour with structured frameworks.
@@ -94,15 +97,18 @@ FOOT: Written from the 2026 EIE-1 module slides M11 and M12 and the EAP mind map
 @ Getting started | EAP | A personal roadmap from learning to action; the hard part is starting
 - M12 ties everything together into your personal action plan. Not everyone wants to be an innovator; if you do, make a plan meaningful to you, as a fun project.
 - Identify (what moves you: vision, mission, purpose), a moonshot idea, seek help (CIE, mentors), create a one-pager.
-- Lao Tzu: "A journey of a thousand miles begins with a single step." Michelangelo: the danger is aiming too low and hitting it. Newton: "standing on the shoulders of giants". Robert Schuller: "better to do something imperfectly than to do nothing flawlessly".
+- Lao Tzu: "A journey of a thousand miles begins with a single step."
+- Michelangelo: the danger is aiming too low and hitting it.
+- Newton: "standing on the shoulders of giants".
+- Robert Schuller: "better to do something imperfectly than to do nothing flawlessly".
 @ Ten steps | EAP | Step through all ten with the module each draws on | chain eap
 - EAP = Entrepreneurial Action Plan.
 @ Steps 1–5 | EAP | Identify, understand the audience, brainstorm, validate, build the business model
 - **1 Identify an opportunity/problem** where passions, skills and demand meet (M1, M3).
 - **2 Understand your audience** with empathy (M5 design thinking, M6 value proposition).
-- **3 Brainstorm and refine**: narrow ideas by **feasibility, desirability, viability**; build on others (M2 mindset; effectuation).
-- **4 Validate** with prototypes, surveys or interviews (idea-to-market, pitching for feedback).
-- **5 Build your business model**: how the idea creates, delivers and captures value, on a BMC (M7; IP protection).
+- **3 Brainstorm and refine**: narrow ideas by **feasibility, desirability, viability**; build on others (M2 mindset; effectuation, which the slide files under M3).
+- **4 Validate** with prototypes, surveys or interviews (M8: idea-to-market, pitching for feedback).
+- **5 Build your business model**: how the idea creates, delivers and captures value, on a BMC (M7; IP protection, which the slide files under M6).
 @ Steps 6–10 | EAP | Team, finance, technology, pitch, then compile the plan
 - **6 Form a team, define roles**: diverse, complementary skills (M4).
 - **7 Financial planning and funding**: costs, revenue potential, funding needs (M9, M10).

@@ -79,7 +79,9 @@ FOOT: Written from the 2026 EIE-1 module slides M6–M10 and the M7 and M10 gues
 - Varies by customer: Zepto at 1 am for a hosteller = very high; for a shopkeeper next to a market ≈ zero. So every canvas starts with one segment.
 - Price moves with the market; value can stay put (fuel price vs getting to class on time).
 @ Value proposition | definition | A bundle of products and services that create value for a specific customer segment
-- Bundle: rarely one feature. Create value: must remove a pain or produce a gain. Specific segment: a proposition for everybody is for nobody.
+- Bundle: rarely one feature.
+- Create value: must remove a pain or produce a gain.
+- Specific segment: a proposition for everybody is for nobody.
 - Price ≠ value: wood → ₹2000 toy (skill, design, story); tanpura vs app (app wins for a 6 am hostel practice); electric toothbrush (big value only for braces or arthritis).
 - Apple "Think different": the proposition can be an attitude (innovation, simplicity, user experience). Zepto sells **ten minutes**, not groceries.
 @ Eleven sources | Osterwalder | Newness, performance, customization, design, brand, price, cost and risk reduction, accessibility, convenience, job done
@@ -92,7 +94,9 @@ FOOT: Written from the 2026 EIE-1 module slides M6–M10 and the M7 and M10 gues
 @ Value Proposition Canvas | Strategyzer | Customer profile (jobs, pains, gains) on the right; value map on the left; fit between them | vpc
 - Fill the **right side first** (the circle, customer profile): describe the customer without mentioning your product. Then the left side (the square, value map).
 - Strategyzer = Osterwalder's company that made both the VPC and the BMC.
-- Customer jobs: what they are trying to get done (functional, social, personal, emotional). Pains: problems, risks, obstacles. Gains: outcomes and benefits wanted.
+- Customer jobs: what they are trying to get done (functional, social, personal, emotional).
+- Pains: problems, risks, obstacles.
+- Gains: outcomes and benefits wanted.
 - Value map: products and services; **pain relievers** (how the offer removes key pains); **gain creators** (how it creates gains).
 - Fit is checkable: every left item points at a right item. A left item pointing at nothing is a feature you built for yourself.
 - Examples: Tesla, Airbnb, Uber canvases; Namma Blend Cafe (the module's case).
@@ -114,7 +118,8 @@ FOOT: Written from the 2026 EIE-1 module slides M6–M10 and the M7 and M10 gues
 > How an organization creates, delivers and captures value, laid out on one page in nine blocks.
 @ Business model | definition | How an organization creates, delivers and captures value
 - Osterwalder and Pigneur, *Business Model Generation* (2010), written with 470 practitioners from 45 countries.
-- Business model = the system that creates value and captures some back as revenue. **Strategy** = your choice of how to compete, whom to serve, what to do differently.
+- Business model = the system that creates value and captures some back as revenue.
+- **Strategy** = your choice of how to compete, whom to serve, what to do differently.
 - Zepto: creates (dark stores) → delivers (10 minutes, own riders) → captures (fees, retail margin, Zepto Pass).
 @ Canvas vs business plan | contrast | Canvas: one living page in hours; plan: 20–50 pages for funders
 +| | BMC (Business Model Canvas) | Business plan
@@ -132,7 +137,10 @@ FOOT: Written from the 2026 EIE-1 module slides M6–M10 and the M7 and M10 gues
 - Bottom: cost structure, revenue streams → **viability**. Innovation needs all three.
 ~ bmc | Business Model Canvas | Click a block for what it holds and an example; the lenses light up desirability, feasibility and viability
 @ Customer segments | block | Mass, niche, segmented or diversified market
-- Mass: one broad group (telecom, toothpaste). Niche: narrow group (gear for pro athletes). Segmented: related groups with slightly different needs. Diversified: two unrelated groups.
+- Mass: one broad group (telecom, toothpaste).
+- Niche: narrow group (gear for pro athletes).
+- Segmented: related groups with slightly different needs.
+- Diversified: two unrelated groups.
 - Zomato serves diners and restaurants, each needing its own value proposition.
 @ Value propositions | block | The eleven sources; strong propositions pick one or two
 - Zepto: same products, same shelves, no lower price: the proposition is convenience.
@@ -145,23 +153,31 @@ FOOT: Written from the 2026 EIE-1 module slides M6–M10 and the M7 and M10 gues
 - Direct or indirect, owned or partner-run. A gap in any phase leaks customers.
 - Flipkart owns its app, warehouses and Ekart: more control, more fixed cost.
 @ Key resources | block | Physical, intellectual, human, financial
-- Amul: plants and cold chain (physical) plus a trusted brand (intellectual). Test: remove it, does the proposition stand?
+- Amul: plants and cold chain (physical) plus a trusted brand (intellectual).
+- Test: remove it, does the proposition stand?
 @ Key activities | block | Production, problem solving, platform or network
 - Production (making things: manufacturing), problem solving (custom answers for one client at a time: consulting, hospitals), platform/network (running a place where two sides meet: marketplaces). Swiggy's crucial activity is dispatch.
 @ Key partners | block | Strategic co-operation, joint venture, buyer–supplier, partnering with competitors
 - Reasons: economy of scale, resources you lack, less risk and uncertainty.
 - Zepto doesn't own the brands, the buildings or the payment rails.
 @ Revenue streams | block | Product sale, usage, subscription, lending/renting, licensing, commission
-- Transaction (one-time payment) or recurring (ongoing: subscriptions, maintenance). Licensing = paying to use protected IP; commission = a cut of each deal you broker. Zomato: commission, advertising, membership.
+- Transaction (one-time payment) or recurring (ongoing: subscriptions, maintenance).
+- Licensing = paying to use protected IP; commission = a cut of each deal you broker.
+- Zomato: commission, advertising, membership.
 - Netflix runs one stream (tiered subscription), Amazon three (Prime, seller commission, transaction fees), Swiggy five (commission, delivery fees, Swiggy One, ads, Instamart margin).
 @ Cost structure | block | Cost driven or value driven; fixed and variable; economies of scale and scope
-- Cost driven: low price is the proposition. Value driven: accept higher cost for a premium experience.
+- Cost driven: low price is the proposition.
+- Value driven: accept higher cost for a premium experience.
 - Fixed (rent, salaries: same whatever you sell) vs variable (rises with each unit sold).
-- Economies of scale: unit cost falls as volume grows (bulk buying). Economies of scope: one activity or asset serves several products (Amazon's warehouses for many product lines).
+- Economies of scale: unit cost falls as volume grows (bulk buying).
+- Economies of scope: one activity or asset serves several products (Amazon's warehouses for many product lines).
 - Zepto: dark-store rent fixed, rider payouts variable.
 @ Canvases in the wild | read them | Read right, then left, then bottom; the left side serves the right
-- The canvas is a living document: update it from customer discovery. Untouched for six months = untested.
-- Netflix: content, recommendation algorithm, subscriptions. Tesla: EV and battery know-how, Panasonic, galleries. Swiggy: rider network, dispatch tech.
+- The canvas is a living document: update it from customer discovery.
+- Untouched for six months = untested.
+- Netflix: content, recommendation algorithm, subscriptions.
+- Tesla: EV and battery know-how, Panasonic, galleries.
+- Swiggy: rider network, dispatch tech.
 - Guess-the-company: homeowners as both partner and segment, booking fees from both sides → **Airbnb**; NASA, launch pads, barges, launch fees → **SpaceX**.
 - Going digital: cost to serve one more customer → near zero; channels stop being physical; subscriptions practical at any scale.
 - Bill Gross (TED, 200+ companies): **timing** beats team, idea, business model and funding.
@@ -171,7 +187,8 @@ FOOT: Written from the 2026 EIE-1 module slides M6–M10 and the M7 and M10 gues
 ## u3-m8 | M8 · Selling your idea and pitching | markets, pitch | M8 Markets and pitching
 > Who your market is, how big it is, and how to persuade investors, customers and recruits.
 @ Market | definition | A logical or physical place where buyers and sellers interact
-- Physical: street market (sandhe, KR Market), retail store (DMart). Logical: online marketplace (Flipkart), digital goods (NFTs).
+- Physical: street market (sandhe, KR Market), retail store (DMart).
+- Logical: online marketplace (Flipkart), digital goods (NFTs).
 - A market facilitates delivery of the value proposition; it is a value-exchange chain. Most firms are a buyer on one side and a seller on the other (Apple, Zepto).
 - Running case: Campus Bubbles, a bubble tea stall for students.
 - Reflection: four-box business model (customer value proposition, profit formula, key resources, key processes; Johnson, Christensen, Kagermann, HBR 2008).
@@ -182,13 +199,18 @@ FOOT: Written from the 2026 EIE-1 module slides M6–M10 and the M7 and M10 gues
 +| New | A category that did not exist | Ather when nobody rode e-scooters
 +| Clone | A proven model copied to a new country | Ola (Uber), Flipkart (Amazon)
 - **Existing**: established product, familiar customers (Apple vs Samsung, Starbucks vs local cafes; Jio vs Airtel, SBI vs HDFC).
-- **Re-segmented**: target an overlooked subset with a tailored offer (organic baby food, SUVs, telemedicine). Zepto: same groceries, 10 minutes.
+- **Re-segmented**: target an overlooked subset with a tailored offer (organic baby food, SUVs, telemedicine).
+- Zepto: same groceries, 10 minutes.
 - **New**: a new category for an unmet need, first-mover advantage (Apple I, ride-sharing, EVs, online grocery). Ather when almost nobody rode e-scooters.
 - **Clone**: a proven model in a new geography (McDonald's abroad; Amazon → Flipkart, Uber → Ola, PayPal → Paytm). Adapt, don't copy (cash on delivery).
 - Market type affects market size, cost of entry, launch type, competitive barriers; sales model, margins, sales cycle; customer needs, adoption, positioning; capital and time to profitability.
 @ Segmentation | bases | Geographic, demographic, behavioural, psychographic
-- Geographic: region, urban/rural. Demographic: age, gender, occupation, socio-economic group. Behavioural: usage rate, benefits sought, loyalty, readiness. Psychographic: lifestyle, attitudes, personality.
-- No segmentation → partial → complete (every buyer a segment). Steve Blank: customers don't exist to buy; you exist for them.
+- Geographic: region, urban/rural.
+- Demographic: age, gender, occupation, socio-economic group.
+- Behavioural: usage rate, benefits sought, loyalty, readiness.
+- Psychographic: lifestyle, attitudes, personality.
+- No segmentation → partial → complete (every buyer a segment).
+- Steve Blank: customers don't exist to buy; you exist for them.
 @ Market size | sizing | Target a big market: large size and high growth
 - Market size is your financial potential, in money (₹) or units (people, kWh, cups); it drives cost and revenue.
 - Sizing is part science, part art.
@@ -212,13 +234,17 @@ FOOT: Written from the 2026 EIE-1 module slides M6–M10 and the M7 and M10 gues
 - Logos: data, structure, evidence, clarity ("1,800 cups in two weeks, 40% came back"). A strong pitch uses all three.
 @ WOW statement | one-liner | Answer "what does your startup do?" in ≤ 3 sentences, ≤ 30 seconds
 - Simple, visual language anyone understands. Paint the picture → name the pain → say what you do.
-- "Picture a world where diagnoses are more accurate… our AI-driven startup is the compass guiding us there." Zepto: groceries in minutes.
+- "Picture a world where diagnoses are more accurate… our AI-driven startup is the compass guiding us there."
+- Zepto: groceries in minutes.
 @ Pitch deck | eight elements | Motivation, problem, solution, traction, market, revenue model, team, call to action | chain deck
-- Traction: numbers or proof people want it. Market: customers, size, competitors. Call to action: what the audience should do next.
+- Traction: numbers or proof people want it.
+- Market: customers, size, competitors.
+- Call to action: what the audience should do next.
 @ Slides that work | design | 5×5 text, 10-20-30, dark on light, 1–2 pictures, face the audience
 - Text: no walls of text. 5×5 rule: ≤ 5 bullets, ≤ 5 (to 10) words each. Guy Kawasaki's **10-20-30**: 10 slides, 20 minutes, 30 pt minimum.
 - 5×5 = at most 5 bullets per slide, 5 words per bullet. 10-20-30 = 10 slides, 20 minutes, 30-point font.
-- Colour: dark text on light background; avoid garish backgrounds, blue on black, colour-blind pairs (red–green, blue–yellow). Palettes: complementary, analogous, triad.
+- Colour: dark text on light background; avoid garish backgrounds, blue on black, colour-blind pairs (red–green, blue–yellow).
+- Palettes: complementary, analogous, triad.
 - Pictures: 1–2 per slide, one transition style, consistent fonts, minimal animation.
 - Before going live: test on the machine, reboot, prefer PDF, carry a backup, be ready without slides.
 - Delivery: talk to the audience not the slides, don't just read, never apologise, check spelling, leave time for Q&A.
@@ -227,7 +253,9 @@ FOOT: Written from the 2026 EIE-1 module slides M6–M10 and the M7 and M10 gues
 ## u4-m9 | M9 · Finance for startups I | finance | M9 Finance I
 > The language of numbers: cost, price and value, the core terms, the three statements, and one case to break-even.
 @ Why finance matters | numbers | Cash decides survival: running out of cash is the #2 failure reason
-- Buffett: accounting is the language of business. Shugart: cash flow matters more than your mother. Paul Graham: ignoring finances is the biggest founder mistake.
+- Buffett: accounting is the language of business.
+- Shugart: cash flow matters more than your mother.
+- Paul Graham: ignoring finances is the biggest founder mistake.
 - CB Insights: no market need 42%, ran out of cash 29%, not the right team 23%. 70% of 431 VC-backed shutdowns since 2023 ran out of capital.
 - Finance lets you decide with data, manage profitably, chart growth (new customers, repeat customers, more per customer).
 @ Cost, price, value | three words | Cost to make it, price the customer pays, value the customer gets
@@ -246,9 +274,11 @@ FOOT: Written from the 2026 EIE-1 module slides M6–M10 and the M7 and M10 gues
 - Liabilities: debts: payables (money you owe suppliers), loans, income tax.
 - Equity: owners' capital plus retained earnings (profits kept in the business). ₹1,00,000 − ₹40,000 = ₹60,000.
 @ Income-statement terms | top to bottom | Revenue − COGS = gross profit − OPEX = operating profit − interest, tax = net income | pl
-- Revenue: all sales before expenses. COGS (Cost of Goods Sold): direct cost of what you sell (materials, labour, manufacturing).
+- Revenue: all sales before expenses.
+- COGS (Cost of Goods Sold): direct cost of what you sell (materials, labour, manufacturing).
 - OPEX (Operating Expenses): running costs (rent, salaries, utilities, marketing), not COGS.
-- Operating margin = operating profit ÷ revenue. Net income = the bottom line.
+- Operating margin = operating profit ÷ revenue.
+- Net income = the bottom line.
 - Bubble tea stall: ₹40,000 − ₹20,000 = ₹20,000 gross; − ₹8,000 OPEX = ₹12,000 operating; margin 30%.
 + Operating margin = ₹12,000 ÷ ₹40,000 = 30%
 @ Three statements | photo, video, cash | Balance sheet = position at a moment; income statement = profit over a period; cash flow = real cash
@@ -259,7 +289,8 @@ FOOT: Written from the 2026 EIE-1 module slides M6–M10 and the M7 and M10 gues
 @ Stufone | case study | A student phone from ₹1.08 Cr budget to break-even at 400 phones | bep
 - Budget: design ₹5 L + prototyping ₹3 L + manufacturing 1,000 phones ₹1 Cr = **₹1.08 Cr** before the first sale; own funds (bootstrapped) or investors (for a share).
 - COGS = ₹10,000 × 1,000 = ₹1 Cr (materials, manufacturing; not design, rent, salaries, marketing).
-- Markup = the % added on top of cost. Price = ₹10,000 + 20% markup = ₹12,000 → revenue 1,000 × ₹12,000 = ₹1.2 Cr.
+- Markup = the % added on top of cost.
+- Price = ₹10,000 + 20% markup = ₹12,000 → revenue 1,000 × ₹12,000 = ₹1.2 Cr.
 - Fixed costs ₹8 L = design ₹5 L + prototyping ₹3 L (paid once, whatever the sales). Each phone adds ₹2,000 of contribution (price − cost per unit).
 - Break-even = ₹8,00,000 ÷ (₹12,000 − ₹10,000) = **400 phones**; phones 401–1,000 are profit.
 - Break-even = the point where total revenue equals total cost: no profit, no loss.
@@ -277,9 +308,13 @@ FOOT: Written from the 2026 EIE-1 module slides M6–M10 and the M7 and M10 gues
 - YC (Brad Flora) fundraising myths: raising is glamorous, must raise before starting, must be impressive, it is complicated, means losing control, needs a fancy network, rejection = bad startup.
 @ Funding vs stage | curve | Seed (angels, F&F) → valley of death → early stage (VCs, Series A, B) → later stage → IPO | fund
 - Seed capital: angels, friends and family, through the **valley of death** to break-even.
-- Early stage: VCs (Series A, B). Later stage: Series C, mezzanine, acquisitions, mergers, strategic alliances. Then IPO and the public market (secondary offers).
+- Early stage: VCs (Series A, B).
+- Later stage: Series C, mezzanine, acquisitions, mergers, strategic alliances. Then IPO and the public market (secondary offers).
 - Rounds: bootstrapping → angel/pre-seed → seed → Series A, B, C…; each lettered series is a bigger, later priced round.
-- F&F = friends and family. VC = venture capital. IPO = Initial Public Offering. Mezzanine = late-stage money that is part debt, part equity.
+- F&F = friends and family.
+- VC = venture capital.
+- IPO = Initial Public Offering.
+- Mezzanine = late-stage money that is part debt, part equity.
 @ Non-equity vs equity | categories | Bootstrapping and loans keep ownership; angels, VCs, PE and IPOs sell it
 - Non-equity (you keep full ownership): self-finance/bootstrapping, debt/bank finance (repaid with interest).
 - Equity (you sell part of the company): angel financing, venture capital, private equity (PE: big funds buying into mature companies), public stock markets (IPO).
@@ -299,7 +334,8 @@ FOOT: Written from the 2026 EIE-1 module slides M6–M10 and the M7 and M10 gues
 +| Interest, maturity date | Usually | Generally none
 +| Becomes equity | At a later round | At the next priced round
 +| Valuation | Deferred | Deferred
-- Maturity = the date the loan must be repaid or converted. Priced round = investors agree a valuation and buy shares at a set price.
+- Maturity = the date the loan must be repaid or converted.
+- Priced round = investors agree a valuation and buy shares at a set price.
 - Convertible note: starts as a loan, converts to equity later = money now + valuation later + conversion. Usually interest and a maturity date.
 - SAFE (Simple Agreement for Future Equity): money now for equity at the next priced round; **not debt**, generally no interest or maturity.
 @ Equity | ownership | A percentage of the company; founders', investor and employee equity
@@ -314,20 +350,25 @@ FOOT: Written from the 2026 EIE-1 module slides M6–M10 and the M7 and M10 gues
 @ Exit | cash out | Acquisition or IPO turns shares into cash; also buybacks and employee exits
 - Employee: 0.5% ESOPs, company acquired for ₹1,000 Cr → ₹5 Cr.
 - Share buyback: the company buys back shares (1% at ₹50/share) for early employees and investors.
-- VC exit: ₹10 Cr for 20%, acquired at ₹500 Cr → ₹100 Cr. Routes: acquisition (trade sale) or IPO.
+- VC exit: ₹10 Cr for 20%, acquired at ₹500 Cr → ₹100 Cr.
+- Routes: acquisition (trade sale) or IPO.
 @ Unit economics | metrics | CAC, LTV and their ratio: healthy when LTV ≥ 3 × CAC | met
-- CAC = Customer Acquisition Cost: what it costs to win one customer. LTV = (Customer) Lifetime Value: what one customer pays you over the whole relationship.
+- CAC = Customer Acquisition Cost: what it costs to win one customer.
+- LTV = (Customer) Lifetime Value: what one customer pays you over the whole relationship.
 - CAC = total marketing spend ÷ new customers = ₹1,00,000 ÷ 1,000 = ₹100.
 - LTV = revenue per month × 12 × years = ₹200 × 12 × 2 = ₹4,800.
 - LTV : CAC = 4,800 : 100 = 48 : 1 (3 : 1 or more is healthy).
 @ Retention, conversion, burn | metrics | Churn = 100% − retention; burn = expenses − revenue; runway = cash ÷ burn
-- Retention = share of customers who stay; churn = share who leave. Burn = cash lost per month; runway = months until the cash runs out.
+- Retention = share of customers who stay; churn = share who leave.
+- Burn = cash lost per month; runway = months until the cash runs out.
 - Retention = customers at end ÷ at start × 100 = 85 ÷ 100 = 85% → churn 15%. Higher retention is better.
 - Conversion = conversions ÷ visitors × 100 = 50 ÷ 1,000 = 5%.
-- Monthly burn = ₹15 L expenses − ₹5 L revenue = ₹10 L. Runway = ₹60 L ÷ ₹10 L = 6 months (₹1 Cr → 10 months).
+- Monthly burn = ₹15 L expenses − ₹5 L revenue = ₹10 L.
+- Runway = ₹60 L ÷ ₹10 L = 6 months (₹1 Cr → 10 months).
 @ NPS | metric | Net Promoter Score = % promoters − % detractors | nps
 - "How likely are you to recommend us?" 0–10. Promoters 9–10, passives 7–8, detractors 0–6.
-- 50% − 20% = **+30**. Higher NPS = happier customers, more word of mouth.
+- 50% − 20% = **+30**.
+- Higher NPS = happier customers, more word of mouth.
 @ Guest speaker | M10 | Murli Thirumale: serial entrepreneur and tech executive
 - B.Tech IIT BHU, MBA Kellogg (1984); GM at Hewlett-Packard; Net6, Citrix, Dell, CEO of Portworx; GM at Pure Storage; co-founder of The Well Spring Project.
 
