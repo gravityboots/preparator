@@ -40,7 +40,8 @@ content/<subj>/quiz/     quiz sources: uN.txt (hand/migrated, high priority; MFD
                          the rest by hand) + uN.slw.txt (MCQs written here from the slides: OS, CN U4, DLCD U4) + DLCD uN.think.txt
                          + MFDS uN.mcq/qb/qa.txt (tools/mfx.py, the official MFDS sheets in materials/MFDS/Extras)
 content/cie/             u12.txt, u34.txt, u5.txt (DSL, one section per module M0–M12, "Names, numbers and frameworks" sheet per unit,
-                         U4 formula sheet u4-sheet); widgets in web/widgets/cie.js (bmc, vpc, bep, dil, met); quiz/: uN.se.txt (self-evaluations,
+                         U4 formula sheet u4-sheet); widgets in web/widgets/cie.js (bmc, vpc, bep, dil, met, pl, fund, rings, nps, plus presets: venn ikigai|cop|dfv, quad pc|scale|disc,
+                         chain invention|tuckman|dmodes|ideo|idea2mkt|spiral|effcycle|channels|deck|eap|mind; all three CIE books load it); quiz/: uN.se.txt (self-evaluations,
                          tools/cex.py), u1/u2.qb.txt (professors' bank, minus self-eval repeats), u1/u2.sp.txt (sample paper), uN.slw.txt (written here)
 content/dsa/mcq.txt      DSA Official MCQs: the 14 PESU quizzes U1–4 (403, solved here), all high priority, also in the DSA quiz
 content/dsa/quiz/practice.txt  archived self-written U3–4 MCQs (PRAC, not hp), quiz only, topics "Practice: …"
@@ -69,7 +70,7 @@ dist: `index.html` (landing), `<subj>/u1…u4.html`, `quiz.html`, `esa.html`, `d
 Header lines `TITLE: COURSE: H1: INTRO: SPLIT: a | b ;; c | d  FILTER: FOOT: JS: x.js,y.js (from web/widgets/)  CSS:`
 - `=== id | Unit heading | blurb` unit bar: `start` = both units, `unitN`/`uN` = unit, `cwN` = CWP page
 - `## id | Section title | tag | rail label` section · `### sub` heading
-- `@ Title | when-tag | one-line summary | vizname args` card; then `- bullet` lines, `+ formula/html` lines
+- `@ Title | when-tag | one-line summary | vizname args` card; then `- bullet` lines, `+ formula/html` lines, `+| a | b` table rows inside the card (first row = header; leave the first header cell empty with `+| | A | B`)
 - `:: topic :: remember` facts rows · `| a | b` table · `> lead` · `! note` · `!! warn` · `$ label | formula ;; line`
 - `~ vizname args` wide widget (`~ vizname args | Title | one-liner` = collapsed full-width card with a green border, for the big helpers) · `% raw html` · fenced ```` ```file label ```` code
 - Inline: `` `code` `` `**bold**` `^(sup)` `_(sub)` `[[pill]]`. Don't use a bare `|` inside card text (use `∣`).

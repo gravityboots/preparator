@@ -108,4 +108,118 @@ V.r.met=function(el){var c=V.ctl(el),f=H('div',{class:'vc'}),o=V.out(el),ins=[];
  function build(){f.innerHTML='';var m=MET[sel.value];ins=m[1].map(function(x){return V.inp(f,x[0],x[1],8,run)});run()}
  function run(){var v=ins.map(function(i){return +i.value});if(v.some(function(x){return !isFinite(x)})||v.some(function(x){return x<0})){o.innerHTML='<span class="bad">Check the inputs.</span>';return}o.innerHTML=MET[sel.value][2](v)}
  build()};
+
+/* ---- Venn diagrams (M1 Ikigai, M1 C.O.P., M5 three circles): click a circle or an overlap ---- */
+var VENN={
+ ikigai:{c:[['Love','What you love'],['Good at','What you are good at'],['World needs','What the world needs'],['Paid for','What you can be paid for']],
+  r:[['Passion',[0,1],'= love + good at. Missing: what the world needs and what pays.'],['Mission',[0,2],'= love + what the world needs. Missing: your skill and an income.'],
+     ['Vocation',[2,3],'= what the world needs + what pays. Missing: love and skill.'],['Profession',[1,3],'= good at + what pays. Missing: love and a need it serves.'],
+     ['Ikigai',[0,1,2,3],'= all four at once: your reason for being (a Japanese idea). A lifetime compass that joins passion with value and joy.']],
+  hint:'Each pair of neighbouring circles names one overlap; only the centre has all four.'},
+ cop:{c:[['Capabilities','what you are good at'],['Opportunities','real problems you spotted'],['Passion','caring enough to keep going']],
+  r:[['Start here',[0,1,2],'Where capabilities, opportunities and passion overlap you have somewhere real to start. An opportunity alone is not enough (M3).']],
+  hint:'C.O.P.: Capabilities, Opportunities, Passion.'},
+ dfv:{c:[['Desirability','user: do they want it?'],['Feasibility','tech: can we build it?'],['Viability','business: does it pay?']],
+  r:[['Innovation',[0,1,2],'Innovation sits where all three meet. Start with desirability (the user), then check feasibility and viability.']],
+  hint:'The three circles of design thinking (IDEO). On the BMC: desirability = right side, feasibility = left, viability = bottom row.'}};
+V.r.venn=function(el,a){var D=VENN[a]||VENN.ikigai,n=D.c.length,s,C=[],r,cx,cy,G=[],cap,ctl=V.ctl(el),bs=[];
+ if(n===4){s=V.svg(el,320,300);cx=160;cy=150;var d=58;r=84;C=[[cx,cy-d],[cx-d,cy],[cx+d,cy],[cx,cy+d]];
+  var L=[[cx,cy-d-50],[cx-d-44,cy+4],[cx+d+44,cy+4],[cx,cy+d+56]],R=[[cx-44,cy-40],[cx+44,cy-40],[cx+44,cy+50],[cx-44,cy+50],[cx,cy+4]]}
+ else{s=V.svg(el,300,256);cx=150;cy=140;var d=46,k=94;r=82;C=[[cx,cy-d],[cx-.866*d,cy+d/2],[cx+.866*d,cy+d/2]];
+  var L=[[cx,cy-k],[cx-.866*k,cy+k/2],[cx+.866*k,cy+k/2]],R=[[cx,cy+4]]}
+ C.forEach(function(p,i){var g=S('g',{class:'g',style:'cursor:pointer'},[S('circle',{cx:p[0],cy:p[1],r:r,class:'b',style:'fill-opacity:.55'})]);s.appendChild(g);G.push(g);g.addEventListener('click',function(){circ(i)})});
+ C.forEach(function(p,i){var w=D.c[i][0].split(' '),t=w.length>1&&w.join(' ').length>8?w:[w.join(' ')];
+  t.forEach(function(x,j){var e=V.txt(s,L[i][0],L[i][1]+j*14-(t.length-1)*7,x,'s dim');e.style.cursor='pointer';e.addEventListener('click',function(){circ(i)})})});
+ D.r.forEach(function(x,i){var e=V.txt(s,R[i][0],R[i][1],x[0],i===D.r.length-1&&n===4||n===3?'gr':'');e.style.cursor='pointer';e.addEventListener('click',function(){reg(i)});bs.push(V.btn(ctl,x[0],function(){reg(i)}))});
+ cap=V.cap(el);
+ function clear(){G.forEach(function(g){g.setAttribute('class','g')});bs.forEach(function(b){b.className=''})}
+ function circ(i){clear();G[i].setAttribute('class','g hi');cap.innerHTML='<b>'+D.c[i][0]+'</b>: '+D.c[i][1]+(/[?.]$/.test(D.c[i][1])?'':'.')}
+ function reg(i){clear();bs[i].className='on';D.r[i][1].forEach(function(j){G[j].setAttribute('class','g hi')});cap.innerHTML='<b>'+D.r[i][0]+'</b> '+D.r[i][2]}
+ cap.innerHTML=D.hint+' Click a circle or a name.'};
+
+/* ---- 2×2 grids: prediction vs control (M5), scale quadrants (M3), DISC (M4) ---- */
+var QUAD={
+ pc:{rows:['High control','Low control'],cols:['Low prediction','High prediction'],
+  q:[['Co-create','effectuation','Shape the future by acting on what you control (the entrepreneur).'],['Visionary','','High control and high prediction: set a bold vision and drive to it.'],
+     ['Adapt','','Low control and low prediction: stay flexible and react.'],['Plan','causal','Predict the future, then plan to it (the manager).']],
+  hint:'Wiltbank and Sarasvathy. Effectuation lives top-left: control so you need not predict.'},
+ scale:{rows:['High growth','Low growth'],cols:['Unvalidated','Market validated'],
+  q:[['D Startup','scalable, unproven','A scalable idea, not yet validated: where every startup begins.'],['B Scaleup','validated, scaling','Validated and scaling fast: where a startup wants to end up.'],
+     ['C No-Go','neither','Not scalable and not proven.'],['A Small business','validated, small','Validated, but stays small (an SME).']],
+  hint:'M3: a Startup (D) validates its model, then grows into a Scaleup (B).'},
+ disc:{rows:['Outgoing','Reserved'],cols:['Task-focused','People-focused'],
+  q:[['D Dominance','direct','Direct, results-driven, decisive.'],['I Influence','outgoing','Outgoing, enthusiastic, people-focused.'],
+     ['C Conscientiousness','precise','Precise, analytical, careful.'],['S Steadiness','patient','Patient, supportive, steady.']],
+  hint:'The usual DISC wheel layout (the axes are not on the slides; the four traits are). Older bank wording: Dominance, Influence, Stabilize, Cautious.'}};
+V.r.quad=function(el,a){var D=QUAD[a]||QUAD.pc,s=V.svg(el,380,236),L=84,T=6,w=146,h=96,G=[],cap;
+ D.q.forEach(function(q,i){var x=L+(i%2)*(w+4),y=T+Math.floor(i/2)*(h+4),g=S('g',{class:'g',style:'cursor:pointer'},[S('rect',{x:x,y:y,width:w,height:h,rx:4,class:'b'})]);s.appendChild(g);G.push(g);
+  var t=q[0].length>16?q[0].split(' '):[q[0]];t.forEach(function(z,j){g.appendChild(S('text',{x:x+w/2,y:y+h/2+(q[1]?-4:4)+j*14-(t.length-1)*7,'text-anchor':'middle',class:'t'},[z]))});
+  if(q[1])g.appendChild(S('text',{x:x+w/2,y:y+h/2+12+(t.length-1)*7,'text-anchor':'middle',class:'t s dim'},[q[1]]));g.addEventListener('click',function(){pick(i)})});
+ D.rows.forEach(function(r,i){var p=r.split(' ');V.txt(s,L-8,T+i*(h+4)+h/2-3,p[0],'s','end');V.txt(s,L-8,T+i*(h+4)+h/2+11,p.slice(1).join(' '),'s dim','end')});
+ D.cols.forEach(function(c,i){V.txt(s,L+i*(w+4)+w/2,T+2*h+4+18,c,'s')});
+ cap=V.cap(el);function pick(i){G.forEach(function(g,j){g.setAttribute('class','g'+(j===i?' hi':''))});cap.innerHTML='<b>'+D.q[i][0]+'</b> '+D.q[i][2]}
+ cap.innerHTML=D.hint+' Click a box.'};
+
+/* ---- step chains: click a step or step through ---- */
+var CHAIN={
+ invention:{loop:1,s:[['Imagination','Envisioning things that do not exist (Musk imagining desirable EVs, Ray-Ban Meta glasses).'],['Creativity','Applying imagination to a real challenge; constraints make it stronger (Toyota "Upside-Down" ad, YKK zipper road).'],
+  ['Innovation','Applying creativity to produce a genuinely new, useful solution.'],['Entrepreneurship','Applying innovation: taking it to market with people and money, which inspires others\' imagination, so the cycle restarts.']],t:'Tina Seelig\'s Invention Cycle.'},
+ tuckman:{s:[['Forming','Polite, getting to know each other; roles unclear.'],['Storming','Friction: ideas and personalities clash. Normal, not failure.'],['Norming','Trust, shared process and agreed roles.'],['Performing','Flow: the team delivers.'],['Adjourning','The project ends; wrap up and part.']],t:'Tuckman\'s stages of team development.'},
+ dmodes:{loop:1,s:[['Empathize','Watch and talk to real users: needs, pain points, emotions. The first stage.'],['Define','Turn what you learned into one clear problem statement.'],['Ideate','Many solutions before judging any (brainstorming rules).'],['Prototype','Quick, rough, cheap models to think with.'],['Test','Put prototypes in front of users; feedback sends you back to any earlier mode.']],t:'Stanford d.school\'s five modes; a loop, not a line.'},
+ ideo:{loop:1,s:[['Discovery','I have a challenge: how do I approach it?'],['Interpretation','I learned something: how do I interpret it?'],['Ideation','I see an opportunity: what do I create?'],['Experimentation','I have an idea: how do I build it?'],['Evolution','I tried something new: how do I evolve it?']],t:'IDEO\'s five stages.'},
+ idea2mkt:{s:[['Ideating','An idea and a founder; nothing validated.'],['Concepting','The concept takes shape: problem/solution fit is the focus.'],['Committing','Co-founders commit time and money.'],['Validating','An MVP (Minimum Viable Product) with first users: product/market fit is the focus.'],['Scaling','Growing users and revenue: business-model fit.'],['Establishing','A stable, established company.']],t:'Idea to market (startupcommons.org).'},
+ spiral:{s:[['Pressure','The push to win and survive.'],['Bend small rules','Overselling, small shortcuts.'],['Rationalize','Excuses for bigger compromises.'],['Cover up','Hiding what went wrong.'],['Collapse','Enron, Theranos.']],t:'The ethical downward spiral (M3).'},
+ effcycle:{loop:1,s:[['Means','Who I am, what I know, whom I know (bird-in-hand).'],['Act','Take the next affordable step (affordable loss).'],['Ask','Interact with people you know and invite them in (crazy quilt).'],['Commitments','Some say yes and commit resources.'],['New means and goals','Their commitments expand what you have and change where you are going; the cycle repeats.']],t:'The effectual cycle: it runs on commitments, not forecasts.'},
+ channels:{s:[['Awareness','How do customers hear about us?'],['Evaluation','How do they judge our value proposition?'],['Purchase','How do they buy?'],['Delivery','How do we deliver it?'],['After sales','How do we support them afterwards?']],t:'The five channel phases (M7); a gap in any phase leaks customers.'},
+ deck:{s:[['Motivation','Why this matters (to you).'],['Problem','The pain, concretely.'],['Solution','What you do about it.'],['Traction','Numbers or proof people want it.'],['Market','Customers, size, competitors.'],['Revenue model','How you make money.'],['Team','Why you are the people to do it.'],['Call to action','What the audience should do next.']],t:'The eight pitch-deck elements (M8).'},
+ eap:{s:[['1 Opportunity','Identify an opportunity where passions, skills and demand meet (M1, M3).'],['2 Audience','Understand your audience with empathy (M5, M6).'],['3 Brainstorm','Brainstorm and refine by feasibility, desirability, viability (M2, M5).'],['4 Validate','Prototypes, surveys or interviews (M3, M8).'],['5 Business model','Create, deliver, capture value on a BMC; protect IP (M7).'],
+  ['6 Team','Diverse, complementary skills, clear roles (M4).'],['7 Finance','Costs, revenue potential, funding needs (M9, M10).'],['8 Technology','AI, digital tools, unique features (M11).'],['9 Pitch','A compelling story for different audiences (M8).'],['10 EAP','Compile it: a structured plan with goals and timelines (M12).']],t:'The ten EAP steps and the module each one draws on.'},
+ mind:{s:[['0 Self-discovery','COP canvas (capability, opportunity, passion) and a failure resume.'],['1 Problem','TIPSC + DFV; segment by demographics, psychographics, behaviour.'],['2 Solution','NABC + napkin pitch, 2–3 essential features, VPC.'],['3 Discovery','10–15 customer interviews: pains, alternatives, willingness to pay.'],['4 MVP','Low-fidelity (paper, Figma, WhatsApp flows, landing page) in 1–2 weeks.'],
+  ['5 Metrics','60–70% confirm the problem; interest in trying the MVP; ease of use; adoption intent.'],['6 Timeline','Six weeks: interviews → synthesis → MVP plan → MVP + testing → viability → final pitch (NABC + BMC).'],['7 Resources','Figma, Canva, Google Forms.'],['8 Roles','Hacker, hustler, designer + DISC.'],['9 Risks','Weak problem → broaden interviews; poor feedback → iterate fast.'],['10 Outcomes','What you learned.']],t:'The EAP mind map for students (M12).'}};
+V.r.chain=function(el,a){var D=CHAIN[a]||CHAIN.tuckman,c=V.ctl(el),bs=[],cur=-1,cap;
+ D.s.forEach(function(x,i){if(i)c.appendChild(V.H('span',{class:'dim'},'→'));bs.push(V.btn(c,x[0],function(){go(i)}))});
+ if(D.loop)c.appendChild(V.H('span',{class:'dim',title:'repeats'},'↺'));
+ var nx=V.H('div',{class:'vc'});el.appendChild(nx);V.btn(nx,'Next ▶',function(){go((cur+1)%D.s.length)});cap=V.cap(el);
+ function go(i){cur=i;bs.forEach(function(b,j){b.className=j===i?'on':''});cap.innerHTML='<b>'+(/^\d/.test(D.s[i][0])?'':(i+1)+'/'+D.s.length+' ')+D.s[i][0]+'</b> '+D.s[i][1]}
+ cap.innerHTML=D.t+(D.loop?' It loops back to the start.':'')+' Click a step or press Next.'};
+
+/* ---- TAM / SAM / SOM rings (M8, Campus Bubbles) ---- */
+V.r.rings=function(el){var s=V.svg(el,250,238),B=232,cx=125,R=[[112,'TAM','₹300 Cr','Total addressable market: all revenue at 100% share, no competition. Campus Bubbles: 10 lakh students × ₹3,000 a year = ₹300 Cr.'],
+  [72,'SAM','₹15 Cr','Serviceable addressable market: the part your model, product and geography can serve. 5 campuses, 50,000 students × ₹3,000 = ₹15 Cr.'],
+  [36,'SOM','₹1.08 Cr','Serviceable obtainable (target) market: what you can realistically win soon. 12,000 × 20% × 30 cups × ₹150 = ₹1.08 Cr.']],G=[],cap;
+ R.forEach(function(x,i){var g=S('g',{class:'g',style:'cursor:pointer'},[S('circle',{cx:cx,cy:B-x[0],r:x[0],class:'b'})]);s.appendChild(g);G.push(g);
+  var ty=i<2?B-2*x[0]+20:B-x[0]+1;g.appendChild(S('text',{x:cx,y:ty,'text-anchor':'middle',class:'t'},[x[1]]));g.appendChild(S('text',{x:cx,y:ty+13,'text-anchor':'middle',class:'t s dim'},[x[2]]));
+  g.addEventListener('click',function(e){e.stopPropagation();G.forEach(function(h,j){h.setAttribute('class','g'+(j===i?' hi':''))});cap.innerHTML='<b>'+x[1]+'</b> '+x[3]})});
+ cap=V.cap(el);cap.innerHTML='Each ring sits inside the last: TAM ⊃ SAM ⊃ SOM. Click a ring.'};
+
+/* ---- funding vs stage curve with the valley of death (M10) ---- */
+V.r.fund=function(el){var s=V.svg(el,480,232),Z=96,G=[],cap,B=[[40,190,'Seed','angels, F&F','Seed capital from angels and friends and family (F&F) carries you through the <b>valley of death</b>: spending before revenue covers costs.'],
+  [190,300,'Early','VCs: Series A, B','<b>Early stage</b>: venture capital (VC) rounds, Series A then B, once there is traction.'],
+  [300,400,'Later','Series C, M&A','<b>Later stage</b>: Series C and beyond, mezzanine finance (part debt, part equity, just before an IPO), mergers and acquisitions (M&A), strategic alliances.'],
+  [400,470,'IPO','public','<b>IPO</b> (Initial Public Offering): shares sold on the public stock market; later sales are secondary offers.']];
+ B.forEach(function(b,i){var g=S('g',{class:'g',style:'cursor:pointer'},[S('rect',{x:b[0],y:8,width:b[1]-b[0]-2,height:186,rx:4,class:'b',style:'fill-opacity:.45'})]);s.appendChild(g);G.push(g);
+  g.appendChild(S('text',{x:(b[0]+b[1])/2,y:210,'text-anchor':'middle',class:'t'},[b[2]]));g.appendChild(S('text',{x:(b[0]+b[1])/2,y:224,'text-anchor':'middle',class:'t s dim'},[b[3]]));
+  g.addEventListener('click',function(){G.forEach(function(h,j){h.setAttribute('class','g'+(j===i?' hi':''))});cap.innerHTML=b[4]})});
+ s.appendChild(S('line',{x1:40,y1:Z,x2:470,y2:Z,class:'ln dash'}));V.txt(s,44,Z-6,'break-even','s dim','start');V.txt(s,44,22,'profit / cash','s dim','start');
+ s.appendChild(S('path',{d:'M40,'+Z+' C70,176 150,182 190,'+Z+' C300,84 400,60 466,16',class:'ln hi'}));V.txt(s,115,186,'valley of death','s rd');
+ cap=V.cap(el);cap.innerHTML='Losses first, then break-even, then growth. Click a stage.'};
+
+/* ---- income statement waterfall (M9) ---- */
+V.r.pl=function(el){var c=V.ctl(el),s=V.svg(el,420,196),o=V.out(el),ins=[['Revenue ₹','40000'],['COGS ₹','20000'],['OPEX ₹','8000']].map(function(f){return V.inp(c,f[0],f[1],7,run)});
+ function run(){s.innerHTML='';var R=+ins[0].value,Cg=+ins[1].value,Op=+ins[2].value;if(!(R>0&&Cg>=0&&Op>=0)){o.innerHTML='<span class="bad">Revenue above 0, costs 0 or more.</span>';return}
+  var g=R-Cg,op=g-Op,M=R,Bt=156,H=128,y=function(v){return Bt-H*v/M},bars=[['Revenue',0,R,'hi'],['− COGS',g,R,'bad'],['Gross profit',0,g,'h2'],['− OPEX',op,g,'bad'],['Operating',0,op,op<0?'bad':'hi']];
+  s.appendChild(S('line',{x1:6,y1:Bt,x2:414,y2:Bt,class:'ln'}));
+  bars.forEach(function(b,i){var x=14+i*80,lo=Math.min(b[1],b[2]),hi=Math.max(b[1],b[2]),yt=y(Math.max(hi,0)),yb=y(Math.max(lo,Math.min(hi,0)));
+   s.appendChild(S('g',{class:'g '+b[3]},[S('rect',{x:x,y:Math.min(yt,yb,Bt),width:64,height:Math.max(Math.abs(yb-yt),1),rx:3,class:'b'})]));
+   var v=b[2]-b[1];V.txt(s,x+32,Math.min(yt,Bt)-5,(i%2||v<0?'−':'')+inr(Math.abs(v)),'s');V.txt(s,x+32,Bt+16,b[0],'s');
+   if(i<4)s.appendChild(S('line',{x1:x+64,y1:y([R,g,g,op][i]),x2:x+80,y2:y([R,g,g,op][i]),class:'ln dash'}))});
+  o.innerHTML='Gross profit = '+inr(R)+' − '+inr(Cg)+' = <b>'+inr(g)+'</b> · Operating profit = '+inr(g)+' − '+inr(Op)+' = <b>'+(op<0?'−'+inr(-op):inr(op))+'</b><br>Operating margin = '+V.fx(op,0)+' ÷ '+V.fx(R,0)+' = <b>'+V.fx(op/R*100,1)+'%</b>. Then interest and tax come off to reach net income.'}
+ run()};
+
+/* ---- NPS scale (M10) ---- */
+V.r.nps=function(el){var s=V.svg(el,400,84),cap;for(var i=0;i<=10;i++){var x=13+i*34,k=i<7?'bad':i<9?'':'hi';
+  s.appendChild(S('g',{class:'g '+k},[S('rect',{x:x+1,y:6,width:32,height:30,rx:4,class:'b'}),S('text',{x:x+17,y:25,'text-anchor':'middle',class:'t'},[String(i)])]))}
+ V.txt(s,13+3.5*34,54,'detractors 0–6','s rd');V.txt(s,13+8*34,54,'passives','s dim');V.txt(s,13+10*34,54,'promoters','s gr');
+ V.txt(s,13+3.5*34,70,'subtracted','s dim');V.txt(s,13+8*34,70,'ignored','s dim');V.txt(s,13+10*34,70,'added','s dim');
+ cap=V.cap(el);cap.innerHTML='"How likely are you to recommend us?" NPS = % promoters − % detractors, from −100 to +100.'};
 })();

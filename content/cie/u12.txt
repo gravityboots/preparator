@@ -3,6 +3,7 @@ COURSE: EIE-1 · Essentials of Innovation and Entrepreneurship I · PESU CIE
 H1: Units 1 and 2:<br>the founder, the opportunity, the team.
 INTRO: Every point of modules M0–M5, cut down to what the ISA and ESA MCQs ask. Each card is one line; click it for the detail.
 SPLIT: Unit 1 | M0 CIE and the course, M1 entrepreneurship and startups, M2 mindset, M3 opportunity identification and ethics. ;; Unit 2 | M4 building and leading teams, M5 human-centred innovation: design thinking and effectuation.
+JS: cie.js
 FILTER: Filter — try TIPSC, NABC, Ikigai, DISC, Tuckman, lemonade…
 FOOT: Written from the 2026 EIE-1 module slides M0–M5 (the class decks for Units 1–2 are the same slides). Names, numbers and sources are as the slides give them.
 === start | Start here | Names, numbers and frameworks the MCQs pick from
@@ -10,20 +11,22 @@ FOOT: Written from the 2026 EIE-1 module slides M0–M5 (the class decks for Uni
 > One row per name, number or acronym that turns up in the self-evaluations and question banks.
 ### Unit 1: M0 CIE and the course
 :: CIE / EIE :: **Centre for Innovation and Entrepreneurship** (since 2018, cie.pes.edu) · **Essentials of Innovation and Entrepreneurship**
+:: ISA / ESA :: **In-Semester Assessment** (two, ISA-1 and ISA-2) · **End-Semester Assessment**
 :: Assessment :: ISA-1 **20%** · ISA-2 **20%** · ESA **50%** · CIE Spark **10%**
 :: Self-assessment :: Each module ends with one; score **70%** to unlock the next module (tracked on PESU Academy)
 :: CIE Spark / Ignite :: Spark = EIE-I's department pitch event (ideathon). Ignite = EIE-II's: build prototypes/PoCs and pitch
 :: Juicero :: **$120M** raised for a WiFi juice press; a reporter squeezed the packet by hand. A solution nobody needed
 ### Unit 1: M1 entrepreneurship
-:: Stanford STVP :: Entrepreneurship = doing much more than seems reasonable with much less than seems possible
-:: EU EntreComp :: Acting on ideas and opportunities and turning them into value for others (financial, cultural or social)
+:: Stanford STVP :: (**Stanford Technology Ventures Program**) Entrepreneurship = doing much more than seems reasonable with much less than seems possible
+:: EU EntreComp :: (the European Union's **Entrepreneurship Competence** framework) Acting on ideas and opportunities and turning them into value for others (financial, cultural or social)
 :: Tina Seelig :: **Invention Cycle**: Imagination → Creativity → Innovation → Entrepreneurship. Also *inGenius*: inner (attitude, imagination, knowledge) + outer (culture, environment, resources)
 :: Bill Aulet (MIT) :: **Innovation = Invention × Commercialization** (*Disciplined Entrepreneurship*)
 :: Steve Blank :: Startup = a **temporary** organization designed to **search** for a **repeatable and scalable** business model
 :: Gamechanger :: **Technology × Innovation × Entrepreneurship** = highest value
-:: C.O.P. :: **Capabilities, Opportunities, Passion**
-:: DPIIT startup :: Up to **10 years** from incorporation · registered in India · innovating or improving a product/process · at least at **prototype** stage
-:: India ecosystem :: **3rd largest** (after US, China) · 502 recognised startups (2016) → 1.57 lakh (2024) → 2.2+ lakh (2026), ~400× · ~133 unicorns
+:: C.O.P. :: **Capabilities, Opportunities, Passion**: start where all three overlap
+:: SME / MSME / IDE :: **Small and Medium Enterprise** / **Micro, Small and Medium Enterprise** (local, steady) vs **Innovation-Driven Enterprise** (global, high-growth; MIT's term)
+:: DPIIT startup :: **Department for Promotion of Industry and Internal Trade** (Ministry of Commerce and Industry) runs Startup India. Up to **10 years** from incorporation · registered in India · innovating or improving a product/process · at least at **prototype** stage
+:: India ecosystem :: **3rd largest** (after US, China; NASSCOM = National Association of Software and Service Companies) · 502 recognised startups (2016) → 1.57 lakh (2024) → 2.2+ lakh (2026), ~400× · ~133 unicorns
 :: 2025 numbers :: **$9.1B** tech funding (+23%) · $2.3B deep tech (+37%) · 550+ deep-tech startups founded · 1300+ incubators · 140 M&As
 :: Skyroot :: Vikram-S (2022, Mission Prarambh): first privately built Indian rocket to reach space. Engines Raman-1, Dhawan-1
 ### Unit 1: M2 mindset
@@ -34,11 +37,13 @@ FOOT: Written from the 2026 EIE-1 module slides M0–M5 (the class decks for Uni
 :: Zepto :: KiranaKart → Zepto: pivot to 10-minute delivery from dark stores
 :: John Maxwell :: Average vs achieving people differ in their perception of and response to failure
 :: NABC :: **Need, Approach, Benefit, Competition** (Stanford Research Institute, SRI)
+:: MVP / PoC :: **Minimum Viable Product**: the smallest version that real users can try · **Proof of Concept**: shows the idea can work at all
 :: How Might We :: The three words that turn a problem into an opportunity question
 ### Unit 1: M3 opportunity and ethics
 :: Byers and Rice :: The startup venture: opportunity recognition at the centre of product, market, people and resources
 :: Idea to market :: Ideating → Concepting → Committing → Validating → Scaling → Establishing (startupcommons.org)
 :: TIPSC :: **Timing, Important, Profitable, Solvable, Context**
+:: UN SDGs :: United Nations **Sustainable Development Goals** (17): a ready list of real problems
 :: Vinod Khosla :: "Every problem is an opportunity." (Khosla Ventures, Sun Microsystems)
 :: Data ethics :: **Ownership, Transparency, Privacy, Intention, Outcomes**
 :: Ethics failures :: Enron, Volkswagen, Lehman Brothers, Facebook, Satyam, IL&FS (corporates) · Theranos, GoMechanic (startups)
@@ -47,14 +52,14 @@ FOOT: Written from the 2026 EIE-1 module slides M0–M5 (the class decks for Uni
 :: CB Insights :: No market need 42% · ran out of cash 29% · **not the right team 23% (#3)** · outcompeted 19%
 :: Alex Pentland (MIT) :: High-performing teams: **Energy, Engagement, Exploration**. Face-to-face is the most valuable communication
 :: Warning signs :: Criticism, Contempt, Defensiveness, Stonewalling
-:: Kevin Hale (YC) :: No perfect team; plan for fights, set roles first, start hard conversations, pay down emotional debt
+:: Kevin Hale (YC) :: (YC = **Y Combinator**, the US startup accelerator) No perfect team; plan for fights, set roles first, start hard conversations, pay down emotional debt
 :: Verna Myers :: Diversity is being **invited to the party**; inclusion is being **asked to dance**
 :: Diversity levels :: Expertise **high** · Opinion **moderate** · Power **low**
 :: Apple founders :: Visionary **Steve Jobs** · Builder **Steve Wozniak** · Seller **Mike Markkula**
 :: DISC :: **Dominance, Influence, Steadiness, Conscientiousness** (2025 bank: Dominance, Influence, Stabilize, Cautious)
-:: Daniel Goleman :: Emotional intelligence: self-awareness, self-regulation, motivation, empathy, social skills
+:: Daniel Goleman :: Emotional intelligence (EI or EQ): self-awareness, self-regulation, motivation, empathy, social skills
 ### Unit 2: M5 human-centred innovation
-:: David Kelley :: Coined **design thinking**; founded IDEO and Stanford's d.school (Apple's first mouse, Palm V)
+:: David Kelley :: Coined **design thinking**; founded IDEO (a design firm, not an acronym) and Stanford's d.school (Hasso Plattner Institute of Design) (Apple's first mouse, Palm V)
 :: Three circles :: **Desirability** (user) · **Feasibility** (tech) · **Viability** (business)
 :: d.school modes :: Empathize → Define → Ideate → Prototype → Test
 :: IDEO stages :: Discovery → Interpretation → Ideation → Experimentation → Evolution
@@ -76,42 +81,54 @@ FOOT: Written from the 2026 EIE-1 module slides M0–M5 (the class decks for Uni
 - Inspiration and ideation (CIE programs) → PESU Centre of Excellence / **Innovation Lab** (CSE, AI/ML, ECE, EEE students refine ideas).
 - **PESU Venture Labs** funds students after prototyping; CIE connects them to investors and mentors.
 - Launch and market entry with industry and alumni support; career launchpad: start up or join top firms.
-- Flagship programs include Smart India Hackathon, Harvard ManageMentor, CPIP (Capstone Project with Industry Partner), Idea2PoC.
+- Flagship programs include Smart India Hackathon (SIH, the national government hackathon), Harvard ManageMentor (online management lessons), CPIP (Capstone Project with Industry Partner), Idea2PoC (idea to Proof of Concept).
 @ EIE course | objectives | Embrace the mindset, apply it broadly, navigate tech shifts, build business acumen, life skills
 - Objectives: start your journey (embrace the mindset) · apply broadly (corporate, startups) · navigate technology shifts (GenAI, climate) · build business acumen (market, financials) · develop life skills (collaboration, problem solving, communication).
+- Business acumen = understanding how a business makes money: market, costs, pricing, financials.
 - Outcomes: practise the skillset · master the **idea-to-market** process (with financial skills) · seize opportunities · understand venture fundamentals · build a network of collaborators.
 - EIE skills apply in any job, not only in a startup.
 @ Course mechanics | rules | Pre-recorded modules + weekly 1-hour offline session + module self-assessment
-- All lecture content is recorded, on demand on PESU Academy; offline sessions are case studies, AMAs and peer sharing, not a repeat of the lecture.
+- All lecture content is recorded, on demand on PESU Academy; offline sessions are case studies, AMAs (Ask Me Anything sessions with founders) and peer sharing, not a repeat of the lecture.
 - Each module ends with a **self-assessment**: clear **70%** to unlock the next module.
-- Grading: ISA-1 20%, ISA-2 20%, ESA 50%, CIE Spark 10%.
+- Grading: ISA-1 20%, ISA-2 20% (In-Semester Assessments), ESA 50% (End-Semester Assessment), CIE Spark 10%.
 @ CIE Spark | event | EIE-I's department pitch event, worth 10% of the grade
 - Runs in each department (August–October), with a department coordinator; one team per student.
 - 2025: 732 individual problem submissions, 79 teams.
 - Message: an idea is not a problem. "An app that tracks attendance" is a solution; "hostel first-years run out of money before month end" is a problem.
 - Juicero raised $120M for a juice press nobody needed: talk to ten people who have the problem first.
+- Ignite is the EIE-II event: build prototypes or PoCs (Proofs of Concept) and pitch them.
 
 ## u1-m1 | M1 · Introduction to entrepreneurship | definitions | M1 Entrepreneurship
 > What entrepreneurship and a startup are, where innovation comes from, and India's startup landscape.
 @ Entrepreneurship | definition | Acting on ideas and opportunities to create value for others, owning the risk
-- STVP: doing much more than seems reasonable with much less than seems possible.
+- STVP (Stanford Technology Ventures Program): doing much more than seems reasonable with much less than seems possible.
 - Plain: capacity and willingness to develop, organise and run a venture, taking on its risks, to make a profit and create value.
-- EU EntreComp: turning ideas and opportunities into value for others, financial, cultural or social.
+- EU EntreComp (the European Union's Entrepreneurship Competence framework): turning ideas and opportunities into value for others, financial, cultural or social.
 - After graduating: job, higher studies, family business, or **start/join a startup** (the entrepreneurial path).
 @ Entrepreneurial vs entrepreneur | contrast | Same mindset; the difference is who carries the risk
++| | Entrepreneurial (intrapreneur) | Entrepreneur
++| Works in | Someone else's firm | Their own venture
++| Whose money and risk | The company's | Their own
++| Example | Alex, driving change at work | Sarah, opening a fitness studio
 - Entrepreneurial: an employee who drives change inside someone else's firm, with the company's money and risk (Alex). Also called intrapreneurship.
 - Entrepreneur: a founder who owns the venture, raises and spends their own resources, carries the risk personally (Sarah's fitness studio).
 - You can be entrepreneurial without being an entrepreneur; every entrepreneur must be entrepreneurial. Being entrepreneurial does not mean you must start a company.
 @ SME vs IDE | contrast | Local, steady small business vs global, high-risk, high-growth innovation-driven enterprise
-- SME/MSME: local or regional, positive cash flow early, lower risk, quick linear profit (restaurant, kirana, salon).
-- IDE: national or global from day one, often loss-making before scaling, high risk with high upside, slow then exponential profit (Flipkart, Zepto, Ola).
+- SME = Small and Medium Enterprise (MSME adds Micro). IDE = Innovation-Driven Enterprise.
++| | SME / MSME | IDE
++| Market | Local or regional | National or global from day one
++| Cash flow | Positive early | Often losses before scaling
++| Risk | Lower | High, with high upside
++| Profit curve | Quick, linear | Slow, then exponential
++| Examples | Restaurant, kirana, salon | Flipkart, Zepto, Ola
 - Neither is better; different games. A shop run unchanged for 20 years is a business owner, not an innovation-driven entrepreneur.
-@ Invention cycle | Tina Seelig | Imagination → Creativity → Innovation → Entrepreneurship
+@ Invention cycle | Tina Seelig | Imagination → Creativity → Innovation → Entrepreneurship | chain invention
 - Imagination: envisioning what does not exist (Musk's desirable EVs, Ray-Ban Meta glasses).
 - Creativity: applying imagination to a real problem (Toyota "Upside-Down" ad, YKK zipper road, McDonald's fries crossing). Constraints make it stronger.
 - Innovation: a genuinely new, useful solution. Entrepreneurship: taking it to market with people and money.
 - Innovation comes from inside you (attitude, imagination, knowledge) and around you (culture, environment, resources): Seelig's *inGenius*.
 @ Innovation formula | Bill Aulet | Innovation = Invention × Commercialization
+- Invention = making something new; commercialization = getting people to buy and use it.
 - Multiplication: if either is zero, the result is zero. An invention nobody can buy is worth nothing; selling nothing new is not innovation.
 - Example: Skyroot (2018, Hyderabad): Raman-1 and Dhawan-1 engines, Vikram-S (2022) first private Indian rocket to space, $1.1B valuation, Vikram-1 orbital next.
 @ Myths vs reality | myths | Lone genius, born not made, reckless, extrovert, undisciplined: all myths
@@ -126,20 +143,22 @@ FOOT: Written from the 2026 EIE-1 module slides M0–M5 (the class decks for Uni
 - Searching: it does not yet know what works; a big company executes a known model.
 - Repeatable and scalable: sells the same thing to very many customers.
 - Gamechanger = **Technology × Innovation × Entrepreneurship**: leverage, something new, and the drive to reach customers.
-@ C.O.P. | getting started | Capabilities, Opportunities, Passion: start where they overlap
+@ C.O.P. | getting started | Capabilities, Opportunities, Passion: start where they overlap | venn cop
 - Capabilities: what you are good at. Opportunities: real problems you have spotted. Passion: caring enough to keep going.
 - M3 restates it: an opportunity alone is not enough; you also need passion and capabilities.
 @ DPIIT definition | India | Up to 10 years old, registered in India, innovating, at least at prototype stage
+- DPIIT = **Department for Promotion of Industry and Internal Trade**, under the Ministry of Commerce and Industry; it runs **Startup India** (launched 2016) and recognises startups.
 - Age: up to 10 years from incorporation. Origin: registered and based in India.
 - Differentiator: working on innovation or improvement of a product or process. Stage: prototype or beyond (M2 recap: India expects a prototype or MVP).
-- Register at startupindia.gov.in. (The M1 self-evaluation's key picks "an idea with the prospect of addressing a large market".)
+- The official rule also caps turnover at ₹100 crore in any financial year [[beyond slides]].
+- Register at startupindia.gov.in; recognition brings government benefits (tax, funding schemes). (The M1 self-evaluation's key picks "an idea with the prospect of addressing a large market".)
 @ India's landscape | numbers | 3rd-largest ecosystem; 502 startups in 2016 to over 2.2 lakh in 2026
-- Only the US and China are bigger (NASSCOM–Zinnov report).
-- DPIIT-recognised: 502 (2016) → 1.57 lakh (2024) → 2.2+ lakh (2026), roughly 400×. ~34,000 active tech startups, ~133 unicorns (Tracxn).
+- Only the US and China are bigger (NASSCOM–Zinnov report; NASSCOM = National Association of Software and Service Companies).
+- DPIIT-recognised: 502 (2016) → 1.57 lakh (2024) → 2.2+ lakh (2026), roughly 400×. ~34,000 active tech startups, ~133 unicorns (Tracxn, a startup-data platform). Unicorn = a private startup valued at $1 billion or more.
 - 2025: $9.1B funding (+23%), deep tech $2.3B (+37%), 550+ deep-tech startups founded, 140 M&As, 1300+ incubators (PESU among the top university incubators).
-- Why India: talent, consumption, digital public infrastructure (**UPI, Aadhaar**), spread to tier-2/3 cities.
+- Why India: talent, consumption, digital public infrastructure (**UPI** = Unified Payments Interface, **Aadhaar** = the 12-digit national ID), spread to tier-2/3 cities.
 - Sectors: healthcare (Qure.ai, Niramai), biotech (String Bio), legaltech (SpotDraft), media (Kuku FM), adtech (Rephrase.ai).
-@ Ikigai | find your path | Your reason for being: love, good at, world needs, paid for
+@ Ikigai | find your path | Your reason for being: love, good at, world needs, paid for | venn ikigai
 - Passion = love + good at. Mission = love + world needs. Vocation = world needs + paid for. Profession = good at + paid for.
 - All four together = Ikigai (a Japanese concept): a lifetime compass that joins passion with value and joy.
 
@@ -150,8 +169,12 @@ FOOT: Written from the 2026 EIE-1 module slides M0–M5 (the class decks for Uni
 - Entrepreneurial mindset: spot opportunities, take initiative, create value despite uncertainty. Learnable: get started × practice × time.
 - It is the heart of every venture (tech startup, social enterprise, corporate innovation, family business) and the key that unlocks the skill set.
 @ Growth vs fixed | Carol Dweck | Growth: abilities can grow, seek challenges, persist, learn from feedback
-- Fixed: abilities fixed, avoids challenges, gives up, ignores feedback, threatened by others' success.
-- Growth: abilities grow, seeks challenges, persists, learns from feedback, inspired by others' success.
++| | Fixed mindset | Growth mindset
++| Abilities | Fixed, you have them or not | Can grow with effort
++| Challenges | Avoids | Seeks
++| Setbacks | Gives up | Persists
++| Feedback | Ignores | Learns from it
++| Others' success | Threatened | Inspired
 - "The power of yet": not failed, *not yet*. The brain forms stronger connections when it works through errors.
 @ VentureLab mindsets | mindsets | Curiosity, growth, courage, grit, opportunity seeking, problem solving…
 - 11 mindsets: curiosity, growth mindset, courage, persistence and grit, opportunity seeking, problem solving, embracing failure, optimism, resourcefulness, empathy, adaptability.
@@ -159,12 +182,13 @@ FOOT: Written from the 2026 EIE-1 module slides M0–M5 (the class decks for Uni
 - Mindset cards (venturelab.org) for a self-check.
 @ Creativity | trait 1 | New + value: something new that actually adds value
 - A new feature that makes things easier, a service that meets a need better, an improvement to what users have.
-@ Teamwork | trait 2 | No one builds alone; teams pass through Tuckman's five stages
+@ Teamwork | trait 2 | No one builds alone; teams pass through Tuckman's five stages | chain tuckman
 - A team is like a jazz band. Flipkart: Sachin and Binny Bansal's complementary strengths.
 - Tuckman: Forming (polite) → Storming (friction) → Norming (trust, process) → Performing (flow) → Adjourning (wrap up).
 @ Adaptability | trait 3 | Change course when reality changes, without losing momentum
 - Adjust to new circumstances; treat uncertainty as normal, learn fast, pivot when needed.
 - Zepto: KiranaKart (partnering local stores) failed → own dark stores, 10-minute delivery, valued near $7B.
+- MVP = Minimum Viable Product: the smallest version real users can try, built to learn fast.
 - Pivot = a strategic change of direction based on learning and feedback, not giving up.
 @ Failure | reframe | Failure is the teacher; your response to it is what decides
 - A catalyst for growth, another word for learning, builds resilience.
@@ -180,13 +204,15 @@ FOOT: Written from the 2026 EIE-1 module slides M0–M5 (the class decks for Uni
 - **A**pproach: your unique way of solving it.
 - **B**enefit: the compelling, measurable payoff. **C**ompetition: how it beats the alternatives.
 - Source: Stanford Research Institute (SRI).
+- Made-up example: N first-years run out of money by the 20th · A a budgeting app tied to mess and canteen bills · B they last the month · C unlike generic expense apps, it knows campus costs.
 
 ## u1-m3 | M3 · Opportunity identification and ethics | opportunity | M3 Opportunity and ethics
 > How to spot, evaluate and filter opportunities, and why ethics is a survival strategy.
-@ The startup venture | Byers and Rice | Opportunity recognition sits at the centre; pursuit turns it into a venture
+@ The startup venture | Byers and Rice | Opportunity recognition sits at the centre; pursuit turns it into a venture | chain idea2mkt
 - Four parts around it: product/service, market, people and organisation, resources and capital → successful venture creation.
 - Identify, pursue, repeat: a learning loop.
 - Idea to market (startupcommons): Ideating → Concepting → Committing → Validating (MVP) → Scaling → Establishing; validation focus moves from problem/solution fit to product/market fit to business-model fit.
+- Problem/solution fit: the solution really fixes a real problem. Product/market fit: enough customers want and pay for it. Business-model fit: you can reach them at a profit.
 @ Idea vs opportunity | definition | An idea is a spark; an opportunity is an open door to real, capturable value
 - An opportunity has a customer need and creates value; an idea is just inspiration.
 - Opportunities are often disguised as difficult problems; the customer's pain is the source of value. New technology may or may not be one; a policy shift or plain chance can open one.
@@ -194,10 +220,12 @@ FOOT: Written from the 2026 EIE-1 module slides M0–M5 (the class decks for Uni
 - Customers' needs or changing needs · a personal need · market-driven change · technology-driven change · social/technological/market discontinuities · chance.
 - Not a source: ignoring regulations, tax avoidance.
 - Session summary's five signals: trends, industry gaps, problems, shifts (regulatory, demographic), customer needs.
-@ Scale quadrants | IDE | Startup (scalable, unvalidated) → Small business or Scaleup once validated
+@ Scale quadrants | IDE | Startup (scalable, unvalidated) → Small business or Scaleup once validated | quad scale
+- Axes: growth (scalable or not) against validation (has the market proven it wants it?).
 - D Startup: scalable, not yet validated. A Small business: validated, stays small. B Scaleup: validated and scaling. C No-go: neither.
 - Path: Startup validates its model, then grows into a Scaleup.
 @ Value of an opportunity | sizing | Number of customers × frequency × willingness to pay, adjusted by satisfaction
++ Value ≈ customers × frequency × willingness to pay, × how unhappy they are with today's options
 - Value = target customers × how often they use it × willingness to pay, adjusted by how satisfied they are with existing solutions (more dissatisfied = more value).
 - Recap: value rises with benefit per customer, customers, frequency, willingness to pay, dissatisfaction.
 @ TIPSC | filter | Timing, Important, Profitable, Solvable, Context
@@ -215,19 +243,25 @@ FOOT: Written from the 2026 EIE-1 module slides M0–M5 (the class decks for Uni
 - **Netflix**: DVDs by subscription, **no late fees** (Hastings, Randolph), then streaming.
 - **Zepto**: grocery delivery took days; dark stores for 10-minute delivery (founders aged 19).
 - **Flipkart**: **cash on delivery** unlocked a low-trust market; Walmart bought a majority stake (2018, ~$21B).
-- Activities: list real problems (UN SDGs help), the napkin pitch (big idea, needs and benefits, execution, viability).
-@ Ethics | why | Doing the right thing; integrity and reputation are what a venture lasts on
+- Activities: list real problems (the UN Sustainable Development Goals help), the napkin pitch (big idea, needs and benefits, execution, viability).
+@ Ethics | why | Doing the right thing; integrity and reputation are what a venture lasts on | chain spiral
 - Ethics = doing the right, moral thing; integrity and reputation are a must for long-term success.
 - Pressure to win and survive tempts founders to bend rules; a key founder task is an ethical culture.
-- Downward spiral: pressure → bending small rules (overselling) → rationalizing bigger compromises → cover-ups → collapse (Enron, Theranos).
+- Downward spiral: pressure → bending small rules (overselling) → rationalizing bigger compromises → cover-ups → collapse (Enron, Theranos). Step through it below.
 - Ethical leadership: integrity · fairness and justice · ethics-first decisions · responsibility and accountability.
 - Redefinition: entrepreneurship is acting **ethically** on opportunities to create value for others.
 @ Obstacles to ethics | traps | Complacency, self-delusion, rationalizations, survival mentality
 - Complacency: "it can't happen here". Self-delusion: we judge ourselves by intentions, others by actions.
 - Rationalizations: excuses for missteps. Survival mentality: "it was necessary".
-- Failures: Enron, Volkswagen, Lehman, Facebook; Satyam, IL&FS; startups Theranos, GoMechanic.
+- Failures: Enron (hid debts), Volkswagen (faked emissions tests), Lehman (hid its debt with accounting tricks), Facebook (Cambridge Analytica data); Satyam (inflated accounts), IL&FS (debt default); startups Theranos (fake blood tests), GoMechanic (inflated revenue). One-line reasons [[beyond slides]].
 @ Data ethics | duty | Ownership, Transparency, Privacy, Intention, Outcomes
 - The moral obligation in gathering, protecting and using personal information.
++| Principle | Means
++| Ownership | The person owns their data; collect it only with consent
++| Transparency | Tell people what you collect and how you use it
++| Privacy | Protect their identity, even when the data is shared
++| Intention | Know why you collect it; no hidden purpose
++| Outcomes | Check the result does no harm (e.g. bias), even unintended
 - Six ethics habits: integrity and transparency, fair practices, sustainability, accountability, privacy and consent, responsible data and AI.
 @ Guest speaker | M3 | Adithya Harish, founder of Meridiona AI
 - PES B.Tech 2024 → Lead AI Engineer at 4Good AI → founded Meridiona AI (May 2026).
@@ -237,7 +271,7 @@ FOOT: Written from the 2026 EIE-1 module slides M0–M5 (the class decks for Uni
 ## u2-m4 | M4 · Building and leading teams | teams | M4 Teams
 > Why the team decides a startup's fate, how to compose it, and how to lead it.
 @ Why teams matter | CB Insights | "Not the right team" is a top-3 reason startups fail (23%)
-- No market need 42%, ran out of cash 29%, not the right team 23%, outcompeted 19% (150+ post-mortems; startups cite several reasons).
+- No market need 42%, ran out of cash 29%, not the right team 23%, outcompeted 19% (CB Insights, a market-data firm, read 150+ post-mortems = founders' write-ups of why their startup died; startups cite several reasons).
 - Running out of cash is the final symptom; the team is often the root cause.
 @ Effective teams | traits | Trust, clear roles, communication, consensus, shared purpose, learning, collaboration, inclusion
 - Eight traits: trust, clear roles, good communication, decisions by consensus, shared purpose and beliefs, learn and share, collaboration, diversity and inclusion.
@@ -246,10 +280,16 @@ FOOT: Written from the 2026 EIE-1 module slides M0–M5 (the class decks for Uni
 - Energy: how much the team interacts. Engagement: how evenly everyone talks. Exploration: connecting outside the team.
 - Not a secret: "entertainment".
 @ Warning signs | dysfunction | Criticism, contempt, defensiveness, stonewalling
-- Criticism attacks the person, contempt is mockery, defensiveness deflects blame, stonewalling shuts down. Active listening is the opposite.
-- Kevin Hale (YC): there is no perfect team. Plan for fights, set roles, goals and process early, start hard conversations now, honest feedback without criticism, pay down emotional debt.
++| Sign | Looks like
++| Criticism | Attacking the person, not the problem
++| Contempt | Sarcasm, mockery, eye-rolling
++| Defensiveness | Deflecting blame, making excuses
++| Stonewalling | Shutting down, refusing to engage
+- Active listening is the opposite of all four.
+- Kevin Hale (YC = Y Combinator, the startup accelerator): there is no perfect team. Plan for fights, set roles, goals and process early, start hard conversations now, honest feedback without criticism, pay down emotional debt.
 @ Diversity | Verna Myers | Diversity is being invited to the party; inclusion is being asked to dance
-- Expertise diversity: aim **high**. Opinion diversity: keep **moderate**. Power diversity (uneven influence): keep **low**.
+- Expertise diversity: aim **high** (different skills cover more ground). Opinion diversity: keep **moderate** (some debate helps, too much stalls). Power diversity (uneven influence): keep **low** (flat, so everyone speaks up).
+- Diversity = who is on the team; inclusion = whether they are heard.
 @ Founding team | roles | Visionary, builder, seller: one person can cover more than one
 - Visionary drives the idea (Steve Jobs), builder builds the product (Steve Wozniak), seller sells the product and story (Mike Markkula).
 - Founder(s): the initial idea, may or may not lead. Founding CEO: brings order, **comfort in chaos**. Founding team: complementary skills.
@@ -257,11 +297,16 @@ FOOT: Written from the 2026 EIE-1 module slides M0–M5 (the class decks for Uni
 @ Leadership | behaviour | A behaviour, not a title; anyone on the team can lead
 - Great leaders: vision, listening, kindness, respect, trust over performance, take care of the team, empathy.
 - Not needed: micromanaging, being unempathetic.
-@ DISC | self-awareness | Dominance, Influence, Steadiness, Conscientiousness
+@ DISC | self-awareness | Dominance, Influence, Steadiness, Conscientiousness | quad disc
 - D direct and results-driven · I outgoing, people-focused · S patient, supportive · C precise, analytical.
 - Psychometric tests vary in accuracy: one perspective, not the final word.
 @ Emotional intelligence | Goleman | Matters more for leaders than IQ or tech skill; five parts
-- Self-awareness, self-regulation, motivation (beyond money), empathy, social skills.
++| Part | Means
++| Self-awareness | Knowing your moods and their effect on others
++| Self-regulation | Pausing before you react
++| Motivation | Driven by more than money or status
++| Empathy | Understanding how others feel
++| Social skills | Building relationships, finding common ground
 @ Founder traits | grit | Perseverance, resilience, optimism, adaptability
 - Handle failure, uncertainty, isolation and rejection. Laziness and isolation are not founder traits.
 
@@ -272,10 +317,10 @@ FOOT: Written from the 2026 EIE-1 module slides M0–M5 (the class decks for Uni
 - Used in healthcare, education, space, government, services.
 - For startups: surfaces unmet needs (even unspoken ones), goes beyond incremental tweaks, lowers launch risk.
 - Three principles: **empathy, ideation, experimentation** (profitability is not one). Mindset: human-centred, optimistic, experimental.
-@ Three circles | target | Innovation sits where desirability, feasibility and viability meet
+@ Three circles | target | Innovation sits where desirability, feasibility and viability meet | venn dfv
 - Desirability (user): do people want it? Start here.
 - Feasibility (technology): can we build it? Viability (business): does it make business sense?
-@ Five modes | d.school | Empathize → Define → Ideate → Prototype → Test
+@ Five modes | d.school | Empathize → Define → Ideate → Prototype → Test | chain dmodes
 - Empathize (the first stage): watch and talk to users; understand needs, pain points, emotions (not competitors).
 - Define: one clear problem. Ideate: many solutions before judging. Prototype: quick, rough, cheap models. Test: gather user feedback.
 - IDEO's version: Discovery → Interpretation → Ideation → Experimentation → Evolution. A loop, not a line.
@@ -283,14 +328,19 @@ FOOT: Written from the 2026 EIE-1 module slides M0–M5 (the class decks for Uni
 - Warm-up: 50 uses for a paper clip.
 - IDEO shopping cart (ABC Nightline, 1999): observe, brainstorm, prototype, test in five days.
 - Mileha Soneji (TED): a no-spill cup and floor stripes for Parkinson's. Watching a real person closely beats technology.
-- Activity: empathy map (says, thinks, does, feels).
+- Activity: empathy map: four boxes for what the user says, thinks, does and feels.
 @ Causal vs effectual | logic | Causal starts from a fixed goal; effectual starts from the means in hand
 - Causal cook follows a recipe; effectual cook opens the fridge.
-- Causal: predict the future to control it; maximise expected return; avoid surprises; competitors to beat.
-- Effectual: control the future so you need not predict it; affordable loss; leverage surprises; partners to recruit.
++| | Causal (causation) | Effectual (effectuation)
++| Starts from | A fixed goal | The means in hand
++| Future | Predict it to control it | Control it, no need to predict
++| Risk | Maximise expected return | Affordable loss
++| Surprises | Avoid them | Leverage them (lemonade)
++| Others | Competitors to beat | Partners to recruit
++| Best for | Scaling a proven model | Starting under uncertainty
 - Effectual reasoning runs on imagination, spontaneity, salesmanship, risk-taking (small).
 - Effectuation to start (high uncertainty), causation to scale.
-@ Prediction vs control | 2×2 | Effectuation = co-create (high control, low prediction)
+@ Prediction vs control | 2×2 | Effectuation = co-create (high control, low prediction) | quad pc
 - High control + low prediction: **co-create** (effectual). High control + high prediction: **visionary**.
 - Low control + high prediction: **plan** (causal). Low control + low prediction: **adapt**.
 - Managerial (causal, fixed goal) → strategic (creative causal) → entrepreneurial (effectual, many goals).
@@ -300,4 +350,5 @@ FOOT: Written from the 2026 EIE-1 module slides M0–M5 (the class decks for Uni
 - **Lemonade**: embrace and leverage surprises. Paytm and 2016 demonetization.
 - **Crazy Quilt**: partnerships with self-selected stakeholders who pre-commit. Swiggy's restaurant partners and fleet.
 - **Pilot-in-the-Plane**: focus on what you control; the future is created, not predicted. Be adaptable as circumstances change.
-- Effectual cycle: means → act (affordable step) → ask people you know → commitments → new means and goals.
+@ Effectual cycle | loop | Means → act → ask → commitments → new means and goals, round again | chain effcycle
+- It runs on commitments from people who join, not on forecasts.

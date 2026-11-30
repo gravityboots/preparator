@@ -57,6 +57,11 @@ def build(src,out):
             state['card']={'t':p[0],'w':p[1] if len(p)>1 else '','o':p[2] if len(p)>2 else '','viz':'|'.join(p[3:]).strip() if len(p)>3 else '','b':[],'x':[]}; continue
         if ln.startswith('- ') and state['card'] is not None:
             state['card']['b'].append(ln[2:]); continue
+        if ln.startswith('+| ') and state['card'] is not None:   # table inside a card: first `+|` row is the header
+            cells=[c.strip() for c in ln[2:].split(' | ')]; x=state['card']['x']
+            if not (x and x[-1].startswith('<div class="tbl">')): x.append('<div class="tbl"><table><tr>'+''.join('<th>%s</th>'%fmt(c) for c in cells)+'</tr></table></div>')
+            else: x[-1]=x[-1][:-len('</table></div>')]+'<tr>'+''.join('<td>%s</td>'%fmt(c) for c in cells)+'</tr></table></div>'
+            continue
         if ln.startswith('+ ') and state['card'] is not None:   # extra html inside card (formula/code)
             state['card']['x'].append('<div class="fx">%s</div>'%fmt(ln[2:])); continue
         if ln.startswith(':: '):
