@@ -2,38 +2,38 @@
 #! src: Official MCQs | u2 mcqs_topic_wise.pdf; unit_2_mcq_levelwise.pdf | questions copied unmodified; answers and explanations as given in the file
 
 ## Dot Product
-? For u = (1, 2) and v = (3, 4) in R2, u · v = {hp MCQ}
+? For \(u = (1, 2)\) and \(v = (3, 4)\) in \(\R^2\), \(u \cdot v =\) {hp MCQ}
 *a) 11
 b) 7
 c) 10
 d) 14
 
-? For u = (2, −1, 3) and v = (1, 4, −2), find u · v and state whether the angle between them is acute or obtuse. {hp MCQ}
+? For \(u = (2, -1, 3)\) and \(v = (1, 4, -2)\), find \(u \cdot v\) and state whether the angle between them is acute or obtuse. {hp MCQ}
 *a) -8, obtuse
 b) 8, acute
 c) -8, acute
 d) 0, right angle
 
 ? Which of the following is NOT a valid property of the dot product? {hp MCQ}
-a) It is commutative: u · v = v · u
-b) It is distributive: u · (v + w) = u · v + u · w
-c) It is compatible with scalars: (cu) · v = c(u · v)
+a) It is commutative: \(u \cdot v = v \cdot u\)
+b) It is distributive: \(u \cdot (v + w) = u \cdot v + u \cdot w\)
+c) It is compatible with scalars: \((cu) \cdot v = c(u \cdot v)\)
 *d) It is associative as (u · v) · w, giving another vector
 
 ## Vector Norms
-? For x = (3, 0) and y = (0, 4), compare ∥x + y∥with ∥x∥+ ∥y∥. {hp MCQ}
-*a) ∥x + y∥= 5 < 7 = ∥x∥+ ∥y∥, inequality holds strictly
-b) ∥x + y∥= 7 = ∥x∥+ ∥y∥
-c) ∥x + y∥= 5 > 7 = ∥x∥+ ∥y∥
+? For \(x = (3, 0)\) and \(y = (0, 4)\), compare \(\lVert x + y\rVert\) with \(\lVert x\rVert + \lVert y\rVert\). {hp MCQ}
+*a) \(\lVert x + y\rVert = 5 \lt 7 = \lVert x\rVert + \lVert y\rVert\), inequality holds strictly
+b) \(\lVert x + y\rVert = 7 = \lVert x\rVert + \lVert y\rVert\)
+c) \(\lVert x + y\rVert = 5 \gt 7 = \lVert x\rVert + \lVert y\rVert\)
 d) Cannot be determined
 
-? The norm ∥v∥of v = (6, 8) is {hp MCQ}
+? The norm \(\lVert v\rVert\) of \(v = (6, 8)\) is {hp MCQ}
 *a) 10
 b) 14
 c) 48
 d) 7
 
-? The norm property ∥cv∥= ∣c∣∥v∥(for scalar c) is called {hp MCQ}
+? The norm property \(\lVert cv\rVert = \lvert c\rvert\,\lVert v\rVert\) (for scalar \(c\)) is called {hp MCQ}
 a) Triangle inequality
 *b) Homogeneity
 c) Positivity
@@ -41,22 +41,22 @@ d) Cauchy-Schwarz inequality
 
 ## Orthogonality
 ? Vectors u and v are orthonormal if {hp MCQ}
-a) u · v = 0 only
-b) ∥u∥= ∥v∥= 1 only
-*c) u · v = 0 and ∥u∥= ∥v∥= 1
-d) u = v
+a) \(u \cdot v = 0\) only
+b) \(\lVert u\rVert = \lVert v\rVert = 1\) only
+*c) \(u \cdot v = 0\) and \(\lVert u\rVert = \lVert v\rVert = 1\)
+d) \(u = v\)
 
 ? Which of the following pairs of vectors is orthogonal? {hp MCQ}
-a) (1, 2, 3) and (3, 2, 1)
-*b) (1, −1, 2) and (2, 2, 0)
-c) (1, 0, 0) and (1, 1, 0)
-d) (2, 3) and (3, 2)
+a) \((1, 2, 3)\) and \((3, 2, 1)\)
+*b) \((1, -1, 2)\) and \((2, 2, 0)\)
+c) \((1, 0, 0)\) and \((1, 1, 0)\)
+d) \((2, 3)\) and \((3, 2)\)
 
-? If Q is an orthogonal matrix, then QT Q = {hp MCQ}
+? If \(Q\) is an orthogonal matrix, then \(Q^TQ =\) {hp MCQ}
 a) The zero matrix
 *b) The identity matrix I
 c) QT
-d) Q−1QT
+d) \(Q^{-1}Q^T\)
 
 ## Gram-Schmidt Process
 ? The Gram-Schmidt process converts a basis of a subspace into {hp MCQ}
@@ -65,30 +65,30 @@ a) A diagonal matrix
 c) A single vector
 d) The zero vector
 
-? Apply Gram-Schmidt to a1 = (1, 0), a2 = (2, 2). What is q2? {hp MCQ}
-*a) (0, 1)
-b) (1, 0)
-c) (1, 1)/ √
-d) (2, 2)/ √
+? Apply Gram-Schmidt to \(a_1 = (1, 0)\), \(a_2 = (2, 2)\). What is \(q_2\)? {hp MCQ}
+*a) \((0, 1)\)
+b) \((1, 0)\)
+c) \((1, 1)/\sqrt2\)
+d) \((2, 2)/\sqrt8\)
 
 ? In Gram-Schmidt, the k-th orthogonal vector Bk is obtained by subtracting from ak {hp MCQ}
 a) Its own norm
-*b) The projections of ak onto all previously found q1, . . . , qk−1
-c) The projection of ak onto ak−1 only
+*b) The projections of \(a_k\) onto all previously found \(q_1, \dots, q_{k-1}\)
+c) The projection of \(a_k\) onto \(a_{k-1}\) only
 d) Nothing—ak is simply normalized
 
 ## Orthogonal Projections
-? The projection of b onto the line through a is p = {hp MCQ}
+? The projection of \(b\) onto the line through \(a\) is \(p =\) {hp MCQ}
 *a) (aT b/aT a)a
 b) (aT a/aT b)a
 c) (aT b)a
-d) a/∥a∥
+d) \(a/\lVert a\rVert\)
 
-? Project b = (4, 3) onto the line through a = (1, 0). Find p. {hp MCQ}
-*a) (4, 0)
-b) (0, 3)
-c) (4, 3)
-d) (1, 0)
+? Project \(b = (4, 3)\) onto the line through \(a = (1, 0)\). Find \(p\). {hp MCQ}
+*a) \((4, 0)\)
+b) \((0, 3)\)
+c) \((4, 3)\)
+d) \((1, 0)\)
 
 ? If P is a projection matrix, then P 2 equals {hp MCQ}
 a) The identity matrix I
@@ -98,18 +98,18 @@ d) P T
 
 ## Least Squares Approximation
 ? The normal equations used to solve a least squares problem are {hp MCQ}
-a) Ax = b
-*b) AT Aˆx = AT b
-c) A−1b = ˆx
-d) Aˆx = AT b
+a) \(Ax = b\)
+*b) \(A^TA\hat x = A^Tb\)
+c) \(A^{-1}b = \hat x\)
+d) \(A\hat x = A^Tb\)
 
-? For A = [[1, 1], [1, 2], [1, 3]] , the normal-equation matrix AT A equals {hp MCQ}
-*a) [[3, 6], [6, 14]]
-b) [[1, 1], [1, 14]]
-c) [[3, 14], [6, 6]]
-d) [[2, 6], [6, 9]]
+? For \(A = \begin{bmatrix}1&1\\1&2\\1&3\end{bmatrix}\), the normal-equation matrix \(A^TA\) equals {hp MCQ}
+*a) \(\begin{bmatrix}3&6\\6&14\end{bmatrix}\)
+b) \(\begin{bmatrix}1&1\\1&14\end{bmatrix}\)
+c) \(\begin{bmatrix}3&14\\6&6\end{bmatrix}\)
+d) \(\begin{bmatrix}2&6\\6&9\end{bmatrix}\)
 
-? In least squares, the residual e = b −Aˆx is always {hp MCQ}
+? In least squares, the residual \(e = b - A\hat x\) is always {hp MCQ}
 a) Parallel to the columns of A
 *b) Orthogonal to the column space of A
 c) Equal to the zero vector
@@ -118,34 +118,34 @@ d) Equal to b
 ? Eigen Concepts: Eigenvalues and Eigenvectors {hp MCQ}
 
 ? Eigenvalues of A are found by solving {hp MCQ}
-*a) det(A −λI) = 0
-b) det(A) = λ
-c) Ax = λ
-d) A −λ = 0
+*a) \(\det(A - \lambda I) = 0\)
+b) \(\det(A) = \lambda\)
+c) \(Ax = \lambda\)
+d) \(A - \lambda = 0\)
 
-? Find the eigenvalues of A = [[4, 1], [2, 3]] . {hp MCQ}
+? Find the eigenvalues of \(A = \begin{bmatrix}4&1\\2&3\end{bmatrix}\). {hp MCQ}
 *a) 2 and 5
 b) 3 and 4
 c) 1 and 6
 d) -2 and -5
 
 ? The sum of the eigenvalues of a square matrix A equals {hp MCQ}
-a) det(A)
+a) \(\det(A)\)
 *b) trace(A)
-c) rank(A)
+c) \(\operatorname{rank}(A)\)
 d) 0
 
-? An eigenvector v of A corresponding to eigenvalue λ satisfies {hp MCQ}
-a) Av = v
-*b) Av = λv
-c) Av = λ
-d) Av = 0
+? An eigenvector \(v\) of \(A\) corresponding to eigenvalue \(\lambda\) satisfies {hp MCQ}
+a) \(Av = v\)
+*b) \(Av = \lambda v\)
+c) \(Av = \lambda\)
+d) \(Av = 0\)
 
-? For A = [[2, 1], [1, 2]] (eigenvalues 1 and 3), find the eigenvector for λ = 3. {hp MCQ}
-*a) (1, 1)
-b) (1, −1)
-c) (2, 1)
-d) (0, 1)
+? For \(A = \begin{bmatrix}2&1\\1&2\end{bmatrix}\) (eigenvalues 1 and 3), find the eigenvector for \(\lambda = 3\). {hp MCQ}
+*a) \((1, 1)\)
+b) \((1, -1)\)
+c) \((2, 1)\)
+d) \((0, 1)\)
 
 ? Eigenvectors of a square matrix corresponding to distinct eigenvalues are always {hp MCQ}
 a) Orthogonal
@@ -154,11 +154,11 @@ c) Equal in length
 d) The zero vector
 
 ## Diagonalization of Matrices
-? For A = [[2, 1], [1, 2]] with eigenvalues 1 and 3 (eigenvectors (1, −1) and (1, 1) respectively), what is D in A = PDP −1? {hp MCQ}
-*a) diag(1, 3)
-b) diag(2, 2)
-c) diag(1, 2)
-d) diag(3, 3)
+? For \(A = \begin{bmatrix}2&1\\1&2\end{bmatrix}\) with eigenvalues 1 and 3 (eigenvectors \((1, -1)\) and \((1, 1)\) respectively), what is \(D\) in \(A = PDP^{-1}\)? {hp MCQ}
+*a) \(\operatorname{diag}(1, 3)\)
+b) \(\operatorname{diag}(2, 2)\)
+c) \(\operatorname{diag}(1, 2)\)
+d) \(\operatorname{diag}(3, 3)\)
 
 ? A square matrix A is diagonalizable if {hp MCQ}
 a) It is symmetric
@@ -166,20 +166,20 @@ a) It is symmetric
 c) It is invertible
 d) It is square
 
-? For A = [[4, 2], [1, 3]] (eigenvalues 5 and 2), which matrix P diagonalizes A as A = PDP −1 with D = diag(5, 2)? {hp MCQ}
-*a) P = [[2, 1], [1, −1]]
-b) P = [[1, 2], [−1, 1]]
-c) P = [[5, 2], [2, 5]]
-d) P = [[1, 1], [1, 1]]
+? For \(A = \begin{bmatrix}4&2\\1&3\end{bmatrix}\) (eigenvalues 5 and 2), which matrix \(P\) diagonalizes \(A\) as \(A = PDP^{-1}\) with \(D = \operatorname{diag}(5, 2)\)? {hp MCQ}
+*a) \(P = \begin{bmatrix}2&1\\1&-1\end{bmatrix}\)
+b) \(P = \begin{bmatrix}1&2\\-1&1\end{bmatrix}\)
+c) \(P = \begin{bmatrix}5&2\\2&5\end{bmatrix}\)
+d) \(P = \begin{bmatrix}1&1\\1&1\end{bmatrix}\)
 
-? If A = PDP −1, the diagonal matrix D contains {hp MCQ}
+? If \(A = PDP^{-1}\), the diagonal matrix \(D\) contains {hp MCQ}
 a) The eigenvectors of A
 *b) The eigenvalues of A on its diagonal
 c) The singular values of A
 d) The columns of A unchanged
 
 ## Covariance Matrices
-? The covariance matrix Σ of a random vector x is always {hp MCQ}
+? The covariance matrix \(\Sigma\) of a random vector \(x\) is always {hp MCQ}
 a) Skew-symmetric
 *b) Symmetric and positive semi-definite
 c) Diagonal only
@@ -191,17 +191,17 @@ a) Covariances between different variables
 c) Means of each variable
 d) Correlation coefficients
 
-? Two variables have variances 4 and 9, with covariance 3 between them. Write the covariance matrix Σ. {hp MCQ}
-*a) [[4, 3], [3, 9]]
-b) [[9, 3], [3, 4]]
-c) [[4, 9], [9, 3]]
-d) [[3, 4], [9, 3]]
+? Two variables have variances 4 and 9, with covariance 3 between them. Write the covariance matrix \(\Sigma\). {hp MCQ}
+*a) \(\begin{bmatrix}4&3\\3&9\end{bmatrix}\)
+b) \(\begin{bmatrix}9&3\\3&4\end{bmatrix}\)
+c) \(\begin{bmatrix}4&9\\9&3\end{bmatrix}\)
+d) \(\begin{bmatrix}3&4\\9&3\end{bmatrix}\)
 
-? For the data points (2, 1), (4, 3), (6, 2), (8, 4), find the population covariance matrix Σ (divide by n = 4). {hp MCQ}
-*a) [[5, 2], [2, 1.25]]
-b) [[5, 0], [0, 1.25]]
-c) [[2, 5], [1.25, 2]]
-d) [[20, 8], [8, 5]]
+? For the data points \((2, 1), (4, 3), (6, 2), (8, 4)\), find the population covariance matrix \(\Sigma\) (divide by \(n = 4\)). {hp MCQ}
+*a) \(\begin{bmatrix}5&2\\2&1.25\end{bmatrix}\)
+b) \(\begin{bmatrix}5&0\\0&1.25\end{bmatrix}\)
+c) \(\begin{bmatrix}2&5\\1.25&2\end{bmatrix}\)
+d) \(\begin{bmatrix}20&8\\8&5\end{bmatrix}\)
 
 ? The covariance Cov(X, Y ) primarily measures {hp MCQ}
 a) The average value of X
@@ -209,31 +209,31 @@ a) The average value of X
 c) The variance of X only
 d) The maximum value of Y
 
-? Two variables have standard deviations 3 and 2, and correlation coefficient ρ = 0.5. Find Cov(X, Y ). {hp MCQ}
+? Two variables have standard deviations 3 and 2, and correlation coefficient \(\rho = 0.5\). Find \(\operatorname{Cov}(X, Y)\). {hp MCQ}
 *a) 3
 b) 6
 c) 1.5
 d) 0.5
 
-? If X and Y are independent random variables, Cov(X, Y ) = {hp MCQ}
+? If \(X\) and \(Y\) are independent random variables, \(\operatorname{Cov}(X, Y) =\) {hp MCQ}
 a) 1
 b) -1
 *c) 0
 d) Undefined
 
-? For the points (1, 2), (2, 4), (3, 6) (exactly on the line y = 2x), find the population covariance Cov(X, Y ) (divide by n = 3). {hp MCQ}
-*a) 4/3
+? For the points \((1, 2), (2, 4), (3, 6)\) (exactly on the line \(y = 2x\)), find the population covariance \(\operatorname{Cov}(X, Y)\) (divide by \(n = 3\)). {hp MCQ}
+*a) \(4/3\)
 b) 2
 c) 4
 d) 0
 
-? For n random variables, the covariance matrix Σ has size {hp MCQ}
-a) 1 × n
-*b) n × n
-c) n × 1
-d) Always 2 × 2
+? For \(n\) random variables, the covariance matrix \(\Sigma\) has size {hp MCQ}
+a) \(1 \times n\)
+*b) \(n \times n\)
+c) \(n \times 1\)
+d) Always \(2 \times 2\)
 
-? In a covariance matrix Σ, the off-diagonal entry Σij (i̸ = j) represents {hp MCQ}
+? In a covariance matrix \(\Sigma\), the off-diagonal entry \(\Sigma_{ij}\) (\(i \ne j\)) represents {hp MCQ}
 a) The variance of variable i
 *b) The covariance between variables i and j
 c) The mean of variable i
@@ -243,8 +243,8 @@ d) A correlation coefficient always equal to 1
 ? A symmetric matrix A is positive definite if, for every nonzero x, {hp MCQ}
 *a) xT Ax > 0
 b) xT Ax < 0
-c) xT Ax = 0
-d) xT Ax ≥0
+c) \(x^TAx = 0\)
+d) \(x^TAx \ge 0\)
 
 ? All eigenvalues of a positive definite matrix are {hp MCQ}
 a) Negative
@@ -252,7 +252,7 @@ b) Zero
 *c) Positive
 d) Complex numbers
 
-? If A is positive definite, then A−1 is {hp MCQ}
+? If \(A\) is positive definite, then \(A^{-1}\) is {hp MCQ}
 a) Negative definite
 *b) Positive definite
 c) Singular
@@ -289,7 +289,7 @@ b) All pivots are negative
 c) The determinant is negative
 d) Any pivot equals zero
 
-? If a symmetric 2 × 2 matrix has a negative determinant, it must be {hp MCQ}
+? If a symmetric \(2 \times 2\) matrix has a negative determinant, it must be {hp MCQ}
 a) Positive definite
 b) Positive semi-definite
 *c) Indefinite
@@ -301,14 +301,14 @@ b) Negative definite
 *c) Indefinite
 d) Semi-definite
 
-? Determine whether A = [[2, 1], [1, 2]] is positive definite using its leading principal minors. {hp MCQ}
+? Determine whether \(A = \begin{bmatrix}2&1\\1&2\end{bmatrix}\) is positive definite using its leading principal minors. {hp MCQ}
 *a) Positive definite (minors 2 and 3 are both positive)
 b) Negative definite
 c) Indefinite
 d) Cannot be determined
 
-? Test A = [[3, 1], [1, 3]] for positive definiteness using its eigenvalues. {hp MCQ}
-*a) Positive definite (λ = 4, 2)
+? Test \(A = \begin{bmatrix}3&1\\1&3\end{bmatrix}\) for positive definiteness using its eigenvalues. {hp MCQ}
+*a) Positive definite (\(\lambda = 4, 2\))
 b) Negative definite
 c) Indefinite
 d) Positive semi-definite
@@ -319,13 +319,13 @@ b) Leading principal minors only
 c) Pivots only
 *d) Any of eigenvalues, leading principal minors, or pivots
 
-? Test A = [[5, 4], [4, 5]] for positive definiteness using pivots from elimination. {hp MCQ}
-*a) Positive definite (pivots 5 and 9/5)
+? Test \(A = \begin{bmatrix}5&4\\4&5\end{bmatrix}\) for positive definiteness using pivots from elimination. {hp MCQ}
+*a) Positive definite (pivots 5 and \(9/5\))
 b) Negative definite
 c) Indefinite
 d) Cannot determine without eigenvalues
 
-? Classify A = [[1, 2], [2, 1]] using the leading principal minors test. {hp MCQ}
+? Classify \(A = \begin{bmatrix}1&2\\2&1\end{bmatrix}\) using the leading principal minors test. {hp MCQ}
 a) Positive definite
 *b) Indefinite
 c) Negative definite
@@ -334,42 +334,42 @@ d) Positive semi-definite
 ? Singular Value Decomposition (SVD) {hp MCQ}
 
 ? The singular value decomposition of a matrix A is written as {hp MCQ}
-a) A = QR
-*b) A = UΣV T
-c) A = PDP −1
-d) A = LU
+a) \(A = QR\)
+*b) \(A = U\Sigma V^T\)
+c) \(A = PDP^{-1}\)
+d) \(A = LU\)
 
 ? The singular values of A are the square roots of the eigenvalues of {hp MCQ}
 a) A
 *b) AT A
-c) A−1
-d) A + AT
+c) \(A^{-1}\)
+d) \(A + A^T\)
 
-? For the diagonal matrix A = diag(3, 4), what are its singular values? {hp MCQ}
+? For the diagonal matrix \(A = \operatorname{diag}(3, 4)\), what are its singular values? {hp MCQ}
 *a) 3 and 4
 b) 9 and 16
 c) 7 and 1
 d) 12
 
-? In A = UΣV T , the matrix Σ is {hp MCQ}
+? In \(A = U\Sigma V^T\), the matrix \(\Sigma\) is {hp MCQ}
 a) Orthogonal
 *b) Diagonal with non-negative entries
 c) Always symmetric positive definite
 d) Always square and invertible
 
-? Find the singular values of the diagonal matrix A = diag(2, −1). {hp MCQ}
+? Find the singular values of the diagonal matrix \(A = \operatorname{diag}(2, -1)\). {hp MCQ}
 *a) 2 and 1
 b) 4 and 1
 c) 2 and -1
 d) -2 and -1
 
-? Find the singular values of A = [[0, 2], [0, 0]] . {hp MCQ}
+? Find the singular values of \(A = \begin{bmatrix}0&2\\0&0\end{bmatrix}\). {hp MCQ}
 *a) 2 and 0
 b) 0 and 0
 c) 2 and 2
 d) 4 and 0
 
-? A 4 × 4 matrix has singular values 5, 3, 0, 0. What is rank(A)? {hp MCQ}
+? A \(4 \times 4\) matrix has singular values 5, 3, 0, 0. What is \(\operatorname{rank}(A)\)? {hp MCQ}
 a) 4
 *b) 2
 c) 0
@@ -391,7 +391,7 @@ d) The number of columns of A, always
 a) Only square matrices
 b) Only symmetric matrices
 c) Only invertible matrices
-*d) Any m × n matrix
+*d) Any \(m \times n\) matrix
 
 ## PCA, Feature Extraction, Dimensionality Reduction
 ? In PCA, the principal components are the {hp MCQ}
@@ -503,17 +503,17 @@ b) 25%
 c) 8%
 d) 100%
 
-? For the (already diagonal) covariance matrix Σ = [[2, 0], [0, 8]], identify the first principal component’s direction and variance. {hp hard MCQ}
-*a) Direction (0,1), variance 8
-b) Direction (1,0), variance 8
-c) Direction (1,1), variance 5
+? For the (already diagonal) covariance matrix \(\Sigma = \begin{bmatrix}2&0\\0&8\end{bmatrix}\), identify the first principal component's direction and variance. {hp hard MCQ}
+*a) Direction \((0,1)\), variance 8
+b) Direction \((1,0)\), variance 8
+c) Direction \((1,1)\), variance 5
 d) Cannot be determined
 
-? Given loading vector v1 = (1/√2, 1/√2) for PC1 and a centered data point x= (2,2), find the PC1 score v1 ⋅x. {hp hard MCQ}
-*a) ≈2.83
-b) ≈0
-c) ≈4
-d) ≈1.41
+? Given loading vector \(v_1 = (1/\sqrt2, 1/\sqrt2)\) for PC1 and a centered data point \(x = (2,2)\), find the PC1 score \(v_1 \cdot x\). {hp hard MCQ}
+*a) \(\approx 2.83\)
+b) \(\approx 0\)
+c) \(\approx 4\)
+d) \(\approx 1.41\)
 
 ? A covariance matrix has eigenvalues 12, 5, 2, 1 (total 20). How many components are needed to retain at least 80% of the variance? {hp hard MCQ}
 a) 1
@@ -521,20 +521,20 @@ a) 1
 c) 3
 d) 4
 
-? For A= [[1, 0], [1, 1], [1, 2]] and b= (1,2,2), find the least squares solution x̂ = (c, d) fitting y= c+ dt. {hp hard MCQ}
-*a) (7/6,1/2)
-b) (1,1)
-c) (5/3,1/3)
-d) (0,1)
+? For \(A = \begin{bmatrix}1&0\\1&1\\1&2\end{bmatrix}\) and \(b = (1,2,2)\), find the least squares solution \(\hat x = (c, d)\) fitting \(y = c + dt\). {hp hard MCQ}
+*a) \((7/6, 1/2)\)
+b) \((1, 1)\)
+c) \((5/3, 1/3)\)
+d) \((0, 1)\)
 
-? Classify the tridiagonal matrix A= [[2, −1, 0], [−1, 2, −1], [0, −1, 2]] using the leading principal minors test. {hp hard MCQ}
+? Classify the tridiagonal matrix \(A = \begin{bmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{bmatrix}\) using the leading principal minors test. {hp hard MCQ}
 *a) Positive definite (minors 2,3,4, all positive)
 b) Indefinite
 c) Negative definite
 d) Positive semi-definite (one minor is zero)
 
-? A covariance matrix Σ = [[6, 2], [2, 3]]. Find the principal component variances (eigenvalues) and the direction of the first principal component. {hp hard MCQ}
-*a) λ= 7,2; PC1 direction ∝(2,1)
-b) λ= 6,3; PC1 direction ∝(1,0)
-c) λ= 9,0; PC1 direction ∝(1,1)
-d) λ= 14,0; PC1 direction ∝(2,2)
+? A covariance matrix \(\Sigma = \begin{bmatrix}6&2\\2&3\end{bmatrix}\). Find the principal component variances (eigenvalues) and the direction of the first principal component. {hp hard MCQ}
+*a) \(\lambda = 7, 2\); PC1 direction \(\propto (2,1)\)
+b) \(\lambda = 6, 3\); PC1 direction \(\propto (1,0)\)
+c) \(\lambda = 9, 0\); PC1 direction \(\propto (1,1)\)
+d) \(\lambda = 14, 0\); PC1 direction \(\propto (2,2)\)

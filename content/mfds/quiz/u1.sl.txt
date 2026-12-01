@@ -2,10 +2,10 @@
 #! src: Slides | UE25MA242A_Unit_1_Merged_Slides.pdf | problems copied unmodified; answers follow the slides' worked solutions
 
 ## Slides: Linear independence, basis & dimension
-? Problem 1: Decide the dependence or independence of the following vectors: (1, 3, 2), (2, 1, 3) and (3, 2, 1). {SL}
-> Write the vectors as the columns of A = [[1, 2, 3], [3, 1, 2], [2, 3, 1]]: det A = 1(1 − 6) − 2(3 − 4) + 3(9 − 2) = 18 ≠ 0, so rank 3 and Ax = 0 has only x = 0.
+? Problem 1: Decide the dependence or independence of the following vectors: \((1, 3, 2)\), \((2, 1, 3)\) and \((3, 2, 1)\). {SL}
+> Write the vectors as the columns of \(A = \begin{bmatrix}1&2&3\\3&1&2\\2&3&1\end{bmatrix}\): \(\det A = 1(1 - 6) - 2(3 - 4) + 3(9 - 2) = 18 \ne 0\), so rank 3 and \(Ax = 0\) has only \(x = 0\).
 > Linearly independent.
-? Problem 3 (a): Find the basis and hence the dimension of the subspace of R⁴ of all vectors whose components are equal. {SL}
-> Every such vector is (a, a, a, a) = a(1, 1, 1, 1): basis {(1, 1, 1, 1)}, dimension 1.
-? Problem 3 (b): Find the basis and hence the dimension of the subspace of R⁴ of all vectors whose components add up to zero. {SL}
-> x₁ = −x₂ − x₃ − x₄ with x₂, x₃, x₄ free: basis {(−1, 1, 0, 0), (−1, 0, 1, 0), (−1, 0, 0, 1)}, dimension 3.
+? Problem 3 (a): Find the basis and hence the dimension of the subspace of \(\R^4\) of all vectors whose components are equal. {SL}
+> Every such vector is \((a, a, a, a) = a(1, 1, 1, 1)\): basis \(\{(1, 1, 1, 1)\}\), dimension 1.
+? Problem 3 (b): Find the basis and hence the dimension of the subspace of \(\R^4\) of all vectors whose components add up to zero. {SL}
+> \(x_1 = -x_2 - x_3 - x_4\) with \(x_2, x_3, x_4\) free: basis \(\{(-1, 1, 0, 0), (-1, 0, 1, 0), (-1, 0, 0, 1)\}\), dimension 3.

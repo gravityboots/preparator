@@ -2,255 +2,255 @@
 #! src: Question bank | u2 qb_topic_wise.pdf; unit_2_qb_levelwise.pdf | questions copied unmodified; answers and explanations as given in the file
 
 ## Dot Product, Vector Norms, Orthogonality
-? Find a vector x orthogonal to the row space of A, a vector y orthogonal to the column space of A, and a vector z orthogonal to the nullspace of A, where A = [[1, 2, 1], [2, 4, 3], [3, 6, 4]] {QB}
+? Find a vector \(x\) orthogonal to the row space of \(A\), a vector \(y\) orthogonal to the column space of \(A\), and a vector \(z\) orthogonal to the nullspace of \(A\), where \(A = \begin{bmatrix}1&2&1\\2&4&3\\3&6&4\end{bmatrix}\) {QB}
 
-? Find a basis for the orthogonal complement of the row space of A, where A = [[1, 0, 2], [1, 1, 4]] Then split x = (3, 3, 3) into a row-space component xr and a nullspace component xn. {QB}
+? Find a basis for the orthogonal complement of the row space of \(A\), where \(A = \begin{bmatrix}1&0&2\\1&1&4\end{bmatrix}\). Then split \(x = (3, 3, 3)\) into a row-space component \(x_r\) and a nullspace component \(x_n\). {QB}
 
-? Let P be the plane in R3 with equation x + 2y −z = 0. Find a vector perpendicular to P. What matrix has plane P as its nullspace, and what matrix has P as its row space? {QB}
+? Let \(P\) be the plane in \(\R^3\) with equation \(x + 2y - z = 0\). Find a vector perpendicular to \(P\). What matrix has plane \(P\) as its nullspace, and what matrix has \(P\) as its row space? {QB}
 
-? For A = [[1, −1], [0, 0], [0, 0]] and x = (2, 0), split x into row-space and nullspace components. {QB}
+? For \(A = \begin{bmatrix}1&-1\\0&0\\0&0\end{bmatrix}\) and \(x = (2, 0)\), split \(x\) into row-space and nullspace components. {QB}
 
-? For u = (2, −1, 2) and v = (1, 4, 1), determine whether the vectors are orthogonal and compute the cosine of their angle. {QB}
+? For \(u = (2, -1, 2)\) and \(v = (1, 4, 1)\), determine whether the vectors are orthogonal and compute the cosine of their angle. {QB}
 
 ## Orthogonal Projections
-? What multiple of a = (1, 1, 1) is closest to the point b = (2, 4, 4)? Find also the point on the line through a that is closest to b. {QB}
+? What multiple of \(a = (1, 1, 1)\) is closest to the point \(b = (2, 4, 4)\)? Find also the point on the line through \(a\) that is closest to \(b\). {QB}
 
-? Find the point on the line through a = (1, 1, 1) closest to b = (2, 4, 4), and the point on the line through b closest to a. {QB}
+? Find the point on the line through \(a = (1, 1, 1)\) closest to \(b = (2, 4, 4)\), and the point on the line through \(b\) closest to \(a\). {QB}
 
-? Project b = (1, 2, 2) onto the line through a = (1, 1, 1), and verify the error is perpendicular to a. {QB}
+? Project \(b = (1, 2, 2)\) onto the line through \(a = (1, 1, 1)\), and verify the error is perpendicular to \(a\). {QB}
 
-? Project b = (1, 0, 0) onto a1 = [[−1, 2, 2]] , a2 = [[2, 2, −1]] , and a3 = [[2, −1, 2]] , then add the projections. {QB}
+? Project \(b = (1, 0, 0)\) onto \(a_1 = (-1, 2, 2)\), \(a_2 = (2, 2, -1)\), and \(a_3 = (2, -1, 2)\), then add the projections. {QB}
 
 ## Least Squares Approximation
-? Solve Ax = b by least squares, and find p = A¯x if A = [[1, 0], [0, 1], [1, 1]] , b = [[1, 1, 0]] Verify that the error b −p is perpendicular to the columns of A. {QB}
+? Solve \(Ax = b\) by least squares, and find \(p = A\hat x\) if \(A = \begin{bmatrix}1&0\\0&1\\1&1\end{bmatrix}\), \(b = (1, 1, 0)\). Verify that the error \(b - p\) is perpendicular to the columns of \(A\). {QB}
 
-? Find the projection of b onto the column space of A, where A = [[1, 1], [1, −1], [−2, 4]] , b = (1, 2, 7) Split b into p + q, with p in the column space. Which of the four fundamental subspaces contains q? {QB}
+? Find the projection of \(b\) onto the column space of \(A\), where \(A = \begin{bmatrix}1&1\\1&-1\\-2&4\end{bmatrix}\), \(b = (1, 2, 7)\). Split \(b\) into \(p + q\), with \(p\) in the column space. Which of the four fundamental subspaces contains \(q\)? {QB}
 
-? The vectors a1 = (1, 1, 0) and a2 = (1, 1, 1) span a plane in R3. Find the projection matrix P onto the plane, and find a nonzero vector b that is projected to zero. {QB}
+? The vectors \(a_1 = (1, 1, 0)\) and \(a_2 = (1, 1, 1)\) span a plane in \(\R^3\). Find the projection matrix \(P\) onto the plane, and find a nonzero vector \(b\) that is projected to zero. {QB}
 
-? Find the least-squares solution of 3x = 10 and 4x = 5, the minimum squared error, and verify that the error vector is perpendicular to the column (3, 4). {QB}
+? Find the least-squares solution of \(3x = 10\) and \(4x = 5\), the minimum squared error, and verify that the error vector is perpendicular to the column \((3, 4)\). {QB}
 
 ## Gram-Schmidt Process
-? Find a third column so that the matrix Q =   1/ √ 1/ √ 1/ √ 2/ √ 1/ √ −3/ √   is orthogonal. It must be a unit vector orthogonal to the other two columns; how much freedom does this leave? Verify that the rows automatically become orthonormal at the same time. {QB}
+? Find a third column so that the matrix \(Q = \begin{bmatrix}1/\sqrt3&1/\sqrt{14}\\1/\sqrt3&2/\sqrt{14}\\1/\sqrt3&-3/\sqrt{14}\end{bmatrix}\) is orthogonal. It must be a unit vector orthogonal to the other two columns; how much freedom does this leave? Verify that the rows automatically become orthonormal at the same time. {QB}
 
-? Express the Gram–Schmidt orthogonalization of a1 and a2 as A = QR, where a1 = [[1, 2, 2]] , a2 = [[1, 3, 1]] Given n vectors ai with m components each, what are the shapes of A, Q, and R? {QB}
+? Express the Gram–Schmidt orthogonalization of \(a_1\) and \(a_2\) as \(A = QR\), where \(a_1 = (1, 2, 2)\), \(a_2 = (1, 3, 1)\). Given \(n\) vectors \(a_i\) with \(m\) components each, what are the shapes of \(A\), \(Q\), and \(R\)? {QB}
 
-? (Recommended) Find orthogonal vectors A, B, C by Gram–Schmidt from a = (1, −1, 0, 0), b = (0, 1, −1, 0), c = (0, 0, 1, −1). A, B, C and a, b, c are both bases for the vectors perpendicular to d = (1, 1, 1, 1). {QB}
+? (Recommended) Find orthogonal vectors \(A, B, C\) by Gram–Schmidt from \(a = (1, -1, 0, 0)\), \(b = (0, 1, -1, 0)\), \(c = (0, 0, 1, -1)\). \(A, B, C\) and \(a, b, c\) are both bases for the vectors perpendicular to \(d = (1, 1, 1, 1)\). {QB}
 
-? Apply the Gram–Schmidt process to a, b, c, and write the result in the form A = QR, where a = [[0, 0, 1]] , b = [[0, 1, 1]] , c = [[1, 1, 1]] {QB}
+? Apply the Gram–Schmidt process to \(a, b, c\), and write the result in the form \(A = QR\), where \(a = (0, 0, 1)\), \(b = (0, 1, 1)\), \(c = (1, 1, 1)\) {QB}
 
-? Using the orthonormal basis q1 = (2/3, 2/3, −1/3), q2 = (−1/3, 2/3, 2/3), and q3 = (2/3, −1/3, 2/3), project b = (0, 3, 0) onto q3 and add all three projections. Eigen Concepts: Eigenvalues, Eigenvectors {QB}
+? Using the orthonormal basis \(q_1 = (\tfrac23, \tfrac23, -\tfrac13)\), \(q_2 = (-\tfrac13, \tfrac23, \tfrac23)\), and \(q_3 = (\tfrac23, -\tfrac13, \tfrac23)\), project \(b = (0, 3, 0)\) onto \(q_3\) and add all three projections. Eigen Concepts: Eigenvalues, Eigenvectors {QB}
 
-? Find the eigenvalues and eigenvectors of A = [[1, −2], [−4, 1]] Verify that the trace equals the sum of the eigenvalues, and the determinant equals their product. {QB}
+? Find the eigenvalues and eigenvectors of \(A = \begin{bmatrix}1&-2\\-4&1\end{bmatrix}\). Verify that the trace equals the sum of the eigenvalues, and the determinant equals their product. {QB}
 
-? Find the eigenvalues and the eigenvectors of these two matrices: A = [[1, 4], [2, 3]] and A + I = [[2, 4], [2, 4]] A + I has the eigenvectors as A. Its eigenvalues are by 1. {QB}
+? Find the eigenvalues and the eigenvectors of these two matrices: \(A = \begin{bmatrix}1&4\\2&3\end{bmatrix}\) and \(A + I = \begin{bmatrix}2&4\\2&4\end{bmatrix}\). \(A + I\) has the ___ eigenvectors as \(A\). Its eigenvalues are ___ by 1. {QB}
 
-? If A has λ1 = 1 with eigenvector x1 = (−1, 1), and λ2 = 5 with eigenvector x2 = (3, 1), find A. {QB}
+? If \(A\) has \(\lambda_1 = 1\) with eigenvector \(x_1 = (-1, 1)\), and \(\lambda_2 = 5\) with eigenvector \(x_2 = (3, 1)\), find \(A\). {QB}
 
-? Find the eigenvalues of the given matrix: A = [[3, 4, 2], [0, 1, 2], [0, 0, 0]] {QB}
+? Find the eigenvalues of the given matrix: \(A = \begin{bmatrix}3&4&2\\0&1&2\\0&0&0\end{bmatrix}\) {QB}
 
 ## Diagonalization of Matrices
-? Factor these two matrices into A = SΛS−1: A = [[1, 2], [0, 3]] {QB}
+? Factor these two matrices into \(A = S\Lambda S^{-1}\): \(A = \begin{bmatrix}1&2\\0&3\end{bmatrix}\) {QB}
 
-? Find the matrix A whose eigenvalues are 1 and 4, and whose eigenvectors are (3, 1) and (2, 1), respectively. (Hint: A = SΛS−1.) {QB}
+? Find the matrix \(A\) whose eigenvalues are 1 and 4, and whose eigenvectors are \((3, 1)\) and \((2, 1)\), respectively. (Hint: \(A = S\Lambda S^{-1}\).) {QB}
 
-? Find a formula for Ak by diagonalizing the matrix: A = [[1, −6], [2, −6]] {QB}
+? Find a formula for \(A^k\) by diagonalizing the matrix: \(A = \begin{bmatrix}1&-6\\2&-6\end{bmatrix}\) {QB}
 
 ? If the n columns of S are independent eigenvectors of A, decide whether A is invertible, diagonalizable, and whether S is invertible. {QB}
 
-? Explain why A is not diagonalizable and determine which type of single-entry change can make it diagonalizable. A = [[3, 1], [0, 3]] Eigen Concepts: Eigenvalues, Eigenvectors (contd.) {QB}
+? Explain why \(A\) is not diagonalizable and determine which type of single-entry change can make it diagonalizable. \(A = \begin{bmatrix}3&1\\0&3\end{bmatrix}\) Eigen Concepts: Eigenvalues, Eigenvectors (contd.) {QB}
 
-? Verify the Cayley–Hamilton theorem for the matrix A = [[1, 5], [4, 2]] by direct calculation. {QB}
+? Verify the Cayley–Hamilton theorem for the matrix \(A = \begin{bmatrix}1&5\\4&2\end{bmatrix}\) by direct calculation. {QB}
 
-? Verify the Cayley–Hamilton theorem for the matrix A = [[2, −2], [−2, −1]] {QB}
+? Verify the Cayley–Hamilton theorem for the matrix \(A = \begin{bmatrix}2&-2\\-2&-1\end{bmatrix}\) {QB}
 
-? Let A = [[1, 0], [−2, 2]] What is the sum of all entries of A100? Hint: use the Cayley–Hamilton theorem. {QB}
+? Let \(A = \begin{bmatrix}1&0\\-2&2\end{bmatrix}\). What is the sum of all entries of \(A^{100}\)? Hint: use the Cayley–Hamilton theorem. {QB}
 
-? Use the Cayley–Hamilton theorem to compute A−1, where A = [[1, 1, 2], [9, 2, 0], [5, 0, 3]] {QB}
+? Use the Cayley–Hamilton theorem to compute \(A^{-1}\), where \(A = \begin{bmatrix}1&1&2\\9&2&0\\5&0&3\end{bmatrix}\) {QB}
 
 ## Covariance and Positive Definite Matrices
-? Decide for or against the positive definiteness of these matrices, and write out the correspond- ing f = xT Ax: A = [[1, 3], [3, 5]] The determinant in (b) is zero; along what line is f(x, y) = 0? {QB}
+? Decide for or against the positive definiteness of these matrices, and write out the corresponding \(f = x^TAx\): \(A = \begin{bmatrix}1&3\\3&5\end{bmatrix}\). The determinant in (b) is zero; along what line is \(f(x, y) = 0\)? {QB}
 
-? If A = a b b c  is positive definite, test A−1 = p q q r  for positive definiteness. {QB}
+? If \(A = \begin{bmatrix}a&b\\b&c\end{bmatrix}\) is positive definite, test \(A^{-1} = \begin{bmatrix}p&q\\q&r\end{bmatrix}\) for positive definiteness. {QB}
 
 ## Tests for Definiteness
-? Decide for or against the positive definiteness of A = [[2, −1, −1], [−1, 2, −1], [−1, −1, 2]] {QB}
+? Decide for or against the positive definiteness of \(A = \begin{bmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{bmatrix}\) {QB}
 
-? For what range of numbers a and b are the matrix A positive definite? A =   a a a   {QB}
+? For what range of numbers \(a\) and \(b\) are the matrix \(A\) positive definite? \(A = \begin{bmatrix}a&2&2\\2&a&2\\2&2&a\end{bmatrix}\) {QB}
 
-? Decide whether the following matrices are positive definite, negative definite, semidefinite, or indefinite: A = [[1, 2, 0], [2, 5, 4], [0, 4, 3]] and D = A−1 Is there a real solution to −x2 −5y2 −9z2 −4xy −6xz −8yz = 1? {QB}
+? Decide whether the following matrices are positive definite, negative definite, semidefinite, or indefinite: \(A = \begin{bmatrix}1&2&0\\2&5&4\\0&4&3\end{bmatrix}\) and \(D = A^{-1}\). Is there a real solution to \(-x^2 - 5y^2 - 9z^2 - 4xy - 6xz - 8yz = 1\)? {QB}
 
-? For which t do A have all λ > 0 (and are therefore positive definite)? A =   t t t   Singular Value Decomposition (SVD) {QB}
+? For which \(t\) do \(A\) have all \(\lambda \gt 0\) (and are therefore positive definite)? \(A = \begin{bmatrix}t&3&0\\3&t&4\\0&4&t\end{bmatrix}\) Singular Value Decomposition (SVD) {QB}
 
-? (a) Compute AT A and its eigenvalues σ2 1, σ2 2 and unit eigenvectors v1, v2. (b) Choose signs so that Avi = σiui, and verify the SVD. (c) Which four vectors give orthonormal bases for C(A), N(A), C(AT ), N(AT )? {QB}
+? (a) Compute \(A^TA\) and its eigenvalues \(\sigma_1^2, \sigma_2^2\) and unit eigenvectors \(v_1, v_2\). (b) Choose signs so that \(Av_i = \sigma_iu_i\), and verify the SVD. (c) Which four vectors give orthonormal bases for \(C(A), N(A), C(A^T), N(A^T)\)? {QB}
 
-? Compute AT A and AAT , and their eigenvalues and unit eigenvectors, for A = [[1, 1, 0], [0, 1, 1]] Multiply the three matrices UΣV T to recover A. {QB}
+? Compute \(A^TA\) and \(AA^T\), and their eigenvalues and unit eigenvectors, for \(A = \begin{bmatrix}1&1&0\\0&1&1\end{bmatrix}\). Multiply the three matrices \(U\Sigma V^T\) to recover \(A\). {QB}
 
-? Construct the matrix with rank 1 that has Av = 12u for v = 1 2(1, 1, 1, 1) and u = 1 3(2, 2, 1). Its only singular value is σ1 = 12. {QB}
+? Construct the matrix with rank 1 that has \(Av = 12u\) for \(v = \tfrac12(1, 1, 1, 1)\) and \(u = \tfrac13(2, 2, 1)\). Its only singular value is \(\sigma_1 = 12\). {QB}
 
-? Find the SVD from the eigenvectors v1, v2 of AT A and Avi = σiui, for the Fibonacci matrix A = [[1, 1], [1, 0]] {QB}
+? Find the SVD from the eigenvectors \(v_1, v_2\) of \(A^TA\) and \(Av_i = \sigma_iu_i\), for the Fibonacci matrix \(A = \begin{bmatrix}1&1\\1&0\end{bmatrix}\) {QB}
 
-? For A, compute AT A, its eigenvalues, and unit eigenvectors, and identify the singular values. A = [[1, 4], [2, 8]] {QB}
+? For \(A\), compute \(A^TA\), its eigenvalues, and unit eigenvectors, and identify the singular values. \(A = \begin{bmatrix}1&4\\2&8\end{bmatrix}\) {QB}
 
 ## Level 1
-? Show that the vectors v1 = (1,2, −1) and v2 = (2, −1,0) are orthogonal. {easy QB}
+? Show that the vectors \(v_1 = (1, 2, -1)\) and \(v_2 = (2, -1, 0)\) are orthogonal. {easy QB}
 
-? Find a vector in ℝ3 that is orthogonal to both (1,1,0) and (1,0,1). {easy QB}
+? Find a vector in \(\R^3\) that is orthogonal to both \((1,1,0)\) and \((1,0,1)\). {easy QB}
 
-? Find a vector perpendicular to the plane x+ 2y−z= 0. {easy QB}
+? Find a vector perpendicular to the plane \(x + 2y - z = 0\). {easy QB}
 
-? Project b= (1,3,1) onto the line through a= (−1, −3, −1). {easy QB}
+? Project \(b = (1,3,1)\) onto the line through \(a = (-1, -3, -1)\). {easy QB}
 
-? Project b= (1,0,0) onto a1 = (−1,2,2), a2 = (2,2, −1), and a3 = (2, −1,2). {easy QB}
+? Project \(b = (1,0,0)\) onto \(a_1 = (-1,2,2)\), \(a_2 = (2,2,-1)\), and \(a_3 = (2,-1,2)\). {easy QB}
 
-? Project b= (1,2,0) onto the plane x−y+ z= 0. {easy QB}
+? Project \(b = (1,2,0)\) onto the plane \(x - y + z = 0\). {easy QB}
 
-? Solve the least-squares fitting of b1 = 1, b2 = 7 at t1 = 1, t2 = 2 by a line b= Dt. {easy QB}
+? Solve the least-squares fitting of \(b_1 = 1\), \(b_2 = 7\) at \(t_1 = 1\), \(t_2 = 2\) by a line \(b = Dt\). {easy QB}
 
-? Find the least-squares solution of 3x= 10 and 4x= 5. {easy QB}
+? Find the least-squares solution of \(3x = 10\) and \(4x = 5\). {easy QB}
 
-? Fit a line y= mx+ c to points (0,1), (1,3),(2,4). {easy QB}
+? Fit a line \(y = mx + c\) to points \((0,1), (1,3), (2,4)\). {easy QB}
 
-? Find a third column to make the matrix with columns (1/3,2/3,2/3)T and (2/3,1/ 3, −2/3)T orthogonal. {easy QB}
+? Find a third column to make the matrix with columns \((\tfrac13, \tfrac23, \tfrac23)^T\) and \((\tfrac23, \tfrac13, -\tfrac23)^T\) orthogonal. {easy QB}
 
-? Find the length of v= (3,4,0,12). {easy QB}
+? Find the length of \(v = (3,4,0,12)\). {easy QB}
 
-? Find a unit vector in the direction of u= (1,1,1,1). {easy QB}
+? Find a unit vector in the direction of \(u = (1,1,1,1)\). {easy QB}
 
-? Find the eigenvalues and eigenvectors of A= [[3, 1], [1, 3]]. {easy QB}
+? Find the eigenvalues and eigenvectors of \(A = \begin{bmatrix}3&1\\1&3\end{bmatrix}\). {easy QB}
 
-? Shift A= [[8, 2], [3, 7]] to A−7I and find eigenvalues/eigenvectors. {easy QB}
+? Shift \(A = \begin{bmatrix}8&2\\3&7\end{bmatrix}\) to \(A - 7I\) and find eigenvalues/eigenvectors. {easy QB}
 
-? Check if u= (6, −5) and v= (3, −2) are eigenvectors of A= [[1, 2], [2, 4]]. {easy QB}
+? Check if \(u = (6, -5)\) and \(v = (3, -2)\) are eigenvectors of \(A = \begin{bmatrix}1&2\\2&4\end{bmatrix}\). {easy QB}
 
-? Find the eigenvalues of A= [[1, 4], [2, 3]]. {easy QB}
+? Find the eigenvalues of \(A = \begin{bmatrix}1&4\\2&3\end{bmatrix}\). {easy QB}
 
-? Factor A= [[1, 2], [0, 3]] into SΛS−1. {easy QB}
+? Factor \(A = \begin{bmatrix}1&2\\0&3\end{bmatrix}\) into \(S\Lambda S^{-1}\). {easy QB}
 
-? Find a formula for Ak for A= [[2, 1], [0, 3]]. {easy QB}
+? Find a formula for \(A^k\) for \(A = \begin{bmatrix}2&1\\0&3\end{bmatrix}\). {easy QB}
 
-? Calculate A6 for A= [[1, 2], [0, 1]]. {easy QB}
+? Calculate \(A^6\) for \(A = \begin{bmatrix}1&2\\0&1\end{bmatrix}\). {easy QB}
 
-? Find eigenvalues of A= [[1, 2], [0, 3]] and B= [[2, 1], [0, 4]]. {easy QB}
+? Find eigenvalues of \(A = \begin{bmatrix}1&2\\0&3\end{bmatrix}\) and \(B = \begin{bmatrix}2&1\\0&4\end{bmatrix}\). {easy QB}
 
-? Diagonalize A= [[1, 2], [2, 1]]. {easy QB}
+? Diagonalize \(A = \begin{bmatrix}1&2\\2&1\end{bmatrix}\). {easy QB}
 
-? Verify Cayley–Hamilton for A= [[1, 2], [3, 4]]. {easy QB}
+? Verify Cayley–Hamilton for \(A = \begin{bmatrix}1&2\\3&4\end{bmatrix}\). {easy QB}
 
-? Use Cayley–Hamilton to find A−1 for A= [[1, 2], [3, 4]]. {easy QB}
+? Use Cayley–Hamilton to find \(A^{-1}\) for \(A = \begin{bmatrix}1&2\\3&4\end{bmatrix}\). {easy QB}
 
-? Test B= [a b b c+ 1] for positive definiteness if A= [a b b c] is positive definite. {easy QB}
+? Test \(B = \begin{bmatrix}a&b\\b&c + 1\end{bmatrix}\) for positive definiteness if \(A = \begin{bmatrix}a&b\\b&c\end{bmatrix}\) is positive definite. {easy QB}
 
-? Find x such that xTA1x< 0 for A1 = [[1, 2], [2, 1]]. {easy QB}
+? Find \(x\) such that \(x^TA_1x \lt 0\) for \(A_1 = \begin{bmatrix}1&2\\2&1\end{bmatrix}\). {easy QB}
 
-? Test ATA for positive definiteness for A= [[1, 2], [0, 3]]. {easy QB}
+? Test \(A^TA\) for positive definiteness for \(A = \begin{bmatrix}1&2\\0&3\end{bmatrix}\). {easy QB}
 
-? Find s such that A= [s s] has λ> 0. {easy QB}
+? Find \(s\) such that \(A = \begin{bmatrix}s&2\\2&s\end{bmatrix}\) has \(\lambda \gt 0\). {easy QB}
 
-? Compute ATA, AAT, and their eigenvalues/vectors for A= [[1, 1], [0, 1]]. {easy QB}
+? Compute \(A^TA\), \(AA^T\), and their eigenvalues/vectors for \(A = \begin{bmatrix}1&1\\0&1\end{bmatrix}\). {easy QB}
 
-? Find the SVD of A= [[3, 0], [0, −2]]. {easy QB}
+? Find the SVD of \(A = \begin{bmatrix}3&0\\0&-2\end{bmatrix}\). {easy QB}
 
-? Find the projection matrix P onto line a= (2,1,2). {easy QB}
+? Find the projection matrix \(P\) onto line \(a = (2,1,2)\). {easy QB}
 
-? Solve Ax= b by least squares for A= [[1, 0], [0, 1], [1, 1]] and b= (1,1,0). {easy QB}
+? Solve \(Ax = b\) by least squares for \(A = \begin{bmatrix}1&0\\0&1\\1&1\end{bmatrix}\) and \(b = (1,1,0)\). {easy QB}
 
-? Find a unit vector orthogonal to u= (1,2,3) and v= (1,0,1). {easy QB}
+? Find a unit vector orthogonal to \(u = (1,2,3)\) and \(v = (1,0,1)\). {easy QB}
 
-? Compute A4 for A= [[2, 0], [1, 1]]. {easy QB}
+? Compute \(A^4\) for \(A = \begin{bmatrix}2&0\\1&1\end{bmatrix}\). {easy QB}
 
-? Find the range of c for A= [2 c c 2] to be positive definite. {easy QB}
+? Find the range of \(c\) for \(A = \begin{bmatrix}2&c\\c&2\end{bmatrix}\) to be positive definite. {easy QB}
 
-? Find the eigenvalues/vectors of A= [[1, 3], [3, 1]]. {easy QB}
+? Find the eigenvalues/vectors of \(A = \begin{bmatrix}1&3\\3&1\end{bmatrix}\). {easy QB}
 
-? Determine if A= [[1, 3], [3, 2]] is positive definite. {easy QB}
+? Determine if \(A = \begin{bmatrix}1&3\\3&2\end{bmatrix}\) is positive definite. {easy QB}
 
-? Compute QR of A= [[1, 2], [1, 0]]. {easy QB}
+? Compute QR of \(A = \begin{bmatrix}1&2\\1&0\end{bmatrix}\). {easy QB}
 
-? Find SVD of A= [[1, 2], [0, 2]]. {easy QB}
+? Find SVD of \(A = \begin{bmatrix}1&2\\0&2\end{bmatrix}\). {easy QB}
 
-? Compute A3 for A= [[1, 1], [0, 2]] using Cayley–Hamilton. {easy QB}
+? Compute \(A^3\) for \(A = \begin{bmatrix}1&1\\0&2\end{bmatrix}\) using Cayley–Hamilton. {easy QB}
 
-? Fit a line y= mx+ c to (1,1),(2,2), (3,4). {easy QB}
+? Fit a line \(y = mx + c\) to \((1,1), (2,2), (3,4)\). {easy QB}
 
-? Compute singular values of A= [[2, 1], [0, 2]]. {easy QB}
+? Compute singular values of \(A = \begin{bmatrix}2&1\\0&2\end{bmatrix}\). {easy QB}
 
-? Find projection matrix P onto x+ y+ z= 0. {easy QB}
+? Find projection matrix \(P\) onto \(x + y + z = 0\). {easy QB}
 
-? Find the length of v= (2,3,6). {easy QB}
+? Find the length of \(v = (2,3,6)\). {easy QB}
 
-? Find QR factorization of A= [[1, 1], [2, 0]]. {easy QB}
+? Find QR factorization of \(A = \begin{bmatrix}1&1\\2&0\end{bmatrix}\). {easy QB}
 
-? Find the projection of b= (1,1,1) onto a= (2,0,0). {easy QB}
+? Find the projection of \(b = (1,1,1)\) onto \(a = (2,0,0)\). {easy QB}
 
-? Find the least-squares solution for A= [[1, 2], [1, 3], [1, 1]] and b= (1,2,3). {easy QB}
+? Find the least-squares solution for \(A = \begin{bmatrix}1&2\\1&3\\1&1\end{bmatrix}\) and \(b = (1,2,3)\). {easy QB}
 
 ## Level 2
-? Find the projection of b= (1,2,7) onto column space of A spanned by (1,1, −2) and (1, −1,4). {medium QB}
+? Find the projection of \(b = (1,2,7)\) onto column space of \(A\) spanned by \((1,1,-2)\) and \((1,-1,4)\). {medium QB}
 
-? Find the matrix that projects every point onto x+ 2y= 0. {medium QB}
+? Find the matrix that projects every point onto \(x + 2y = 0\). {medium QB}
 
-? Project b= (0,3,0) onto a1 = (2/3,2/3, −1/3) and a2 = (−1/3,2/3,2/3). {medium QB}
+? Project \(b = (0,3,0)\) onto \(a_1 = (\tfrac23, \tfrac23, -\tfrac13)\) and \(a_2 = (-\tfrac13, \tfrac23, \tfrac23)\). {medium QB}
 
-? Apply Gram–Schmidt to U spanned by v1 = (1,1,1,1), v2 = (1,2,4,5), and v3 = (1, −3, −4, −2). {medium QB}
+? Apply Gram–Schmidt to \(U\) spanned by \(v_1 = (1,1,1,1)\), \(v_2 = (1,2,4,5)\), and \(v_3 = (1,-3,-4,-2)\). {medium QB}
 
-? Factor A= [[1, 4], [1, 0]] into QR. {medium QB}
+? Factor \(A = \begin{bmatrix}1&4\\1&0\end{bmatrix}\) into QR. {medium QB}
 
-? Apply Gram–Schmidt to a1 = (1,0,1) and a2 = (1,1,0). {medium QB}
+? Apply Gram–Schmidt to \(a_1 = (1,0,1)\) and \(a_2 = (1,1,0)\). {medium QB}
 
-? Find an orthonormal basis for the column space of A= [[1, 1], [1, 0], [0, 1]]. {medium QB}
+? Find an orthonormal basis for the column space of \(A = \begin{bmatrix}1&1\\1&0\\0&1\end{bmatrix}\). {medium QB}
 
-? Find eigenvalues/vectors of A= [[1, 2, 2], [2, 1, 2], [2, 2, 1]]. {medium QB}
+? Find eigenvalues/vectors of \(A = \begin{bmatrix}1&2&2\\2&1&2\\2&2&1\end{bmatrix}\). {medium QB}
 
-? Use Cayley–Hamilton to compute A−1 for A= [[1, 2, 0], [0, 1, 1], [1, 0, 1]]. {medium QB}
+? Use Cayley–Hamilton to compute \(A^{-1}\) for \(A = \begin{bmatrix}1&2&0\\0&1&1\\1&0&1\end{bmatrix}\). {medium QB}
 
-? For which t does A= [ t t t ] have all λ> 0? {medium QB}
+? For which \(t\) does \(A = \begin{bmatrix}t&3&0\\3&t&4\\0&4&t\end{bmatrix}\) have all \(\lambda \gt 0\)? {medium QB}
 
-? Find the projection matrix P onto subspace spanned by (1,1,1) and (1, −1,0). {medium QB}
+? Find the projection matrix \(P\) onto subspace spanned by \((1,1,1)\) and \((1,-1,0)\). {medium QB}
 
-? Find the orthogonal basis for column space of A= [[1, 2], [2, 4], [1, 1]]. {medium QB}
+? Find the orthogonal basis for column space of \(A = \begin{bmatrix}1&2\\2&4\\1&1\end{bmatrix}\). {medium QB}
 
-? Find the SVD of A= [[1, 0], [1, 1]]. {medium QB}
+? Find the SVD of \(A = \begin{bmatrix}1&0\\1&1\end{bmatrix}\). {medium QB}
 
-? Find A−1 using Cayley–Hamilton for A= [[2, 5], [1, 3]]. {medium QB}
+? Find \(A^{-1}\) using Cayley–Hamilton for \(A = \begin{bmatrix}2&5\\1&3\end{bmatrix}\). {medium QB}
 
-? Find projection matrix P onto span{(1,2,1)}. {medium QB}
+? Find projection matrix \(P\) onto \(\operatorname{span}\{(1,2,1)\}\). {medium QB}
 
-? Compute A10 for A= [[1, 0], [2, 1]]. {medium QB}
+? Compute \(A^{10}\) for \(A = \begin{bmatrix}1&0\\2&1\end{bmatrix}\). {medium QB}
 
-? Find unit vector in direction of u= (3,0,4). {medium QB}
+? Find unit vector in direction of \(u = (3,0,4)\). {medium QB}
 
-? Find projection of b= (4,1,0) onto a= (1,2,2). {medium QB}
+? Find projection of \(b = (4,1,0)\) onto \(a = (1,2,2)\). {medium QB}
 
-? Fit straight line y= mx+ c through (0,0),(1,2), (2,5). {medium QB}
+? Fit straight line \(y = mx + c\) through \((0,0), (1,2), (2,5)\). {medium QB}
 
 ## Level 3
-? Find all vectors in ℝ3 orthogonal to (1,1,1) and (1, −1,0). Produce an orthogonal basis. {hard QB}
+? Find all vectors in \(\R^3\) orthogonal to \((1,1,1)\) and \((1,-1,0)\). Produce an orthogonal basis. {hard QB}
 
-? Find the weighted least-squares solution x̂w to Ax= b for A= [[1], [2]], b= (1,4), and weighting W= [[2, 0], [0, 1]]. {hard QB}
+? Find the weighted least-squares solution \(\hat x_W\) to \(Ax = b\) for \(A = \begin{bmatrix}1\\2\end{bmatrix}\), \(b = (1,4)\), and weighting \(W = \begin{bmatrix}2&0\\0&1\end{bmatrix}\). {hard QB}
 
-? Find the projection matrix P onto the plane spanned by a1 = (1,1,0), a2 = (1,1,1). {hard QB}
+? Find the projection matrix \(P\) onto the plane spanned by \(a_1 = (1,1,0)\), \(a_2 = (1,1,1)\). {hard QB}
 
-? Find a basis for the orthogonal complement of the subspace spanned by (1,2,1). {hard QB}
+? Find a basis for the orthogonal complement of the subspace spanned by \((1,2,1)\). {hard QB}
 
-? Find the singular values of A= [[1, 3], [0, 0]]. {hard QB}
+? Find the singular values of \(A = \begin{bmatrix}1&3\\0&0\end{bmatrix}\). {hard QB}
 
-? Apply Gram–Schmidt to (1,1) and (1,3) to find orthonormal basis. {hard QB}
+? Apply Gram–Schmidt to \((1,1)\) and \((1,3)\) to find orthonormal basis. {hard QB}
 
-? Find inverse A−1 using Cayley–Hamilton for A= [[3, 1], [1, 2]]. {hard QB}
+? Find inverse \(A^{-1}\) using Cayley–Hamilton for \(A = \begin{bmatrix}3&1\\1&2\end{bmatrix}\). {hard QB}
 
-? Find projection of b= (2,3,6) onto a= (0,0,1). {hard QB}
+? Find projection of \(b = (2,3,6)\) onto \(a = (0,0,1)\). {hard QB}
 
-? Factor A= [[5, 1], [1, 5]] into SΛS−1. {hard QB}
+? Factor \(A = \begin{bmatrix}5&1\\1&5\end{bmatrix}\) into \(S\Lambda S^{-1}\). {hard QB}
 
-? Find the SVD of matrix A= [[1, 0], [2, 0]]. {hard QB}
+? Find the SVD of matrix \(A = \begin{bmatrix}1&0\\2&0\end{bmatrix}\). {hard QB}
 
-? Compute the length of vector u= (1,4,8). {hard QB}
+? Compute the length of vector \(u = (1,4,8)\). {hard QB}
 
-? Verify Cayley–Hamilton theorem for A= [[4, 2], [1, 3]]. {hard QB}
+? Verify Cayley–Hamilton theorem for \(A = \begin{bmatrix}4&2\\1&3\end{bmatrix}\). {hard QB}
 
-? Determine whether matrix A= [[2, 5], [5, 2]] is positive definite. {hard QB}
+? Determine whether matrix \(A = \begin{bmatrix}2&5\\5&2\end{bmatrix}\) is positive definite. {hard QB}
 
-? Apply Gram–Schmidt process to vectors (2,1,0) and (0,1,1) to get an orthonormal basis. {hard QB}
+? Apply Gram–Schmidt process to vectors \((2,1,0)\) and \((0,1,1)\) to get an orthonormal basis. {hard QB}
 
-? Find a basis for the row space of A= [[1, 2, 3], [2, 4, 6], [1, 0, 1]]. {hard QB}
+? Find a basis for the row space of \(A = \begin{bmatrix}1&2&3\\2&4&6\\1&0&1\end{bmatrix}\). {hard QB}

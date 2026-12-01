@@ -15,7 +15,7 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 :: Minterm numbering :: Row of the truth table read as binary: A′B′C = m1, ABC′ = m6. Each minterm is 1 for exactly one row; each maxterm is 0 for exactly one row.
 :: SOP canonical form :: OR of the minterms where the output is **1**: Y = Σ(1, 3). Any function can be written this way.
 :: POS canonical form :: AND of the maxterms where the output is **0**: Y = Π(0, 2).
-:: Slides' example :: Cafeteria: E = O·C′ = Σ(2) in SOP; the same function is Π(0, 1, 3) in POS.
+:: Slides' example :: Cafeteria: E = O·C′ = Σ(2) in SOP (sum of products); the same function is Π(0, 1, 3) in POS (product of sums).
 :: Axioms and duality :: Swap AND ↔ OR and 0 ↔ 1 and every theorem stays true.
 :: Key theorems :: Identity B·1 = B, null B·0 = 0, idempotency B·B = B, involution (B′)′ = B, complements B·B′ = 0.
 :: Covering and combining :: Covering: B·(B + C) = B, B + BC = B. Combining: BC + BC′ = B. Consensus: BC + B′D + CD = BC + B′D.
@@ -66,7 +66,7 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 :: Setup constraint :: T_(c) ≥ t_(pcq) + t_(pd) + t_(setup) (+ skew). Sets the **maximum frequency**.
 :: Hold constraint :: t_(ccq) + t_(cd) ≥ t_(hold) (+ skew). Independent of the clock period: fixed by adding delay, not by slowing the clock.
 :: Clock skew :: The clock reaches different registers at different times; it eats into both constraints.
-:: Metastability :: Violating setup or hold can leave Q between 0 and 1 for an unbounded time. A **synchroniser** (two flip-flops in series) makes failure very unlikely; MTBF grows exponentially with the wait.
+:: Metastability :: Violating setup or hold can leave Q between 0 and 1 for an unbounded time. A **synchroniser** (two flip-flops in series) makes failure very unlikely; MTBF (mean time between failures) grows exponentially with the wait.
 ### Unit 2: arithmetic and number systems
 :: Half and full adder :: Half: S = A ⊕ B, C = AB. Full: S = A ⊕ B ⊕ C_(in), C_(out) = AB + AC_(in) + BC_(in).
 :: Ripple-carry adder :: N full adders chained; t = **N × t_(FA)**: slow for large N.
@@ -75,8 +75,8 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 :: Prefix adder :: Computes all carries in **log₂N** levels; fastest and largest.
 :: 32-bit comparison :: Ripple **9.6 ns**, carry-lookahead **3.3 ns**, prefix **1.2 ns** (t_(FA) = 300 ps, gate = 100 ps).
 :: Subtractor :: A − B = A + B′ + 1: invert B and set the carry-in.
-:: Comparators :: Equality: XNOR each bit pair, AND the results. Magnitude: compute A − B and look at the **sign bit**.
-:: ALU control :: F_(2:0): 000 A AND B, 001 A OR B, 010 A + B, 100 A AND B′, 101 A OR B′, 110 A − B, 111 SLT. **F_(2)** inverts B and supplies the carry-in.
+:: Comparators :: Equality: XNOR (exclusive NOR) each bit pair, AND the results. Magnitude: compute A − B and look at the **sign bit**.
+:: ALU control :: F_(2:0): 000 A AND B, 001 A OR B, 010 A + B, 100 A AND B′, 101 A OR B′, 110 A − B, 111 SLT (set if less than). **F_(2)** inverts B and supplies the carry-in.
 :: SLT :: Set if less than: do A − B and output the sign bit, zero-extended. 25 < 32 → 1.
 :: Shifters :: Logical: fill with 0. Arithmetic right: fill with the **sign bit**. Rotate: bits wrap around. 11001 >> 2 = 00110; >>> 2 = 11110; << 2 = 00100; ROR 2 = 01110; ROL 2 = 00111.
 :: Shift as arithmetic :: Left shift by N = × 2^(N). Arithmetic right shift by N = ÷ 2^(N).
@@ -106,11 +106,11 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 - Minterm m_(i) is 1 only on row i; maxterm M_(i) is 0 only on row i.
 - Row 5 of a 3-input table (101): minterm AB′C, maxterm A′ + B + C′.
 @ Sum-of-products form | Σ | OR together the minterms of the rows where the output is 1.
-- Every function has a canonical SOP form: Y = Σ(1, 3) = A′B + AB for a 2-input table with 1s on rows 1 and 3.
+- Every function has a canonical SOP (sum of products) form: Y = Σ(1, 3) = A′B + AB for a 2-input table with 1s on rows 1 and 3.
 - Slides' cafeteria example: E = O·C′ = Σ(2).
 @ Product-of-sums form | Π | AND together the maxterms of the rows where the output is 0.
 - The same function: Y = Π(0, 2) = (A + B)(A′ + B).
-- SOP is shorter when the table has few 1s, POS when it has few 0s.
+- SOP is shorter when the table has few 1s, POS (product of sums) when it has few 0s.
 ~ gates
 ## u1-alg | Boolean algebra | theorems, De Morgan, minimising
 @ Axioms and one-variable theorems | the basics | Identity, null element, idempotency, involution and complements, each with a dual.
@@ -131,17 +131,20 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 - Push a bubble from output to inputs (or back) and swap the gate body AND ↔ OR.
 - Lets a NAND-NAND circuit be read as AND-OR: bubbles on both ends of a wire cancel.
 @ Minimising with identities | by algebra | Combine minterms that differ in one variable; a term may be reused (idempotency).
-- Slides: y = a′bc + ab′c′ + abc′ + abc. Pair a′bc + abc = bc; pair ab′c′ + abc′ = ac′ → **y = bc + ac′**.
+- Slides: y = a′bc + ab′c′ + abc′ + abc.
+- Pair a′bc + abc = bc; pair ab′c′ + abc′ = ac′ → **y = bc + ac′**.
 - A minimal SOP has the fewest implicants and then the fewest literals.
 - From logic to gates: draw inputs on the left, inverters as needed, an AND per product, one OR.
 ## u1-kmap | Karnaugh maps | graphical minimisation
 @ How a K-map works | adjacency | Neighbouring cells differ in exactly one variable, so circling two neighbours cancels that variable. | kmap 3
-- Up to 4 variables comfortably. Order rows and columns 00, 01, 11, 10.
+- Up to 4 variables comfortably.
+- Order rows and columns 00, 01, 11, 10.
 - The map wraps: left and right edges are adjacent, as are top and bottom, and the four corners.
 @ Rules for circling | prime implicants | Use the fewest, largest power-of-two rectangles that cover every 1.
 - Each circle spans 1, 2, 4, 8 or 16 cells and contains only 1s (or X).
 - A 1 may be in several circles.
-- **Prime implicant**: a circle that can't grow. **Essential**: it covers a 1 that nothing else covers; take all of these first.
+- **Prime implicant**: a circle that can't grow.
+- **Essential**: it covers a 1 that nothing else covers; take all of these first.
 @ Don't cares | X | An output marked X may be treated as 0 or 1, whichever gives the simpler equation.
 - Arise when some input combinations never occur, such as codes 10–15 in a BCD digit.
 - Circle an X only if it enlarges a group.
@@ -157,7 +160,8 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 - 4:2 encoder: A1 = Y3 + Y2, A0 = Y3 + Y1. 8:3: A2 = Y7 + Y6 + Y5 + Y4, A1 = Y7 + Y6 + Y3 + Y2, A0 = Y7 + Y5 + Y3 + Y1.
 - Decimal-to-BCD: 10 inputs, 4 outputs (A3 = Y9 + Y8, A0 = Y9 + Y7 + Y5 + Y3 + Y1).
 - A plain encoder gives nonsense if two inputs are 1 (0110 would OR the codes 10 and 01).
-- **Priority encoder**: the highest input wins. V (valid) = 0 only when no input is 1.
+- **Priority encoder**: the highest input wins.
+- V (valid) = 0 only when no input is 1.
 + Y3Y2Y1Y0 → A1A0 V:  0000 → XX 0 · 0001 → 00 1 · 001X → 01 1 · 01XX → 10 1 · 1XXX → 11 1
 + A1 = Y3 + Y2 · A0 = Y3 + Y2′Y1 · V = Y3 + Y2 + Y1 + Y0
 @ X and Z | illegal and floating | X means the value is unknown or contended; Z means the node is driven by nothing.
@@ -167,7 +171,8 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 ## u1-time | Timing | propagation, contamination, glitches
 @ Propagation and contamination delay | max and min | Propagation delay is the slowest an output can settle; contamination delay the soonest it can begin to change. | dcalc path
 - Delay comes from capacitance and resistance, and varies with temperature, voltage and manufacturing.
-- Critical path: the longest, slowest path. Short path: the fastest.
+- Critical path: the longest, slowest path.
+- Short path: the fastest.
 - Slides: max(5, 8) + 4 = 12 ns.
 @ Glitches | hazards | A single input change can make an output pulse briefly before settling.
 - Happens when the change moves between two K-map groups that don't overlap.
@@ -189,21 +194,24 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 - Internally: S = D·CLK, R = D′·CLK feeding an SR latch.
 @ D flip-flop | edge-triggered | Q takes the value of D only at the rising clock edge. | latch dff
 - Two back-to-back D latches (master and slave) on opposite clock levels.
-- CLK = 0: master transparent, slave opaque. Rising edge: master closes, slave shows what it held.
+- CLK = 0: master transparent, slave opaque.
+- Rising edge: master closes, slave shows what it held.
 - The small triangle on the symbol marks the edge-triggered clock input.
 @ Enabled, resettable, T and JK | variants | Add an enable, a reset, or a toggle input to the basic flip-flop. | latch jk
 - **Enabled**: new data loads only when EN = 1 (a mux, or a gated clock).
-- **Resettable**: synchronous reset acts at the clock edge; asynchronous reset acts at once. Settable flip-flops load 1.
-- **T**: toggles when T = 1. **JK**: set, reset, hold or toggle.
-@ Flip-flop conversion | excitation tables | To build one flip-flop from another, find what the available flip-flop's inputs must be for every change the target makes.
-- Steps: write the target's characteristic table (inputs, Q → Q⁺); for each row look up the available flip-flop's excitation entry; K-map those inputs.
+- **Resettable**: synchronous reset acts at the clock edge; asynchronous reset acts at once.
+- Settable flip-flops load 1.
+- **T**: toggles when T = 1.
+- **JK**: set, reset, hold or toggle.
+@ Flip-flop conversion | excitation tables | To build one flip-flop from another, find what the available flip-flop's inputs must be for every change the target makes. | flow Target's table::Characteristic table of the flip-flop you want: inputs, Q → Q⁺.|Excitation lookup::For each row, the inputs the available flip-flop needs for that Q → Q⁺.|K-map::Minimise those inputs as functions of the target's inputs and Q.
 - D → JK: D = JQ′ + K′Q. JK → D: J = D, K = D′. JK → T: J = K = T. D → T: D = T ⊕ Q.
 + Excitation (Q → Q⁺):  0 → 0: JK 0X, SR 0X, T 0, D 0  ·  0 → 1: JK 1X, SR 10, T 1, D 1
 + 1 → 0: JK X1, SR 01, T 1, D 0  ·  1 → 1: JK X0, SR X0, T 0, D 1
 @ Registers | N flip-flops | A bank of flip-flops with a common clock stores a multi-bit value.
 ## u1-sync | Synchronous sequential logic | rules of composition
 @ Problem circuits | astable, races | Uncontrolled feedback either oscillates or depends on which gate happens to be faster.
-- Ring of three inverters: no stable state; each node toggles every 3 ns, period 6 ns (1 ns gates). A ring oscillator.
+- Ring of three inverters: no stable state; each node toggles every 3 ns, period 6 ns (1 ns gates).
+- A ring oscillator.
 - A race: the result depends on the relative delays of two paths.
 @ Synchronous design rules | break the loops | Put a register in every cyclic path and clock them all together.
 - Every element is a register or a combinational circuit; at least one is a register.
@@ -212,7 +220,8 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 - The state changes only at the clock edge, so the system is synchronised to the clock.
 @ Synchronous vs asynchronous | why we choose it | Asynchronous circuits are more general but far harder to design and verify.
 - Asynchronous parts are needed between clock domains and for inputs arriving at arbitrary times.
-- Examples of synchronous sequential circuits: FSMs and pipelines. A lone flip-flop qualifies; a latch or an AND gate with feedback does not.
+- Examples of synchronous sequential circuits: FSMs and pipelines.
+- A lone flip-flop qualifies; a latch or an AND gate with feedback does not.
 === unit2 | Unit 2 | Finite state machines, arithmetic circuits and number systems
 ## u2-fsm | Finite state machines | Moore, Mealy, design
 @ What an FSM is | structure | A state register plus two blocks of combinational logic: next state and output.
@@ -220,20 +229,21 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 - On each clock edge the machine moves to the next state computed from the current state and inputs.
 ~ dcalc states
 @ Moore vs Mealy | where outputs come from | Moore outputs depend on the state alone; Mealy outputs depend on the state and the inputs. | seqdet
-- Moore: outputs labelled inside the state circles; they change one cycle after the input.
-- Mealy: outputs labelled on the arcs as input/output; they respond in the same cycle and need fewer states.
++| | Moore | Mealy
++| Output from | state only | state + inputs
++| Drawn | in the circles | on arcs (in/out)
++| Reacts | a cycle later | same cycle
++| States | more | fewer
 @ Traffic-light controller | design example | Four states cycle green and yellow for two roads, driven by traffic sensors TA and TB. | traffic
 - S0: A green, B red (stay while TA). S1: A yellow. S2: B green (stay while TB). S3: B yellow.
 - Encodings: state S0–S3 = 00, 01, 10, 11; output green 00, yellow 01, red 10.
 - Next state (⁺ = next, ′ = NOT): S1⁺ = S1 ⊕ S0; S0⁺ = S1′S0′TA′ + S1S0′TB′.
 - Outputs: LA1 = S1; LA0 = S1′S0; LB1 = S1′; LB0 = S1S0.
-@ Design procedure | seven steps | From a word description to gates.
-- 1 inputs and outputs · 2 state transition diagram · 3 state transition table · 4 state and output encodings · 5 output table (Moore) or combined table (Mealy) · 6 Boolean equations, minimised · 7 schematic.
+@ Design procedure | seven steps | Seven steps from a word description of an FSM to a schematic. | flow 1 Inputs, outputs::Name them from the word description.|2 State diagram::Circles and arcs.|3 State table::Current state + inputs → next state.|4 Encodings::Bits for the states and outputs.|5 Output table::Moore: from the state. Mealy: combined with the state table.|6 Equations::Next-state and output equations, minimised.|7 Schematic::Flip-flops plus the logic.
 @ State encoding | binary vs one-hot | Binary uses the fewest flip-flops; one-hot uses one per state and simpler logic.
 - 3 states: binary 00, 01, 10 (2 flip-flops); one-hot 001, 010, 100 (3 flip-flops).
 - The best choice depends on the machine; one-hot next-state logic is often trivially small.
-@ Factoring and deriving FSMs | bigger designs | Break a large machine into cooperating small ones; or work backwards from a schematic to the diagram.
-- Deriving: write next-state and output equations from the circuit → tables → remove unreachable states → diagram.
+@ Factoring and deriving FSMs | bigger designs | Break a large machine into cooperating small ones; or work backwards from a schematic to the diagram. | flow Circuit::Start from the schematic.|Equations::Read off the next-state and output equations.|Tables::State and output tables.|Prune::Remove unreachable states.|Diagram::Draw the state transition diagram.
 ## u2-time | Timing of sequential logic | setup, hold, skew, metastability
 @ Dynamic discipline | aperture | Inputs must hold still from t_setup before the clock edge to t_hold after it.
 - t_setup, t_hold: the sampling window (aperture).
@@ -245,8 +255,9 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 - t_ccq + t_cd ≥ t_hold, i.e. t_cd ≥ t_hold − t_ccq.
 - Flip-flops are usually designed with t_hold ≤ t_ccq so two can be connected back to back.
 - A hold violation can't be cured by slowing the clock: the circuit must be redesigned.
-@ Clock skew | uneven arrival | With skew, both constraints tighten by t_skew.
-- Setup: T_c ≥ t_pcq + t_pd + t_setup + t_skew. Hold: t_ccq + t_cd ≥ t_hold + t_skew.
+@ Clock skew | uneven arrival | Skew = the clock reaching flip-flops at slightly different times; it tightens both setup and hold by t_skew.
+- Setup: T_c ≥ t_pcq + t_pd + t_setup + t_skew.
+- Hold: t_ccq + t_cd ≥ t_hold + t_skew.
 @ Metastability and synchronisers | asynchronous inputs | An input that changes inside the aperture can leave the flip-flop undecided for a while.
 - The resolution time is unbounded, but the chance of still being metastable falls exponentially with time.
 - A synchroniser, two flip-flops in series, gives the first a full cycle to resolve.
@@ -256,10 +267,13 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 - S = A ⊕ B ⊕ C_in. C_out = AB + AC_in + BC_in (the majority function).
 @ Ripple-carry adder | simple, slow | Chain N full adders; the carry must ripple through all of them. | adder
 - t_ripple = N × t_FA: 32 × 300 ps = 9.6 ns.
-- Slides' numericals with separate carry and sum delays: the carry out of adder x is ready at x·t_carry; the sum bit of adder x at (x − 1)·t_carry + t_sum. The worst case is the last sum bit (or the last carry, if later).
+- Slides' numericals with separate carry and sum delays: the carry out of adder x is ready at x·t_carry; the sum bit of adder x at (x − 1)·t_carry + t_sum.
+- The worst case is the last sum bit (or the last carry, if later).
 - From gates: t_carry = t_AND + t_OR (C_out = AB + AC_in + BC_in is two levels), t_sum = t_XOR. E.g. 4-bit adder, t_carry = 4 ns, t_sum = 3 ns: the last carry at 4 × 4 = 16 ns, the last sum bit at 3 × 4 + 3 = 15 ns, so the worst case is 16 ns.
 @ Carry-lookahead adder | generate and propagate | Work out from A and B alone whether each block will generate or pass on a carry.
-- G_i = A_iB_i (creates a carry). P_i = A_i + B_i (passes one on). C_i = G_i + P_iC_(i−1).
+- G_i = A_iB_i (creates a carry).
+- P_i = A_i + B_i (passes one on).
+- C_i = G_i + P_iC_(i−1).
 - 4-bit block: G_(3:0) = G3 + P3(G2 + P2(G1 + P1G0)); P_(3:0) = P3P2P1P0.
 - t_CLA = t_pg + t_pg_block + (N/k − 1)·t_AND_OR + k·t_FA.
 @ Prefix adder | log depth | Combine generate and propagate signals pairwise in a tree, so all carries arrive after log₂N levels. | dcalc addt
@@ -267,10 +281,10 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 - Fastest of the three, at the cost of the most gates and wiring.
 @ Subtractor and comparators | reuse the adder | Subtract by adding the two's complement; compare by subtracting.
 - A − B = A + B′ + 1.
-- Equality comparator: XNOR each pair of bits and AND the results.
+- Equality comparator: XNOR (exclusive NOR) each pair of bits and AND the results.
 - A < B: the sign bit of A − B (for signed numbers, watch for overflow).
 ## u2-alu | ALU, shifters, multiplier, divider | the datapath's arithmetic
-@ ALU | one block, many operations | A mux chooses among AND, OR, the adder and SLT; F2 turns the adder into a subtractor. | alu
+@ ALU | one block, many operations | A mux chooses among AND, OR, the adder and SLT (set if less than); F2 turns the adder into a subtractor. | alu
 - F2 selects B or B′ and is also the adder's carry-in.
 - SLT example from the slides: 25 − 32 is negative, so Y = 1.
 @ Shifters and rotators | move bits | Shift left or right filling with zeros or the sign bit, or rotate the bits around. | shift
@@ -286,11 +300,14 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 - The MSB has weight −2^(N−1).
 - Sign/magnitude has +0 and −0, and ordinary addition doesn't work.
 @ Fixed point | implied binary point | Integer and fraction bits with the point in an agreed position.
-- 6.75 with 4 integer and 4 fraction bits: 0110.1100. Negative values use two's complement as usual.
+- 6.75 with 4 integer and 4 fraction bits: 0110.1100.
+- Negative values use two's complement as usual.
 @ Floating point | IEEE 754 | Sign, biased exponent and fraction, like scientific notation in binary. | ieee
-- Single precision: 1 + 8 + 23 bits, bias 127. Double: 1 + 11 + 52, bias 1023.
+- Single precision: 1 + 8 + 23 bits, bias 127.
+- Double: 1 + 11 + 52, bias 1023.
 - Special values: 0, ±∞, NaN.
-- Rounding modes: down, up, toward zero, to nearest. Adding: align exponents, add mantissas, normalise, round.
+- Rounding modes: down, up, toward zero, to nearest.
+- Adding: align exponents, add mantissas, normalise, round.
 === cw1 | Unit 1 — class-work problems | Exercises 2.2–3.18 from the Unit 1 sheet, worked, grouped by topic. Notes mark where the slide key is wrong or differs.
 %%CW:dlcd/cw_u1.txt:1%%
 === cw2 | Unit 2 — class-work problems | Exercises 3.19–5.34 from the Unit 2 sheet: FSMs, arithmetic circuits, HDL designs and number systems, all worked.

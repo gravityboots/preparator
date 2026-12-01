@@ -127,10 +127,10 @@
 ! img/esa-2022-4-4c-1.png
 
 === esa-2025-may-1-5 | May 2025 · set 1 · Linear Algebra | UE22MA241B · Linear Algebra and Its Applications · 2022 batch papers
-@ 1.a | 8 | Solve the following system of equations using Gauss Elimination: 2x+3y−z=5 4x+y+2z=6 −2x+5y+2z=−3
+@ 1.a | 8 | Solve the following system of equations using Gauss Elimination: \(2x + 3y - z = 5,\ 4x + y + 2z = 6,\ -2x + 5y + 2z = -3\)
 @ 1.b | 10 | Find the inverse of the matrix using Gauss-Jordan method.
 ! img/esa-2022-5-1b-1.png
-@ 1.c | 7 | Find the matrices L and U such that A=LU for the given matrix.
+@ 1.c | 7 | Find the matrices \(L\) and \(U\) such that \(A = LU\) for the given matrix.
 ! img/esa-2022-5-1c-1.png
 @ 2.a | 10 | Define the following:
              i) Linear Independence  ii) Basis   iii) Dimension   iv) Rank    v) Span
@@ -156,7 +156,7 @@
 ! img/esa-2022-5-4c-1.png
 
 === esa-2024-jul-1-6 | Jul 2024 · set 1 · Linear Algebra | UE22MA241B · Linear Algebra and Its Applications · 2022 batch papers
-@ 1.a | 6 | Solve the following system by the method of Gaussian elimination x+2y-z= 6 2x+y+z= 3 x-y+z= -2
+@ 1.a | 6 | Solve the following system by the method of Gaussian elimination \(x + 2y - z = 6,\ 2x + y + z = 3,\ x - y + z = -2\)
 @ 1.b | 6 | A small shoe company took out a loan of $1,500,000 to expand its inventory. Part of the money was borrowed at 7%, part was borrowed at 8%, and part was borrowed at 10%. The amount borrowed at 10% was four times the amount borrowed at 7%, and the annual interest on all three loans was $130,500. Use Gauss elimination to find the amount borrowed at each rate.
 @ 1.c | 6 | (see figure)
 ! img/esa-2022-6-1c-1.png
@@ -186,7 +186,7 @@
 
 === esa-2024-jul-2-7 | Jul 2024 · set 2 · Linear Algebra | UE22MA241B · Linear Algebra and Its Applications · 2022 batch papers
 @ 1.a |  | Solve the system of equations:
-+ x + 2 y + 3 z = 6 2 x − 3 y + 2 z = 14 3 x + y − z = − 2
++ \(x + 2y + 3z = 6,\ 2x - 3y + 2z = 14,\ 3x + y - z = -2\)
 @ 1.b | 6 | (see figure)
 ! img/esa-2022-7-1b-1.png
 @ 1.c | 8 | (see figure)
@@ -225,18 +225,18 @@
 ! img/esa-2023-8-1d-q1.png
 @ 2.a | 6 | (see figure)
 ! img/esa-2023-8-2a-q1.png
-@ 2.b | 6 | Determine if the set of vectors ( v 1 , v 2 , v 3 ) is linearly independent where v 1 = ( 1 , 2 , 3 ) , v 2 = ( 4 , 5 , 6 ) and v 3 = ( 2 , 1 , 0 .
-+ ) Check if the vector v = ( 6 , 9 , 12 ) lie in the span of the these vectors , If yes what linear combination of the above vectors results into the vector v = ( 6 , 9 , 12 ) .
+@ 2.b | 6 | Determine if the set of vectors \((v_1, v_2, v_3)\) is linearly independent where \(v_1 = (1, 2, 3)\), \(v_2 = (4, 5, 6)\) and \(v_3 = (2, 1, 0)\).
++ Check if the vector \(v = (6, 9, 12)\) lies in the span of these vectors. If yes, what linear combination of the above vectors results in the vector \(v = (6, 9, 12)\)?
 @ 2.c | 6 | Determine the transformed vector ' x' after applying the following transformations .
-               1)  Project the vector     x =  ( − 2  ,  1  )   on ' y axis ' and then Rotate the vector
-+ by 45 0 counter clockwise direction.
-+ 2) Reflect the vector x = ( − 2 , 1 ) along the line θ = 60 0 and then project it on 'x axis ' .
++ 1) Project the vector \(x = (-2, 1)\) on the \(y\)-axis and then rotate the vector
++ by \(45^\circ\) in the counter-clockwise direction.
++ 2) Reflect the vector \(x = (-2, 1)\) along the line \(\theta = 60^\circ\) and then project it on the \(x\)-axis.
 @ 2.d | 7 | Find the Basis and Dimension of the following subspaces
-             W  1 ,  W 2  a nd W 3   of  V  = M 2 X 2   , where V  is the vector space of
-                all 2 by 2 matrices .What is the       Dimension of V       .
-+ 1) W 1 = All diagonal matrices of order 2 by 2.
-               2)   W 2   = All symmetric matrices of order 2 by 2.
-+ 3) W 3 = All skew symmetric matrices of order 2 by 2 .
++ \(W_1\), \(W_2\) and \(W_3\) of \(V = M_{2\times2}\), where \(V\) is the vector space of
++ all 2 by 2 matrices. What is the dimension of \(V\)?
++ 1) \(W_1\) = all diagonal matrices of order 2 by 2.
++ 2) \(W_2\) = all symmetric matrices of order 2 by 2.
++ 3) \(W_3\) = all skew-symmetric matrices of order 2 by 2.
 @ 3.a | 8 | (see figure)
 ! img/esa-2023-8-3a-q1.png
 @ 3.b | 8 | (see figure)
@@ -244,9 +244,8 @@
 @ 3.c | 9 | (see figure)
 ! img/esa-2023-8-3c-q1.png
 @ 4.a | 6 | Apply Gradient descend to obtain the minimum of function
-                                y + 3 2  . Perform only     two iterations      by  choosing the
-+ x − 2 2 + ( F ( x , y ) = ( ) )
-             initial conditions    (  x = 0  a nd y = 0  ) and selecting the learning rate as     0.1 .
++ \(F(x, y) = (x - 2)^2 + (y + 3)^2\). Perform only two iterations by choosing the
++ initial conditions (\(x = 0\) and \(y = 0\)) and selecting the learning rate as 0.1.
 @ 4.b | 6 | (see figure)
 ! img/esa-2023-8-4b-q1.png
 @ 4.c | 13 | (see figure)
@@ -255,14 +254,14 @@
 === esa-2025-may-3-9 | May 2025 · set 3 · Linear Algebra | UE23MA241B · Linear Algebra and its Applications · 2023 batch papers
 @ 1.a | 7 | (see figure)
 ! img/esa-2023-9-1a-1.png
-@ 1.b | 7 | What are L and D for the matrix A? What is U in A=LU and What is new U in A=LDU?
+@ 1.b | 7 | What are \(L\) and \(D\) for the matrix \(A\)? What is \(U\) in \(A = LU\) and what is the new \(U\) in \(A = LDU\)?
 ! img/esa-2023-9-1b-1.png
 @ 1.c | 6 | Using Gauss-Jordan Method find inverse of A where
 + ( Show all the row operations clearly)
 ! img/esa-2023-9-1c-1.png
 @ 1.d | 5 | (see figure)
 ! img/esa-2023-9-1d-1.png
-@ 2.a | 8 | Do mention the pivot variables and the free variables while solving the problem. Also explicitly mention when Cx=d will have a solution
+@ 2.a | 8 | Do mention the pivot variables and the free variables while solving the problem. Also explicitly mention when \(Cx = d\) will have a solution
 ! img/esa-2023-9-2a-1.png
 @ 2.b | 8 | (see figure)
 ! img/esa-2023-9-2b-1.png
@@ -354,7 +353,7 @@
 
 === esa-2024-jul-1-12 | Jul 2024 · set 1 · Linear Algebra | UE23MA241B · Linear Algebra and its Applications · 2023 batch papers
 @ 1.a | 6 | Solve the following system of Linear equations using Gauss Elimination Algorithm.
-+ x + y + z = 6 2 x − y + z = 3 x + z = 4
++ \(x + y + z = 6,\ 2x - y + z = 3,\ x + z = 4\)
 @ 1.b | 6 | (see figure)
 ! img/esa-2023-12-1b-q1.png
 @ 1.c | 7 | (see figure)
@@ -371,7 +370,7 @@
 @ 2.d | 7 | (see figure)
 ! img/esa-2023-12-2d-q1.png
 @ 3.a | 6 | Find  a matrix    ' P ' which projects every point in        R 3 onto the line of
-+ intersection of the planes x + y + z = 0 and x − z = 0 .
++ intersection of the planes \(x + y + z = 0\) and \(x - z = 0\).
 @ 3.b | 6 | (see figure)
 ! img/esa-2023-12-3b-1.png
 @ 3.c | 7 | (see figure)
@@ -393,20 +392,20 @@
              223   232   232   236   240   242   245   247   254   274   384   470
 + Compute the mean, median, and the 10% trimmed means.
 @ 1.c | 5 | A dataset of exam scores has a mean of 75 and a standard deviation of 10. Using Chebyshev's Inequality, find the minimum proportion of exam scores that lie between 55 and 95.
-@ 1.d | 5 | A random sample of size n = 16 from a normal distribution with μ = 10 and σ = 8. Find the probability of x̄ >12.
+@ 1.d | 5 | A random sample of size \(n = 16\) from a normal distribution with \(\mu = 10\) and \(\sigma = 8\). Find the probability of \(\bar x \gt 12\).
 @ 1.e | 7 | (see figure)
 ! img/esa-2023-13-1e-q1.png
 @ 2.a | 6 | A random sample of n = 50 adult males showed that their mean average daily intake of dairy products is 756 grams, with a sample standard deviation of 35 grams.
 + Find the following confidence intervals for the population mean (μ): i. 95% confidence interval ii. 99% confidence interval
 @ 2.b | 6 | Find a 95% confidence interval for the mean difference in tread wear between old and new materials in a way that takes advantage of the reduced variability produced by the paired design.
 ! img/esa-2023-13-2b-1.png
-@ 2.c | 6 | For a sample of 1225 baselines, 926 gave results that were within the class C spirit leveling tolerance limits. Can we conclude that this method produces results within the tolerance limits more than 75% of the time? The null and alternate hypotheses are H : P ≤ 0.75 and H : P > 0.75. 0 1
+@ 2.c | 6 | For a sample of 1225 baselines, 926 gave results that were within the class C spirit leveling tolerance limits. Can we conclude that this method produces results within the tolerance limits more than 75% of the time? The null and alternate hypotheses are \(H_0: p \le 0.75\) and \(H_1: p \gt 0.75\).
 @ 2.d | 7 | The process that manufactures the collars is supposed to be calibrated so that the mean thickness is 39.00 mm, which is in the center of the specification window.
-+ A sample of six collars is drawn and measured for thickness. The six thicknesses are 39.030, 38.997, 39.012, 39.008, 39.019, and 39.002. Assume that the population of thicknesses of the collars is approximately normal. Can we conclude that the process needs recalibration? The null and alternate hypotheses are H0 : μ = 39 versus H1 : μ ≠ 39.
++ A sample of six collars is drawn and measured for thickness. The six thicknesses are 39.030, 38.997, 39.012, 39.008, 39.019, and 39.002. Assume that the population of thicknesses of the collars is approximately normal. Can we conclude that the process needs recalibration? The null and alternate hypotheses are \(H_0: \mu = 39\) versus \(H_1: \mu \ne 39\).
 @ 3.a | 6 | The nickel content for six welds was measured to be:
 + 9.3, 0.9, 9.0, 21.7, 11.5, and 13.9.
 + Use these data to test the hypothesis:
-+ H0 :μ ≤ 5 versus H1 :μ > 5 at the 5% significance level using the Wilcoxon signed-rank test. State the test statistic, p-value, and conclusion.
++ \(H_0: \mu \le 5\) versus \(H_1: \mu \gt 5\) at the 5% significance level using the Wilcoxon signed-rank test. State the test statistic, p-value, and conclusion.
 @ 3.b | 4 | A test is made of the hypotheses H0: μ ≤ 10 versus H1: μ>10. For each of the following situations, determine whether the decision was correct, a type I error occurred, or a type II error occurred. a. μ =8, H0 is rejected.
 + b. μ =10, H0 is not rejected.
 + c. μ =14, H0 is not rejected.
@@ -417,13 +416,13 @@
 @ 4.a | 8 | Solve the LP problem using simplex method.
 ! img/esa-2023-13-4a-1.png
 @ 4.b | 7 | Solve the LP problem using Branch and Bound method.
-             Maximize      z = 5x      + 4x
-+ 1 2 such that x + x ≤ 5 1 2
-             and,         10x   + 6x   ≤ 45
-+ 1 2 where x , the design variables, can only take positive integer values.
++ Maximize \(z = 5x_1 + 4x_2\)
++ such that \(x_1 + x_2 \le 5\)
++ and \(10x_1 + 6x_2 \le 45\)
++ where \(x_1, x_2\), the design variables, can only take positive integer values.
 @ 4.c | 5 | Solve this constrained optimization problem using the Karush-Kuhn- Tucker (KKT) conditions.
-+ Problem Statement Given: Minimize f(x)=x 2 subject to: g(x)=2−x ≤0
-@ 4.d | 5 | Find the minimum using gradient descent f(x)=x -6x+9 from the point 2 x=0, taking the learning rate 0.1. Perform 5 iteration.
++ Problem Statement Given: Minimize \(f(x) = x^2\) subject to: \(g(x) = 2 - x \le 0\)
+@ 4.d | 5 | Find the minimum using gradient descent \(f(x) = x^2 - 6x + 9\) from the point \(x = 0\), taking the learning rate 0.1. Perform 5 iterations.
 
 === esa-2025-may-1-14 | May 2025 · set 1 · Statistics | UE23MA242A · Mathematics for Computer Science Engineers · 2023 batch papers
 @ 1.a | 7 | I. List out the probability sampling methods-------------2M II. Given data below, caluculate 5-number summary statistic----------------- -3M Data=[4,7,8,12,13,16,21,23,27,30] Find the 5% trimmed mean for the given data 2,5,6,8,12,15,18,20,21,30. ---- ------2M
@@ -462,10 +461,10 @@
 ! img/esa-2023-14-3d-1.png
 @ 4.a | 8 | Use the linear Programing approach
 ! img/esa-2023-14-4a-1.png
-@ 4.b | 7 | Minimize f(x,y)=2x+3y, subject to the constrint, g(x,y)=x +y -9=0 2 2
+@ 4.b | 7 | Minimize \(f(x, y) = 2x + 3y\), subject to the constraint \(g(x, y) = x^2 + y^2 - 9 = 0\)
 @ 4.c | 6 | Find the solution using the Integer programing
 ! img/esa-2023-14-4c-1.png
-@ 4.d | 4 | Consider the function 2 f(x)=(x−3) You are using Gradient Descent to minimize f(x). what will be value of f(x) after 2 iterations
+@ 4.d | 4 | Consider the function \(f(x) = (x - 3)^2\). You are using Gradient Descent to minimize \(f(x)\). What will be the value of \(f(x)\) after 2 iterations?
 
 === esa-2024-jul-1-15 | Jul 2024 · set 1 · Statistics | UE23MA242A · Mathematics for Computer Science Engineers · 2023 batch papers
 @ 1.a | 6 | There are 10 employees in a particular division of a company. Their salaries have a mean of $70,000, a median of $55,000, and a standard deviation of $20,000. The largest number on the list is $100,000. By accident, this number is changed to $1,000,000.
@@ -477,8 +476,8 @@
 + V. Name the sources from which outliers may be generated
 ! img/esa-2023-15-1b-1.png
 @ 1.c | 6 | Answer the following questions I At a large university, the mean age of the students is 22.3 years, and the standard deviation is 4 years. A random sample of 64 students is drawn. What is the probability that the average age of these students is greater than 23 years?-------------- -4M II. What are the advantages of stratified sampling?-------2M
-@ 1.d | 7 | Derive the MLE estimators for the mean μ and variance σ for 2 Normal distribution
-@ 2.a | 6 | The sample mean and standard deviation for the fill weights of 100 − boxes are X = 12.05 and s = 0.1. Find an 85% confidence interval for the mean fill weight of the boxes.
+@ 1.d | 7 | Derive the MLE estimators for the mean \(\mu\) and variance \(\sigma^2\) for the Normal distribution
+@ 2.a | 6 | The sample mean and standard deviation for the fill weights of 100 boxes are \(\bar X = 12.05\) and \(s = 0.1\). Find an 85% confidence interval for the mean fill weight of the boxes.
 @ 2.b | 7 | In a random sample of 53 concrete specimens, the average porosity (in percent) was 21.6 and the standard deviation was 3.2.
 + I. Find a 90% confidence interval for the mean porosity of specimens of this type of concrete.
 + II. What is the confidence level of the interval (21.0, 22.2)?
@@ -495,10 +494,10 @@
 @ 4.a | 10 | Consider a system of equations. Find the solution by using the LLP method
 ! img/esa-2023-15-4a-1.png
 @ 4.b | 7 | Optimization Problem Using KKT Conditions Minimise the function:
-+ f(x)=x² subject to the inequality constraint:
-+ 1−x≤0.
++ \(f(x) = x^2\) subject to the inequality constraint:
++ \(1 - x \le 0\).
 + I. Write down the Karush-Kuhn-Tucker (KKT) conditions for this problem. II. Find the optimal x and the Lagrange multiplier λ III. Verify primal feasibility, dual feasibility, and complementary slackness at the solution.
-@ 4.c | 4 | Find the local minimum of a function y = (x + 5) starting from the 2 point x = 3. Learning rate = 0.01. What will be the value of function after 2 iterations
+@ 4.c | 4 | Find the local minimum of a function \(y = (x + 5)^2\) starting from the point \(x = 3\). Learning rate = 0.01. What will be the value of the function after 2 iterations?
 @ 4.d | 4 | Explain the main steps involved in a genetic algorithm. Illustrate how selection, crossover, and mutation operators contribute to finding optimal solutions in a search space.
 
 === esa-2024-jul-2-16 | Jul 2024 · set 2 · Statistics | UE23MA242A · Mathematics for Computer Science Engineers · 2023 batch papers
@@ -578,7 +577,7 @@
 @ 4.a | 6 | (see figure)
 ! img/esa-2024-17-4a-q1.png
 @ 4.b | 6 | Solve the following objective function with given constraints using the branch and bound method.
-+ Maximize Z = 3x + 5x 1 2 subject to the constraints 2x + 4x ≤ 25 1 2 x ≤ 8 1 2x ≤ 10 2 x , x ≥ 0 and integer
++ Maximize \(Z = 3x_1 + 5x_2\) subject to the constraints \(2x_1 + 4x_2 \le 25\), \(x_1 \le 8\), \(2x_2 \le 10\), \(x_1, x_2 \ge 0\) and integer
 + 1 2
 @ 4.c | 5 | (see figure)
 ! img/esa-2024-17-4c-q1.png

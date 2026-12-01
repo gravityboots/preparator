@@ -10,20 +10,20 @@ FOOT: Built from the DLCD Unit 3 and Unit 4 slides (UE25CS251A, units as in the 
 ## facts | Last-minute revision sheet | filterable
 > One row per fact that can become a question.
 ### Unit 3: sequential building blocks and memory
-:: Counter :: An adder (+1) feeding a register: increments on every clock edge. Used for the PC, timers, clock division.
+:: Counter :: An adder (+1) feeding a register: increments on every clock edge. Used for the PC (program counter), timers, clock division.
 :: Synchronous vs ripple counter :: Synchronous: one clock drives every flip-flop, outputs change together. **Ripple** (asynchronous): only the first flip-flop gets the clock; each next one is clocked by the previous output, so delays add up and outputs change one after another.
 :: Ripple counter wiring :: T = 1 (toggle) flip-flops. Falling-edge flip-flops: clock the next from **Q** to count up, from Q′ to count down. Rising-edge: the reverse. Each stage halves the frequency (f/2, f/4, …).
 :: Synchronous counter design :: From the excitation table. 2-bit up with JK: J0 = K0 = 1, J1 = K1 = Q0. 3-bit up with T: T0 = 1, T1 = Q0, T2 = Q1Q0.
 :: Shift register :: Flip-flops in series: serial-in / parallel-out, or with a load input parallel-in / serial-out. **Scan chains** use them for testing.
 :: Memory array :: N address bits and M data bits → **2^(N) words × M bits**. Wordlines select the row; bitlines carry the data.
-:: Memory types :: **DRAM**: bit on a capacitor, needs refresh, densest. **SRAM**: cross-coupled inverters, faster, 6 transistors. **ROM / flash**: non-volatile. RAM is volatile.
-:: DRAM vs SRAM speed :: DRAM reads are slow and destructive (a tiny charge must be sensed and written back) and it needs refresh. **SDRAM** is clocked; **DDR** SDRAM transfers on both clock edges.
+:: Memory types :: **DRAM** (dynamic RAM): bit on a capacitor, needs refresh, densest. **SRAM** (static RAM): cross-coupled inverters, faster, 6 transistors. **ROM (read-only memory) / flash**: non-volatile. RAM is volatile.
+:: DRAM vs SRAM speed :: DRAM reads are slow and destructive (a tiny charge must be sensed and written back) and it needs refresh. **SDRAM** (synchronous DRAM) is clocked; **DDR** (double data rate) SDRAM transfers on both clock edges.
 :: ROM types :: Mask ROM (fixed at the factory) · **PROM** (fuses, program once) · **EPROM** (erase with UV light) · **EEPROM** (erase electrically, bit by bit) · **flash** (EEPROM erased in blocks: cheaper, denser).
 :: ROM dot notation :: Address → decoder → one wordline per word; a dot where a wordline meets a bitline stores a 1. A 2^(N) × M ROM is an N-input, M-output truth table.
-:: Logic arrays :: **PLA**: AND array then OR array, implements SOP directly. **FPGA**: an array of LUTs + flip-flops with programmable wiring.
+:: Logic arrays :: **PLA** (programmable logic array): AND array then OR array, implements SOP (sum of products) directly. **FPGA** (field-programmable gate array): an array of LUTs + flip-flops with programmable wiring.
 ### Unit 3: architecture
 :: Architecture vs microarchitecture :: **Architecture**: the programmer's view: instruction set and operand locations. **Microarchitecture**: how it is built in hardware. One architecture, many microarchitectures.
-:: MIPS :: A **RISC** architecture (Hennessy, Stanford, 1980s): few simple instructions, 32-bit, 32 registers.
+:: MIPS :: A **RISC** (reduced instruction set computer) architecture (Hennessy, Stanford, 1980s): few simple instructions, 32-bit, 32 registers.
 :: Four design principles :: 1 **Simplicity favours regularity**. 2 **Make the common case fast**. 3 **Smaller is faster**. 4 **Good design demands good compromises**.
 :: Principle → consequence :: 1: every instruction has the same 3-operand shape. 2: few, simple instructions (RISC). 3: only 32 registers. 4: three formats, not one.
 :: Assembly vs machine language :: Assembly is the human-readable form; machine language is the 32-bit binary. One assembly instruction ↔ one machine instruction.
@@ -36,7 +36,7 @@ FOOT: Built from the DLCD Unit 3 and Unit 4 slides (UE25CS251A, units as in the 
 :: Immediates :: 16-bit two's complement, **sign-extended** by addi, slti, lw, sw, beq. **andi, ori, xori zero-extend**.
 :: No subi :: Subtract a constant with `addi` and a negative immediate.
 :: 32-bit constant :: `lui` loads the upper 16 bits (lower half 0), then `ori` fills the lower 16.
-:: Instruction length :: Every MIPS instruction is **32 bits**, in one of three formats.
+:: Instruction length :: Every MIPS (Microprocessor without Interlocked Pipeline Stages) instruction is **32 bits**, in one of three formats.
 :: R-type :: op(6) rs(5) rt(5) rd(5) shamt(5) funct(6). **op = 0**; **funct** names the operation. Assembly order rd, rs, rt.
 :: I-type :: op(6) rs(5) rt(5) imm(16). rt is the **destination** for addi and lw, a source for sw and beq.
 :: J-type :: op(6) addr(26).
@@ -72,7 +72,7 @@ FOOT: Built from the DLCD Unit 3 and Unit 4 slides (UE25CS251A, units as in the 
 :: Pipelining a circuit :: T_(c) = t_(pcq) + logic + t_(setup) per stage. Slides: 0.3 + (3 + 2 + 4) + 0.2 = 9.5 ns unpipelined (105 MHz). Two stages (register after the 2 ns block): 5.5 ns and 4.5 ns → T_(c) = **5.5 ns**, 182 MHz; latency 11 ns.
 ### Unit 4: microarchitecture
 :: Architectural state :: **PC, the 32 registers, and memory**: everything a programmer can see.
-:: Datapath and control :: Datapath: registers, memories, ALU, muxes that operate on data. Control: decodes the instruction and sets the selects and enables.
+:: Datapath and control :: Datapath: registers, memories, ALU (arithmetic logic unit), muxes that operate on data. Control: decodes the instruction and sets the selects and enables.
 :: Three microarchitectures :: **Single-cycle**: one instruction per (long) cycle. **Multicycle**: several short cycles per instruction. **Pipelined**: several instructions at once.
 :: State elements :: PC, instruction memory, register file (2 read ports, 1 write port), data memory. Reads are combinational; writes happen on the clock edge.
 :: Execution time :: **#instructions × CPI × T_(c)**.
@@ -127,28 +127,36 @@ FOOT: Built from the DLCD Unit 3 and Unit 4 slides (UE25CS251A, units as in the 
 @ Counter | +1 every clock | A register whose input is its own output plus one. | counter
 - Uses: program counter, timers, dividing the clock, sequencing.
 - An N-bit counter has 2^N states, 0 … 2^N − 1, then wraps to 0.
-- **Synchronous**: every flip-flop on the one clock. Designed from excitation tables: 2-bit up with JK, J0 = K0 = 1, J1 = K1 = Q0; 3-bit up with T, T0 = 1, T1 = Q0, T2 = Q1Q0.
-- **Ripple (asynchronous)**: toggle flip-flops, each clocked by the previous output. Falling-edge flip-flops count up when clocked from Q (down from Q′); rising-edge the reverse. Simple, but the delay grows with every stage.
-- Up/down counter: add +1 or −1 (all 1s) chosen by Up. Counting by 4 adds the constant 4 (the MIPS PC).
+- **Synchronous**: every flip-flop on the one clock.
+- Designed from excitation tables: 2-bit up with JK, J0 = K0 = 1, J1 = K1 = Q0; 3-bit up with T, T0 = 1, T1 = Q0, T2 = Q1Q0.
+- **Ripple (asynchronous)**: toggle flip-flops, each clocked by the previous output.
+- Falling-edge flip-flops count up when clocked from Q (down from Q′); rising-edge the reverse.
+- Simple, but the delay grows with every stage.
+- Up/down counter: add +1 or −1 (all 1s) chosen by Up.
+- Counting by 4 adds the constant 4 (the MIPS PC).
 @ Shift register | serial ↔ parallel | Each clock moves every bit one flip-flop along. | shiftreg
 - With a Load control it becomes parallel-to-serial.
 - **Scan chain**: all flip-flops of a design linked as a shift register for testing.
 ## u3-mem | Memory arrays and logic arrays | RAM, ROM, LUTs, PLA, FPGA
 @ Memory arrays | 2^N × M | An address selects one row (word) of M bits. | dcalc mem
 - A decoder asserts one wordline; each cell on that row drives its bitline.
-- **DRAM**: 1 transistor + capacitor per bit; reading destroys the value; must be refreshed.
-- **SRAM**: 6 transistors, no refresh, faster. Flip-flops: fastest, about 20 transistors.
-- **ROM**: non-volatile; a bit is the presence or absence of a transistor. In dot notation a dot on wordline × bitline stores a 1.
+- **DRAM** (dynamic RAM): 1 transistor + capacitor per bit; reading destroys the value; must be refreshed.
+- **SRAM** (static RAM): 6 transistors, no refresh, faster.
+- Flip-flops: fastest, about 20 transistors.
+- **ROM** (read-only memory): non-volatile; a bit is the presence or absence of a transistor.
+- In dot notation a dot on wordline × bitline stores a 1.
 - ROM family: mask ROM, PROM (fuses, once), EPROM (UV erase), EEPROM (electrical erase), flash (block erase).
-- DRAM is slower than SRAM (destructive read, refresh). SDRAM is clocked; DDR moves data on both clock edges. A register file is a small multiported SRAM.
+- DRAM is slower than SRAM (destructive read, refresh).
+- SDRAM (synchronous DRAM) is clocked; DDR (double data rate) moves data on both clock edges.
+- A register file is a small multiported SRAM.
 - A memory can act as a lookup table to implement logic.
 @ Logic arrays | PLA and FPGA | Programmable hardware: an AND–OR plane, or an array of lookup tables.
-- **PLA**: programmable AND array feeding a programmable OR array: SOP directly; combinational only.
-- **FPGA**: logic elements (LUT + flip-flop + mux) with programmable interconnect and I/O blocks; combinational and sequential logic.
+- **PLA** (programmable logic array): programmable AND array feeding a programmable OR array: SOP (sum of products) directly; combinational only.
+- **FPGA** (field-programmable gate array): logic elements (LUT + flip-flop + mux) with programmable interconnect and I/O blocks; combinational and sequential logic.
 ## u3-asm | Assembly language and operands | instructions, registers, memory, constants
 @ Architecture and microarchitecture | two levels | Architecture is the programmer's view of the computer; microarchitecture is how that view is implemented.
 - An architecture is defined by its instruction set and its operand locations.
-- MIPS is used in the course because it is small and regular; x86 and ARM follow the same ideas.
+- MIPS (Microprocessor without Interlocked Pipeline Stages) is used in the course because it is small and regular; x86 and ARM follow the same ideas.
 @ Instructions and the design principles | add, sub | Every arithmetic instruction has one destination and two sources, in that order.
 - `add a, b, c` means a = b + c; `sub a, b, c` means a = b − c.
 - **Simplicity favours regularity**: a consistent format is easier to encode and decode.
@@ -186,7 +194,8 @@ FOOT: Built from the DLCD Unit 3 and Unit 4 slides (UE25CS251A, units as in the 
 - `add $s0, $s1, $s2` → 0, 17, 18, 16, 0, 32 → 000000 10001 10010 10000 00000 100000 → **0x02328020**.
 @ I-type | immediate operands | Two registers and a 16-bit immediate; the opcode alone chooses the operation. | fields 32|op:6:Identifies the instruction: addi 8, lw 35, sw 43, beq 4, bne 5, andi 12, ori 13, lui 15.|rs:5:Source register, or the base register for lw and sw.|rt:5:Destination for addi and lw; the register to store for sw; second compare register for beq.|imm:16:16-bit two's-complement constant, offset, or branch distance.
 - `addi $s0, $s1, 5` → 8, 17, 16, 5 → **0x22300005**.
-- `lw $t2, 32($0)` → 35, 0, 10, 32 → **0x8C0A0020**. In assembly rt comes first; in machine code rs does.
+- `lw $t2, 32($0)` → 35, 0, 10, 32 → **0x8C0A0020**.
+- In assembly rt comes first; in machine code rs does.
 @ J-type | jumps | A 6-bit opcode and a 26-bit address field. | fields 32|op:6:j = 2, jal = 3.|addr:26:Bits 27:2 of the jump target. The low two bits are always 00 and the top four come from PC + 4.
 @ Interpreting machine code | decode | Look at the opcode first: zero means R-type and the funct field decides; otherwise the opcode decides. | mips
 - Write the hex in binary, split 6 / 5 / 5 / 5 / 5 / 6 or 6 / 5 / 5 / 16, then name the fields.
@@ -286,9 +295,13 @@ diffofsums:
 - A jump can't leave the current 256 MB region; `jr` can go anywhere.
 ## u3-par | Parallelism | latency, throughput, pipelining
 @ Parallelism | speed by structure | Do several things at once with more hardware, or split one job into pipeline stages.
-- Token, latency, throughput. Pipelining raises throughput while slightly increasing latency.
-- Slides' cookie example: roll 5 min + bake 15 min = latency 20 min, 3 trays per hour. Two bakers (spatial): 6 per hour. Roll the next tray while one bakes (temporal): 4 per hour. Both: 8 per hour.
-- Pipelining a circuit: T_c = t_pcq + combinational delay + t_setup. Slides: blocks of 3, 2 and 4 ns with t_pcq = 0.3 ns and t_setup = 0.2 ns give 9.5 ns (105 MHz) unpipelined; with a register after the 2 ns block, stage 1 = 0.3 + 3 + 2 + 0.2 = 5.5 ns and stage 2 = 0.3 + 4 + 0.2 = 4.5 ns, so T_c = 5.5 ns (182 MHz) and latency becomes 2 × 5.5 = 11 ns.
+- Token, latency, throughput.
+- Pipelining raises throughput while slightly increasing latency.
+- Slides' cookie example: roll 5 min + bake 15 min = latency 20 min, 3 trays per hour.
+- Two bakers (spatial): 6 per hour.
+- Roll the next tray while one bakes (temporal): 4 per hour. Both: 8 per hour.
+- Pipelining a circuit: T_c = t_pcq + combinational delay + t_setup.
+- Slides: blocks of 3, 2 and 4 ns with t_pcq = 0.3 ns and t_setup = 0.2 ns give 9.5 ns (105 MHz) unpipelined; with a register after the 2 ns block, stage 1 = 0.3 + 3 + 2 + 0.2 = 5.5 ns and stage 2 = 0.3 + 4 + 0.2 = 4.5 ns, so T_c = 5.5 ns (182 MHz) and latency becomes 2 × 5.5 = 11 ns.
 ## u3-load | Compiling, assembling and loading | memory map, translation
 @ The memory map | 4 GB address space | Text, global data, heap and stack each have a fixed place. | memmap
 - Global variables are reached with small offsets from $gp.
@@ -309,7 +322,7 @@ diffofsums:
 === unit4 | Unit 4 | Microarchitecture: building the processor
 ## u4-intro | Microarchitecture basics | state, design process, performance
 @ Architectural state and the design process | where to start | Start with the state elements, then add the logic that computes the next state from the current one.
-- State: PC, register file, memory. They are read combinationally and written on the rising clock edge.
+- State: PC (program counter), register file, memory. They are read combinationally and written on the rising clock edge.
 - Datapath (32-bit data flow) + control unit (decodes op and funct).
 - The slides build a subset: R-type (add, sub, and, or, slt), lw, sw, beq; then addi and j.
 @ Three designs | single-cycle, multicycle, pipelined | They trade cycle time against cycles per instruction.
@@ -322,7 +335,7 @@ diffofsums:
 ## u4-single | Single-cycle processor | datapath and control
 @ Building the datapath with lw | seven steps | Each step of lw adds the hardware it needs. | flow 1 Fetch::PC → instruction memory → Instr.|2 Read source::Instr[25:21] (rs) → register file → base address on RD1.|3 Sign-extend::Instr[15:0] → SignImm.|4 Compute address::ALU adds the base and SignImm (ALUControl = 010).|5 Read memory::ALUResult → data memory address → ReadData.|6 Write register::ReadData written to rt (Instr[20:16]) with RegWrite = 1.|7 Next PC::A separate adder computes PC + 4.
 - sw adds: read rt on RD2 and write it to memory (MemWrite).
-- R-type adds: a mux for the ALU's second input (ALUSrc), a mux for the write data (MemtoReg), a mux for the destination register (RegDst).
+- R-type adds: a mux for the second input of the ALU (arithmetic logic unit) (ALUSrc), a mux for the write data (MemtoReg), a mux for the destination register (RegDst).
 - beq adds: shift SignImm left 2, an adder for PC + 4 + offset, and a PC mux controlled by PCSrc = Branch AND Zero.
 @ Control signals by instruction | main decoder | The opcode sets the muxes and write enables; the processor diagram below shows each row at work.
 | Instruction | Op | RegWrite | RegDst | ALUSrc | Branch | MemWrite | MemtoReg | ALUOp
@@ -360,7 +373,7 @@ diffofsums:
 - Address mux (IorD): PC for fetch, ALUOut for data.
 - ALU input muxes: SrcA = PC or A; SrcB = B, 4, SignImm, or SignImm << 2.
 - PC is written when PCEn = PCWrite OR (Branch AND Zero).
-@ Control FSM | twelve states | A Moore machine walks each instruction through its states; the FSM helper below steps through them with every signal.
+@ Control FSM | twelve states | A Moore machine walks each instruction through its states; the FSM (finite-state machine) helper below steps through them with every signal.
 - S0 Fetch and S1 Decode are common to every instruction.
 - During Decode the ALU is free, so it computes the branch target in advance.
 - The FSM replaces the main decoder; the ALU decoder is unchanged.
@@ -378,7 +391,8 @@ diffofsums:
 - The real benefits are less hardware and the route to pipelining.
 ## u4-pipe | Pipelined processor | stages, hazards, forwarding, stalls
 @ Pipelining the datapath | five stages | Cut the single-cycle datapath into Fetch, Decode, Execute, Memory and Writeback with a register between stages, and start a new instruction every cycle. | pipe ideal
-- Slides' numbers: stages 250, 150, 200, 250, 100 ps. Single-cycle latency 950 ps; pipelined T_c = 250 ps (the slowest stage), latency 1250 ps, but one instruction finishes every 250 ps.
+- Slides' numbers: stages 250, 150, 200, 250, 100 ps.
+- Single-cycle latency 950 ps; pipelined T_c = 250 ps (the slowest stage), latency 1250 ps, but one instruction finishes every 250 ps.
 - Latency gets slightly longer (unequal stages, register overhead); throughput is close to 5× higher.
 - The register file is written in the first half of a cycle and read in the second half.
 - All of an instruction's signals must advance together: the destination register travels down as WriteRegE → WriteRegM → WriteRegW and is used in Writeback.

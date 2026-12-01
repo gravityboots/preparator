@@ -9,187 +9,187 @@ FOOT: Built from the Unit 3 and Unit 4 combined slides and notes (UE25MA242A; te
 === u3 | Unit 3 — reference | Probability and statistical modelling
 ## u3-take | Key takeaways | from the slides and notes
 > One card per topic, in the order the unit teaches them.
-@ Population, sample and sampling | where data comes from | A population is everything of interest; a sample is the part we observe; a simple random sample gives every subset the same chance.
-- Simple random sample of size n: every group of n items is equally likely to be chosen.
+@ Population, sample and sampling | where data comes from | A population is everything we care about; a sample is the part we actually observe; a simple random sample gives every subset the same chance.
+- Simple random sample of size \(n\): every group of \(n\) items is equally likely to be chosen.
 - Sample of convenience: chosen because it is easy to get; trustworthy only if it differs in no systematic way from the population.
-- Other designs: stratified, cluster, weighted sampling.
+- Other designs: stratified (sample within groups), cluster (sample whole groups), weighted sampling.
 - Sampling a small fraction (under 5%) of a finite population: treat the items as independent.
 - Tangible population: finite and real. Conceptual population: all values that could have been observed.
-@ Random variables | discrete and continuous | A random variable assigns a number to each outcome; it is described by a mass function or a density.
-- Discrete: p(x) = P(X = x), Σp(x) = 1. Continuous: P(a < X < b) = area under f between a and b; P(X = a) = 0.
-- Mean μ = Σx·p(x) or ∫x·f(x)dx. Variance σ² = E[(X − μ)²] = E[X²] − μ².
-- Cumulative distribution F(x) = P(X ≤ x).
-- E[aX + b] = aμ + b; Var(aX + b) = a²σ².
-- Independent X, Y: Var(X + Y) = Var(X) + Var(Y); Var(X − Y) is the same sum.
-@ Binomial distribution | X ~ Bin(n, p) | The number of successes in n independent trials with the same success probability p. | binom
-- P(X = x) = C(n, x) pˣ(1 − p)ⁿ⁻ˣ.
-- Mean np, variance np(1 − p).
-- Sample proportion p̂ = X / n: mean p, standard deviation √(p(1 − p) / n).
-- Bernoulli is the n = 1 case.
-@ Normal distribution | X ~ N(μ, σ²) | The bell curve: symmetric about μ, with spread σ; standardise with z = (x − μ) / σ. | normal
-- Z ~ N(0, 1) is the standard normal; areas come from the z table.
+@ Random variables | discrete and continuous | A random variable turns each outcome into a number; it is described by a mass function (discrete) or a density (continuous).
+- Discrete: \(p(x) = P(X = x)\), \(\sum p(x) = 1\). Continuous: \(P(a \lt X \lt b)\) = area under \(f\) between \(a\) and \(b\); \(P(X = a) = 0\).
+- Mean \(\mu = \sum x\,p(x)\) or \(\int x f(x)\,dx\). Variance \(\sigma^2 = E[(X - \mu)^2] = E[X^2] - \mu^2\).
+- Cumulative distribution function (CDF) \(F(x) = P(X \le x)\).
+- \(E[aX + b] = a\mu + b\); \(\operatorname{Var}(aX + b) = a^2\sigma^2\).
+- Independent \(X, Y\): \(\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)\); \(\operatorname{Var}(X - Y)\) is the same sum.
+@ Binomial distribution | \(X \sim \text{Bin}(n, p)\) | The number of successes in \(n\) independent trials, each with the same success probability \(p\). | binom
+- \(P(X = x) = \binom{n}{x} p^x (1 - p)^{n - x}\).
+- Mean \(np\), variance \(np(1 - p)\).
+- Sample proportion \(\hat p = X / n\): mean \(p\), standard deviation \(\sqrt{p(1 - p)/n}\).
+- Bernoulli (one yes/no trial) is the \(n = 1\) case.
+@ Normal distribution | \(X \sim N(\mu, \sigma^2)\) | The bell curve: symmetric about \(\mu\), with spread \(\sigma\); standardise with \(z = (x - \mu)/\sigma\). | normal
+- \(Z \sim N(0, 1)\) is the standard normal; areas come from the z table.
 - 68 – 95 – 99.7% of values lie within 1, 2, 3 standard deviations.
-- Percentile: x = μ + zσ.
-- Linear combinations of independent normals are normal: aX + bY ~ N(aμ_X + bμ_Y, a²σ_X² + b²σ_Y²).
-@ Central limit theorem | X̄ is nearly normal | For a large sample from any population, the sample mean is approximately N(μ, σ²/n). | clt
-- Sample mean: μ_X̄ = μ, σ_X̄ = σ / √n. Sum: mean nμ, variance nσ².
-- Rule of thumb: n > 30. If the population is itself normal it holds for every n.
-- Normal approximation to the binomial: good when np > 10 and n(1 − p) > 10; use the continuity correction (± 0.5).
-@ Point estimation, bias and MSE | how good is an estimator | Bias is the average miss; MSE = variance + bias² measures total error.
-- A point estimate is a single number computed from the sample; the estimator is the rule (a random variable).
-- Bias = E[θ̂] − θ; unbiased when it is 0. Uncertainty = standard deviation of the estimator.
-- MSE(θ̂) = Var(θ̂) + bias². A slightly biased estimator with small variance can beat an unbiased one.
-- X̄ is unbiased for μ with standard error σ / √n; s² (divide by n − 1) is unbiased for σ².
-@ Maximum likelihood | maximise L(θ) | The MLE is the parameter value that makes the observed data most probable. | est
-- Likelihood L(θ) = Π f(xᵢ; θ), treated as a function of θ. Maximise ln L: differentiate, set to zero.
-- Bernoulli / binomial: p̂ = X / n. Poisson: λ̂ = x̄. Exponential: λ̂ = 1 / x̄.
-- Normal: μ̂ = x̄, σ̂² = Σ(xᵢ − x̄)² / n (biased, but only slightly for large n).
-- MLEs are consistent and, for large n, approximately normal with the smallest possible variance.
-@ Multivariate normal | mean vector and covariance matrix | A vector X ~ N(μ, Σ) has elliptical density contours shaped by the covariance matrix. | mvn
-- Density: (2π)^(−k/2) |Σ|^(−1/2) exp(−½ (x − μ)ᵀΣ⁻¹(x − μ)).
-- Σ is symmetric positive definite; its eigenvectors are the axes of the ellipses.
-- Every marginal and every linear combination is normal: aᵀX ~ N(aᵀμ, aᵀΣa).
+- Percentile: \(x = \mu + z\sigma\).
+- Linear combinations of independent normals are normal: \(aX + bY \sim N(a\mu_X + b\mu_Y,\ a^2\sigma_X^2 + b^2\sigma_Y^2)\).
+@ Central limit theorem | \(\bar X\) is nearly normal | The **CLT**: for a large sample from any population, the sample mean is approximately \(N(\mu, \sigma^2/n)\). | clt
+- Sample mean: \(\mu_{\bar X} = \mu\), \(\sigma_{\bar X} = \sigma/\sqrt n\). Sum: mean \(n\mu\), variance \(n\sigma^2\).
+- Rule of thumb: \(n \gt 30\). If the population is itself normal it holds for every \(n\).
+- Normal approximation to the binomial: good when \(np \gt 10\) and \(n(1 - p) \gt 10\); use the continuity correction (\(\pm 0.5\)).
+@ Point estimation, bias and MSE | how good is an estimator | Bias is the average miss; **MSE** (**mean squared error**) = variance + bias² measures the total error.
+- A point estimate is a single number computed from the sample; the estimator is the rule that produces it (a random variable).
+- Bias \(= E[\hat\theta] - \theta\); unbiased when it is 0. Uncertainty = standard deviation of the estimator.
+- \(\text{MSE}(\hat\theta) = \operatorname{Var}(\hat\theta) + \text{bias}^2\). A slightly biased estimator with small variance can beat an unbiased one.
+- \(\bar X\) is unbiased for \(\mu\) with standard error \(\sigma/\sqrt n\); \(s^2\) (divide by \(n - 1\)) is unbiased for \(\sigma^2\).
+@ Maximum likelihood | maximise \(L(\theta)\) | The **MLE** (**maximum likelihood estimate**) is the parameter value that makes the observed data most probable. | est
+- Likelihood \(L(\theta) = \prod f(x_i; \theta)\), treated as a function of \(\theta\). Maximise \(\ln L\): differentiate, set to zero.
+- Bernoulli / binomial: \(\hat p = X/n\). Poisson: \(\hat\lambda = \bar x\). Exponential: \(\hat\lambda = 1/\bar x\).
+- Normal: \(\hat\mu = \bar x\), \(\hat\sigma^2 = \frac1n\sum(x_i - \bar x)^2\) (biased, but only slightly for large \(n\)).
+- MLEs are consistent and, for large \(n\), approximately normal with the smallest possible variance.
+@ Multivariate normal | mean vector and covariance matrix | A random vector \(X \sim N(\mu, \Sigma)\) has elliptical density contours shaped by the covariance matrix \(\Sigma\). | mvn
+- Density: \(f(x) = (2\pi)^{-k/2}\,\lvert\Sigma\rvert^{-1/2}\exp\!\left(-\tfrac12 (x - \mu)^T\Sigma^{-1}(x - \mu)\right)\).
+- \(\Sigma\) is symmetric positive definite; its eigenvectors are the axes of the ellipses.
+- Every marginal and every linear combination is normal: \(a^TX \sim N(a^T\mu,\ a^T\Sigma a)\).
 - Zero covariance ⇒ independence (true for the multivariate normal, not in general).
-- MLEs: μ̂ = sample mean vector, Σ̂ = (1/n) Σ (xᵢ − x̄)(xᵢ − x̄)ᵀ.
-@ MAP estimation | prior × likelihood | MAP maximises the posterior, so it is the MLE pulled toward what the prior believes. | mapest
-- Bayes: posterior ∝ likelihood × prior. θ̂_MAP = argmax [ln L(θ) + ln π(θ)].
+- MLEs: \(\hat\mu\) = sample mean vector, \(\hat\Sigma = \frac1n\sum (x_i - \bar x)(x_i - \bar x)^T\).
+@ MAP estimation | prior × likelihood | **MAP** (**maximum a posteriori**) maximises the posterior, so it is the MLE pulled toward what the prior believes. | mapest
+- Bayes: posterior ∝ likelihood × prior. \(\hat\theta_{\text{MAP}} = \arg\max_\theta\,[\ln L(\theta) + \ln \pi(\theta)]\).
 - A flat (uniform) prior makes MAP = MLE.
 - More data → the likelihood dominates → MAP approaches the MLE.
 - The log-prior acts as a regulariser: a normal prior gives an L2 (ridge) penalty.
-@ Confidence intervals, large sample | x̄ ± z·s/√n | An interval built so that the method captures the true mean a stated percentage of the time. | ci
-- 100(1 − α)% CI for μ, n large: x̄ ± z_(α/2) · s / √n.
-- z = 1.645 (90%), 1.96 (95%), 2.576 (99%).
-- Margin of error = z_(α/2) · σ / √n; to get margin E use n = (z_(α/2) σ / E)².
-- Higher confidence → wider interval. Larger n → narrower (width ∝ 1 / √n).
+@ Confidence intervals, large sample | \(\bar x \pm z\,s/\sqrt n\) | A **confidence interval** (CI) is built by a method that captures the true mean a stated percentage of the time. | ci
+- \(100(1 - \alpha)\%\) CI for \(\mu\), \(n\) large: \(\bar x \pm z_{\alpha/2}\,\dfrac{s}{\sqrt n}\).
+- \(z = 1.645\) (90%), \(1.96\) (95%), \(2.576\) (99%).
+- Margin of error \(E = z_{\alpha/2}\,\sigma/\sqrt n\); to get margin \(E\) use \(n = \left(\dfrac{z_{\alpha/2}\,\sigma}{E}\right)^2\).
+- Higher confidence → wider interval. Larger \(n\) → narrower (width \(\propto 1/\sqrt n\)).
 - The 95% refers to the procedure, not to one computed interval.
-@ Confidence intervals, small sample | Student's t | With a small sample from a normal population, replace z by t with n − 1 degrees of freedom.
-- x̄ ± t_(n−1, α/2) · s / √n.
-- The t curve has heavier tails than the normal, so the interval is wider; t → z as the degrees of freedom grow.
+@ Confidence intervals, small sample | Student's t | With a small sample from a normal population, replace \(z\) by \(t\) with \(n - 1\) degrees of freedom (df).
+- \(\bar x \pm t_{n-1,\,\alpha/2}\,\dfrac{s}{\sqrt n}\).
+- The t curve has heavier tails than the normal, so the interval is wider; \(t \to z\) as the degrees of freedom grow.
 - Needs an approximately normal population: check for outliers and strong skew.
-- If σ is known, use z even for small n.
-@ One-sided bounds and proportions | other intervals | Put all of α in one tail for a bound; for a proportion use p̃ = (X + 2) / (n + 4).
-- Upper bound: x̄ + z_(α) · s / √n; lower bound: x̄ − z_(α) · s / √n (z = 1.645 for 95%).
-- Proportion (Navidi): ñ = n + 4, p̃ = (X + 2) / ñ, interval p̃ ± z_(α/2) √(p̃(1 − p̃) / ñ).
-- Traditional: p̂ ± z_(α/2) √(p̂(1 − p̂) / n), for large samples.
-- Sample size for margin E: n = z² p(1 − p) / E²; with no estimate use p = 0.5.
+- If \(\sigma\) is known, use \(z\) even for small \(n\).
+@ One-sided bounds and proportions | other intervals | Put all of \(\alpha\) in one tail for a bound; for a proportion use \(\tilde p = (X + 2)/(n + 4)\).
+- Upper bound: \(\bar x + z_\alpha\,s/\sqrt n\); lower bound: \(\bar x - z_\alpha\,s/\sqrt n\) (\(z = 1.645\) for 95%).
+- Proportion (Navidi): \(\tilde n = n + 4\), \(\tilde p = (X + 2)/\tilde n\), interval \(\tilde p \pm z_{\alpha/2}\sqrt{\tilde p(1 - \tilde p)/\tilde n}\).
+- Traditional: \(\hat p \pm z_{\alpha/2}\sqrt{\hat p(1 - \hat p)/n}\), for large samples.
+- Sample size for margin \(E\): \(n = z^2 p(1 - p)/E^2\); with no estimate use \(p = 0.5\).
 ~ crit
 ## u3-sheet | Cheatsheet | formulas and recipes
-$ Mean and variance rules | E[aX + bY] = aμ_X + bμ_Y ;; Var(aX + bY) = a²σ_X² + b²σ_Y² (independent)
-$ Binomial | P(X = x) = C(n, x) pˣ(1 − p)ⁿ⁻ˣ ;; μ = np, σ² = np(1 − p)
-$ Standardising | z = (x − μ) / σ ;; for a sample mean: z = (x̄ − μ) / (σ / √n)
-$ Central limit theorem | X̄ ≈ N(μ, σ²/n) ;; S_n ≈ N(nμ, nσ²)
-$ Estimator quality | bias = E[θ̂] − θ ;; MSE = Var(θ̂) + bias²
-$ Normal MLEs | μ̂ = x̄ ;; σ̂² = (1/n) Σ(xᵢ − x̄)² ;; unbiased: s² = (1/(n − 1)) Σ(xᵢ − x̄)²
-$ Confidence interval for μ | large n: x̄ ± z_(α/2) s/√n ;; small n: x̄ ± t_(n−1, α/2) s/√n
-$ Sample size | n = (z_(α/2) σ / E)² ;; proportion: n = z² p(1 − p) / E²
+$ Mean and variance rules | \(E[aX + bY] = a\mu_X + b\mu_Y\) ;; \(\operatorname{Var}(aX + bY) = a^2\sigma_X^2 + b^2\sigma_Y^2\) (independent)
+$ Binomial | \(P(X = x) = \binom{n}{x} p^x(1 - p)^{n - x}\) ;; \(\mu = np,\ \sigma^2 = np(1 - p)\)
+$ Standardising | \(z = \dfrac{x - \mu}{\sigma}\) ;; for a sample mean: \(z = \dfrac{\bar x - \mu}{\sigma/\sqrt n}\)
+$ Central limit theorem | \(\bar X \approx N(\mu, \sigma^2/n)\) ;; \(S_n \approx N(n\mu, n\sigma^2)\)
+$ Estimator quality | \(\text{bias} = E[\hat\theta] - \theta\) ;; \(\text{MSE} = \operatorname{Var}(\hat\theta) + \text{bias}^2\)
+$ Normal MLEs | \(\hat\mu = \bar x\) ;; \(\hat\sigma^2 = \frac1n\sum(x_i - \bar x)^2\) ;; unbiased: \(s^2 = \frac{1}{n - 1}\sum(x_i - \bar x)^2\)
+$ Confidence interval for \(\mu\) | large \(n\): \(\bar x \pm z_{\alpha/2}\,s/\sqrt n\) ;; small \(n\): \(\bar x \pm t_{n-1,\,\alpha/2}\,s/\sqrt n\)
+$ Sample size | \(n = \left(\dfrac{z_{\alpha/2}\,\sigma}{E}\right)^2\) ;; proportion: \(n = \dfrac{z^2 p(1 - p)}{E^2}\)
 ### Critical values worth knowing
-| Confidence | α | z_(α/2) (two-sided) | z_(α) (one-sided)
+| Confidence | \(\alpha\) | \(z_{\alpha/2}\) (two-sided) | \(z_\alpha\) (one-sided)
 | 90% | 0.10 | 1.645 | 1.282
 | 95% | 0.05 | 1.960 | 1.645
 | 98% | 0.02 | 2.326 | 2.054
 | 99% | 0.01 | 2.576 | 2.326
 ### Which interval
 | Situation | Use
-| n > 30, any population | z with s
-| n small, population normal, σ unknown | t with n − 1 df
-| n small, population normal, σ known | z with σ
-| n small, population clearly not normal | Neither is valid
-| Proportion | p̃ ± z √(p̃(1 − p̃) / ñ)
+| \(n \gt 30\), any population | \(z\) with \(s\)
+| \(n\) small, population normal, \(\sigma\) unknown | \(t\) with \(n - 1\) df
+| \(n\) small, population normal, \(\sigma\) known | \(z\) with \(\sigma\)
+| \(n\) small, population clearly not normal | Neither is valid
+| Proportion | \(\tilde p \pm z\sqrt{\tilde p(1 - \tilde p)/\tilde n}\)
 ### MLE table
 | Model | Parameter | MLE
-| Bernoulli / binomial | p | X / n
-| Poisson | λ | x̄
-| Exponential | λ | 1 / x̄
-| Normal | μ, σ² | x̄, (1/n) Σ(xᵢ − x̄)²
-| Uniform(0, θ) | θ | max xᵢ
+| Bernoulli / binomial | \(p\) | \(X/n\)
+| Poisson | \(\lambda\) | \(\bar x\)
+| Exponential | \(\lambda\) | \(1/\bar x\)
+| Normal | \(\mu, \sigma^2\) | \(\bar x,\ \frac1n\sum(x_i - \bar x)^2\)
+| Uniform\((0, \theta)\) | \(\theta\) | \(\max x_i\)
 ~ zcalc
 === u4 | Unit 4 — reference | Hypothesis testing and regression
 ## u4-take | Key takeaways | from the slides and notes
 > One card per topic, in the order the unit teaches them.
-@ The logic of a hypothesis test | H₀ vs H₁ | Assume the null hypothesis, measure how surprising the data would be, and reject only if it is too surprising.
-- H₀: the claim of no effect, always with an equals sign. H₁: what we are trying to show.
-- Steps: state H₀ and H₁ → assume H₀ → compute the test statistic → find the P-value → conclude.
-- We never "accept" H₀: we fail to reject it. H₀ is plausible, not proven.
-- H₁ may be one-sided (< or >) or two-sided (≠), decided before seeing the data.
-@ Large-sample test for a mean | z test | z = (x̄ − μ₀) / (s / √n) is compared with the standard normal. | htest
-- Valid for n > 30.
-- H₁: μ > μ₀ → P = area to the right of z. H₁: μ < μ₀ → area to the left. H₁: μ ≠ μ₀ → twice the tail area.
-- Class work: x̄ = 4.5, μ₀ = 5.4, s = 2.7, n = 80 → z = −2.98.
-@ P-values and conclusions | how to read P | The P-value is the probability, if H₀ is true, of a result at least as extreme as the one observed.
-- Small P → the data contradict H₀. Rule of thumb: reject when P < 0.05.
-- P is **not** the probability that H₀ is true.
-- Statistically significant at the 100α% level means P ≤ α.
-- Statistical significance is not practical significance: with a huge n a trivial difference gives a tiny P.
+@ The logic of a hypothesis test | \(H_0\) vs \(H_1\) | Assume the null hypothesis, measure how surprising the data would be, and reject it only if the data are too surprising.
+- \(H_0\) (null): the claim of no effect, always with an equals sign. \(H_1\) (alternative): what we are trying to show.
+- Steps: state \(H_0\) and \(H_1\) → assume \(H_0\) → compute the test statistic → find the P-value → conclude.
+- We never "accept" \(H_0\): we fail to reject it. \(H_0\) is plausible, not proven.
+- \(H_1\) may be one-sided (\(\lt\) or \(\gt\)) or two-sided (\(\ne\)), decided before seeing the data.
+@ Large-sample test for a mean | z test | \(z = \dfrac{\bar x - \mu_0}{s/\sqrt n}\) is compared with the standard normal. | htest
+- Valid for \(n \gt 30\).
+- \(H_1: \mu \gt \mu_0\) → P = area to the right of \(z\). \(H_1: \mu \lt \mu_0\) → area to the left. \(H_1: \mu \ne \mu_0\) → twice the tail area.
+- Class work: \(\bar x = 4.5\), \(\mu_0 = 5.4\), \(s = 2.7\), \(n = 80\) → \(z = -2.98\).
+@ P-values and conclusions | how to read P | The P-value is the probability, if \(H_0\) is true, of a result at least as extreme as the one observed.
+- Small P → the data contradict \(H_0\). Rule of thumb: reject when \(P \lt 0.05\).
+- P is **not** the probability that \(H_0\) is true.
+- Statistically significant at the \(100\alpha\%\) level means \(P \le \alpha\).
+- Statistical significance is not practical significance: with a huge \(n\) a trivial difference gives a tiny P.
 - Report the P-value itself, not only "reject" or "do not reject".
-@ Small-sample test for a mean | t test | With a small sample from a normal population use t = (x̄ − μ₀) / (s / √n) with n − 1 degrees of freedom.
-- The t table gives a range for P (e.g. 0.0025 < P < 0.005); software gives the exact value.
-- Class work: six measurements with x̄ = 90.55, μ₀ = 85 → t = 4.69, 5 df, P = 0.0027.
-- If σ is known, use z.
-@ Tests and confidence intervals | two views of one fact | A two-sided level-α test rejects H₀: μ = μ₀ exactly when μ₀ lies outside the 100(1 − α)% confidence interval.
-- The CI contains every value of μ₀ that would not be rejected.
+@ Small-sample test for a mean | t test | With a small sample from a normal population use \(t = \dfrac{\bar x - \mu_0}{s/\sqrt n}\) with \(n - 1\) degrees of freedom.
+- The t table gives a range for P (e.g. \(0.0025 \lt P \lt 0.005\)); software gives the exact value.
+- Class work: six measurements with \(\bar x = 90.55\), \(\mu_0 = 85\) → \(t = 4.69\), 5 df, \(P = 0.0027\).
+- If \(\sigma\) is known, use \(z\).
+@ Tests and confidence intervals | two views of one fact | A two-sided level-\(\alpha\) test rejects \(H_0: \mu = \mu_0\) exactly when \(\mu_0\) lies outside the \(100(1 - \alpha)\%\) confidence interval.
+- The CI contains every value of \(\mu_0\) that would not be rejected.
 - One-sided tests match one-sided confidence bounds.
-@ Test for a proportion | z test | z = (p̂ − p₀) / √(p₀(1 − p₀) / n), using p₀ in the standard error.
-- Needs np₀ > 10 and n(1 − p₀) > 10.
-- The CI for p uses p̂ (or p̃) in the standard error; the test uses p₀.
-@ Chi-squared tests | Σ (O − E)² / E | Compare observed counts with the counts expected under H₀. | chisq
-- Goodness of fit: Eᵢ = n·pᵢ, df = k − 1.
-- Independence or homogeneity in an I × J table: E_(ij) = (row total × column total) / grand total, df = (I − 1)(J − 1).
-- Always right-tailed: a large χ² means a poor fit.
+@ Test for a proportion | z test | \(z = \dfrac{\hat p - p_0}{\sqrt{p_0(1 - p_0)/n}}\), using \(p_0\) in the standard error.
+- Needs \(np_0 \gt 10\) and \(n(1 - p_0) \gt 10\).
+- The CI for \(p\) uses \(\hat p\) (or \(\tilde p\)) in the standard error; the test uses \(p_0\).
+@ Chi-squared tests | \(\sum \frac{(O - E)^2}{E}\) | Compare observed counts \(O\) with the counts \(E\) expected under \(H_0\). | chisq
+- Goodness of fit (GOF): \(E_i = np_i\), df \(= k - 1\).
+- Independence or homogeneity in an \(I \times J\) table: \(E_{ij} = \dfrac{\text{row total} \times \text{column total}}{\text{grand total}}\), df \(= (I - 1)(J - 1)\).
+- Always right-tailed: a large \(\chi^2\) means a poor fit.
 - All expected counts should be at least 5.
-@ One-way ANOVA | F = MSTr / MSE | Tests whether several population means are all equal by comparing variation between groups with variation within. | anova
-- H₀: μ₁ = μ₂ = … = μ_I. H₁: at least two differ.
-- SSTr = Σ Jᵢ(X̄ᵢ − X̄)², df I − 1. SSE = ΣΣ(X_(ij) − X̄ᵢ)², df N − I. SST = SSTr + SSE.
-- F = MSTr / MSE with (I − 1, N − I) df; reject for large F.
-- Assumes independent samples, normal populations, equal variances (largest s no more than twice the smallest).
-@ Fixed-level testing | α and the rejection region | Choose α in advance and reject H₀ when the statistic falls in the rejection region.
-- Critical point: the boundary of the rejection region, e.g. z > 1.645 for a right-tailed test at 5%.
-- Equivalent to rejecting when P ≤ α.
-- Loses information compared with reporting P: P = 0.049 and P = 0.0001 both become "reject".
-@ Type I and II errors and power | α, β, 1 − β | Type I: rejecting a true H₀. Type II: failing to reject a false H₀. Power is the chance of detecting a real effect. | power
-- α is chosen by the tester; β depends on the true value, n, σ and α.
-- Power grows with a larger difference, a larger n, a smaller σ, a larger α.
-- Compute power: find the rejection region under H₀, then its probability under the alternative.
+@ One-way ANOVA | \(F = \text{MSTr}/\text{MSE}\) | **ANOVA** (**analysis of variance**) tests whether several group means are all equal by comparing the spread between groups with the spread within them. | anova
+- \(H_0: \mu_1 = \mu_2 = \dots = \mu_I\). \(H_1\): at least two differ.
+- SSTr (treatment sum of squares, between groups) \(= \sum J_i(\bar X_{i} - \bar X)^2\), df \(I - 1\). SSE (error sum of squares, within groups) \(= \sum\sum(X_{ij} - \bar X_i)^2\), df \(N - I\). SST = SSTr + SSE.
+- \(F = \text{MSTr}/\text{MSE}\) (each sum of squares ÷ its df) with \((I - 1, N - I)\) df; reject for large \(F\).
+- Assumes independent samples, normal populations, equal variances (largest \(s\) no more than twice the smallest).
+@ Fixed-level testing | \(\alpha\) and the rejection region | Choose \(\alpha\) in advance and reject \(H_0\) when the statistic falls in the rejection region.
+- Critical point: the boundary of the rejection region, e.g. \(z \gt 1.645\) for a right-tailed test at 5%.
+- Equivalent to rejecting when \(P \le \alpha\).
+- Loses information compared with reporting P: \(P = 0.049\) and \(P = 0.0001\) both become "reject".
+@ Type I and II errors and power | \(\alpha,\ \beta,\ 1 - \beta\) | Type I: rejecting a true \(H_0\) (false alarm). Type II: failing to reject a false \(H_0\) (missed effect). Power is the chance of detecting a real effect. | power
+- \(\alpha\) is chosen by the tester; \(\beta\) depends on the true value, \(n\), \(\sigma\) and \(\alpha\).
+- Power grows with a larger difference, a larger \(n\), a smaller \(\sigma\), a larger \(\alpha\).
+- Compute power: find the rejection region under \(H_0\), then its probability under the alternative.
 - A power of 0.80 or more is usually considered acceptable.
-| Feature | H₀ true | H₀ false
-| Reject H₀ | Type I error, probability α | Correct: power = 1 − β
-| Do not reject | Correct | Type II error, probability β
-@ Correlation | r | The correlation coefficient measures the strength of a linear relationship, from −1 to 1.
-- r = S_(xy) / √(S_(xx)S_(yy)); no units; unchanged by shifting or rescaling either variable.
-- r = ±1: points exactly on a line. r = 0: no linear relationship (there may be a curved one).
-- Sensitive to outliers. Correlation is not causation; watch for confounding.
-@ Simple linear regression | ŷ = β̂₀ + β̂₁x | Fit the line that minimises the sum of squared residuals. | reg
-- Model: yᵢ = β₀ + β₁xᵢ + εᵢ, errors independent N(0, σ²).
-- β̂₁ = S_(xy) / S_(xx) = r·s_(y) / s_(x); β̂₀ = ȳ − β̂₁x̄. The line passes through (x̄, ȳ).
-- Residual eᵢ = yᵢ − ŷᵢ. r² = 1 − SSE / SST = proportion of variance in y explained by x.
-- s² = SSE / (n − 2) estimates σ².
++| | \(H_0\) true | \(H_0\) false
++| Reject \(H_0\) | Type I error, probability \(\alpha\) | Correct: power \(= 1 - \beta\)
++| Do not reject | Correct | Type II error, probability \(\beta\)
+@ Correlation | \(r\) | The correlation coefficient measures how closely points follow a straight line, from −1 to 1.
+- \(r = \dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}\); no units; unchanged by shifting or rescaling either variable.
+- \(r = \pm1\): points exactly on a line. \(r = 0\): no linear relationship (there may be a curved one).
+- Sensitive to outliers. Correlation is not causation; watch for confounding (a hidden third variable).
+@ Simple linear regression | \(\hat y = \hat\beta_0 + \hat\beta_1x\) | Fit the line that minimises the sum of squared residuals (vertical misses). | reg
+- Model: \(y_i = \beta_0 + \beta_1x_i + \varepsilon_i\), errors independent \(N(0, \sigma^2)\).
+- \(\hat\beta_1 = \dfrac{S_{xy}}{S_{xx}} = r\,\dfrac{s_y}{s_x}\); \(\hat\beta_0 = \bar y - \hat\beta_1\bar x\). The line passes through \((\bar x, \bar y)\).
+- Residual \(e_i = y_i - \hat y_i\). \(r^2 = 1 - \text{SSE}/\text{SST}\) = proportion of the variance in \(y\) explained by \(x\).
+- \(s^2 = \text{SSE}/(n - 2)\) estimates \(\sigma^2\).
 - Don't extrapolate beyond the range of the data.
-@ Inference on the slope | t with n − 2 df | The slope has standard error s / √S_(xx); test H₀: β₁ = 0 to ask whether x helps predict y.
-- t = β̂₁ / s_(β̂₁) with n − 2 degrees of freedom.
-- CI: β̂₁ ± t_(n−2, α/2) · s_(β̂₁).
+@ Inference on the slope | \(t\) with \(n - 2\) df | The slope has standard error \(s/\sqrt{S_{xx}}\); test \(H_0: \beta_1 = 0\) to ask whether \(x\) helps predict \(y\).
+- \(t = \hat\beta_1 / s_{\hat\beta_1}\) with \(n - 2\) degrees of freedom.
+- CI: \(\hat\beta_1 \pm t_{n-2,\,\alpha/2}\,s_{\hat\beta_1}\).
 - Check the assumptions with a residual plot: no pattern, no funnel shape, no outliers.
 ## u4-sheet | Cheatsheet | formulas and recipes
-$ Test statistics | large n: z = (x̄ − μ₀) / (s / √n) ;; small n: t = (x̄ − μ₀) / (s / √n), n − 1 df ;; proportion: z = (p̂ − p₀) / √(p₀(1 − p₀) / n)
-$ P-value | H₁ >: right tail ;; H₁ <: left tail ;; H₁ ≠: 2 × the smaller tail
-$ Chi-squared | χ² = Σ (O − E)² / E ;; GOF: E = np, df = k − 1 ;; table: E = (row)(column) / total, df = (I − 1)(J − 1)
-$ ANOVA | SSTr = Σ Jᵢ(X̄ᵢ − X̄)², SSE = Σ (Jᵢ − 1)sᵢ² ;; F = [SSTr / (I − 1)] / [SSE / (N − I)]
-$ Power, right-tailed z test | reject when x̄ > μ₀ + z_(α) σ/√n ;; power = P(Z > (critical − μ₁) / (σ/√n))
-$ Regression | β̂₁ = S_(xy) / S_(xx), β̂₀ = ȳ − β̂₁x̄ ;; S_(xx) = Σx² − n x̄², S_(xy) = Σxy − n x̄ ȳ ;; r² = S_(xy)² / (S_(xx)S_(yy))
-$ Regression inference | s² = SSE / (n − 2), SSE = S_(yy) − β̂₁S_(xy) ;; s_(β̂₁) = s / √S_(xx) ;; t = β̂₁ / s_(β̂₁), n − 2 df
+$ Test statistics | large \(n\): \(z = \dfrac{\bar x - \mu_0}{s/\sqrt n}\) ;; small \(n\): \(t = \dfrac{\bar x - \mu_0}{s/\sqrt n}\), \(n - 1\) df ;; proportion: \(z = \dfrac{\hat p - p_0}{\sqrt{p_0(1 - p_0)/n}}\)
+$ P-value | \(H_1: \gt\) → right tail ;; \(H_1: \lt\) → left tail ;; \(H_1: \ne\) → 2 × the smaller tail
+$ Chi-squared | \(\chi^2 = \sum \dfrac{(O - E)^2}{E}\) ;; GOF: \(E = np\), df \(= k - 1\) ;; table: \(E = \dfrac{(\text{row})(\text{column})}{\text{total}}\), df \(= (I - 1)(J - 1)\)
+$ ANOVA | \(\text{SSTr} = \sum J_i(\bar X_i - \bar X)^2\), \(\text{SSE} = \sum (J_i - 1)s_i^2\) ;; \(F = \dfrac{\text{SSTr}/(I - 1)}{\text{SSE}/(N - I)}\)
+$ Power, right-tailed z test | reject when \(\bar x \gt \mu_0 + z_\alpha\,\sigma/\sqrt n\) ;; power \(= P\!\left(Z \gt \dfrac{\text{critical} - \mu_1}{\sigma/\sqrt n}\right)\)
+$ Regression | \(\hat\beta_1 = S_{xy}/S_{xx}\), \(\hat\beta_0 = \bar y - \hat\beta_1\bar x\) ;; \(S_{xx} = \sum x^2 - n\bar x^2\), \(S_{xy} = \sum xy - n\bar x\bar y\) ;; \(r^2 = \dfrac{S_{xy}^2}{S_{xx}S_{yy}}\)
+$ Regression inference | \(s^2 = \text{SSE}/(n - 2)\), \(\text{SSE} = S_{yy} - \hat\beta_1S_{xy}\) ;; \(s_{\hat\beta_1} = s/\sqrt{S_{xx}}\) ;; \(t = \hat\beta_1/s_{\hat\beta_1}\), \(n - 2\) df
 ### Which test
 | Question | Test | Statistic and df
-| One mean, n > 30 | z test | z
-| One mean, n small, normal population | t test | t, n − 1
-| One proportion | z test | z
-| Do counts follow given probabilities? | χ² goodness of fit | χ², k − 1
-| Are two classifications independent? | χ² independence | χ², (I − 1)(J − 1)
-| Are several means equal? | One-way ANOVA | F, (I − 1, N − I)
-| Is there a linear relationship? | t test on the slope | t, n − 2
+| One mean, \(n \gt 30\) | z test | \(z\)
+| One mean, \(n\) small, normal population | t test | \(t\), \(n - 1\)
+| One proportion | z test | \(z\)
+| Do counts follow given probabilities? | \(\chi^2\) goodness of fit | \(\chi^2\), \(k - 1\)
+| Are two classifications independent? | \(\chi^2\) independence | \(\chi^2\), \((I - 1)(J - 1)\)
+| Are several means equal? | One-way ANOVA | \(F\), \((I - 1, N - I)\)
+| Is there a linear relationship? | t test on the slope | \(t\), \(n - 2\)
 ### Strength of evidence
 | P-value | Conclusion
-| P > 0.10 | H₀ plausible; no real evidence against it
-| 0.05 < P ≤ 0.10 | Weak evidence against H₀
-| 0.01 < P ≤ 0.05 | Reject at the 5% level
-| P ≤ 0.01 | Strong evidence against H₀
+| \(P \gt 0.10\) | \(H_0\) plausible; no real evidence against it
+| \(0.05 \lt P \le 0.10\) | Weak evidence against \(H_0\)
+| \(0.01 \lt P \le 0.05\) | Reject at the 5% level
+| \(P \le 0.01\) | Strong evidence against \(H_0\)
 ~ htest
 ~ crit
 === cw3 | Unit 3 — official questions | Class-work problems 1–28 typed from the official key (13–22 carry an "excluded" tag, as on your sheet), then the 30 Unit 3 FAQs, worked here

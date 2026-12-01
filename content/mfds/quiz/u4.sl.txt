@@ -3,10 +3,10 @@
 
 ## Slides: One-way ANOVA
 ? The execution time (in ms) of three sorting algorithms is recorded for five different inputs. A: 12, 14, 13, 15, 16; B: 18, 20, 19, 21, 22; C: 10, 11, 12, 13, 14. Test whether there is a significant difference in the mean execution time of the three algorithms at the 5% level of significance. {SL 10m}
-> H₀: μ_A = μ_B = μ_C; H₁: at least one mean differs. Group means 14, 20, 12; grand mean 15.33.
-> SSB = 5(14 − 15.33)² + 5(20 − 15.33)² + 5(12 − 15.33)² = 173.33, df 2, MSB = 86.67.
-> SSW = 10 + 10 + 10 = 30, df 12, MSW = 2.5.
-> F = 86.67 / 2.5 = 34.67 > F₀.₀₅(2, 12) = 3.89: reject H₀; the mean execution times differ.
+> \(H_0: \mu_A = \mu_B = \mu_C\); \(H_1\): at least one mean differs. Group means 14, 20, 12; grand mean 15.33.
+> \(SSB = 5(14 - 15.33)^2 + 5(20 - 15.33)^2 + 5(12 - 15.33)^2 = 173.33\), df 2, \(MSB = 86.67\).
+> \(SSW = 10 + 10 + 10 = 30\), df 12, \(MSW = 2.5\).
+> \(F = 86.67/2.5 = 34.67 \gt F_{0.05}(2, 12) = 3.89\): reject \(H_0\); the mean execution times differ.
 
 ## Slides: Chi-square tests
 ? The Chi-Square Test of Independence is used to: {SL}

@@ -36,6 +36,10 @@ def bar(subjects, cur_s, cur_p, root):
 
 CREDIT = '<p class="lcp-credit">bowl icon by Ameya SK · Noun Project</p>'
 
+KX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/'
+KATEX_CSS = '<link rel="stylesheet" href="%skatex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">\n' % KX
+KATEX_JS = ('<script src="%skatex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>'
+            '<script src="%scontrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>') % (KX, KX)
 def page(subjects, *, title, cur_s, cur_p, body_attrs='', side, main, pre_style='', inline_style='', scripts=(), head_scripts='', root='../', bid=''):
     """Full HTML page. scripts: asset paths under assets/ or literal <script> tags. pre_style: CSS before vcore.css
     (an original book's own stylesheet), inline_style: CSS after it (per-book DSL CSS); theme.css always comes last."""
@@ -45,6 +49,8 @@ def page(subjects, *, title, cur_s, cur_p, body_attrs='', side, main, pre_style=
     css += '<link rel="stylesheet" href="%svcore.css">' % A
     if inline_style: css += '<style>%s</style>' % inline_style
     css += '<link rel="stylesheet" href="%stheme.css">' % A
+    if '\\(' in main or '\\[' in main:   # TeX on the page (MFDS): KaTeX renders it in the browser, see web/math.js
+        head_scripts = KATEX_CSS + head_scripts; scripts = [KATEX_JS, 'math.js'] + list(scripts)
     js = ''.join(s if s.startswith('<script') else '<script src="%s%s"></script>' % (A, s) for s in scripts)
     js += '<script src="%sshell.js"></script>' % A
     side_html = ('<aside class="lcp-side"><details class="lcp-toc" open><summary>Contents</summary><div class="rail">%s</div></details>%s</aside>' % (side, CREDIT)) if side is not None else ''

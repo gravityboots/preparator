@@ -55,7 +55,7 @@ pipeline/pages.py        page shell (bar, outline, main panel) + cutting books i
 pipeline/quiz.py         quiz DSL → JSON embedded in <subj>/quiz.html and dsa/mcq.html
 pipeline/esa.py          esa.txt + esa_ans.txt → <subj>/esa.html (section per paper; card = full question, opens to solution)
 pipeline/dsl.py patch.py mfds.py dsacode.py favicon.py common.py   book generators (unchanged roles)
-tools/test.py            headless check of pages: python3 tools/test.py dist/os/u1.html … ($CHROME or chrome/chromium/brave; playwright)
+tools/test.py            headless check of pages: python3 tools/test.py dist/os/u1.html … ($CHROME or chrome/chromium/brave; playwright, e.g. .build/venv/bin/python)
 tools/qx.py + qx_files.py  QA/QB/assignment PDFs → content/<subj>/quiz/uN.<src>.txt (per-file regex settings)
 tools/mfx.py             official MFDS MCQ/QB/Q&A sheets → content/mfds/quiz/uN.mcq|qb|qa.txt (.build/venv python: pymupdf)
 tools/sx.py              slide quizzes → uN.sl.txt: dsa (key = option coloured on the answer copy), dlcd (2026 pptx decks)
@@ -118,6 +118,23 @@ vcore.css has an old `details.q.cw img` rule). Notes (`n:`) record where the sli
 `@ Op title | course file | one-liner` → `- bullets` → ```` ```c ```` code. Per group ```` ```hide ```` deps, ```` ```test ```` main (ASan).
 Always run `python3 pipeline/dsacode.py check content/dsa/codeXX.txt` after editing (expects 0 failures).
 
+## Maths (MFDS): TeX rendered by KaTeX
+- Write `\( … \)` inline and `\[ … \]` display (never `$`: ESA text has dollar amounts). `pages.page()` loads KaTeX 0.16.11 (jsDelivr, SRI) plus
+  `web/math.js` only on pages whose HTML contains TeX. math.js renders lazily (closed `<details>` on first open), cuts display formulas at
+  top-level `\qquad` and before `\xrightarrow` so the pieces wrap, and re-cuts at `\quad`/`⇒`/later `=` when a piece still overflows (phones); whatever still overflows is scaled down (to 55%) and a
+  ≤4px KaTeX spill is clipped, so formula boxes never scroll (redone on resize). Keep `aligned`/`array` blocks narrow: math.js can't cut
+  inside an environment, so write wide multi-row work as one `t:`/`$`/`.tx-m` line per row. `tools/test.py` reports `tex` (formulas,
+  KaTeX errors, raw TeX, boxes that scroll at 1280 and 390 px).
+  quiz.js calls `mathify()` after rendering. `dsl.fmt()` keeps TeX spans out of the inline rules.
+- Display lines: `t:` (CWP/FAQ typed format, `qt:` in the question), `$ ` (esa_ans.txt and quiz DSL). Each line is one formula; a line
+  continues the previous one only while a `\begin{…}` is open or it ends with `\\`. Never a bare `|` in DSL lines (`\mid`, `\lvert`, `\lVert`);
+  in raw-HTML lines (`p:`, `>>`) write `\lt`/`\gt`. `#Q` lines are HTML-escaped (write `<` there, not `&lt;`).
+- `cw_u3.txt` is now in the typed format (`b: excluded` puts a badge), no longer frozen PDF text.
+- Quiz ids hash the question text: `content/<subj>/quiz/pins.json` maps new ids to old ones (`tools/pin.py snapshot|apply <subj>`;
+  apply realigns by text when a file's question count changed, and appends changed ESA keys to their `##` lines).
+- The MFDS quiz banks, esa.txt and the class work were retyped by hand (garbled extractions rebuilt from the PDFs): re-running
+  tools/mfx.py, qx.py or esax.py would undo that.
+
 ## Visual toolkit V (web/vcore.js)
 Widgets are lazy: `<div class="viz" data-v="name" data-a="args">` → `V.r[name](el, arg)`. Use `V.svg(el,w,h)` (never raw
 `V.S('svg')`), `V.box`, `V.edge`, `V.tree`, `V.step`, `V.calc`. Text `.t` 12px / `.t.s` 10.5px; boxes `.b` stroke 1, rx 4.
@@ -138,7 +155,6 @@ and `bigview()` (the "Larger view" full-window overlay that moves the widget nod
 - The window scrolls (no inner scroll container); the bar is fixed and content passes under it. book.js highlights the
   outline from the viewport. bg.js is gone (the glow is pure CSS).
 - ESA card CSS needs `details.q.tx.esa>summary` (vcore's `details.q.tx>summary{display:block}` otherwise wins).
-- pdftotext versions differ in combining-macron order (x̄ vs ̄x) — why cw_u3.txt is frozen text.
 - MFDS Q&A Units 1–2 answers are references to the PDF (matrices don't survive extraction); Unit 3 answers are transcribed.
 
 ## Known caveats / open items

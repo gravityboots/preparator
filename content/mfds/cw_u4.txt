@@ -1,163 +1,113 @@
 #T Large-sample tests for a population mean
-#Q 1 | A mobile mapping system was tested on a sample of 160 roadway elements. The average measurement error was 1.90% with a standard deviation of 21.20%. Test H₀: μ = 0 versus H₁: μ ≠ 0 and find the P-value.
-p: The sample is large, so a z test is appropriate: n = 160, x̄ = 1.90, s = 21.20, μ₀ = 0.
-m: SE = s/√n = 21.20/√160 = 21.20/12.649 = 1.676
-m: z  = (1.90 - 0)/1.676 = 1.13
-m: P  = 2·P(Z ≥ 1.13) = 2(1 - 0.8708) = 0.258      (two-sided: both tails; software gives 0.257)
-a: P ≈ 0.26, far above 0.05, so do not reject H₀. No convincing evidence that the mean error differs from 0.
-#Q 2 | A firm introduces telecommuting and tracks 80 employees. Historically employees averaged 5.4 sick days per year; this year the sample averaged 4.5 with a standard deviation of 2.7. Test H₀: μ ≥ 5.4 versus H₁: μ < 5.4, find the P-value, and say whether the evidence supports a reduction.
-m: n = 80, x̄ = 4.5, s = 2.7, μ0 = 5.4
-m: SE = 2.7/√80 = 2.7/8.944 = 0.3019
-m: z  = (4.5 - 5.4)/0.3019 = -2.98
-m: P  = P(Z ≤ -2.98) = 1 - 0.9986 = 0.0014          (left tail)
-a: P = 0.0014 is below 0.05 and 0.01: reject H₀. The evidence supports a reduction in mean sick days.
+#Q 1 | A mobile mapping system was tested on a sample of 160 roadway elements. The average measurement error was 1.90% with a standard deviation of 21.20%. Test \(H_0: \mu = 0\) versus \(H_1: \mu \ne 0\) and find the P-value.
+p: The sample is large, so a z test is appropriate: \(n = 160\), \(\bar x = 1.90\), \(s = 21.20\), \(\mu_0 = 0\).
+t: SE = \frac{s}{\sqrt n} = \frac{21.20}{\sqrt{160}} = \frac{21.20}{12.649} = 1.676,\qquad z = \frac{1.90 - 0}{1.676} = 1.13
+t: P = 2\,P(Z \ge 1.13) = 2(1 - 0.8708) = 0.258\quad\text{(two-sided: both tails; software gives 0.257)}
+a: P ≈ 0.26, far above 0.05, so do not reject \(H_0\). No convincing evidence that the mean error differs from 0.
+#Q 2 | A firm introduces telecommuting and tracks 80 employees. Historically employees averaged 5.4 sick days per year; this year the sample averaged 4.5 with a standard deviation of 2.7. Test \(H_0: \mu \ge 5.4\) versus \(H_1: \mu \lt 5.4\), find the P-value, and say whether the evidence supports a reduction.
+t: n = 80,\ \bar x = 4.5,\ s = 2.7,\ \mu_0 = 5.4\qquad SE = \frac{2.7}{\sqrt{80}} = \frac{2.7}{8.944} = 0.3019,\qquad z = \frac{4.5 - 5.4}{0.3019} = -2.98
+t: P = P(Z \le -2.98) = 1 - 0.9986 = 0.0014\quad\text{(left tail)}
+a: P = 0.0014 is below 0.05 and 0.01: reject \(H_0\). The evidence supports a reduction in mean sick days.
 p: The test shows the sampled group has fewer sick days than the historical average. It cannot by itself prove telecommuting caused the drop, since nothing else was held fixed.
 #T P-values, significance & confidence intervals
 #Q 3 | George and Luis analyse the same hypothesis test. Both agree the result is statistically significant at the 5% level, but George reports P = 0.20 and Luis reports P = 0.02. Could each be correct?
-p: A result is significant at the 5% level exactly when P ≤ 0.05.
-p: <strong>George:</strong> P = 0.20 is larger than 0.05, which would not be significant: this contradicts the agreed result.
-p: <strong>Luis:</strong> P = 0.02 is smaller than 0.05, consistent with significance.
+p: A result is significant at the 5% level exactly when \(P \le 0.05\).
+p: <strong>George:</strong> \(P = 0.20\) is larger than 0.05, which would not be significant: this contradicts the agreed result.
+p: <strong>Luis:</strong> \(P = 0.02\) is smaller than 0.05, consistent with significance.
 a: George's work cannot be correct. Luis's could be; the exact value can't be confirmed without the data, but nothing rules it out.
-#Q 4 | A cereal-filling machine should have a mean fill weight of 12 oz. A test of H₀: μ = 12 versus H₁: μ ≠ 12 yields P = 0.30. (a) Should H₀ be rejected? (b) Can we conclude the machine is properly calibrated?
-p: <strong>(a) No.</strong> We reject only when P is below the chosen α (0.05 or 0.10); 0.30 exceeds both. If the machine really filled at 12 oz, a sample mean at least this far from 12 would occur about 30% of the time: quite ordinary.
-p: <strong>(b) No.</strong> A large P-value says the data do not contradict H₀; it does not show H₀ is true. A true mean of 11.9 or 12.1 oz could easily give the same sample.
-a: Do not reject H₀, but also do not conclude calibration: there is no evidence of miscalibration, which falls short of proof of calibration.
-#Q 5 | 50 microdrills had mean lifetime x̄ = 12.68 holes and s = 6.83. The 95% confidence interval for μ was (10.79, 14.57). Test H₀: μ = 10.79 versus H₁: μ ≠ 10.79 and verify that the P-value equals 0.05.
-m: SE = 6.83/√50 = 6.83/7.071 = 0.9659
-m: z  = (12.68 - 10.79)/0.9659 = 1.89/0.9659 = 1.96
-m: P  = 2·P(Z ≥ 1.96) = 2(1 - 0.9750) = 0.05
-p: The reason is visible in how the interval was built: 12.68 ± 1.96(0.9659) = 12.68 ± 1.89 = (10.79, 14.57). The hypothesised value is the lower endpoint, exactly 1.96 standard errors from x̄, which is the cutoff for a two-sided 5% test.
+#Q 4 | A cereal-filling machine should have a mean fill weight of 12 oz. A test of \(H_0: \mu = 12\) versus \(H_1: \mu \ne 12\) yields P = 0.30. (a) Should \(H_0\) be rejected? (b) Can we conclude the machine is properly calibrated?
+p: <strong>(a) No.</strong> We reject only when P is below the chosen \(\alpha\) (0.05 or 0.10); 0.30 exceeds both. If the machine really filled at 12 oz, a sample mean at least this far from 12 would occur about 30% of the time: quite ordinary.
+p: <strong>(b) No.</strong> A large P-value says the data do not contradict \(H_0\); it does not show \(H_0\) is true. A true mean of 11.9 or 12.1 oz could easily give the same sample.
+a: Do not reject \(H_0\), but also do not conclude calibration: there is no evidence of miscalibration, which falls short of proof of calibration.
+#Q 5 | 50 microdrills had mean lifetime \(\bar x = 12.68\) holes and \(s = 6.83\). The 95% confidence interval for \(\mu\) was (10.79, 14.57). Test \(H_0: \mu = 10.79\) versus \(H_1: \mu \ne 10.79\) and verify that the P-value equals 0.05.
+t: SE = \frac{6.83}{\sqrt{50}} = \frac{6.83}{7.071} = 0.9659,\qquad z = \frac{12.68 - 10.79}{0.9659} = \frac{1.89}{0.9659} = 1.96,\qquad P = 2\,P(Z \ge 1.96) = 2(1 - 0.9750) = 0.05
+p: The reason is visible in how the interval was built: \(12.68 \pm 1.96(0.9659) = 12.68 \pm 1.89 = (10.79, 14.57)\). The hypothesised value is the lower endpoint, exactly 1.96 standard errors from \(\bar x\), which is the cutoff for a two-sided 5% test.
 a: P = 0.05. (The unrounded z = 1.9567 gives P = 0.0504, which agrees to rounding.)
-#Q 6 | Using the microdrill data (x̄ = 12.68, s = 6.83, n = 50) and its 95% CI (10.79, 14.57), explain why testing H₀: μ = 11 gives P > 0.05 while testing H₀: μ = 10 gives P < 0.05 (both two-sided).
-p: A two-sided 5% test and a 95% confidence interval carry the same information: μ₀ lies inside the interval exactly when the test fails to reject (P > 0.05); outside means rejected (P < 0.05).
-m: μ0 = 11:  10.79 < 11 < 14.57  inside   ->  P > 0.05
-m: μ0 = 10:  10 < 10.79          outside  ->  P < 0.05
-p: Direct check with SE = 0.9659:
-m: μ0 = 11:  z = (12.68 - 11)/0.9659 = 1.74,   P = 2(1 - 0.9591) ≈ 0.082 > 0.05
-m: μ0 = 10:  z = (12.68 - 10)/0.9659 = 2.77,   P = 2(1 - 0.9972) ≈ 0.006 < 0.05
+#Q 6 | Using the microdrill data (\(\bar x = 12.68\), \(s = 6.83\), \(n = 50\)) and its 95% CI (10.79, 14.57), explain why testing \(H_0: \mu = 11\) gives P > 0.05 while testing \(H_0: \mu = 10\) gives P < 0.05 (both two-sided).
+p: A two-sided 5% test and a 95% confidence interval carry the same information: \(\mu_0\) lies inside the interval exactly when the test fails to reject (\(P \gt 0.05\)); outside means rejected (\(P \lt 0.05\)).
+t: \mu_0 = 11:\ 10.79 \lt 11 \lt 14.57\ \text{inside} \Rightarrow P \gt 0.05\qquad \mu_0 = 10:\ 10 \lt 10.79\ \text{outside} \Rightarrow P \lt 0.05
+p: Direct check with \(SE = 0.9659\):
+t: \mu_0 = 11:\ z = \frac{12.68 - 11}{0.9659} = 1.74,\ P = 2(1 - 0.9591) \approx 0.082 \gt 0.05\qquad \mu_0 = 10:\ z = \frac{12.68 - 10}{0.9659} = 2.77,\ P = 2(1 - 0.9972) \approx 0.006 \lt 0.05
 a: 11 is inside the interval and 10 is outside it.
 #T Small-sample t tests
 #Q 7 | Purity testing of an alumina shipment (required to exceed 85%) gave 93.2, 87.0, 92.1, 90.1, 87.3, 93.6. (a) State the hypotheses. (b) Compute the P-value. (c) Should the shipment be accepted?
-p: <strong>(a)</strong> What we want evidence for goes in the alternative: H₀: μ ≤ 85 versus H₁: μ > 85.
-p: <strong>(b)</strong> Only n = 6 values, so a t test with 5 degrees of freedom (assuming a roughly normal population).
-m: x̄ = (93.2 + 87.0 + 92.1 + 90.1 + 87.3 + 93.6)/6 = 543.3/6 = 90.55
-m:
-m:   x      x - x̄    (x - x̄)²
-m:  93.2    2.65     7.0225
-m:  87.0   -3.55    12.6025
-m:  92.1    1.55     2.4025
-m:  90.1   -0.45     0.2025
-m:  87.3   -3.25    10.5625
-m:  93.6    3.05     9.3025
-m:                  42.095
-m:
-m: s  = √(42.095/5) = √8.419 = 2.902
-m: SE = 2.902/√6 = 2.902/2.449 = 1.185
-m: t  = (90.55 - 85)/1.185 = 5.55/1.185 = 4.69
-p: Upper-tailed: P = P(t₅ ≥ 4.69). In the table for 5 df, tail areas 0.005 and 0.0025 correspond to 4.032 and 4.773; 4.69 lies between, so 0.0025 < P < 0.005 (software: 0.0027).
-a: (c) Yes, accept. P is far below 0.05, so reject H₀ and conclude the mean purity exceeds 85%.
+p: <strong>(a)</strong> What we want evidence for goes in the alternative: \(H_0: \mu \le 85\) versus \(H_1: \mu \gt 85\).
+p: <strong>(b)</strong> Only \(n = 6\) values, so a t test with 5 degrees of freedom (assuming a roughly normal population).
+t: \bar x = \frac{93.2 + 87.0 + 92.1 + 90.1 + 87.3 + 93.6}{6} = \frac{543.3}{6} = 90.55
+t: \begin{array}{rrr} x & x - \bar x & (x - \bar x)^2\\ \hline 93.2 & 2.65 & 7.0225\\ 87.0 & -3.55 & 12.6025\\ 92.1 & 1.55 & 2.4025\\ 90.1 & -0.45 & 0.2025\\ 87.3 & -3.25 & 10.5625\\ 93.6 & 3.05 & 9.3025\\ \hline & & 42.095\end{array}
+t: s = \sqrt{\frac{42.095}{5}} = \sqrt{8.419} = 2.902,\qquad SE = \frac{2.902}{\sqrt6} = \frac{2.902}{2.449} = 1.185,\qquad t = \frac{90.55 - 85}{1.185} = \frac{5.55}{1.185} = 4.69
+p: Upper-tailed: \(P = P(t_5 \ge 4.69)\). In the table for 5 df, tail areas 0.005 and 0.0025 correspond to 4.032 and 4.773; 4.69 lies between, so \(0.0025 \lt P \lt 0.005\) (software: 0.0027).
+a: (c) Yes, accept. P is far below 0.05, so reject \(H_0\) and conclude the mean purity exceeds 85%.
 #Q 8 | Ten replications of the method of antithetic variates gave an average variance reduction of 10.7% with a standard deviation of 4.1%. Can you conclude that the mean reduction exceeds 10%?
-p: H₀: μ ≤ 10 versus H₁: μ > 10. With n = 10 use a t test with 9 degrees of freedom (assuming rough normality).
-m: SE = 4.1/√10 = 4.1/3.162 = 1.297
-m: t  = (10.7 - 10)/1.297 = 0.54
-m: t(0.05, 9) = 1.833  ->  0.54 is not in the rejection region;  P = P(t9 ≥ 0.54) ≈ 0.30
-a: Do not reject H₀. 10.7% is only slightly above 10%, well within ordinary sampling variation for ten replications; we cannot conclude the mean reduction exceeds 10%.
+p: \(H_0: \mu \le 10\) versus \(H_1: \mu \gt 10\). With \(n = 10\) use a t test with 9 degrees of freedom (assuming rough normality).
+t: SE = \frac{4.1}{\sqrt{10}} = \frac{4.1}{3.162} = 1.297,\qquad t = \frac{10.7 - 10}{1.297} = 0.54
+t: t_{0.05,\,9} = 1.833 \Rightarrow 0.54 \text{ is not in the rejection region};\quad P = P(t_9 \ge 0.54) \approx 0.30
+a: Do not reject \(H_0\). 10.7% is only slightly above 10%, well within ordinary sampling variation for ten replications; we cannot conclude the mean reduction exceeds 10%.
 #T One-way ANOVA
 #Q 9 | Four brands of spark plug, five plugs each. One-way ANOVA output: Brand DF 3, SS 176.482; Error DF (b), SS (c), MS (d); Total DF 19, SS 235.958; MS brand (a), F (e), P (f). (a) Fill in the blanks. (b) Is it plausible that all four brands have the same mean lifetime?
 p: Degrees of freedom and sums of squares add down the column; each mean square is SS ÷ df.
-m: (b) error df    = 19 - 3 = 16                 (check: N - I = 20 - 4)
-m: (c) error SS    = 235.958 - 176.482 = 59.476
-m: (a) MS brand    = 176.482/3  = 58.827
-m: (d) MSE         = 59.476/16  = 3.717
-m: (e) F           = 58.827/3.717 = 15.83
-m: (f) P: F(0.001; 3, 16) = 9.01 < 15.83, so P < 0.001   (software ≈ 0.00005)
-m:
-m: Source   DF      SS        MS       F       P
-m: Brand     3   176.482   58.827   15.83   0.000
-m: Error    16    59.476    3.717
-m: Total    19   235.958
-a: (b) No. H₀: μ₁ = μ₂ = μ₃ = μ₄ is rejected since P < 0.001. The variation between brand averages is about 16 times what variation within brands would produce.
-#Q 10 | In a one-way ANOVA with I = 5 treatments and N = 40 observations, SST = 960 and SS within = 660. (a) Find SS between. (b) Compute R² and adjusted R² and interpret each.
-m: (a) SST = SS between + SS within   ->   SS between = 960 - 660 = 300
-m: (b) R² = SS between/SST = 300/960 = 0.3125
-m:     R² adj = 1 - [SS within/(N - I)] / [SST/(N - 1)]
-m:            = 1 - (660/35)/(960/39) = 1 - 18.857/24.615 = 1 - 0.7661 = 0.2339
-p: R²: about 31.3% of the variation is explained by differences between the five treatments; 68.8% is within treatments.
-p: Adjusted R²: R² always creeps up when groups are added, even useless ones. Dividing by degrees of freedom removes that effect: about 23.4% is genuinely explained. It is always lower than R².
-a: SS between = 300, R² = 0.3125, adjusted R² = 0.234.
+t: \begin{aligned}\text{(b) error df} &= 19 - 3 = 16 \quad (\text{check: } N - I = 20 - 4)\\ \text{(c) error SS} &= 235.958 - 176.482 = 59.476\\ \text{(a) MS brand} &= 176.482/3 = 58.827\\ \text{(d) MSE} &= 59.476/16 = 3.717\\ \text{(e) } F &= 58.827/3.717 = 15.83\\ \text{(f) } P&:\ F_{0.001;\,3,\,16} = 9.01 \lt 15.83,\ \text{so } P \lt 0.001\ (\text{software} \approx 0.00005)\end{aligned}
+t: \begin{array}{lrrrrr} \text{Source} & \text{DF} & \text{SS} & \text{MS} & F & P\\ \hline \text{Brand} & 3 & 176.482 & 58.827 & 15.83 & 0.000\\ \text{Error} & 16 & 59.476 & 3.717 & & \\ \text{Total} & 19 & 235.958 & & & \end{array}
+a: (b) No. \(H_0: \mu_1 = \mu_2 = \mu_3 = \mu_4\) is rejected since \(P \lt 0.001\). The variation between brand averages is about 16 times what variation within brands would produce.
+#Q 10 | In a one-way ANOVA with \(I = 5\) treatments and \(N = 40\) observations, SST = 960 and SS within = 660. (a) Find SS between. (b) Compute \(R^2\) and adjusted \(R^2\) and interpret each.
+t: \text{(a) SST} = \text{SS between} + \text{SS within} \Rightarrow \text{SS between} = 960 - 660 = 300
+t: \text{(b) } R^2 = \frac{\text{SS between}}{\text{SST}} = \frac{300}{960} = 0.3125\qquad R^2_{\text{adj}} = 1 - \frac{\text{SS within}/(N - I)}{\text{SST}/(N - 1)} = 1 - \frac{660/35}{960/39} = 1 - \frac{18.857}{24.615} = 1 - 0.7661 = 0.2339
+p: \(R^2\): about 31.3% of the variation is explained by differences between the five treatments; 68.8% is within treatments.
+p: Adjusted \(R^2\): \(R^2\) always creeps up when groups are added, even useless ones. Dividing by degrees of freedom removes that effect: about 23.4% is genuinely explained. It is always lower than \(R^2\).
+a: SS between = 300, \(R^2 = 0.3125\), adjusted \(R^2 = 0.234\).
 #T Chi-square tests
 #Q 11 | A fair die is rolled 600 times (expected count 100 per face). The observed chi-square statistic is 6.12. Using the table at 5 df (upper 10% point = 9.236), what can be said about the P-value, and is there evidence the die is unfair?
-m: P = P(χ²5 ≥ 6.12)
-m: table: P(χ²5 ≥ 9.236) = 0.10, and 6.12 < 9.236, so the area to its right is larger:  P > 0.10
-p: Software gives P ≈ 0.295.
-a: P > 0.10: not small enough to reject at the 5% or 10% level. No evidence the die is unfair.
+t: P = P(\chi^2_5 \ge 6.12);\qquad \text{table: } P(\chi^2_5 \ge 9.236) = 0.10 \text{ and } 6.12 \lt 9.236 \Rightarrow P \gt 0.10
+p: Software gives \(P \approx 0.295\).
+a: P &gt; 0.10: not small enough to reject at the 5% or 10% level. No evidence the die is unfair.
 #Q 12 | Aircraft fasteners are believed to be 85% conforming, 10% downgraded, 5% scrap. In a sample of 500: 405, 55 and 40. Verify that all expected values exceed 5 and explain why this matters.
-m:                 Conforming   Downgraded   Scrap
-m: believed p         0.85         0.10       0.05
-m: expected 500p       425           50         25
-m: observed            405           55         40
+t: \begin{array}{lccc} & \text{Conforming} & \text{Downgraded} & \text{Scrap}\\ \hline \text{believed } p & 0.85 & 0.10 & 0.05\\ \text{expected } 500p & 425 & 50 & 25\\ \text{observed} & 405 & 55 & 40\end{array}
 p: All expected counts (smallest 25) exceed 5, so the condition holds.
-p: <strong>Why it matters:</strong> χ² = Σ(O − E)²/E is built from whole-number counts, so its exact distribution is discrete. The smooth chi-square curve is only an approximation, good when every expected count is at least 5 (each count then behaves roughly normally). With small expected counts the P-values can be misleading. Here we may use chi-square with k − 1 = 2 degrees of freedom.
-m: χ² = (405-425)²/425 + (55-50)²/50 + (40-25)²/25 = 0.941 + 0.500 + 9.000 = 10.44
-m: critical value (5%, 2 df) = 5.991 < 10.44   ->   P ≈ 0.005
+p: <strong>Why it matters:</strong> \(\chi^2 = \sum (O - E)^2/E\) is built from whole-number counts, so its exact distribution is discrete. The smooth chi-square curve is only an approximation, good when every expected count is at least 5 (each count then behaves roughly normally). With small expected counts the P-values can be misleading. Here we may use chi-square with \(k - 1 = 2\) degrees of freedom.
+t: \chi^2 = \frac{(405 - 425)^2}{425} + \frac{(55 - 50)^2}{50} + \frac{(40 - 25)^2}{25} = 0.941 + 0.500 + 9.000 = 10.44
+t: \text{critical value (5\%, 2 df)} = 5.991 \lt 10.44 \Rightarrow P \approx 0.005
 a: Condition satisfied. Carrying the test through: reject; the sample is inconsistent with the believed proportions, mostly because of too many scrap fasteners.
 #Q 13 | Workers reporting carbon-monoxide symptoms by shift. Morning: influenza 16, headache 24, weakness 11, shortness of breath 7. Evening: 13, 33, 16, 9. Night: 18, 6, 5, 9. Can you conclude that the symptom proportions differ among shifts?
-p: A chi-square test of homogeneity. H₀: the proportions of the four symptoms are the same in all three shifts. H₁: they differ for at least one shift.
-m: observed     Infl   Head   Weak   Short   total
-m: Morning       16     24     11      7       58
-m: Evening       13     33     16      9       71
-m: Night         18      6      5      9       38
-m: total         47     63     32     25      167
-m:
-m: expected = (row total)(column total)/grand total,  e.g. 58×47/167 = 16.32
-m: Morning     16.32  21.88  11.11   8.68
-m: Evening     19.98  26.78  13.60  10.63
-m: Night       10.70  14.34   7.28   5.69          (all exceed 5)
-m:
-m: (O-E)²/E
-m: Morning     0.006  0.205  0.001  0.326
-m: Evening     2.440  1.442  0.422  0.250
-m: Night       4.990  4.847  0.715  1.928          sum: χ² = 17.57
-m:
-m: df = (3-1)(4-1) = 6      critical value χ²(0.05, 6) = 12.59
-a: 17.57 > 12.59, so reject H₀ (P ≈ 0.007). The symptom proportions differ among shifts; the biggest contributions come from the Night row: far fewer headaches than expected (6 against 14.3) and more influenza (18 against 10.7).
+p: A chi-square test of homogeneity. \(H_0\): the proportions of the four symptoms are the same in all three shifts. \(H_1\): they differ for at least one shift.
+t: \text{observed: }\begin{array}{lrrrrr} & \text{Infl} & \text{Head} & \text{Weak} & \text{Short} & \text{total}\\ \hline \text{Morning} & 16 & 24 & 11 & 7 & 58\\ \text{Evening} & 13 & 33 & 16 & 9 & 71\\ \text{Night} & 18 & 6 & 5 & 9 & 38\\ \hline \text{total} & 47 & 63 & 32 & 25 & 167\end{array}
+p: Expected = (row total)(column total)/grand total, e.g. \(58 \times 47/167 = 16.32\) (all exceed 5):
+t: E:\ \begin{array}{lrrrr} \text{Morning} & 16.32 & 21.88 & 11.11 & 8.68\\ \text{Evening} & 19.98 & 26.78 & 13.60 & 10.63\\ \text{Night} & 10.70 & 14.34 & 7.28 & 5.69\end{array}\qquad \frac{(O - E)^2}{E}:\ \begin{array}{lrrrr} \text{Morning} & 0.006 & 0.205 & 0.001 & 0.326\\ \text{Evening} & 2.440 & 1.442 & 0.422 & 0.250\\ \text{Night} & 4.990 & 4.847 & 0.715 & 1.928\end{array}
+t: \chi^2 = 17.57,\qquad df = (3 - 1)(4 - 1) = 6,\qquad \chi^2_{0.05,\,6} = 12.59
+a: 17.57 &gt; 12.59, so reject \(H_0\) (P ≈ 0.007). The symptom proportions differ among shifts; the biggest contributions come from the Night row: far fewer headaches than expected (6 against 14.3) and more influenza (18 against 10.7).
 #Q 14 | A chi-square test for independence between two genetic loci, based on 316 individuals in a 3 × 3 table, gave Chi-Sq = 4.868, DF = 4, P = 0.301. (a) Can you conclude the loci are not independent? (b) Can you conclude they are independent?
-p: H₀: the loci are independent. df checks out: (3 − 1)(3 − 1) = 4.
-p: <strong>(a) No.</strong> P = 0.301 is much larger than 0.05, so we do not reject H₀. A statistic of 4.868 on 4 df is close to the mean of the distribution (which equals the df): unremarkable.
-p: <strong>(b) No.</strong> A large P-value means the data are compatible with independence; it does not show independence is true. A test is built to find evidence against H₀, and finding none proves nothing. A weak association could go undetected with 316 individuals over 9 cells.
+p: \(H_0\): the loci are independent. df checks out: \((3 - 1)(3 - 1) = 4\).
+p: <strong>(a) No.</strong> P = 0.301 is much larger than 0.05, so we do not reject \(H_0\). A statistic of 4.868 on 4 df is close to the mean of the distribution (which equals the df): unremarkable.
+p: <strong>(b) No.</strong> A large P-value means the data are compatible with independence; it does not show independence is true. A test is built to find evidence against \(H_0\), and finding none proves nothing. A weak association could go undetected with 316 individuals over 9 cells.
 a: Neither. The accurate statement: the data do not provide evidence against linkage equilibrium.
 #T Type I & II errors and power
-#Q 15 | A new, expensive coal-liquefaction process is tested with H₀: μ ≤ 15 versus H₁: μ > 15. Adopting it when it is really no better would be a costly error. Which gives a smaller probability of this error: testing at 5% or at 1%?
-p: The costly error is adopting the process when H₀ is true: rejecting a true null, a <strong>Type I error</strong>.
-p: The level α is the largest probability of a Type I error the procedure allows: up to 5% at α = 0.05, at most 1% at α = 0.01.
+#Q 15 | A new, expensive coal-liquefaction process is tested with \(H_0: \mu \le 15\) versus \(H_1: \mu \gt 15\). Adopting it when it is really no better would be a costly error. Which gives a smaller probability of this error: testing at 5% or at 1%?
+p: The costly error is adopting the process when \(H_0\) is true: rejecting a true null, a <strong>Type I error</strong>.
+p: The level \(\alpha\) is the largest probability of a Type I error the procedure allows: up to 5% at \(\alpha = 0.05\), at most 1% at \(\alpha = 0.01\).
 a: The 1% test. The price is a stricter standard of evidence: a truly better process is somewhat more likely to be missed, which is a reasonable trade when a false adoption is expensive.
-#Q 16 | A braking system is adopted if mean stopping distance is shown to be less than 90 ft. σ ≈ 5 ft, n = 150. For H₀: μ ≥ 90 versus H₁: μ < 90, someone suggests rejecting H₀ if X̄ ≤ 89.4 or X̄ ≥ 90.6. Is this an appropriate rejection region?
-p: <strong>No.</strong> The alternative is one-sided: evidence for it is a small sample mean. X̄ ≥ 90.6 points toward longer stopping distances, yet the rule would reject H₀ and adopt the system: a two-sided region for a one-sided problem.
-p: The level also can't be found. The level is the largest rejection probability over all μ that H₀ allows; when μ is far above 90, X̄ almost certainly exceeds 90.6, so the rejection probability approaches 1.
-p: For comparison, the correct form rejects only for small X̄:
-m: SE = 5/√150 = 0.408
-m: cutoff 89.4:  z = (89.4 - 90)/0.408 = -1.47,   α = P(Z ≤ -1.47) = 0.0708
-m: a 5% test would use  90 - 1.645(0.408) = 89.33 ft
-a: Not appropriate: reject only when X̄ is small (X̄ ≤ 89.33 for a 5% level).
-#Q 17 | A pollster tests H₀: p = 0.50 versus H₁: p ≠ 0.50 at the 5% level with 200 voters. MINITAB reports a power of 0.292 when the true proportion is 0.55. What does this mean?
-p: Power is the probability that the test rejects H₀ when H₀ is false, at one specific true value.
-p: If the true proportion is 0.55 and the survey were repeated many times with 200 voters, about 29.2% of the surveys would correctly reject H₀. The other 70.8% would fail to: that is the Type II error probability at p = 0.55.
+#Q 16 | A braking system is adopted if mean stopping distance is shown to be less than 90 ft. \(\sigma \approx 5\) ft, \(n = 150\). For \(H_0: \mu \ge 90\) versus \(H_1: \mu \lt 90\), someone suggests rejecting \(H_0\) if \(\bar X \le 89.4\) or \(\bar X \ge 90.6\). Is this an appropriate rejection region?
+p: <strong>No.</strong> The alternative is one-sided: evidence for it is a small sample mean. \(\bar X \ge 90.6\) points toward longer stopping distances, yet the rule would reject \(H_0\) and adopt the system: a two-sided region for a one-sided problem.
+p: The level also can't be found. The level is the largest rejection probability over all \(\mu\) that \(H_0\) allows; when \(\mu\) is far above 90, \(\bar X\) almost certainly exceeds 90.6, so the rejection probability approaches 1.
+p: For comparison, the correct form rejects only for small \(\bar X\):
+t: SE = \frac{5}{\sqrt{150}} = 0.408;\qquad \text{cutoff } 89.4:\ z = \frac{89.4 - 90}{0.408} = -1.47,\ \alpha = P(Z \le -1.47) = 0.0708;\qquad \text{a 5\% test uses } 90 - 1.645(0.408) = 89.33\text{ ft}
+a: Not appropriate: reject only when \(\bar X\) is small (\(\bar X \le 89.33\) for a 5% level).
+#Q 17 | A pollster tests \(H_0: p = 0.50\) versus \(H_1: p \ne 0.50\) at the 5% level with 200 voters. MINITAB reports a power of 0.292 when the true proportion is 0.55. What does this mean?
+p: Power is the probability that the test rejects \(H_0\) when \(H_0\) is false, at one specific true value.
+p: If the true proportion is 0.55 and the survey were repeated many times with 200 voters, about 29.2% of the surveys would correctly reject \(H_0\). The other 70.8% would fail to: that is the Type II error probability at \(p = 0.55\).
 a: A power of 0.292 is low: with 200 voters a five-point difference from 0.50 is usually hidden by sampling variation. A larger sample is needed to detect it reliably.
-#Q 18 | A copper-smelting process should reduce arsenic to below 1000 ppm. σ = 100 ppm, n = 75. For H₀: μ ≥ 1000 versus H₁: μ < 1000, find the value of X̄ below which H₀ should be rejected so that the power is 0.95 when the true mean is 965 ppm.
-p: Reject when X̄ < c; choose c so that the rejection probability is 0.95 when μ = 965.
-m: SE = 100/√75 = 100/8.660 = 11.547
-m: P(X̄ < c | μ = 965) = 0.95   ->   (c - 965)/11.547 = 1.645     (95th percentile of Z)
-m: c = 965 + 1.645(11.547) = 965 + 18.99 = 984.0
-p: Check the level at the boundary μ = 1000: α = P(Z < (984 − 1000)/11.547) = P(Z < −1.39) = 0.082. Demanding power 0.95 at 965 pushes the cutoff up, so the level is about 8%.
-a: Reject H₀ when X̄ < 984 ppm.
-#Q 19 | MINITAB power output: testing mean = null versus mean > null, α = 0.05, assumed standard deviation 1.5, difference 1, sample size 18, target power 0.85, actual power 0.857299. (a) One-tailed or two-tailed? (b) With n = 25 instead of 18, would the power be less than 0.85, greater, or impossible to tell?
-p: <strong>(a) One-tailed.</strong> "mean > null" is an upper-tailed alternative; two-tailed would read "mean ≠ null".
-p: <strong>(b) Greater than 0.85.</strong> Power at n = 18 is already 0.857, and power increases with n when everything else is fixed: the standard error σ/√n shrinks, the sampling distribution of X̄ narrows, and the distribution centred at the true mean overlaps less with the non-rejection region.
+#Q 18 | A copper-smelting process should reduce arsenic to below 1000 ppm. \(\sigma = 100\) ppm, \(n = 75\). For \(H_0: \mu \ge 1000\) versus \(H_1: \mu \lt 1000\), find the value of \(\bar X\) below which \(H_0\) should be rejected so that the power is 0.95 when the true mean is 965 ppm.
+p: Reject when \(\bar X \lt c\); choose \(c\) so that the rejection probability is 0.95 when \(\mu = 965\).
+t: SE = \frac{100}{\sqrt{75}} = \frac{100}{8.660} = 11.547
+t: P(\bar X \lt c \mid \mu = 965) = 0.95 \;\Rightarrow\; \frac{c - 965}{11.547} = 1.645\ (\text{95th percentile of } Z) \;\Rightarrow\; c = 965 + 1.645(11.547) = 965 + 18.99 = 984.0
+p: Check the level at the boundary \(\mu = 1000\): \(\alpha = P(Z \lt (984 - 1000)/11.547) = P(Z \lt -1.39) = 0.082\). Demanding power 0.95 at 965 pushes the cutoff up, so the level is about 8%.
+a: Reject \(H_0\) when \(\bar X \lt 984\) ppm.
+#Q 19 | MINITAB power output: testing mean = null versus mean > null, \(\alpha = 0.05\), assumed standard deviation 1.5, difference 1, sample size 18, target power 0.85, actual power 0.857299. (a) One-tailed or two-tailed? (b) With \(n = 25\) instead of 18, would the power be less than 0.85, greater, or impossible to tell?
+p: <strong>(a) One-tailed.</strong> "mean &gt; null" is an upper-tailed alternative; two-tailed would read "mean ≠ null".
+p: <strong>(b) Greater than 0.85.</strong> Power at \(n = 18\) is already 0.857, and power increases with \(n\) when everything else is fixed: the standard error \(\sigma/\sqrt n\) shrinks, the sampling distribution of \(\bar X\) narrows, and the distribution centred at the true mean overlaps less with the non-rejection region.
 a: (a) One-tailed. (b) Greater than 0.85.
-#Q 20 | Summarise how each factor affects the power of a test, holding the others fixed: (a) significance level α; (b) sample size n; (c) distance between the true value and the H₀ value; (d) population standard deviation σ.
-p: Power is the chance of rejecting H₀ when it is false.
-p: <strong>(a) α.</strong> Larger α widens the rejection region: power goes up, at the cost of more Type I errors.
-p: <strong>(b) n.</strong> Larger n shrinks the standard error σ/√n, so X̄ clusters around the true mean: power goes up.
-p: <strong>(c) Distance.</strong> The farther the true value from the null value, the higher the power. Very close to the null, power is low and approaches α.
-p: <strong>(d) σ.</strong> Larger σ means noisier data and a larger standard error: power goes down.
-a: Power increases with larger α, larger n, larger true difference, and smaller σ.
+#Q 20 | Summarise how each factor affects the power of a test, holding the others fixed: (a) significance level \(\alpha\); (b) sample size \(n\); (c) distance between the true value and the \(H_0\) value; (d) population standard deviation \(\sigma\).
+p: Power is the chance of rejecting \(H_0\) when it is false.
+p: <strong>(a) \(\alpha\).</strong> Larger \(\alpha\) widens the rejection region: power goes up, at the cost of more Type I errors.
+p: <strong>(b) \(n\).</strong> Larger \(n\) shrinks the standard error \(\sigma/\sqrt n\), so \(\bar X\) clusters around the true mean: power goes up.
+p: <strong>(c) Distance.</strong> The farther the true value from the null value, the higher the power. Very close to the null, power is low and approaches \(\alpha\).
+p: <strong>(d) \(\sigma\).</strong> Larger \(\sigma\) means noisier data and a larger standard error: power goes down.
+a: Power increases with larger \(\alpha\), larger \(n\), larger true difference, and smaller \(\sigma\).

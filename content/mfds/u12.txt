@@ -9,213 +9,215 @@ FOOT: Built from the Unit 1 and Unit 2 combined slides and notes (UE25MA242A; te
 === u1 | Unit 1 — reference | Linear systems and structural foundations
 ## u1-take | Key takeaways | from the slides and notes
 > One card per topic, in the order the unit teaches them.
-@ Row picture and column picture | two views of Ax = b | Rows are lines or planes that intersect; columns are vectors combined to reach b. | rowcol
-- Row picture: each equation is a line (2 unknowns) or a plane (3); the solution is where they meet.
-- Column picture: x(column 1) + y(column 2) = b; solving means finding the right combination.
-- Ax is always a combination of the columns of A.
-@ Gaussian elimination | forward elimination + back substitution | Subtract multiples of the pivot row to clear the entries below each pivot, then solve upward. | matrix solve
-- Multiplier l_(ij) = (entry to eliminate) ÷ (pivot). Pivots can never be zero.
-- A zero in the pivot position: exchange with a lower row. No nonzero below either → the matrix is **singular**.
-- Result: an upper triangular system Ux = c, solved from the last equation up.
-- Work on the augmented matrix [A ∣ b] so the right side follows along.
-@ Consistency and the number of solutions | rank test | A system has a solution exactly when rank(A) = rank([A ∣ b]).
-- rank(A) < rank([A ∣ b]) → a row 0 = nonzero → **no solution**.
-- rank = number of unknowns n → **unique** solution.
-- rank < n → **infinitely many**, with n − r free variables.
-- Homogeneous Ax = 0 is always consistent; it has nonzero solutions exactly when r < n.
+@ Row picture and column picture | two views of \(Ax = b\) | Rows are lines or planes that meet at the answer; columns are vectors you mix to reach \(b\). | rowcol
+- Row picture: each equation is a line (2 unknowns) or a plane (3); the solution is the point where they all meet.
+- Column picture: \(x\,(\text{column }1) + y\,(\text{column }2) = b\); solving means finding the right mix of the columns.
+- \(Ax\) is always a combination of the columns of \(A\).
+@ Gaussian elimination | forward elimination + back substitution | Subtract multiples of the pivot row to clear the entries below each pivot, then solve from the bottom up. | matrix solve
+- A **pivot** is the first nonzero entry of a row after elimination; it is what you divide by.
+- Multiplier \(l_{ij} = \dfrac{\text{entry to eliminate}}{\text{pivot}}\). A pivot can never be zero.
+- A zero in the pivot position: swap with a lower row. No nonzero entry below either → the matrix is **singular** (not invertible).
+- Result: an upper triangular system \(Ux = c\), solved from the last equation up.
+- Work on the augmented matrix \([A \mid b]\) (\(A\) with \(b\) as an extra column) so the right side follows along.
+@ Consistency and the number of solutions | rank test | A system has a solution exactly when \(\operatorname{rank}(A) = \operatorname{rank}([A \mid b])\).
+- **Consistent** = has at least one solution. **Rank** = number of pivots.
+- \(\operatorname{rank}(A) \lt \operatorname{rank}([A \mid b])\) → a row reads \(0 = \text{nonzero}\) → **no solution**.
+- rank = number of unknowns \(n\) → **unique** solution.
+- rank \(\lt n\) → **infinitely many**, with \(n - r\) free variables.
+- Homogeneous \(Ax = 0\) (right side all zeros) is always consistent; it has nonzero solutions exactly when \(r \lt n\).
 - Parameter questions: reduce, then ask what value makes the last pivot (and the right side) zero.
-@ Elimination matrices and LU | A = LU | Elimination factors A into a lower triangular L of multipliers and an upper triangular U of pivots. | matrix lu
-- E_(21) subtracts l_(21) × row 1 from row 2; its inverse adds it back.
-- L has 1s on the diagonal and the multipliers l_(ij) below, with no further calculation.
-- A = LDU pulls the pivots into a diagonal D so both L and U have unit diagonals.
-- Row exchanges needed → PA = LU with a permutation matrix P.
-- Use: solve Lc = b forward, then Ux = c backward; cheap for many right-hand sides.
-- Symmetric A: LDU becomes LDLᵀ. Cost: about n³/3 to factor, n² per right side; computing A⁻¹ costs n³.
-@ Inverses and Gauss–Jordan | A⁻¹ | Reduce [A ∣ I] to [I ∣ A⁻¹]; the inverse exists exactly when A has n nonzero pivots. | matrix inv
-- A⁻¹A = AA⁻¹ = I; if it exists it is unique.
-- (AB)⁻¹ = B⁻¹A⁻¹ and (Aᵀ)⁻¹ = (A⁻¹)ᵀ.
-- 2 × 2: swap the diagonal, negate the off-diagonal, divide by ad − bc.
-- Invertible ⇔ det ≠ 0 ⇔ rank n ⇔ Ax = 0 only for x = 0 ⇔ independent columns.
-@ Rank and echelon forms | r | The rank is the number of pivots: the true size of the system. | matrix rref
-- Row echelon form: zeros below each pivot. **Reduced** (RREF): pivots are 1 with zeros above as well; RREF is unique.
+@ Elimination matrices and LU | \(A = LU\) | Elimination splits \(A\) into a **L**ower triangular \(L\) (the multipliers) times an **U**pper triangular \(U\) (the pivots). | matrix lu
+- \(E_{21}\) subtracts \(l_{21}\times\) row 1 from row 2; its inverse adds it back.
+- \(L\) has 1s on the diagonal and the multipliers \(l_{ij}\) below, with no further calculation.
+- \(A = LDU\) pulls the pivots into a diagonal \(D\) so both \(L\) and \(U\) have 1s on their diagonals.
+- Row exchanges needed → \(PA = LU\) with a permutation matrix \(P\) (the identity with rows swapped).
+- Use: solve \(Lc = b\) forward, then \(Ux = c\) backward; cheap for many right-hand sides.
+- Symmetric \(A\): \(LDU\) becomes \(LDL^T\). Cost: about \(n^3/3\) to factor, \(n^2\) per right side; computing \(A^{-1}\) costs \(n^3\).
+@ Inverses and Gauss–Jordan | \(A^{-1}\) | Reduce \([A \mid I]\) to \([I \mid A^{-1}]\); the inverse exists exactly when \(A\) has \(n\) nonzero pivots. | matrix inv
+- \(A^{-1}A = AA^{-1} = I\); if it exists it is unique.
+- \((AB)^{-1} = B^{-1}A^{-1}\) and \((A^T)^{-1} = (A^{-1})^T\).
+- 2 × 2: swap the diagonal, negate the off-diagonal, divide by \(ad - bc\).
+- Invertible ⇔ \(\det A \ne 0\) ⇔ rank \(n\) ⇔ \(Ax = 0\) only for \(x = 0\) ⇔ independent columns.
+@ Rank and echelon forms | \(r\) | The rank is the number of pivots: how many equations really count. | matrix rref
+- Row echelon form: zeros below each pivot (a staircase). **RREF** (**reduced row echelon form**): pivots are 1 with zeros above them as well; RREF is unique.
 - Rank = independent rows = independent columns = dimension of the column space.
-- Pivot columns ↔ basic variables; the other columns ↔ free variables.
-@ Vector spaces and subspaces | closed under + and scaling | A subspace contains every linear combination of its vectors, so it always contains 0.
-- Test: u + v and cu stay inside. A line or plane **through the origin** is a subspace; one that misses the origin is not.
-- Examples: Rⁿ, all 2 × 2 matrices, polynomials of degree ≤ n.
+- Pivot columns ↔ basic variables; the other columns ↔ free variables (you may choose them freely).
+@ Vector spaces and subspaces | closed under + and scaling | A subspace is a set of vectors that you can never leave by adding or scaling, so it always contains \(0\).
+- Test: \(u + v\) and \(cu\) stay inside. A line or plane **through the origin** is a subspace; one that misses the origin is not.
+- Examples: \(\R^n\), all 2 × 2 matrices, polynomials of degree \(\le n\).
 - The union of two subspaces is usually not a subspace; their intersection is.
 @ Independence, span, basis, dimension | the counting words | A basis is a set of independent vectors that span the space; the dimension is how many it has.
-- Independent: c₁v₁ + … + cₖvₖ = 0 only when every c = 0. Put the vectors in the columns of A: independent ⇔ N(A) = {0} ⇔ rank = k.
-- More than n vectors in Rⁿ are always dependent.
-- Span: all combinations. Basis: independent + spanning, so each vector has one and only one expansion.
-- Every basis of a space has the same number of vectors.
-@ The four fundamental subspaces | C(A), N(A), C(Aᵀ), N(Aᵀ) | Column space and left nullspace live in Rᵐ; row space and nullspace live in Rⁿ; their dimensions are r, m − r, r, n − r. | matrix four
-- C(A): all b for which Ax = b is solvable. Basis: the pivot columns **of A**.
-- N(A): all solutions of Ax = 0. Basis: one special solution per free variable.
-- C(Aᵀ): the row space. Basis: the nonzero rows of R (or the pivot rows).
-- N(Aᵀ): the left nullspace, solutions of Aᵀy = 0.
-- Rank–nullity: r + (n − r) = n.
-@ Complete solution of Ax = b | particular + nullspace | Every solution is one particular solution plus anything from the nullspace.
-- x_(p): set the free variables to 0 and solve for the pivot variables.
-- x_(n): combinations of the special solutions.
-- Full column rank (r = n): no free variables, 0 or 1 solution. Full row rank (r = m): a solution for every b.
+- **Independent**: no vector is a mix of the others, i.e. \(c_1v_1 + \dots + c_kv_k = 0\) only when every \(c = 0\). Put the vectors in the columns of \(A\): independent ⇔ \(N(A) = \{0\}\) ⇔ rank \(= k\).
+- More than \(n\) vectors in \(\R^n\) are always dependent.
+- **Span**: all combinations. **Basis**: independent + spanning, so each vector has exactly one expansion.
+- Every basis of a space has the same number of vectors: that number is the **dimension**.
+@ The four fundamental subspaces | \(C(A), N(A), C(A^T), N(A^T)\) | Column space and left nullspace live in \(\R^m\); row space and nullspace live in \(\R^n\); their dimensions are \(r, m - r, r, n - r\). | matrix four
+- \(C(A)\), the column space: all \(b\) for which \(Ax = b\) is solvable. Basis: the pivot columns **of \(A\)**.
+- \(N(A)\), the nullspace: all solutions of \(Ax = 0\). Basis: one special solution per free variable.
+- \(C(A^T)\), the row space: all combinations of the rows. Basis: the nonzero rows of \(R\) (or the pivot rows).
+- \(N(A^T)\), the left nullspace: solutions of \(A^Ty = 0\).
+- Rank–nullity: \(r + (n - r) = n\).
+@ Complete solution of \(Ax = b\) | particular + nullspace | Every solution is one particular solution plus anything from the nullspace.
+- \(x_p\): set the free variables to 0 and solve for the pivot variables.
+- \(x_n\): combinations of the special solutions. \(x = x_p + x_n\).
+- Full column rank (\(r = n\)): no free variables, 0 or 1 solution. Full row rank (\(r = m\)): a solution for every \(b\).
 ~ lacalc dim
-@ Linear transformations | T(cu + dv) = cT(u) + dT(v) | A linear transformation is fixed by what it does to a basis, and is multiplication by the matrix whose columns are those images. | lintrans
-- Must send 0 to 0. Shifts (x + a) and squares are not linear.
-- Standard matrix: A = [T(e₁) … T(eₙ)].
-- Rotation by θ: [cos θ, −sin θ; sin θ, cos θ]. Reflection in the y-axis: [−1, 0; 0, 1]. Projection onto the x-axis: [1, 0; 0, 0].
-- Kernel = nullspace of A; range = column space; rank + nullity = n.
-- One-to-one ⇔ kernel = {0}; onto ⇔ range = whole codomain.
-- Vectors needn't be columns: differentiation on polynomials has the matrix with 1, 2, …, n on the superdiagonal; integration has 1, 1/2, 1/3… on the subdiagonal.
-- Composition is multiplication, and order matters: rotate then project is PQ, project then rotate is QP.
-- Changing basis replaces A by S⁻¹AS: the matrix changes, the transformation doesn't.
+@ Linear transformations | \(T(cu + dv) = cT(u) + dT(v)\) | A linear transformation is a rule that respects adding and scaling; it is fixed by what it does to a basis, and equals multiplication by a matrix. | lintrans
+- Must send \(0\) to \(0\). Shifts (\(x + a\)) and squares are not linear.
+- Standard matrix: \(A = \begin{bmatrix} T(e_1) & \cdots & T(e_n) \end{bmatrix}\) (the images of the basis vectors as columns).
+- Rotation by \(\theta\): \(\begin{bmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{bmatrix}\). Reflection in the \(y\)-axis: \(\begin{bmatrix}-1&0\\0&1\end{bmatrix}\). Projection onto the \(x\)-axis: \(\begin{bmatrix}1&0\\0&0\end{bmatrix}\).
+- Kernel = nullspace of \(A\); range = column space; rank + nullity \(= n\).
+- **One-to-one** (no two inputs share an output) ⇔ kernel \(= \{0\}\); **onto** (every output is reached) ⇔ range = whole codomain.
+- Vectors needn't be columns: differentiation on polynomials has the matrix with \(1, 2, \dots, n\) on the superdiagonal; integration has \(1, \tfrac12, \tfrac13, \dots\) on the subdiagonal.
+- Composition is multiplication, and order matters: rotate then project is \(PQ\), project then rotate is \(QP\).
+- Changing basis replaces \(A\) by \(S^{-1}AS\): the matrix changes, the transformation doesn't.
 ## u1-sheet | Cheatsheet | rules and recipes
-### Solving Ax = b
+### Solving \(Ax = b\)
 | Situation | Test | Solutions
-| Inconsistent | rank(A) < rank([A ∣ b]) | None
-| Unique | rank(A) = rank([A ∣ b]) = n | Exactly one
-| Under-determined | rank(A) = rank([A ∣ b]) < n | Infinitely many, n − r parameters
-| Homogeneous Ax = 0 | Always consistent | Nonzero solutions iff r < n
-### The four subspaces of an m × n matrix of rank r
+| Inconsistent | \(\operatorname{rank}(A) \lt \operatorname{rank}([A \mid b])\) | None
+| Unique | \(\operatorname{rank}(A) = \operatorname{rank}([A \mid b]) = n\) | Exactly one
+| Under-determined | \(\operatorname{rank}(A) = \operatorname{rank}([A \mid b]) \lt n\) | Infinitely many, \(n - r\) parameters
+| Homogeneous \(Ax = 0\) | Always consistent | Nonzero solutions iff \(r \lt n\)
+### The four subspaces of an \(m \times n\) matrix of rank \(r\)
 | Subspace | Inside | Dimension | Basis from elimination
-| Column space C(A) | Rᵐ | r | Pivot columns of the original A
-| Nullspace N(A) | Rⁿ | n − r | Special solutions (one per free variable)
-| Row space C(Aᵀ) | Rⁿ | r | Nonzero rows of R
-| Left nullspace N(Aᵀ) | Rᵐ | m − r | Nullspace of Aᵀ
+| Column space \(C(A)\) | \(\R^m\) | \(r\) | Pivot columns of the original \(A\)
+| Nullspace \(N(A)\) | \(\R^n\) | \(n - r\) | Special solutions (one per free variable)
+| Row space \(C(A^T)\) | \(\R^n\) | \(r\) | Nonzero rows of \(R\)
+| Left nullspace \(N(A^T)\) | \(\R^m\) | \(m - r\) | Nullspace of \(A^T\)
 ### Facts MCQs turn on
 | Fact | Statement
-| Matrix multiplication | Associative, not commutative: AB ≠ BA in general
-| Transpose | (AB)ᵀ = BᵀAᵀ; (A + B)ᵀ = Aᵀ + Bᵀ
-| Inverse | (AB)⁻¹ = B⁻¹A⁻¹; exists iff n pivots
-| Symmetric | Aᵀ = A; AᵀA and AAᵀ are always symmetric
+| Matrix multiplication | Associative, not commutative: \(AB \ne BA\) in general
+| Transpose | \((AB)^T = B^TA^T\); \((A + B)^T = A^T + B^T\)
+| Inverse | \((AB)^{-1} = B^{-1}A^{-1}\); exists iff \(n\) pivots
+| Symmetric | \(A^T = A\); \(A^TA\) and \(AA^T\) are always symmetric
 | Determinant | Product of the pivots, sign flipped for each row exchange
-| Rank bounds | r ≤ min(m, n); rank(AB) ≤ min(rank A, rank B)
-| Independence | Columns independent ⇔ N(A) = {0} ⇔ r = n
-| Dimension of Rⁿ | n; any n independent vectors in Rⁿ form a basis
-| Subspace test | Contains 0, closed under addition and scalar multiplication
-| Elimination cost | About n³/3 multiplications for A, n² for each right side
-$ 2 × 2 inverse | [a b; c d]⁻¹ = 1/(ad − bc) · [d −b; −c a]
-$ LU with multipliers | A = LU, L = unit lower triangular with l_(ij) = (entry) ÷ (pivot) ;; A = LDU, D = diag(pivots)
-$ One-sided inverses, full rank | right inverse Aᵀ(AAᵀ)⁻¹ when r = m ;; left inverse (AᵀA)⁻¹Aᵀ when r = n
-$ Standard matrices | Rotation θ: [cos θ −sin θ; sin θ cos θ] ;; Reflection in line at angle θ: [cos 2θ sin 2θ; sin 2θ −cos 2θ] ;; Projection onto the line through a: aaᵀ / aᵀa
+| Rank bounds | \(r \le \min(m, n)\); \(\operatorname{rank}(AB) \le \min(\operatorname{rank} A, \operatorname{rank} B)\)
+| Independence | Columns independent ⇔ \(N(A) = \{0\}\) ⇔ \(r = n\)
+| Dimension of \(\R^n\) | \(n\); any \(n\) independent vectors in \(\R^n\) form a basis
+| Subspace test | Contains \(0\), closed under addition and scalar multiplication
+| Elimination cost | About \(n^3/3\) multiplications for \(A\), \(n^2\) for each right side
+$ 2 × 2 inverse | \(\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1} = \dfrac{1}{ad - bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}\)
+$ LU with multipliers | \(A = LU\), \(L\) = unit lower triangular with \(l_{ij} = \text{entry} \div \text{pivot}\) ;; \(A = LDU\), \(D = \operatorname{diag}(\text{pivots})\)
+$ One-sided inverses, full rank | right inverse \(A^T(AA^T)^{-1}\) when \(r = m\) ;; left inverse \((A^TA)^{-1}A^T\) when \(r = n\)
+$ Standard matrices | Rotation by \(\theta\): \(\begin{bmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{bmatrix}\) ;; Reflection in the line at angle \(\theta\): \(\begin{bmatrix}\cos2\theta&\sin2\theta\\ \sin2\theta&-\cos2\theta\end{bmatrix}\) ;; Projection onto the line through \(a\): \(\dfrac{aa^T}{a^Ta}\)
 ~ matrix rref
 === u2 | Unit 2 — reference | Orthogonality and matrix decompositions
 ## u2-take | Key takeaways | from the slides and notes
 > One card per topic, in the order the unit teaches them.
-@ Dot product, length and angle | xᵀy | The dot product measures length and angle: zero means perpendicular. | lacalc dot
-- ‖x‖ = √(xᵀx). Unit vector: x / ‖x‖.
-- cos θ = xᵀy / (‖x‖‖y‖).
-- Schwarz inequality |xᵀy| ≤ ‖x‖‖y‖; triangle inequality ‖x + y‖ ≤ ‖x‖ + ‖y‖.
-- Other norms: ‖x‖₁ = Σ|xᵢ|, ‖x‖_∞ = max |xᵢ|.
+@ Dot product, length and angle | \(x^Ty\) | The dot product (multiply matching entries, then add) measures length and angle: zero means perpendicular. | lacalc dot
+- \(\lVert x\rVert = \sqrt{x^Tx}\). Unit vector (length 1): \(x / \lVert x\rVert\).
+- \(\cos\theta = \dfrac{x^Ty}{\lVert x\rVert\,\lVert y\rVert}\).
+- Schwarz inequality \(\lvert x^Ty\rvert \le \lVert x\rVert\,\lVert y\rVert\); triangle inequality \(\lVert x + y\rVert \le \lVert x\rVert + \lVert y\rVert\).
+- Other norms: \(\lVert x\rVert_1 = \sum \lvert x_i\rvert\), \(\lVert x\rVert_\infty = \max \lvert x_i\rvert\).
 @ Orthogonal subspaces | fundamental theorem, part 2 | The row space is perpendicular to the nullspace, and the column space to the left nullspace.
-- Ax = 0 says every row is perpendicular to x.
-- They are orthogonal **complements**: N(A) contains every vector perpendicular to the row space, and dimensions add to n.
-- Every x splits uniquely as x = x_(row) + x_(null).
-- A vector orthogonal to the row space: solve Ax = 0. Orthogonal to the column space: solve Aᵀy = 0.
-@ Projection onto a line | p = (aᵀb / aᵀa) a | The projection of b onto a is the multiple of a closest to b; the error is perpendicular to a. | proj
-- x̂ = aᵀb / aᵀa; p = x̂a; e = b − p with aᵀe = 0.
-- Projection matrix P = aaᵀ / aᵀa: symmetric, P² = P, rank 1.
-- I − P projects onto the perpendicular space.
-@ Projection onto a subspace | P = A(AᵀA)⁻¹Aᵀ | Project b onto the column space of A by solving the normal equations.
-- Aᵀ(b − Ax̂) = 0 → AᵀAx̂ = Aᵀb.
-- p = Ax̂ = Pb with P = A(AᵀA)⁻¹Aᵀ; again Pᵀ = P and P² = P.
-- AᵀA is invertible exactly when A has independent columns.
-- If b is already in C(A), Pb = b; if b is perpendicular to C(A), Pb = 0.
-@ Least squares | AᵀAx̂ = Aᵀb | When Ax = b has no solution, x̂ minimises ‖Ax − b‖²; fitting a line is the standard example. | lsq
-- Fit b = C + Dt: columns of A are (1, 1, …, 1) and (t₁, …, tₘ).
-- Normal equations: [m, Σt; Σt, Σt²][C; D] = [Σb; Σtb].
-- The error e = b − Ax̂ is perpendicular to the column space; ‖e‖² is the minimum.
-- Weighted least squares with weight matrix W: AᵀWA x_(w) = AᵀWb.
-- With orthonormal columns (A = QR) it reduces to Rx̂ = Qᵀb, with no AᵀA to form.
-@ Orthonormal bases and orthogonal matrices | QᵀQ = I | Orthonormal columns make every formula simple: Qᵀ replaces the inverse.
-- qᵢᵀqⱼ = 0 for i ≠ j and 1 for i = j.
-- Square Q: Qᵀ = Q⁻¹; Q preserves lengths and angles, ‖Qx‖ = ‖x‖. Rotations, reflections, permutations.
-- Projection onto C(Q): P = QQᵀ; least squares: x̂ = Qᵀb.
-- Expansion in an orthonormal basis: b = Σ (qᵢᵀb) qᵢ.
-@ Gram–Schmidt and A = QR | orthogonalise | Subtract from each vector its projections onto the earlier ones, then normalise. | gs
-- A = a; B = b − (Aᵀb / AᵀA)A; C = c − (Aᵀc / AᵀA)A − (Bᵀc / BᵀB)B.
-- qᵢ = (vector) / (its length).
-- A = QR with R = QᵀA upper triangular; its diagonal holds the lengths ‖A‖, ‖B‖, ‖C‖.
-- Least squares then becomes Rx̂ = Qᵀb.
-@ Eigenvalues and eigenvectors | Ax = λx | An eigenvector keeps its direction under A; the eigenvalue is the stretch factor. | eig
-- Solve det(A − λI) = 0 for λ, then (A − λI)x = 0 for x.
-- Sum of eigenvalues = trace; product = determinant.
-- Triangular matrix: eigenvalues are the diagonal entries.
-- A + cI shifts every eigenvalue by c, with the same eigenvectors; A² has λ²; A⁻¹ has 1/λ.
-- **Cayley–Hamilton**: every matrix satisfies its own characteristic equation, which gives A⁻¹ and high powers directly.
-- Singular ⇔ λ = 0 is an eigenvalue. Projection: λ = 1, 0. Reflection: λ = 1, −1. Rotation: complex.
-@ Diagonalisation | A = SΛS⁻¹ | With n independent eigenvectors in the columns of S, A becomes diagonal, and powers become easy.
-- Aᵏ = SΛᵏS⁻¹; Aᵏ → 0 when every |λ| < 1.
+- \(Ax = 0\) says every row is perpendicular to \(x\).
+- They are orthogonal **complements**: \(N(A)\) contains every vector perpendicular to the row space, and the dimensions add to \(n\).
+- Every \(x\) splits uniquely as \(x = x_{\text{row}} + x_{\text{null}}\).
+- A vector orthogonal to the row space: solve \(Ax = 0\). Orthogonal to the column space: solve \(A^Ty = 0\).
+@ Projection onto a line | \(p = \frac{a^Tb}{a^Ta}\,a\) | The projection of \(b\) onto \(a\) is the multiple of \(a\) closest to \(b\) (its "shadow"); the error is perpendicular to \(a\). | proj
+- \(\hat x = \dfrac{a^Tb}{a^Ta}\); \(p = \hat x a\); \(e = b - p\) with \(a^Te = 0\).
+- Projection matrix \(P = \dfrac{aa^T}{a^Ta}\): symmetric, \(P^2 = P\), rank 1.
+- \(I - P\) projects onto the perpendicular space.
+@ Projection onto a subspace | \(P = A(A^TA)^{-1}A^T\) | Project \(b\) onto the column space of \(A\) by solving the normal equations.
+- \(A^T(b - A\hat x) = 0\) → \(A^TA\hat x = A^Tb\) (the **normal equations**).
+- \(p = A\hat x = Pb\) with \(P = A(A^TA)^{-1}A^T\); again \(P^T = P\) and \(P^2 = P\).
+- \(A^TA\) is invertible exactly when \(A\) has independent columns.
+- If \(b\) is already in \(C(A)\), \(Pb = b\); if \(b\) is perpendicular to \(C(A)\), \(Pb = 0\).
+@ Least squares | \(A^TA\hat x = A^Tb\) | When \(Ax = b\) has no solution, \(\hat x\) makes the total squared error \(\lVert Ax - b\rVert^2\) as small as possible; fitting a line is the standard example. | lsq
+- Fit \(b = C + Dt\): the columns of \(A\) are \((1, 1, \dots, 1)\) and \((t_1, \dots, t_m)\).
+- Normal equations: \(\begin{bmatrix} m & \sum t\\ \sum t & \sum t^2\end{bmatrix}\begin{bmatrix}C\\D\end{bmatrix} = \begin{bmatrix}\sum b\\ \sum tb\end{bmatrix}\).
+- The error \(e = b - A\hat x\) is perpendicular to the column space; \(\lVert e\rVert^2\) is the minimum.
+- Weighted least squares with weight matrix \(W\): \(A^TWA\,\hat x_W = A^TWb\).
+- With orthonormal columns (\(A = QR\)) it reduces to \(R\hat x = Q^Tb\), with no \(A^TA\) to form.
+@ Orthonormal bases and orthogonal matrices | \(Q^TQ = I\) | **Orthonormal** = perpendicular to each other and of length 1; such columns make every formula simple, because \(Q^T\) replaces the inverse.
+- \(q_i^Tq_j = 0\) for \(i \ne j\) and \(1\) for \(i = j\).
+- Square \(Q\): \(Q^T = Q^{-1}\); \(Q\) preserves lengths and angles, \(\lVert Qx\rVert = \lVert x\rVert\). Rotations, reflections, permutations.
+- Projection onto \(C(Q)\): \(P = QQ^T\); least squares: \(\hat x = Q^Tb\).
+- Expansion in an orthonormal basis: \(b = \sum (q_i^Tb)\,q_i\).
+@ Gram–Schmidt and \(A = QR\) | orthogonalise | Turn any independent vectors into orthonormal ones: subtract from each its projections onto the earlier ones, then divide by its length. | gs
+- \(A = a\); \(B = b - \dfrac{A^Tb}{A^TA}A\); \(C = c - \dfrac{A^Tc}{A^TA}A - \dfrac{B^Tc}{B^TB}B\).
+- \(q_i = \dfrac{\text{vector}}{\text{its length}}\).
+- \(A = QR\) with \(R = Q^TA\) upper triangular; its diagonal holds the lengths \(\lVert A\rVert, \lVert B\rVert, \lVert C\rVert\).
+- Least squares then becomes \(R\hat x = Q^Tb\).
+@ Eigenvalues and eigenvectors | \(Ax = \lambda x\) | An eigenvector keeps its direction when multiplied by \(A\); the eigenvalue \(\lambda\) is how much it is stretched. | eig
+- Solve \(\det(A - \lambda I) = 0\) (the **characteristic equation**) for \(\lambda\), then \((A - \lambda I)x = 0\) for \(x\).
+- Sum of eigenvalues = trace (sum of the diagonal); product = determinant.
+- Triangular matrix: the eigenvalues are the diagonal entries.
+- \(A + cI\) shifts every eigenvalue by \(c\), with the same eigenvectors; \(A^2\) has \(\lambda^2\); \(A^{-1}\) has \(1/\lambda\).
+- **Cayley–Hamilton**: every matrix satisfies its own characteristic equation, which gives \(A^{-1}\) and high powers directly.
+- Singular ⇔ \(\lambda = 0\) is an eigenvalue. Projection: \(\lambda = 1, 0\). Reflection: \(\lambda = 1, -1\). Rotation: complex.
+@ Diagonalisation | \(A = S\Lambda S^{-1}\) | With \(n\) independent eigenvectors in the columns of \(S\), \(A\) becomes the diagonal matrix \(\Lambda\) of eigenvalues, and powers become easy.
+- \(A^k = S\Lambda^kS^{-1}\); \(A^k \to 0\) when every \(\lvert\lambda\rvert \lt 1\).
 - Distinct eigenvalues guarantee independent eigenvectors.
-- A repeated eigenvalue may be short of eigenvectors: then A is not diagonalisable (e.g. [1, 1; 0, 1]).
-- Algebraic multiplicity (repeats as a root) ≥ geometric multiplicity (independent eigenvectors).
-@ Symmetric matrices | A = QΛQᵀ | A real symmetric matrix has real eigenvalues and orthonormal eigenvectors.
-- Spectral theorem: A = QΛQᵀ = Σ λᵢqᵢqᵢᵀ.
+- A repeated eigenvalue may be short of eigenvectors: then \(A\) is not diagonalisable (e.g. \(\begin{bmatrix}1&1\\0&1\end{bmatrix}\)).
+- Algebraic multiplicity (how often \(\lambda\) repeats as a root) \(\ge\) geometric multiplicity (how many independent eigenvectors it has).
+@ Symmetric matrices | \(A = Q\Lambda Q^T\) | A real symmetric matrix (\(A^T = A\)) has real eigenvalues and orthonormal eigenvectors.
+- Spectral theorem: \(A = Q\Lambda Q^T = \sum \lambda_i q_iq_i^T\).
 - Eigenvectors for different eigenvalues are automatically perpendicular.
 - The signs of the pivots match the signs of the eigenvalues.
-@ Positive definite matrices | xᵀAx > 0 | A symmetric matrix is positive definite when its quadratic form is positive for every nonzero x; five tests agree. | posdef
-- All eigenvalues > 0 · all pivots > 0 · all leading principal minors > 0 · xᵀAx > 0 · A = RᵀR with independent columns.
-- 2 × 2 [a, b; b, c]: a > 0 and ac − b² > 0.
-- Semidefinite: ≥ 0 allowed. Negative definite: −A is positive definite (minors alternate in sign). Indefinite: eigenvalues of both signs, a saddle.
-- AᵀA is always positive semidefinite, and definite when A has independent columns.
+@ Positive definite matrices | \(x^TAx \gt 0\) | A symmetric matrix is positive definite when \(x^TAx\) is positive for every nonzero \(x\); five tests agree. | posdef
+- All eigenvalues \(\gt 0\) · all pivots \(\gt 0\) · all leading principal minors (top-left determinants) \(\gt 0\) · \(x^TAx \gt 0\) · \(A = R^TR\) with independent columns.
+- 2 × 2 \(\begin{bmatrix}a&b\\b&c\end{bmatrix}\): \(a \gt 0\) and \(ac - b^2 \gt 0\).
+- Semidefinite: \(\ge 0\) allowed. Negative definite: \(-A\) is positive definite (minors alternate in sign). Indefinite: eigenvalues of both signs, a saddle.
+- \(A^TA\) is always positive semidefinite, and definite when \(A\) has independent columns.
 - Positive definite second-derivative matrix → a minimum.
-@ Covariance matrix | S = XᵀX / (n − 1) | Centre the data; the covariance matrix holds variances on the diagonal and covariances off it.
+@ Covariance matrix | \(S = \frac{X^TX}{n-1}\) | Centre the data (subtract each column's mean); the covariance matrix holds variances on the diagonal and covariances off it.
 - Symmetric and positive semidefinite.
-- Total variance = trace(S) = sum of the eigenvalues.
-- Correlation = covariance ÷ (product of standard deviations).
-@ Singular value decomposition | A = UΣVᵀ | Every matrix is (rotation)(stretch)(rotation): orthonormal bases for all four subspaces at once. | svd
-- σᵢ² are the eigenvalues of AᵀA (and of AAᵀ); V holds eigenvectors of AᵀA, U those of AAᵀ.
-- Avᵢ = σᵢuᵢ. The number of nonzero σ is the rank.
-- v₁…vᵣ: row space; vᵣ₊₁…vₙ: nullspace; u₁…uᵣ: column space; the rest of U: left nullspace.
-- A = σ₁u₁v₁ᵀ + … + σᵣuᵣvᵣᵀ; keeping the largest terms gives the best low-rank approximation.
-- For symmetric positive definite A, the SVD is the same as QΛQᵀ.
-@ SVD: reduced form, pseudoinverse, conditioning | what the factors are used for | Keep only the r nonzero singular values; they give the best low-rank approximation, the condition number and the pseudoinverse.
-- Reduced SVD: U is m × r, Σ is r × r, V is n × r. Storing rank k costs k(m + n + 1) numbers.
-- Truncating to rank k is the best rank-k approximation; the squared error is the sum of the discarded σᵢ².
-- Condition number = σ_max / σ_min. Counting σ above a tolerance gives the effective rank.
-- Polar form A = QS: an orthogonal Q times a symmetric positive semidefinite S, with S² = AᵀA.
-- Pseudoinverse A⁺ = VΣ⁺Uᵀ (invert the nonzero σ): x⁺ = A⁺b is the shortest least-squares solution.
-@ Principal component analysis | directions of greatest variance | The principal components are the eigenvectors of the covariance matrix, ranked by eigenvalue. | pca
-- Steps: centre the data → covariance matrix → eigenvalues and eigenvectors → keep the top k → project.
-- Variance explained by PCᵢ = λᵢ / Σλ.
-- Equivalent to the SVD of the centred data matrix: PCs are the v's, and σᵢ² / (n − 1) = λᵢ.
-- Fix the layout first: samples in rows → centre the columns and read directions from V.
-- Standardise when features have different units. Keep the smallest k that reaches the variance target (90%, 95%).
-- When the covariance matrix is too large, use the small matrix: PPᵀ and PᵀP share their nonzero eigenvalues, and v = Pu converts eigenvectors.
-- Selection keeps original features; extraction (PCA) builds new ones. PCA ignores labels; LDA uses them.
+- Total variance = \(\operatorname{trace}(S)\) = sum of the eigenvalues.
+- Correlation = covariance ÷ (product of the standard deviations).
+@ Singular value decomposition | \(A = U\Sigma V^T\) | The **SVD** writes every matrix as (rotation)(stretch)(rotation), giving orthonormal bases for all four subspaces at once. | svd
+- \(\sigma_i^2\) are the eigenvalues of \(A^TA\) (and of \(AA^T\)); \(V\) holds eigenvectors of \(A^TA\), \(U\) those of \(AA^T\).
+- \(Av_i = \sigma_iu_i\). The number of nonzero \(\sigma\) is the rank.
+- \(v_1 \dots v_r\): row space; \(v_{r+1} \dots v_n\): nullspace; \(u_1 \dots u_r\): column space; the rest of \(U\): left nullspace.
+- \(A = \sigma_1u_1v_1^T + \dots + \sigma_ru_rv_r^T\); keeping the largest terms gives the best low-rank approximation.
+- For symmetric positive definite \(A\), the SVD is the same as \(Q\Lambda Q^T\).
+@ SVD: reduced form, pseudoinverse, conditioning | what the factors are used for | Keep only the \(r\) nonzero singular values; they give the best low-rank approximation, the condition number and the pseudoinverse.
+- Reduced SVD: \(U\) is \(m \times r\), \(\Sigma\) is \(r \times r\), \(V\) is \(n \times r\). Storing rank \(k\) costs \(k(m + n + 1)\) numbers.
+- Truncating to rank \(k\) is the best rank-\(k\) approximation; the squared error is the sum of the discarded \(\sigma_i^2\).
+- Condition number \(= \sigma_{\max} / \sigma_{\min}\) (large = sensitive to small errors). Counting \(\sigma\) above a tolerance gives the effective rank.
+- Polar form \(A = QS\): an orthogonal \(Q\) times a symmetric positive semidefinite \(S\), with \(S^2 = A^TA\).
+- Pseudoinverse \(A^+ = V\Sigma^+U^T\) (invert the nonzero \(\sigma\)): \(x^+ = A^+b\) is the shortest least-squares solution.
+@ Principal component analysis | directions of greatest variance | **PCA** finds the directions in which the data spread most: the eigenvectors of the covariance matrix, ranked by eigenvalue. | pca
+- Steps: centre the data → covariance matrix → eigenvalues and eigenvectors → keep the top \(k\) → project.
+- Variance explained by \(\text{PC}_i = \lambda_i / \sum\lambda\).
+- Equivalent to the SVD of the centred data matrix: the PCs are the \(v\)'s, and \(\sigma_i^2 / (n - 1) = \lambda_i\).
+- Fix the layout first: samples in rows → centre the columns and read directions from \(V\).
+- Standardise when features have different units. Keep the smallest \(k\) that reaches the variance target (90%, 95%).
+- When the covariance matrix is too large, use the small matrix: \(PP^T\) and \(P^TP\) share their nonzero eigenvalues, and \(v = Pu\) converts eigenvectors.
+- Selection keeps original features; extraction (PCA) builds new ones. PCA ignores labels; **LDA** (**linear discriminant analysis**) uses them.
 ## u2-sheet | Cheatsheet | formulas and recipes
-$ Projection onto a line | x̂ = aᵀb / aᵀa ;; p = x̂a ;; P = aaᵀ / aᵀa
-$ Projection onto C(A) | AᵀAx̂ = Aᵀb ;; p = Ax̂ ;; P = A(AᵀA)⁻¹Aᵀ ;; e = b − p ⟂ C(A)
-$ Line fit b = C + Dt | m·C + (Σt)·D = Σb ;; (Σt)·C + (Σt²)·D = Σtb
-$ Gram–Schmidt | B = b − (Aᵀb / AᵀA)A ;; C = c − (Aᵀc / AᵀA)A − (Bᵀc / BᵀB)B ;; q = v / ‖v‖
-$ 2 × 2 eigenvalues | λ² − (trace)λ + det = 0 ;; λ₁ + λ₂ = a + d, λ₁λ₂ = ad − bc
-$ Covariance | Cov(X, Y) = Σ(xᵢ − x̄)(yᵢ − ȳ) / (n − 1) ;; S = YᵀY / (n − 1) for centred data Y ;; ρ = Cov(X, Y) / (σ_X σ_Y)
-$ Low-rank approximation | A_(k) = σ₁u₁v₁ᵀ + … + σ_(k)u_(k)v_(k)ᵀ ;; error² = σ_(k+1)² + … + σ_(r)² ;; A⁺ = VΣ⁺Uᵀ
-$ Factorisations | A = LU (elimination) ;; A = QR (Gram–Schmidt) ;; A = SΛS⁻¹ (eigenvectors) ;; A = QΛQᵀ (symmetric) ;; A = UΣVᵀ (any matrix)
+$ Projection onto a line | \(\hat x = \dfrac{a^Tb}{a^Ta}\) ;; \(p = \hat x a\) ;; \(P = \dfrac{aa^T}{a^Ta}\)
+$ Projection onto \(C(A)\) | \(A^TA\hat x = A^Tb\) ;; \(p = A\hat x\) ;; \(P = A(A^TA)^{-1}A^T\) ;; \(e = b - p \perp C(A)\)
+$ Line fit \(b = C + Dt\) | \(mC + (\sum t)D = \sum b\) ;; \((\sum t)C + (\sum t^2)D = \sum tb\)
+$ Gram–Schmidt | \(B = b - \dfrac{A^Tb}{A^TA}A\) ;; \(C = c - \dfrac{A^Tc}{A^TA}A - \dfrac{B^Tc}{B^TB}B\) ;; \(q = v / \lVert v\rVert\)
+$ 2 × 2 eigenvalues | \(\lambda^2 - (\operatorname{trace})\lambda + \det = 0\) ;; \(\lambda_1 + \lambda_2 = a + d\), \(\lambda_1\lambda_2 = ad - bc\)
+$ Covariance | \(\operatorname{Cov}(X, Y) = \dfrac{\sum(x_i - \bar x)(y_i - \bar y)}{n - 1}\) ;; \(S = \dfrac{Y^TY}{n - 1}\) for centred data \(Y\) ;; \(\rho = \dfrac{\operatorname{Cov}(X, Y)}{\sigma_X\sigma_Y}\)
+$ Low-rank approximation | \(A_k = \sigma_1u_1v_1^T + \dots + \sigma_ku_kv_k^T\) ;; \(\text{error}^2 = \sigma_{k+1}^2 + \dots + \sigma_r^2\) ;; \(A^+ = V\Sigma^+U^T\)
+$ Factorisations | \(A = LU\) (elimination) ;; \(A = QR\) (Gram–Schmidt) ;; \(A = S\Lambda S^{-1}\) (eigenvectors) ;; \(A = Q\Lambda Q^T\) (symmetric) ;; \(A = U\Sigma V^T\) (any matrix)
 ### Which matrix has which eigenvalues
 | Matrix | Eigenvalues | Eigenvectors
 | Symmetric | Real | Orthogonal
-| Orthogonal Q | |λ| = 1 | Orthogonal
-| Projection P | 1 and 0 | Column space; nullspace
-| Reflection | 1 and −1 |
-| Triangular | Diagonal entries |
-| Positive definite | All > 0 | Orthogonal
+| Orthogonal \(Q\) | \(\lvert\lambda\rvert = 1\) | Orthogonal
+| Projection \(P\) | 1 and 0 | Column space; nullspace
+| Reflection | 1 and −1 | Mirror line; perpendicular direction
+| Triangular | Diagonal entries | —
+| Positive definite | All \(\gt 0\) | Orthogonal
 | Singular | At least one 0 | Nullspace
-| A + cI | λ + c | Unchanged
-| Aᵏ, A⁻¹ | λᵏ, 1/λ | Unchanged
-### Definiteness tests for symmetric A
+| \(A + cI\) | \(\lambda + c\) | Unchanged
+| \(A^k\), \(A^{-1}\) | \(\lambda^k\), \(1/\lambda\) | Unchanged
+### Definiteness tests for symmetric \(A\)
 | Type | Eigenvalues | Leading principal minors | Pivots
-| Positive definite | All > 0 | All > 0 | All > 0
-| Positive semidefinite | All ≥ 0 | All principal minors ≥ 0 | ≥ 0
-| Negative definite | All < 0 | Signs −, +, −, … | All < 0
+| Positive definite | All \(\gt 0\) | All \(\gt 0\) | All \(\gt 0\)
+| Positive semidefinite | All \(\ge 0\) | All principal minors \(\ge 0\) | \(\ge 0\)
+| Negative definite | All \(\lt 0\) | Signs \(-, +, -, \dots\) | All \(\lt 0\)
 | Indefinite | Both signs | Neither pattern | Both signs
 ### SVD recipe
 | Step | Do
-| 1 | Form AᵀA and find its eigenvalues λ₁ ≥ λ₂ ≥ … ≥ 0
-| 2 | σᵢ = √λᵢ; put them on the diagonal of Σ (same shape as A)
-| 3 | Unit eigenvectors of AᵀA → columns of V
-| 4 | uᵢ = Avᵢ / σᵢ for each nonzero σᵢ; complete U with an orthonormal basis of N(Aᵀ)
-| 5 | Check: A = UΣVᵀ
+| 1 | Form \(A^TA\) and find its eigenvalues \(\lambda_1 \ge \lambda_2 \ge \dots \ge 0\)
+| 2 | \(\sigma_i = \sqrt{\lambda_i}\); put them on the diagonal of \(\Sigma\) (same shape as \(A\))
+| 3 | Unit eigenvectors of \(A^TA\) → columns of \(V\)
+| 4 | \(u_i = Av_i / \sigma_i\) for each nonzero \(\sigma_i\); complete \(U\) with an orthonormal basis of \(N(A^T)\)
+| 5 | Check: \(A = U\Sigma V^T\)
 ~ matrix four
 === cw1 | Unit 1 — official questions | Class-work problems 1–31 (HW marks the homework parts), then the 27 Unit 1 FAQs (most-asked PYQs), all with worked solutions
 %%OLD:cw1%%

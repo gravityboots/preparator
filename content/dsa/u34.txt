@@ -11,19 +11,22 @@ FOOT: Built from the Unit 3 and Unit 4 combined notes. The MCQs are new, written
 > One card per topic, in the order the notes teach them.
 @ Trees | Tree | A connected graph with no cycles: n nodes always have n − 1 edges.
 - Root, parent, child, sibling, leaf, internal node, ancestor, descendant, subtree.
-- Degree of a node = number of children. Depth = edges from the root. Height = longest path down to a leaf.
-- General-tree ADT: root, parent, children, is_leaf, is_root, size.
+- Degree of a node = number of children.
+- Depth = edges from the root.
+- Height = longest path down to a leaf.
+- General-tree ADT (abstract data type): root, parent, children, is_leaf, is_root, size.
 @ Binary tree | Binary tree | Empty, or a root with a left and a right binary subtree; left and right are distinct.
 - The definition is recursive, so every function is too: handle NULL, then recurse on both sides.
 - A tree with only a left child differs from one with only a right child.
 @ Traversals | Binary tree | Preorder is root-left-right, inorder left-root-right, postorder left-right-root. | trav
 - Notes' tree A(B(D, E), C(–, F)): inorder D B E A C F, preorder A B D E C F, postorder D E B F C A.
-- Inorder of a BST is sorted.
+- Inorder of a BST (binary search tree) is sorted.
 - Postorder suits freeing (children before the parent) and evaluating expressions.
 - Preorder suits copying a tree.
 @ BST with dynamic nodes | BST | Smaller keys go left and the rest right, so search, insert and delete each follow one root-to-leaf path. | bst
 - `tree_t` holds only `root`; `node_t` holds `key`, `left`, `right`.
-- Insert is recursive and returns the subtree root: `root = insert_recursive(root, temp)`. A new key always becomes a **leaf**. Keys **≥** go right.
+- Insert is recursive and returns the subtree root: `root = insert_recursive(root, temp)`. A new key always becomes a **leaf**.
+- Keys **≥** go right.
 - Cost is proportional to the height: about log₂n when bushy, n when skewed (sorted input).
 - deinit frees in **postorder**; disp prints in **inorder**.
 @ Deleting from a BST | BST | Leaf: unlink. One child: the child moves up. Two children: copy the inorder successor, then delete that node.
@@ -31,16 +34,19 @@ FOOT: Built from the Unit 3 and Unit 4 combined notes. The MCQs are new, written
 - The fourth case in the notes: the node is the root, so `root` itself must be updated.
 - Try it in the BST card above: delete 50 from 50, 30, 70, 20, 40, 60, 80 and the root becomes 60.
 @ Counting, comparing, copying | BST | Every one is the same recursion: answer for NULL, then combine left and right.
-- Count nodes: 1 + count(left) + count(right). Count leaves: 1 if both children are NULL.
+- Count nodes: 1 + count(left) + count(right).
+- Count leaves: 1 if both children are NULL.
 - are_same: both NULL → true; one NULL → false; keys equal and both subtrees the same.
 - copy: new node (preorder), then copy left and copy right.
 - search returns a **node pointer**, or NULL.
 @ One traversal is not enough | Reconstruction | Inorder plus preorder, or inorder plus postorder, fixes a binary tree; a single traversal does not. | rebuild
 - Inorder A B C alone fits **5** different 3-node trees.
-- Root = last of postorder (or first of preorder). Find it in inorder: everything left of it is the left subtree.
+- Root = last of postorder (or first of preorder).
+- Find it in inorder: everything left of it is the left subtree.
 - Preorder + postorder cannot separate left from right when a node has one child.
 @ Array representations | Binary tree | Level order in an array: children of i are at 2i + 1 and 2i + 2 (0-based) or 2i and 2i + 1 (1-based). | arrtree
-- No pointers, parent found by arithmetic. Ideal for **complete** trees; a skewed tree wastes most slots.
+- No pointers, parent found by arithmetic.
+- Ideal for **complete** trees; a skewed tree wastes most slots.
 - Second scheme in the notes: an array of nodes with **left and right indices**, −1 for none, plus `root` and `count` (MAXSIZE 200).
 @ Expression tree | Application of trees | Leaves are operands, internal nodes operators; build it from postfix with a stack of node pointers. | exptree
 - Operand: make a node, push its pointer.
@@ -52,22 +58,31 @@ FOOT: Built from the Unit 3 and Unit 4 combined notes. The MCQs are new, written
 - Inorder with **no recursion and no stack**: go to the leftmost node; then follow a thread, or go right and leftmost again.
 - Insert must hand its thread on to the new leaf.
 @ Heap | Heap | A complete binary tree where every parent dominates its children; it lives in an array. | heap
-- **Max-heap**: parent ≥ children, so the maximum is at the root. Only parent–child order is fixed; siblings are unordered.
+- **Max-heap**: parent ≥ children, so the maximum is at the root.
+- Only parent–child order is fixed; siblings are unordered.
 - 1-based array: children 2i and 2i + 1, parent i / 2.
-- **Insert**: add at the end, sift **up**. **Delete max**: move the last element to the root, heapify **down** towards the larger child.
+- **Insert**: add at the end, sift **up**.
+- **Delete max**: move the last element to the root, heapify **down** towards the larger child.
 - Each takes at most log₂n steps. peek is immediate.
 @ Building a heap and heapsort | Heap | Bottom-up: heapify every parent from index n/2 back to 1.
 - Leaves are already heaps, so half the nodes need no work; cheaper than n separate inserts.
 - A heap is the natural **priority queue**: build it by composition around the heap.
-- Heapsort: delete max repeatedly. Efficient, but jumps around the array (not cache friendly), so libraries prefer other sorts.
+- Heapsort: delete max repeatedly.
+- Efficient, but jumps around the array (not cache friendly), so libraries prefer other sorts.
 @ AVL tree | Balanced BST | A BST where every node's balance factor, height(left) − height(right), stays in {−1, 0, 1}. | avl
 - After a BST insert, walk back up; the first node with factor ±2 is rotated.
-- **LL** → right rotation. **RR** → left rotation. **LR** → left then right. **RL** → right then left.
+- **LL** → right rotation.
+- **RR** → left rotation.
+- **LR** → left then right.
+- **RL** → right then left.
 - 30, 20, 10 is LL; 10, 20, 30 is RR; 30, 10, 20 is LR; 10, 30, 20 is RL. In each the middle key, 20, ends up as the root.
-- Rotations keep the **inorder** sequence. Height stays about log₂n.
+- Rotations keep the **inorder** sequence.
+- Height stays about log₂n.
 - Libraries mostly use red-black trees, which rotate less.
 @ Splay tree | Self-adjusting BST | Every accessed node is rotated to the root, so recently used keys are found fast. | splay
-- **Zig**: parent is the root → one rotation. **Zig-zig**: node and parent on the same side → rotate grandparent, then parent. **Zig-zag**: opposite sides → two rotations in opposite directions.
+- **Zig**: parent is the root → one rotation.
+- **Zig-zig**: node and parent on the same side → rotate grandparent, then parent.
+- **Zig-zag**: opposite sides → two rotations in opposite directions.
 - No heights or balance factors stored.
 - One operation can cost n, but any m operations cost about m·log n in total.
 - Uses: caches, routers, compression.
@@ -217,13 +232,13 @@ node_t *rotate_left(node_t *x) {              // fixes RR
 - Edge test is a few operations; space is n² even for a sparse graph; listing neighbours scans a whole row.
 @ Depth-first search | Traversal | Go as deep as possible along one neighbour before trying the next; recursion plus a visited array. | graph
 - Mark the vertex visited, then recurse into each unvisited neighbour.
-- Notes' graph from A: A, B, C, E, D, F, G, H. Pick DFS in the visual to replay it.
+- Notes' graph from A: A, B, C, E, D, F, G, H. Pick DFS (depth-first search) in the visual to replay it.
 - The call stack is the stack; backtracking happens when a call returns.
 @ Breadth-first search | Traversal | Visit level by level using a queue; mark a vertex when it is enqueued.
 - Dequeue a vertex, enqueue all its unvisited neighbours.
 - Notes' graph from A: A, B, C, D, E, F, G, H.
 - Marking on **enqueue** stops a vertex entering the queue twice.
-- BFS reaches every vertex by a path with the **fewest edges**.
+- BFS (breadth-first search) reaches every vertex by a path with the **fewest edges**.
 @ Adjacency list | Graph | An array of linked lists, one per vertex, each listing that vertex's neighbours.
 - Space ∝ n + |E|: far better than n² for sparse graphs.
 - Each list keeps head and tail so appending is a few operations.
@@ -237,19 +252,24 @@ node_t *rotate_left(node_t *x) {              // fixes RR
 - BFS on the list: `parent[]` filled on enqueue; follow parents from the destination, then **reverse**.
 - BFS gives the path with the fewest edges; DFS gives some path.
 @ Hashing | Hashing | A hash function turns a key into a table index, so search doesn't depend on n. | hashfn
-- **Collision**: two keys map to the same index. **Overflow**: no room left for the key at its home slot.
+- **Collision**: two keys map to the same index.
+- **Overflow**: no room left for the key at its home slot.
 - Division: `key % TABLESIZE` with a **prime** size (19 in the notes): 40 % 19 = 2.
-- Mid-square: 44² = 1936 → 93. Folding: 12 + 34 + 56 = 102. Multiplication uses the fractional part of key × constant.
+- Mid-square: 44² = 1936 → 93.
+- Folding: 12 + 34 + 56 = 102.
+- Multiplication uses the fractional part of key × constant.
 - A good function is quick to compute and spreads keys evenly.
 @ Separate chaining | Open hashing | Each slot heads a linked list; colliding keys join the chain.
 - The table never fills; load factor can exceed 1.
-- Search = hash, then walk one chain. Delete is an ordinary list delete.
+- Search = hash, then walk one chain.
+- Delete is an ordinary list delete.
 - Extra memory for pointers; long chains when the function is poor.
 @ Open addressing | Closed hashing | All keys live in the table; on a collision, probe for another slot. | hash
 - **Linear**: (h + i) % TABLESIZE → primary clustering.
 - **Quadratic**: (h + i²) % TABLESIZE → secondary clustering only.
 - **Double hashing**: (h + i × h2) % TABLESIZE with h2 = 7 − key % 7, which is never 0.
-- Each slot has an `in_use` flag. The course search counts used slots instead of stopping at the first empty one, so delete can simply clear `in_use`; a search that stops at empty slots would need a "deleted" marker instead.
+- Each slot has an `in_use` flag.
+- The course search counts used slots instead of stopping at the first empty one, so delete can simply clear `in_use`; a search that stops at empty slots would need a "deleted" marker instead.
 - The notes pass the second hash as a callback.
 @ Trie | Prefix tree | One node per character; words sharing a prefix share a path, and a flag marks where a word ends. | trie
 - Node: 256 child pointers + `is_word_end`.
@@ -257,7 +277,7 @@ node_t *rotate_left(node_t *x) {              // fixes RR
 - A path can exist without being a word: check `is_word_end`.
 - Delete must not break shared prefixes: unmark, then free only nodes with no other children.
 - Uses: autocomplete, spell check, IP routing, dictionaries.
-@ Trie vs BST | Comparison | A trie costs ∝ word length and gives prefix search for free; a BST costs ∝ log n string comparisons and uses less memory.
+@ Trie vs BST | Comparison | A trie costs ∝ word length and gives prefix search for free; a BST (binary search tree) costs ∝ log n string comparisons and uses less memory.
 - Trie: no collisions, no hash function, keys come out sorted.
 - Cost: 256 pointers per node, mostly NULL.
 @ Suffix trie, Patricia, suffix tree | Text indexing | Insert every suffix of the text into a trie; compress single-child chains to get the suffix tree. | suffix

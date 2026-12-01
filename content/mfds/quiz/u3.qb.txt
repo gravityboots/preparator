@@ -34,17 +34,17 @@
 + a) All resistors manufactured by a company in June 2025.
 + b) All possible measurements of voltage across a resistor over time.
 
-? A population has a mean of μ = 80 and a standard deviation of σ = 20. A random sample of n = 100 is taken. {easy QB}
-+ a) What are the mean and standard deviation of the sampling distribution of the sample mean, x̄?
+? A population has a mean of \(\mu = 80\) and a standard deviation of \(\sigma = 20\). A random sample of \(n = 100\) is taken. {easy QB}
++ a) What are the mean and standard deviation of the sampling distribution of the sample mean, \(\bar x\)?
 + b) What is the probability that the sample mean is less than 77?
 
-? A sample of n = 20 gives a sample mean of x̄ = 15. {easy QB}
-+ a) What is the point estimate for the population mean, μ?
+? A sample of \(n = 20\) gives a sample mean of \(\bar x = 15\). {easy QB}
++ a) What is the point estimate for the population mean, \(\mu\)?
 
-? A parameter θ is estimated by θ̂. The estimator has: Bias = 2, Variance = 9 {easy QB}
-+ a) What is the Mean Square Error (MSE) of θ̂?
+? A parameter \(\theta\) is estimated by \(\hat\theta\). The estimator has: Bias = 2, Variance = 9 {easy QB}
++ a) What is the Mean Square Error (MSE) of \(\hat\theta\)?
 
-? A random sample X₁, X₂, …, Xₙ is drawn from a Normal distribution with mean μ and known variance σ². {easy QB}
+? A random sample \(X_1, X_2, \dots, X_n\) is drawn from a Normal distribution with mean \(\mu\) and known variance \(\sigma^2\). {easy QB}
 
 ? Choose the best answer to fill in the blank. If an estimator is unbiased, then {easy QB}
 + i. the estimator is equal to the true value.
@@ -66,7 +66,7 @@
 
 ? The mean weight of 400 packages is 52 kg, and the population standard deviation is 6 kg. Find the margin of error at the 95% confidence level. {easy QB}
 
-? A 95% confidence interval for the mean weight of a product is found to be (48.2, 51.8). Find: {easy QB}
+? A 95% confidence interval for the mean weight of a product is found to be \((48.2, 51.8)\). Find: {easy QB}
 + a) The sample mean.
 + b) The margin of error.
 
@@ -81,44 +81,44 @@
 + b) Based on the confidence interval, determine whether 30 minutes lies within the interval.
 + c) State what the confidence interval indicates about the company's claimed average.
 
-? Find the value of z_{α/2} to use in expression (5.1) to construct a confidence interval with level {easy QB}
+? Find the value of \(z_{\alpha/2}\) to use in expression (5.1) to construct a confidence interval with level {easy QB}
 + a. 95%
 + b. 98%
 + c. 99%
 + d. 80%
 
-? Find the levels of the confidence intervals that have the following values of z_{α/2}: {easy QB}
-+ a. z_{α/2} = 1.96
-+ b. z_{α/2} = 2.17
-+ c. z_{α/2} = 1.28
-+ d. z_{α/2} = 3.28
+? Find the levels of the confidence intervals that have the following values of \(z_{\alpha/2}\): {easy QB}
++ a. \(z_{\alpha/2} = 1.96\)
++ b. \(z_{\alpha/2} = 2.17\)
++ c. \(z_{\alpha/2} = 1.28\)
++ d. \(z_{\alpha/2} = 3.28\)
 
-? Find the value of t_{n-1, α/2} needed to construct a two-sided confidence interval of the given level with the given sample size: {easy QB}
+? Find the value of \(t_{n-1,\,\alpha/2}\) needed to construct a two-sided confidence interval of the given level with the given sample size: {easy QB}
 + a. Level 90%, sample size 12.
 + b. Level 95%, sample size 7.
 
-? Find the level of a two-sided confidence interval that is based on the given value of t_{n-1, α/2} and the given sample size. {easy QB}
-+ a. t = 2.776, sample size 5.
-+ b. t = 2.718, sample size 12.
-+ c. t = 5.841, sample size 4.
-+ d. t = 1.325, sample size 21.
-+ e. t = 1.746, sample size 17.
+? Find the level of a two-sided confidence interval that is based on the given value of \(t_{n-1,\,\alpha/2}\) and the given sample size. {easy QB}
++ a. \(t = 2.776\), sample size 5.
++ b. \(t = 2.718\), sample size 12.
++ c. \(t = 5.841\), sample size 4.
++ d. \(t = 1.325\), sample size 21.
++ e. \(t = 1.746\), sample size 17.
 
 ? As the confidence level goes up, the reliability goes ______ and the precision goes ______. Options: up, down. {easy QB}
 
-? A sample of size n = 100 has a mean of 50 and a known population standard deviation σ = 10. Find the standard error of the sample mean. {easy QB}
+? A sample of size \(n = 100\) has a mean of 50 and a known population standard deviation \(\sigma = 10\). Find the standard error of the sample mean. {easy QB}
 
-? A 95% confidence interval for a population mean is (45, 55). What is the sample mean? {easy QB}
+? A 95% confidence interval for a population mean is \((45, 55)\). What is the sample mean? {easy QB}
 
-? A 90% confidence interval for a population mean is (20, 30). What is the margin of error? {easy QB}
+? A 90% confidence interval for a population mean is \((20, 30)\). What is the margin of error? {easy QB}
 
-? What is the value of z_{α/2} for a 95% confidence level? {easy QB}
+? What is the value of \(z_{\alpha/2}\) for a 95% confidence level? {easy QB}
 
-? A sample has x̄ = 80, s = 12, and n = 36. Find the standard error. {easy QB}
+? A sample has \(\bar x = 80\), \(s = 12\), and \(n = 36\). Find the standard error. {easy QB}
 
 ? If the confidence level increases from 90% to 95%, does the confidence interval become wider or narrower? {easy QB}
 
-? A sample of size n = 25 is taken from a normal population. Should you use the z-distribution or the t-distribution for the confidence interval? {easy QB}
+? A sample of size \(n = 25\) is taken from a normal population. Should you use the z-distribution or the t-distribution for the confidence interval? {easy QB}
 
 ## Level 2
 ? A researcher wants to survey students at a university. She divides the student population into groups based on their year of study (freshman, sophomore, junior, senior) and then randomly selects students from each group. {medium QB}
@@ -134,44 +134,44 @@
 + b. Find the 70th percentile of the sample mean weights.
 + c. How many bags must be sampled so that the probability is 0.01 that the sample mean weight is less than 14 kg?
 
-? Let X₁, X₂, …, Xₙ be a random sample from a population with mean μ and variance σ². Consider two estimators for μ: {medium QB}
-+ a) Show whether μ̂₁ is unbiased for μ.
-+ b) Show whether μ̂₂ is unbiased for μ.
+? Let \(X_1, X_2, \dots, X_n\) be a random sample from a population with mean \(\mu\) and variance \(\sigma^2\). Consider two estimators for \(\mu\): {medium QB}
++ a) Show whether \(\hat\mu_1\) is unbiased for \(\mu\).
++ b) Show whether \(\hat\mu_2\) is unbiased for \(\mu\).
 + c) Which estimator is more efficient? Justify your answer by comparing their variances.
 
-? Let θ̂ be an estimator of a parameter θ. Suppose: E(θ̂) = θ + 3 Var(θ̂) = 16 {medium QB}
-+ a) Find the bias of θ̂.
-+ b) Find the Mean Squared Error (MSE) of θ̂.
-+ c) If another estimator θ̃ has E(θ̃) = θ and Var(θ̃) = 25, which estimator has smaller MSE? Show your work.
+? Let \(\hat\theta\) be an estimator of a parameter \(\theta\). Suppose: \(E(\hat\theta) = \theta + 3\), \(\operatorname{Var}(\hat\theta) = 16\) {medium QB}
++ a) Find the bias of \(\hat\theta\).
++ b) Find the Mean Squared Error (MSE) of \(\hat\theta\).
++ c) If another estimator \(\tilde\theta\) has \(E(\tilde\theta) = \theta\) and \(\operatorname{Var}(\tilde\theta) = 25\), which estimator has smaller MSE? Show your work.
 
-? Let X₁ and X₂ be independent, each with unknown mean μ and known variance σ² = 1. {medium QB}
-+ a. Let μ₁ = (X₁ + X₂)/2. Find the bias, variance, and mean squared error of μ₁.
-+ b. Let μ₂ = (X₁ + 2X₂)/3. Find the bias, variance, and mean squared error of μ₂.
-+ c. Let μ₃ = (X₁ + X₂)/4. Find the bias, variance, and mean squared error of μ₃.
+? Let \(X_1\) and \(X_2\) be independent, each with unknown mean \(\mu\) and known variance \(\sigma^2 = 1\). {medium QB}
++ a. Let \(\mu_1 = (X_1 + X_2)/2\). Find the bias, variance, and mean squared error of \(\mu_1\).
++ b. Let \(\mu_2 = (X_1 + 2X_2)/3\). Find the bias, variance, and mean squared error of \(\mu_2\).
++ c. Let \(\mu_3 = (X_1 + X_2)/4\). Find the bias, variance, and mean squared error of \(\mu_3\).
 
 ? Refer to above example. {medium QB}
-+ d. For what values of μ does μ₁ have smaller mean squared error than μ₂?
-+ e. For what values of μ does μ₂ have smaller mean squared error than μ₁?
++ d. For what values of \(\mu\) does \(\mu_1\) have smaller mean squared error than \(\mu_2\)?
++ e. For what values of \(\mu\) does \(\mu_2\) have smaller mean squared error than \(\mu_1\)?
 
-? Let X₁, X₂, …, Xₙ be a random sample from a Normal distribution N(μ, σ²) where σ² is known. Consider the estimator: μ̂ = X̄ {medium QB}
-+ a) Find the bias of μ̂.
-+ b) Find the variance of μ̂.
-+ c) Find the MSE of μ̂.
-+ d) Now consider a different estimator: μ̂ = (X₁ + Xₙ)/2
+? Let \(X_1, X_2, \dots, X_n\) be a random sample from a Normal distribution \(N(\mu, \sigma^2)\) where \(\sigma^2\) is known. Consider the estimator: \(\hat\mu = \bar X\) {medium QB}
++ a) Find the bias of \(\hat\mu\).
++ b) Find the variance of \(\hat\mu\).
++ c) Find the MSE of \(\hat\mu\).
++ d) Now consider a different estimator: \(\hat\mu = (X_1 + X_n)/2\)
 
-? Find the MSE of μ̂ and compare it to the MSE of μ̂. Which is better? Let X₁, X₂, …, Xₙ be a random sample from N(μ, σ²), where σ² is known. {medium QB}
-+ a) Write the likelihood function L(μ).
-+ b) Write the log-likelihood function l(μ).
-+ c) Find the MLE μ̂ by solving dl/dμ = 0.
+? Find the MSE of \(\hat\mu\) and compare it to the MSE of \(\hat\mu\). Which is better? Let \(X_1, X_2, \dots, X_n\) be a random sample from \(N(\mu, \sigma^2)\), where \(\sigma^2\) is known. {medium QB}
++ a) Write the likelihood function \(L(\mu)\).
++ b) Write the log-likelihood function \(l(\mu)\).
++ c) Find the MLE \(\hat\mu\) by solving \(dl/d\mu = 0\).
 
-? Let X₁, X₂, …, Xₙ be a random sample from N(μ, σ²), where μ is known. {medium QB}
-+ a) Write the likelihood function L(σ²).
-+ b) Write the log-likelihood function l(σ²).
-+ c) Find the MLE σ̂² by solving ∂l/∂σ² = 0.
-+ d) Is σ̂² an unbiased estimator of σ²? Show why or why not.
+? Let \(X_1, X_2, \dots, X_n\) be a random sample from \(N(\mu, \sigma^2)\), where \(\mu\) is known. {medium QB}
++ a) Write the likelihood function \(L(\sigma^2)\).
++ b) Write the log-likelihood function \(l(\sigma^2)\).
++ c) Find the MLE \(\hat\sigma^2\) by solving \(\partial l/\partial\sigma^2 = 0\).
++ d) Is \(\hat\sigma^2\) an unbiased estimator of \(\sigma^2\)? Show why or why not.
 
-? Let X₁, X₂, …, Xₙ be a random sample from N(μ, σ²), where both μ and σ² are unknown. {medium QB}
-+ a) Write the log-likelihood function l(μ, σ²).
+? Let \(X_1, X_2, \dots, X_n\) be a random sample from \(N(\mu, \sigma^2)\), where both \(\mu\) and \(\sigma^2\) are unknown. {medium QB}
++ a) Write the log-likelihood function \(l(\mu, \sigma^2)\).
 
 ? A random sample of 8 observations from a normal population has a sample mean of 24.5 and sample standard deviation of 3.2. Find the 95% confidence interval for the population mean. {medium QB}
 
@@ -197,9 +197,9 @@
 + (c) Explain the interpretation of the confidence interval in the context of the problem.
 
 ? A large box contains 10,000 ball bearings. A random sample of 120 is chosen. The sample mean diameter is 10 mm, and the standard deviation is 0.24 mm. True or false: {medium QB}
-+ a. A 95% confidence interval for the mean diameter of the 120 bearings in the sample is 10 ± (1.96)(0.24)/√120.
-+ b. A 95% confidence interval for the mean diameter of the 10,000 bearings in the box is 10 ± (1.96)(0.24)/√120.
-+ c. A 95% confidence interval for the mean diameter of the 10,000 bearings in the box is 10 ± (1.96)(0.24)/√10,000.
++ a. A 95% confidence interval for the mean diameter of the 120 bearings in the sample is \(10 \pm (1.96)(0.24)/\sqrt{120}\).
++ b. A 95% confidence interval for the mean diameter of the 10,000 bearings in the box is \(10 \pm (1.96)(0.24)/\sqrt{120}\).
++ c. A 95% confidence interval for the mean diameter of the 10,000 bearings in the box is \(10 \pm (1.96)(0.24)/\sqrt{10{,}000}\).
 
 ? The article "Wind-Uplift Capacity of Residential Wood Roof-Sheathing Panels Retrofitted with Insulating Foam Adhesive" presents a study of the failure pressures of roof panels. Following are the failure pressures, in kPa, for five panels constructed with 6d smooth shank nails: 3.32, 2.53, 3.45, 2.38, 3.01. Find a 95% confidence interval for the mean failure pressure for this type of roof panel. {medium QB}
 
@@ -220,11 +220,11 @@
 + d. How many nails must be sampled so that a 95% confidence interval specifies the mean to within ±0.01 g?
 + e. Approximately how many nails must be sampled so that a 98% confidence interval will specify the mean to within ±0.01 g?
 
-? A sample of size n = 49 has a mean of 60 and a standard deviation s = 14. Construct a 90% confidence interval for the population mean. {medium QB}
+? A sample of size \(n = 49\) has a mean of 60 and a standard deviation \(s = 14\). Construct a 90% confidence interval for the population mean. {medium QB}
 
-? A 95% confidence interval for a population mean is (28.4, 31.6) based on a sample of size 100. Find the sample mean and the margin of error. {medium QB}
+? A 95% confidence interval for a population mean is \((28.4, 31.6)\) based on a sample of size 100. Find the sample mean and the margin of error. {medium QB}
 
-? A sample of size n = 36 has a mean of 90 and a standard deviation s = 18. Find the margin of error for a 95% confidence interval. {medium QB}
+? A sample of size \(n = 36\) has a mean of 90 and a standard deviation \(s = 18\). Find the margin of error for a 95% confidence interval. {medium QB}
 
 ## Level 3
 ? A hospital has 1,200 patients. A researcher wants to select 100 patients for a survey using simple random sampling. {hard QB}
@@ -234,53 +234,53 @@
 ? Suppose the researcher instead selects every 12th patient from an alphabetized list. Is this simple random sampling? Why or why not? {hard QB}
 + c) If 10 of the 100 selected patients refuse to participate, and the researcher replaces them with the next patients on the list, does this affect the randomness of the sample? Explain.
 
-? A data center runs a workload where each task takes a random amount of time with: Mean: μ = 8 ms Standard deviation: σ = 3 ms The distribution of individual task times is unknown. A batch of n = 64 tasks is executed. Let X̄ be the average task time. {hard QB}
+? A data center runs a workload where each task takes a random amount of time with: Mean: \(\mu = 8\) ms Standard deviation: \(\sigma = 3\) ms The distribution of individual task times is unknown. A batch of \(n = 64\) tasks is executed. Let \(\bar X\) be the average task time. {hard QB}
 + a) Find the mean and standard deviation of X̄ .
 + b) Justify why the CLT applies.
 + c) Find P(X̄ > 8.5 ms).
 + d) Find P(7.5 < X̄ < 8.4).
 
-? A web server receives requests. The latency per request has: Mean: μ = 120 ms Standard deviation: σ = 30 ms The distribution is not normal. A sample of n = 144 requests is taken. {hard QB}
+? A web server receives requests. The latency per request has: Mean: \(\mu = 120\) ms Standard deviation: \(\sigma = 30\) ms The distribution is not normal. A sample of \(n = 144\) requests is taken. {hard QB}
 + a) Find the mean and standard deviation of X̄ .
 + b) Find P(X̄ < 115 ms).
 + c) Find P(X̄ > 125 ms).
 + d) Find the probability that the total latency for all 144 requests exceeds 17,600 ms.
 
-? A program allocates memory blocks. Each block size has: Mean: μ = 50 MB Standard deviation: σ = 12 MB The distribution is unknown. A sample of n = 100 blocks is taken. {hard QB}
+? A program allocates memory blocks. Each block size has: Mean: \(\mu = 50\) MB Standard deviation: \(\sigma = 12\) MB The distribution is unknown. A sample of \(n = 100\) blocks is taken. {hard QB}
 + a) Find the mean and standard deviation of X̄ .
 + b) Find P(X̄ > 52 MB).
 + c) Find P(48 < X̄ < 51).
-+ d) Suppose n increases to 400. Recompute σ_X̄ . What happens to the spread?
++ d) Suppose \(n\) increases to 400. Recompute \(\sigma_{\bar X}\). What happens to the spread?
 
 ? The time spent by a customer at a checkout counter has mean 4 minutes and standard deviation 2 minutes. {hard QB}
 + a. What is the probability that the total time taken by a random sample of 50 customers is less than 180 minutes?
 + b. Find the 30th percentile of the total time taken by 50 customers.
 
-? Let X₁, …, Xₙ ~ N(μ, σ²) with σ² known. Consider: μ̂₁ = X̄ , μ̂₂ = (X₁ + Xₙ)/2, μ̂₃ = (2X₁ + X₂ + X₃)/4 {hard QB}
+? Let \(X_1, \dots, X_n \sim N(\mu, \sigma^2)\) with \(\sigma^2\) known. Consider: \(\hat\mu_1 = \bar X\), \(\hat\mu_2 = (X_1 + X_n)/2\), \(\hat\mu_3 = (2X_1 + X_2 + X_3)/4\) {hard QB}
 + a) Find the bias of each estimator.
 + b) Find the variance of each estimator.
 + c) Find the MSE of each estimator.
-+ d) For what values of n is μ̂₁ better than μ̂₂?
-+ e) Is μ̂₃ unbiased? If not, find its bias and MSE.
++ d) For what values of \(n\) is \(\hat\mu_1\) better than \(\hat\mu_2\)?
++ e) Is \(\hat\mu_3\) unbiased? If not, find its bias and MSE.
 
-? Let X₁, …, Xₙ ~ N(μ, σ²), μ known, σ² unknown. {hard QB}
-+ a) Write the log-likelihood l(σ²).
-+ b) Find the MLE σ̂².
-+ c) Find the bias of σ̂².
-+ d) Find the MSE of σ̂².
-+ e) Compare with the MSE of σ̂² = (1/n)Σ(Xᵢ - μ)². Are they the same? Explain.
+? Let \(X_1, \dots, X_n \sim N(\mu, \sigma^2)\), \(\mu\) known, \(\sigma^2\) unknown. {hard QB}
++ a) Write the log-likelihood \(l(\sigma^2)\).
++ b) Find the MLE \(\hat\sigma^2\).
++ c) Find the bias of \(\hat\sigma^2\).
++ d) Find the MSE of \(\hat\sigma^2\).
++ e) Compare with the MSE of \(\hat\sigma^2 = \frac1n\sum(X_i - \mu)^2\). Are they the same? Explain.
 
-? Let X₁, …, Xₙ be a random sample from a N(μ, σ²) population. Find the MLE of μ. {hard QB}
+? Let \(X_1, \dots, X_n\) be a random sample from a \(N(\mu, \sigma^2)\) population. Find the MLE of \(\mu\). {hard QB}
 
-? Let X₁, …, Xₙ be a simple random sample from a N(μ, σ²) population. For any constant k > 0, define σ²_k = Σᵢ₌₁ⁿ (Xᵢ - X̄ )² / k Consider σ²_k as an estimator of σ². {hard QB}
-+ a. Compute the bias of σ²_k in terms of k. [Hint: The sample variance s² is unbiased, and σ²_k = (n - 1)s²/k.]
-+ b. Compute the variance of σ²_k in terms of k. [Hint: Var(s²) = 2σ⁴/(n - 1), and σ²_k = (n - 1)s²/k.]
-+ c. Compute the mean squared error of σ²_k in terms of k.
-+ d. For what value of k is the mean squared error of σ²_k minimized?
+? Let \(X_1, \dots, X_n\) be a simple random sample from a \(N(\mu, \sigma^2)\) population. For any constant \(k \gt 0\), define \(\sigma_k^2 = \sum_{i=1}^n (X_i - \bar X)^2/k\). Consider \(\sigma_k^2\) as an estimator of \(\sigma^2\). {hard QB}
++ a. Compute the bias of \(\sigma_k^2\) in terms of \(k\). [Hint: The sample variance \(s^2\) is unbiased, and \(\sigma_k^2 = (n - 1)s^2/k\).]
++ b. Compute the variance of \(\sigma_k^2\) in terms of \(k\). [Hint: \(\operatorname{Var}(s^2) = 2\sigma^4/(n - 1)\), and \(\sigma_k^2 = (n - 1)s^2/k\).]
++ c. Compute the mean squared error of \(\sigma_k^2\) in terms of \(k\).
++ d. For what value of \(k\) is the mean squared error of \(\sigma_k^2\) minimized?
 
 ? A population has a standard deviation of 12. A sample mean is found to be 75. Calculate the 95% confidence interval for the population mean when: {hard QB}
-+ (a) n = 25
-+ (b) n = 100 Compare the two intervals and comment on the effect of sample size.
++ (a) \(n = 25\)
++ (b) \(n = 100\). Compare the two intervals and comment on the effect of sample size.
 
 ? A random sample of 36 observations has a mean of 68 and a standard deviation of 9. Find the confidence interval for the population mean at: {hard QB}
 + (a) 90% confidence level
@@ -293,24 +293,24 @@
 + (a) 5
 + (b) 2.5 Explain how the margin of error affects the required sample size.
 
-? A sample has a mean of 80 and a standard deviation of 10. Calculate the confidence interval for the population mean for: Case A: n = 25, 95% confidence level Case B: n = 100, 99% confidence level Compare the two confidence intervals and discuss the combined effect of sample size and confidence level. {hard QB}
+? A sample has a mean of 80 and a standard deviation of 10. Calculate the confidence interval for the population mean for: Case A: \(n = 25\), 95% confidence level Case B: \(n = 100\), 99% confidence level Compare the two confidence intervals and discuss the combined effect of sample size and confidence level. {hard QB}
 
 ? Two independent samples, each of size 49, have the same sample mean of 200. Their sample standard deviations are 10 and 28, respectively. {hard QB}
 + (a) Construct the 95% confidence interval for the population mean for each sample.
 + (b) Comment on the effect of standard deviation (variability) on the confidence interval.
-+ (c) If the researcher wants the interval from the second sample (s = 28) to be as narrow as the first sample (s = 10), how large must the sample size be? Assume the same 95% confidence level.
++ (c) If the researcher wants the interval from the second sample (\(s = 28\)) to be as narrow as the first sample (\(s = 10\)), how large must the sample size be? Assume the same 95% confidence level.
 
-? A sample has a mean of 150 and a standard deviation of 20. Case A: n = 25, 90% confidence level Case B: n = 100, 95% confidence level Case C: n = 400, 99% confidence level {hard QB}
+? A sample has a mean of 150 and a standard deviation of 20. Case A: \(n = 25\), 90% confidence level Case B: \(n = 100\), 95% confidence level Case C: \(n = 400\), 99% confidence level {hard QB}
 + (a) Calculate the confidence interval for each case.
 + (b) Compare all three intervals and discuss the combined effect of sample size and confidence level.
 + (c) Which case gives the most precise estimate? Which gives the most reliable estimate? Explain.
 
-? A 95% confidence interval for a population mean is calculated as (48.5, 51.5) based on a sample of size 64. {hard QB}
+? A 95% confidence interval for a population mean is calculated as \((48.5, 51.5)\) based on a sample of size 64. {hard QB}
 + (a) Find the sample mean.
 + (b) Find the margin of error.
 + (c) Find the population standard deviation.
 + (d) If the sample size were increased to 256, what would be the new 95% confidence interval?
-+ (e) If the confidence level were increased to 99% (with n = 64), what would be the new interval?
++ (e) If the confidence level were increased to 99% (with \(n = 64\)), what would be the new interval?
 + (f) Compare the effects of increasing sample size vs. increasing confidence level on the width of the interval.
 
 ? A hospital wants to estimate the average recovery time for a certain surgery. A pilot study suggests the population standard deviation is approximately 8 days. {hard QB}
@@ -330,7 +330,7 @@
 ? The sugar content in a one-cup serving of a certain breakfast cereal was measured for a sample of 140 servings. The average was 11.9 g and the standard deviation was 1.1 g. {hard QB}
 + a. Find a 95% confidence interval for the mean sugar content.
 + b. Find a 99% confidence interval for the mean sugar content.
-+ c. What is the confidence level of the interval (11.81, 11.99)?
++ c. What is the confidence level of the interval \((11.81, 11.99)\)?
 + d. How large a sample is needed so that a 95% confidence interval specifies the mean to within ±0.1?
 + e. How large a sample is needed so that a 99% confidence interval specifies the mean to within ±0.1?
 

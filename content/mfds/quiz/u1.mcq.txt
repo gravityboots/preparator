@@ -44,7 +44,7 @@ a) Because the system becomes diagonal
 c) Because all pivots become zero
 d) Because the augmented matrix becomes symmetric
 
-? LU decomposition writes A = LU. What types of matrices are L and U? {hp easy MCQ}
+? LU decomposition writes \(A = LU\). What types of matrices are \(L\) and \(U\)? {hp easy MCQ}
 a) L is upper triangular, U is lower triangular
 *b) L is lower triangular with 1s on the diagonal, U is upper triangular
 c) Both L and U are diagonal matrices
@@ -62,23 +62,23 @@ a) The number of rows of A
 c) The number of non-zero entries in A
 d) The largest eigenvalue of A
 
-? For an m × n matrix A, the rank-nullity theorem states: {hp easy MCQ}
-a) rank(A) + nullity(A) = m
-*b) rank(A) + nullity(A) = n
-c) rank(A) · nullity(A) = mn
-d) rank(A) = nullity(A)
+? For an \(m \times n\) matrix \(A\), the rank-nullity theorem states: {hp easy MCQ}
+a) \(\operatorname{rank}(A) + \operatorname{nullity}(A) = m\)
+*b) \(\operatorname{rank}(A) + \operatorname{nullity}(A) = n\)
+c) \(\operatorname{rank}(A) \cdot \operatorname{nullity}(A) = mn\)
+d) \(\operatorname{rank}(A) = \operatorname{nullity}(A)\)
 
-? If A is an m × n matrix, what is the maximum possible rank of A? {hp easy MCQ}
-a) m + n
+? If \(A\) is an \(m \times n\) matrix, what is the maximum possible rank of \(A\)? {hp easy MCQ}
+a) \(m + n\)
 b) m · n
 *c) min(m, n)
 d) max(m, n)
 
 ? A square matrix A is invertible if and only if: {hp easy MCQ}
-a) rank(A) < n
-*b) rank(A) = n
-c) rank(A) = 0
-d) rank(A) = 1
+a) \(\operatorname{rank}(A) \lt n\)
+*b) \(\operatorname{rank}(A) = n\)
+c) \(\operatorname{rank}(A) = 0\)
+d) \(\operatorname{rank}(A) = 1\)
 
 ? A matrix A has rank 0 if and only if: {hp easy MCQ}
 a) A is the identity matrix
@@ -86,29 +86,29 @@ b) A has equal rows
 *c) A is the zero matrix
 d) A is diagonal
 
-? A system Ax = b is inconsistent when: {hp easy MCQ}
-a) det(A) = 1
+? A system \(Ax = b\) is inconsistent when: {hp easy MCQ}
+a) \(\det(A) = 1\)
 b) b is in the column space of A
 *c) b is NOT in the column space of A
 d) A has full column rank
 
-? A homogeneous system Ax = 0 is always: {hp easy MCQ}
+? A homogeneous system \(Ax = 0\) is always: {hp easy MCQ}
 a) Inconsistent
 b) Consistent with only the trivial solution
-*c) Consistent (x = 0 is always a solution)
+*c) Consistent (\(x = 0\) is always a solution)
 d) Having infinitely many solutions
 
-? To find the inverse of an n × n matrix A using Gauss-Jordan elimination, we form the augmented matrix: {hp easy MCQ}
-a) [A ∣ 0]
-b) [A ∣ b] for some vector b
-*c) [A ∣ I]
-d) [I ∣ A]
+? To find the inverse of an \(n \times n\) matrix \(A\) using Gauss-Jordan elimination, we form the augmented matrix: {hp easy MCQ}
+a) \([A \mid 0]\)
+b) \([A \mid b]\) for some vector \(b\)
+*c) \([A \mid I]\)
+d) \([I \mid A]\)
 
 ? Which of the following sets, under standard addition and scalar multiplication, is NOT a vector space? {hp easy MCQ}
 *a) The set of all polynomials of degree exactly 2
 b) The set of all polynomials of degree at most 2
-c) The set of all continuous functions on [0, 1]
-d) The set of all 2×2 matrices
+c) The set of all continuous functions on \([0, 1]\)
+d) The set of all \(2 \times 2\) matrices
 
 ? Let W be a subset of a vector space V. Which condition is SUFFICIENT to guarantee that W is a subspace of V? {hp easy MCQ}
 a) W is non-empty and closed under addition only
@@ -116,33 +116,33 @@ a) W is non-empty and closed under addition only
 c) W contains the zero vector and is closed under addition and scalar multiplication
 d) W has the same dimension as V
 
-? A set {v₁, v₂, …, vₖ} is linearly DEPENDENT if and only if: {hp easy MCQ}
+? A set \(\{v_1, v_2, \dots, v_k\}\) is linearly DEPENDENT if and only if: {hp easy MCQ}
 a) k > dim(V)
 b) At least one vector is the zero vector
-*c) There exist scalars c₁, …, cₖ, not all zero, such that c₁v₁ + … + cₖvₖ = 0
+*c) There exist scalars \(c_1, \dots, c_k\), not all zero, such that \(c_1v_1 + \dots + c_kv_k = 0\)
 d) The vectors are pairwise orthogonal
 
 ## Level 2
-? If a homogeneous system Ax = 0 has a non-trivial solution, what can you conclude about the columns of A? {hp medium MCQ}
+? If a homogeneous system \(Ax = 0\) has a non-trivial solution, what can you conclude about the columns of \(A\)? {hp medium MCQ}
 a) The columns are orthogonal
 *b) The columns are linearly dependent
 c) The columns span all of .
 d) A is invertible.
 
-? A non-homogeneous system Ax = b is consistent if and only if: {hp medium MCQ}
-+ A) rank(A) = rank([A∣b]) and equals n
-+ B) rank(A) = rank([A∣b])
-+ D) b is in the null space of A
-> Answer as given in the sheet: rank(A) = rank([A∣b]) (some options are missing in the source sheet)
+? A non-homogeneous system \(Ax = b\) is consistent if and only if: {hp medium MCQ}
++ A) \(\operatorname{rank}(A) = \operatorname{rank}([A \mid b])\) and equals \(n\)
++ B) \(\operatorname{rank}(A) = \operatorname{rank}([A \mid b])\)
++ D) \(b\) is in the null space of \(A\)
+> Answer as given in the sheet: \(\operatorname{rank}(A) = \operatorname{rank}([A \mid b])\) (some options are missing in the source sheet)
 
-? The general solution of a consistent non-homogeneous system Ax = b is best described as: {hp medium MCQ}
+? The general solution of a consistent non-homogeneous system \(Ax = b\) is best described as: {hp medium MCQ}
 a) A particular solution only
 b) The null space of A only
-*c) A particular solution plus any solution of the homogeneous system Ax = 0
+*c) A particular solution plus any solution of the homogeneous system \(Ax = 0\)
 d) The sum of all particular solutions
 
 ? Which of the following systems is guaranteed to have a unique solution for every right-hand side b? {hp medium MCQ}
-a) A system where A is a square matrix with det(A) = 0
+a) A system where \(A\) is a square matrix with \(\det(A) = 0\)
 *b) A system where A is square and non-singular
 c) A system with more unknowns than equations
 d) A homogeneous system
@@ -161,30 +161,30 @@ d) They are always positive
 
 ? What additional matrix is needed when row interchanges (pivoting) are incorporated into LU decomposition? {hp medium MCQ}
 a) A diagonal scaling matrix D
-b) A permutation matrix P such that PA = LU
+b) A permutation matrix \(P\) such that \(PA = LU\)
 *c) An orthogonal matrix Q
-d) A transpose matrix A^T
+d) A transpose matrix \(A^T\)
 
-? Which of the following matrices CANNOT be factored as A = LU without row interchanges? {hp medium MCQ}
+? Which of the following matrices CANNOT be factored as \(A = LU\) without row interchanges? {hp medium MCQ}
 a) A positive definite matrix
 *b) A diagonally dominant matrix
 c) A matrix whose leading principal submatrices are all singular
 d) A strictly upper triangular matrix
 
-? How is det(A) computed from the LU decomposition A = LU (without pivoting)? {hp medium MCQ}
-a) det(A) = det(L) + det(U)
-*b) det(A) = det(L) · det(U) = product of diagonal entries of U
-c) det(A) = trace(L) · trace(U)
-d) det(A) = det(U) only, since det(L) = 0
+? How is \(\det(A)\) computed from the LU decomposition \(A = LU\) (without pivoting)? {hp medium MCQ}
+a) \(\det(A) = \det(L) + \det(U)\)
+*b) \(\det(A) = \det(L) \cdot \det(U)\) = product of diagonal entries of \(U\)
+c) \(\det(A) = \operatorname{trace}(L) \cdot \operatorname{trace}(U)\)
+d) \(\det(A) = \det(U)\) only, since \(\det(L) = 0\)
 
-? If rank(A) = r for an m × n matrix A, then rank(A^T) equals: {hp medium MCQ}
-+ C) r
-+ D) mn/r
+? If \(\operatorname{rank}(A) = r\) for an \(m \times n\) matrix \(A\), then \(\operatorname{rank}(A^T)\) equals: {hp medium MCQ}
++ C) \(r\)
++ D) \(mn/r\)
 > Answer as given in the sheet: r (some options are missing in the source sheet)
 
 ? If A and B are matrices such that AB is defined, which inequality always holds? {hp medium MCQ}
-+ C) rank(AB) = rank(A) · rank(B)
-> Answer as given in the sheet: rank(AB) ≤ min(rank(A), rank(B)) (some options are missing in the source sheet)
++ C) \(\operatorname{rank}(AB) = \operatorname{rank}(A) \cdot \operatorname{rank}(B)\)
+> Answer as given in the sheet: \(\operatorname{rank}(AB) \le \min(\operatorname{rank}(A), \operatorname{rank}(B))\) (some options are missing in the source sheet)
 
 ? Which operation can INCREASE the rank of a matrix? {hp medium MCQ}
 a) Multiplying A by a non-zero scalar
@@ -204,68 +204,68 @@ b) No solution
 *c) Infinitely many solutions
 d) Exactly two solutions
 
-? Two systems Ax = b and Ax = c are called equivalent if: {hp medium MCQ}
-a) b = c
+? Two systems \(Ax = b\) and \(Ax = c\) are called equivalent if: {hp medium MCQ}
+a) \(b = c\)
 *b) They have exactly the same solution set
 c) A is the same and b, c are proportional
 d) Both systems have unique solutions
 
-? If A and B are both n × n invertible matrices, then (AB)⁻¹ equals: {hp medium MCQ}
-a) A⁻¹B⁻¹
-*b) B⁻¹A⁻¹
-c) (B^T)(A^T)
-d) A⁻¹ + B⁻¹
+? If \(A\) and \(B\) are both \(n \times n\) invertible matrices, then \((AB)^{-1}\) equals: {hp medium MCQ}
+a) \(A^{-1}B^{-1}\)
+*b) \(B^{-1}A^{-1}\)
+c) \((B^T)(A^T)\)
+d) \(A^{-1} + B^{-1}\)
 
-? The inverse of a 2 × 2 matrix [[a, b], [c, d]] exists when: {hp medium MCQ}
-+ D) b = c = 0
-> Answer as given in the sheet: ad − bc ≠ 0 (some options are missing in the source sheet)
+? The inverse of a \(2 \times 2\) matrix \(\begin{bmatrix}a&b\\c&d\end{bmatrix}\) exists when: {hp medium MCQ}
++ D) \(b = c = 0\)
+> Answer as given in the sheet: \(ad - bc \ne 0\) (some options are missing in the source sheet)
 
-? The intersection of two subspaces W₁ and W₂ of a vector space V is: {hp medium MCQ}
-+ A) Always a subspace of V
-+ B) A subspace only if dim(W₁) = dim(W₂)
-+ D) Never a subspace unless W₁ = W₂
+? The intersection of two subspaces \(W_1\) and \(W_2\) of a vector space \(V\) is: {hp medium MCQ}
++ A) Always a subspace of \(V\)
++ B) A subspace only if \(\dim(W_1) = \dim(W_2)\)
++ D) Never a subspace unless \(W_1 = W_2\)
 > Answer as given in the sheet: Always a subspace of V (some options are missing in the source sheet)
 
-? The solution set of a homogeneous system Ax = 0 is: {hp medium MCQ}
-a) A subspace of ℝⁿ only when A is square
-*b) Always a subspace of ℝⁿ
+? The solution set of a homogeneous system \(Ax = 0\) is: {hp medium MCQ}
+a) A subspace of \(\R^n\) only when \(A\) is square
+*b) Always a subspace of \(\R^n\)
 c) A subspace only when the system has infinitely many solutions
-d) A subspace only when rank(A) = n
+d) A subspace only when \(\operatorname{rank}(A) = n\)
 
-? The span of a set of vectors {v₁, v₂, …, vₖ} in a vector space V is: {hp medium MCQ}
+? The span of a set of vectors \(\{v_1, v_2, \dots, v_k\}\) in a vector space \(V\) is: {hp medium MCQ}
 a) The largest subspace of V
-*b) The smallest subspace of V containing all the vectors vᵢ
+*b) The smallest subspace of \(V\) containing all the vectors \(v_i\)
 c) A subspace only when the vectors are linearly independent
 
 ## Level 3
 ? Which of the following is NOT a property of matrix inverses? {hp hard MCQ}
-a) (A⁻¹)⁻¹ = A
-b) (A^T)⁻¹ = (A⁻¹)^T
-*c) (kA)⁻¹ = k·A⁻¹ for non-zero scalar k
-d) (A⁻¹)^n = (Aⁿ)⁻¹
+a) \((A^{-1})^{-1} = A\)
+b) \((A^T)^{-1} = (A^{-1})^T\)
+*c) \((kA)^{-1} = k\,A^{-1}\) for non-zero scalar \(k\)
+d) \((A^{-1})^n = (A^n)^{-1}\)
 
-? If A is an orthogonal matrix (AA^T = I), its inverse is: {hp hard MCQ}
-+ A) A itself
-+ B) A^T
-+ D) A²
-> Answer as given in the sheet: A^T (some options are missing in the source sheet)
+? If \(A\) is an orthogonal matrix (\(AA^T = I\)), its inverse is: {hp hard MCQ}
++ A) \(A\) itself
++ B) \(A^T\)
++ D) \(A^2\)
+> Answer as given in the sheet: \(A^T\) (some options are missing in the source sheet)
 
-? A matrix A is said to be idempotent if A² = A. If A is also invertible, then A must equal: {hp hard MCQ}
+? A matrix \(A\) is said to be idempotent if \(A^2 = A\). If \(A\) is also invertible, then \(A\) must equal: {hp hard MCQ}
 a) The zero matrix
 *b) The identity matrix I
-c) A^T
+c) \(A^T\)
 d) 2A
 
-? The four fundamental subspaces of an m × n matrix A are: column space, row space, null space, and left null space. If rank(A) = r, their dimensions are respectively: {hp hard MCQ}
-> Answer as given in the sheet: C(A)=r, C(Aᵀ)=r, N(A)=n−r, N(Aᵀ)=m−r
+? The four fundamental subspaces of an \(m \times n\) matrix \(A\) are: column space, row space, null space, and left null space. If \(\operatorname{rank}(A) = r\), their dimensions are respectively: {hp hard MCQ}
+> Answer as given in the sheet: \(C(A) = r,\ C(A^T) = r,\ N(A) = n - r,\ N(A^T) = m - r\)
 
-? If the system Ax = b has been reduced by Gaussian elimination and the last non-zero row is [0 0 1 ∣ 3], what does this tell us? {hp hard MCQ}
+? If the system \(Ax = b\) has been reduced by Gaussian elimination and the last non-zero row is \(\left[\begin{array}{ccc|c}0&0&1&3\end{array}\right]\), what does this tell us? {hp hard MCQ}
 a) The system is inconsistent
 b) There is a free variable corresponding to that row
 *c) One variable equals 3 (a pivot row)
 d) The matrix is singular
 
-? A matrix A can be expressed as A = LDU, where D is diagonal. In this decomposition, the diagonal entries of D represent: {hp hard MCQ}
+? A matrix \(A\) can be expressed as \(A = LDU\), where \(D\) is diagonal. In this decomposition, the diagonal entries of \(D\) represent: {hp hard MCQ}
 a) The eigenvalues of A
 b) The singular values of A
 *c) The pivots of A
@@ -277,45 +277,45 @@ a) Because RREF can be computed without row operations
 c) Because RREF is always the identity matrix
 d) Because RREF has the same determinant as the original matrix
 
-? Consider the system Ax = b where A is 4×4, rank(A) = 3, and b is in the column space of A. How many solutions does the system have? {hp hard MCQ}
+? Consider the system \(Ax = b\) where \(A\) is \(4 \times 4\), \(\operatorname{rank}(A) = 3\), and \(b\) is in the column space of \(A\). How many solutions does the system have? {hp hard MCQ}
 a) No solution
 b) Exactly one solution
 *c) Infinitely many solutions
 d) Exactly two solutions
 
-? If W is a subspace of ℝ⁴ with dim(W) = 4, then W must be: {hp hard MCQ}
-a) A proper subset of ℝ⁴
-*b) Equal to ℝ⁴ itself
-c) The null space of some 4×4 matrix
+? If \(W\) is a subspace of \(\R^4\) with \(\dim(W) = 4\), then \(W\) must be: {hp hard MCQ}
+a) A proper subset of \(\R^4\)
+*b) Equal to \(\R^4\) itself
+c) The null space of some \(4 \times 4\) matrix
 d) Spanned by exactly 4 orthogonal vectors
 
-? For an m×n matrix A with rank r, what is the dimension of the null space N(A)? {hp hard MCQ}
-+ A) r
-> Answer as given in the sheet: n−r (some options are missing in the source sheet)
+? For an \(m \times n\) matrix \(A\) with rank \(r\), what is the dimension of the null space \(N(A)\)? {hp hard MCQ}
++ A) \(r\)
+> Answer as given in the sheet: \(n - r\) (some options are missing in the source sheet)
 
-? The column space C(A) and the left null space N(Aᵀ) of an m×n matrix are: {hp hard MCQ}
-a) Both subspaces of ℝⁿ
+? The column space \(C(A)\) and the left null space \(N(A^T)\) of an \(m \times n\) matrix are: {hp hard MCQ}
+a) Both subspaces of \(\R^n\)
 *b) Both subspaces of ℝᵐ, and they are orthogonal complements in ℝᵐ
 c) Subspaces of different spaces and unrelated
 d) Always equal when A is square
 
-? The row space C(Aᵀ) and the null space N(A) of a matrix A are: {hp hard MCQ}
+? The row space \(C(A^T)\) and the null space \(N(A)\) of a matrix \(A\) are: {hp hard MCQ}
 a) Always equal
-*b) Orthogonal complements in ℝⁿ
+*b) Orthogonal complements in \(\R^n\)
 c) Orthogonal complements in ℝᵐ
 d) Always disjoint
 
-? The system Ax = b has a solution if and only if: {hp hard MCQ}
+? The system \(Ax = b\) has a solution if and only if: {hp hard MCQ}
 a) b is orthogonal to the null space of A
 *b) b is in the column space of A
-c) b is in the row space of Aᵀ
+c) \(b\) is in the row space of \(A^T\)
 d) b is orthogonal to all rows of A
 
-? For a 4×6 matrix A of rank 3, what are the dimensions of the four fundamental subspaces? {hp hard MCQ}
-a) C(A)=3, N(A)=3, C(Aᵀ)=3, N(Aᵀ)=1
-*b) C(A)=3, N(A)=3, C(Aᵀ)=3, N(Aᵀ)=3
-c) C(A)=4, N(A)=2, C(Aᵀ)=2, N(Aᵀ)=0
-d) C(A)=3, N(A)=1, C(Aᵀ)=3, N(Aᵀ)=1
+? For a \(4 \times 6\) matrix \(A\) of rank 3, what are the dimensions of the four fundamental subspaces? {hp hard MCQ}
+a) \(C(A) = 3,\ N(A) = 3,\ C(A^T) = 3,\ N(A^T) = 1\)
+*b) \(C(A) = 3,\ N(A) = 3,\ C(A^T) = 3,\ N(A^T) = 3\)
+c) \(C(A) = 4,\ N(A) = 2,\ C(A^T) = 2,\ N(A^T) = 0\)
+d) \(C(A) = 3,\ N(A) = 1,\ C(A^T) = 3,\ N(A^T) = 1\)
 
 ? If A and B are row-equivalent matrices (one obtained from the other by row operations), which subspace is guaranteed to be preserved? {hp hard MCQ}
 a) Column space
@@ -324,31 +324,31 @@ c) Left null space
 *d) Row space
 
 ? For any matrix A, which of the following is ALWAYS true? {hp hard MCQ}
-*a) rank(A) = rank(Aᵀ)
-b) rank(A) = number of rows of A
-c) N(A) = N(Aᵀ)
-d) C(A) = C(Aᵀ)
+*a) \(\operatorname{rank}(A) = \operatorname{rank}(A^T)\)
+b) \(\operatorname{rank}(A)\) = number of rows of \(A\)
+c) \(N(A) = N(A^T)\)
+d) \(C(A) = C(A^T)\)
 
-? A vector x₀ in the row space of A is mapped by A to a vector in: {hp hard MCQ}
+? A vector \(x_0\) in the row space of \(A\) is mapped by \(A\) to a vector in: {hp hard MCQ}
 a) The null space of A
 *b) The column space of A
-c) The left null space of Aᵀ
+c) The left null space of \(A^T\)
 d) The row space of A
 
-? If {v₁, v₂, v₃} is linearly independent, what can we conclude about {v₁, v₂}? {hp hard MCQ}
-a) {v₁, v₂} might be linearly dependent
-*b) {v₁, v₂} is definitely linearly independent
-c) {v₁, v₂} spans the same space as {v₁, v₂, v₃}
-d) v₁ and v₂ are orthogonal
+? If \(\{v_1, v_2, v_3\}\) is linearly independent, what can we conclude about \(\{v_1, v_2\}\)? {hp hard MCQ}
+a) \(\{v_1, v_2\}\) might be linearly dependent
+*b) \(\{v_1, v_2\}\) is definitely linearly independent
+c) \(\{v_1, v_2\}\) spans the same space as \(\{v_1, v_2, v_3\}\)
+d) \(v_1\) and \(v_2\) are orthogonal
 
-? What is the maximum number of linearly independent vectors in ℝ³? {hp hard MCQ}
+? What is the maximum number of linearly independent vectors in \(\R^3\)? {hp hard MCQ}
 a) 2
 *b) 3
 c) 4
 d) Unlimited
 
-? Which of the following sets of vectors in ℝ² is linearly INDEPENDENT? {hp hard MCQ}
-a) {(1, 2), (2, 4)}
-b) {(1, 0), (0, 1), (1, 1)}
-*c) {(1, 3), (2, 5)}
-d) {(0, 0), (1, 2)}
+? Which of the following sets of vectors in \(\R^2\) is linearly INDEPENDENT? {hp hard MCQ}
+a) \(\{(1, 2), (2, 4)\}\)
+b) \(\{(1, 0), (0, 1), (1, 1)\}\)
+*c) \(\{(1, 3), (2, 5)\}\)
+d) \(\{(0, 0), (1, 2)\}\)

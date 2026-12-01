@@ -2,8 +2,8 @@
 #Q 1 | Define Descriptive Statistics, Inferential Statistics, Statistic, and Parameter. (ESA July 2023)
 p: <b>Descriptive statistics</b>: organising and summarising data (tables, graphs, mean, median, standard deviation) to describe what was observed.
 p: <b>Inferential statistics</b>: drawing conclusions about a population from a sample (estimates, confidence intervals, hypothesis tests), with a measure of uncertainty.
-p: <b>Statistic</b>: a number computed from a sample, e.g. x̄, s, p̂; it varies from sample to sample.
-p: <b>Parameter</b>: a fixed (usually unknown) number describing the population, e.g. μ, σ, p.
+p: <b>Statistic</b>: a number computed from a sample, e.g. \(\bar x\), \(s\), \(\hat p\); it varies from sample to sample.
+p: <b>Parameter</b>: a fixed (usually unknown) number describing the population, e.g. \(\mu\), \(\sigma\), \(p\).
 a: Descriptive = summarise the data; inferential = generalise from sample to population; statistic = from the sample; parameter = of the population
 #Q 2 | Define the population, and state whether it is tangible or conceptual: (a) A shipment of bolts is received from a vendor. To check whether the shipment is acceptable with regard to shear strength, an engineer selects 10 bolts to test. (b) The resistance of a certain resistor is measured five times with the same ohmmeter. (ESA Dec 2024)
 p: (a) Population: all the bolts in the shipment. It exists and is finite, so it is tangible.
@@ -14,129 +14,120 @@ a: (a) Simple random sampling · (b) Cluster sampling · (c) Systematic sampling
 #Q 4 | Mention and explain the characteristics of a good sample. (ESA Dec 2023)
 p: <b>Representative</b>: it reflects the population's characteristics, with no systematic tendency to differ (unbiased).
 p: <b>Random / probability-based</b>: every unit has a known (for SRS, equal) chance of selection, so sampling error can be measured.
-p: <b>Adequate size</b>: large enough for the required precision (the margin of error shrinks like 1/√n), yet economical.
+p: <b>Adequate size</b>: large enough for the required precision (the margin of error shrinks like \(1/\sqrt n\)), yet economical.
 p: <b>Independent</b> selections, drawn from a correct, complete sampling frame, and practical in time and cost.
 a: Representative (unbiased), randomly chosen, adequately large, independent, from a complete frame, and economical
 #Q 5 | Briefly explain systematic, stratified and cluster sampling techniques. (ESA July 2023)
-p: <b>Systematic</b>: list the N units, pick a random start among the first k = N/n, then take every k-th unit.
+p: <b>Systematic</b>: list the \(N\) units, pick a random start among the first \(k = N/n\), then take every \(k\)-th unit.
 p: <b>Stratified</b>: split the population into homogeneous groups (strata) by a characteristic such as income or year, then take a simple random sample within every stratum, often in proportion to its size.
 p: <b>Cluster</b>: split the population into groups (clusters, often geographic) that each look like the whole; randomly choose some clusters and study all (or a sample) of the units in them.
-a: Systematic = every k-th unit from a random start; stratified = random sample from each stratum; cluster = randomly chosen whole clusters
+a: Systematic = every \(k\)-th unit from a random start; stratified = random sample from each stratum; cluster = randomly chosen whole clusters
 #Q 6 | A process for manufacturing integrated circuits produces 12% defectives. A new process is tested on a random sample of 100 circuits, yielding 12 defectives. An engineer claims this proves the new process is no better. Is this justified? Which outcome is stronger evidence of improvement: 11 defectives or 2 defectives? (ESA Dec 2023)
-p: No. A sample proportion varies around the true one: the standard error is √(0.12·0.88/100) ≈ 0.032. With 12 defectives the new process could still be somewhat better, or worse; one sample cannot prove it is "no better".
-p: 11 defectives (11%) is well within chance variation of 12% (P(X ≤ 11) ≈ 0.45 if p = 0.12). 2 defectives (2%) is about 3 standard errors below 12% (P(X ≤ 2) ≈ 0.0003), very unlikely by chance.
+p: No. A sample proportion varies around the true one: the standard error is \(\sqrt{0.12\cdot0.88/100} \approx 0.032\). With 12 defectives the new process could still be somewhat better, or worse; one sample cannot prove it is "no better".
+p: 11 defectives (11%) is well within chance variation of 12% (\(P(X \le 11) \approx 0.45\) if \(p = 0.12\)). 2 defectives (2%) is about 3 standard errors below 12% (\(P(X \le 2) \approx 0.0003\)), very unlikely by chance.
 a: Not justified (sampling variation); 2 defectives is much stronger evidence of improvement than 11
 #T Probability distributions: binomial & normal
 #Q 7 | The figure below is a histogram showing the distribution of serum cholesterol level for a sample of men. (a) Is the percentage of men with cholesterol level above 240 mg/dL closest to 30%, 50%, or 75%? (b) In which interval are there more men: 240–260 or 280–340 mg/dL? (ESA Dec 2023)
 i: img/faq3-7.png | Histogram of serum cholesterol (relative frequency per 20 mg/dL class, 100–340)
 p: Read the bar heights (relative frequencies) above 240: 240–260 ≈ 0.135, 260–280 ≈ 0.095, 280–300 ≈ 0.045, 300–320 ≈ 0.005, 320–340 ≈ 0.02.
-m: Above 240:  0.135 + 0.095 + 0.045 + 0.005 + 0.02 ≈ 0.30
-m: 280–340:   0.045 + 0.005 + 0.02 = 0.07   <   240–260: 0.135
+t: \text{Above } 240:\ 0.135 + 0.095 + 0.045 + 0.005 + 0.02 \approx 0.30
+t: 280\text{–}340:\ 0.045 + 0.005 + 0.02 = 0.07 \;\lt\; 240\text{–}260:\ 0.135
 a: (a) closest to 30% · (b) more men in 240–260 mg/dL
 #Q 8 | Explain the Binomial and Normal distributions with their parameter(s). (ESA July 2023)
-p: <b>Binomial</b> X ~ Bin(n, p): number of successes in n independent trials, each a success with probability p. P(X = x) = C(n, x)pˣ(1 − p)ⁿ⁻ˣ, x = 0 … n. Parameters n and p; mean np, variance np(1 − p). Discrete.
-p: <b>Normal</b> X ~ N(μ, σ²): continuous, bell-shaped, symmetric about μ, density f(x) = (1/(σ√(2π)))e^(−(x−μ)²/(2σ²)). Parameters μ (mean, centre) and σ² (variance, spread). Z = (X − μ)/σ ~ N(0, 1); about 68/95/99.7% of values lie within 1/2/3σ of μ.
-a: Bin(n, p): mean np, variance np(1 − p) · N(μ, σ²): mean μ, variance σ²
+p: <b>Binomial</b> \(X \sim \text{Bin}(n, p)\): number of successes in \(n\) independent trials, each a success with probability \(p\). Discrete; parameters \(n\) and \(p\); mean \(np\), variance \(np(1 - p)\).
+t: P(X = x) = \binom{n}{x}p^x(1 - p)^{n - x},\quad x = 0, \dots, n
+p: <b>Normal</b> \(X \sim N(\mu, \sigma^2)\): continuous, bell-shaped, symmetric about \(\mu\). Parameters \(\mu\) (mean, centre) and \(\sigma^2\) (variance, spread). \(Z = (X - \mu)/\sigma \sim N(0, 1)\); about 68/95/99.7% of values lie within \(1/2/3\sigma\) of \(\mu\).
+t: f(x) = \frac{1}{\sigma\sqrt{2\pi}}\,e^{-(x - \mu)^2/(2\sigma^2)}
+a: \(\text{Bin}(n, p)\): mean \(np\), variance \(np(1 - p)\) · \(N(\mu, \sigma^2)\): mean \(\mu\), variance \(\sigma^2\)
 #Q 9 | Find the probability of getting at least 5 times head on tossing an unbiased coin for 6 times by using the binomial distribution. (ESA July 2023)
-m: X ~ Bin(6, 1/2):  P(X ≥ 5) = C(6,5)(1/2)⁶ + C(6,6)(1/2)⁶ = (6 + 1)/64
-a: P(X ≥ 5) = 7/64 ≈ 0.1094
+t: X \sim \text{Bin}(6, \tfrac12):\quad P(X \ge 5) = \binom65\left(\tfrac12\right)^6 + \binom66\left(\tfrac12\right)^6 = \frac{6 + 1}{64}
+a: \(P(X \ge 5) = 7/64 \approx 0.1094\)
 #Q 10 | The ABC Company manufactures widgets. The widget weights have a mean of 40 ounces and a variance of 100 ounces. What percentage of the widget weights lie between 20 and 70 ounces? (ESA July 2023)
-p: Assume weights are normal; σ = √100 = 10.
-m: z₁ = (20 − 40)/10 = −2,  z₂ = (70 − 40)/10 = 3
-m: P(−2 < Z < 3) = 0.99865 − 0.02275 = 0.9759
+p: Assume weights are normal; \(\sigma = \sqrt{100} = 10\).
+t: z_1 = \frac{20 - 40}{10} = -2,\quad z_2 = \frac{70 - 40}{10} = 3;\qquad P(-2 \lt Z \lt 3) = 0.99865 - 0.02275 = 0.9759
 a: About 97.6% of the weights
-#Q 11 | Suppose a random variable X is normally distributed with mean 8 and standard deviation 1.5, what is the probability that its value is between 10.3 and 14? (ESA July 2023)
-m: z₁ = (10.3 − 8)/1.5 = 1.53,  z₂ = (14 − 8)/1.5 = 4.0
-m: P(1.53 < Z < 4) = 1.0000 − 0.9370 = 0.0630
+#Q 11 | Suppose a random variable \(X\) is normally distributed with mean 8 and standard deviation 1.5, what is the probability that its value is between 10.3 and 14? (ESA July 2023)
+t: z_1 = \frac{10.3 - 8}{1.5} = 1.53,\quad z_2 = \frac{14 - 8}{1.5} = 4.0;\qquad P(1.53 \lt Z \lt 4) = 1.0000 - 0.9370 = 0.0630
 a: ≈ 0.063
 #Q 12 | The lifetime of a battery in a certain application is normally distributed with mean 16 hours, standard deviation 2 hours. a) What is the probability that a battery will last more than 19 hours? b) Find the 10th percentile of the lifetimes. c) A particular battery lasts 14.5 hours. What percentile is its lifetime on? (ESA Dec 2023)
-m: (a) z = (19 − 16)/2 = 1.5:  P(Z > 1.5) = 1 − 0.9332 = 0.0668
-m: (b) z₀.₁₀ = −1.28:  x = 16 − 1.28·2 = 13.44 hours
-m: (c) z = (14.5 − 16)/2 = −0.75:  P(Z < −0.75) = 0.2266
+t: \text{(a) } z = \frac{19 - 16}{2} = 1.5:\ P(Z \gt 1.5) = 1 - 0.9332 = 0.0668
+t: \text{(b) } z_{0.10} = -1.28:\ x = 16 - 1.28\cdot2 = 13.44\text{ hours}
+t: \text{(c) } z = \frac{14.5 - 16}{2} = -0.75:\ P(Z \lt -0.75) = 0.2266
 a: (a) 0.0668 · (b) 13.44 hours · (c) about the 23rd percentile
 #T The central limit theorem
 #Q 13 | At a large university, the mean age of students is 22.3 years, standard deviation 4 years. A random sample of 64 students is drawn. What is the probability that the average age of these students is greater than 23 years? (ESA July 2023, Dec 2023)
-m: By the CLT, X̄ ~ N(22.3, (4/√64)²) = N(22.3, 0.5²)
-m: z = (23 − 22.3)/0.5 = 1.4:  P(Z > 1.4) = 1 − 0.9192 = 0.0808
+t: \text{By the CLT, } \bar X \sim N\!\left(22.3, \left(\tfrac{4}{\sqrt{64}}\right)^2\right) = N(22.3,\ 0.5^2)
+t: z = \frac{23 - 22.3}{0.5} = 1.4:\quad P(Z \gt 1.4) = 1 - 0.9192 = 0.0808
 a: ≈ 0.0808
 #Q 14 | A simple random sample of 100 men is chosen from a population with a mean height of 70 in. and a standard deviation of 2.5 in. What is the probability that the average height of the sample men is greater than 69.5 in? (ESA Dec 2024)
-m: σ_X̄ = 2.5/√100 = 0.25;  z = (69.5 − 70)/0.25 = −2
-m: P(Z > −2) = 0.9772
+t: \sigma_{\bar X} = \frac{2.5}{\sqrt{100}} = 0.25;\quad z = \frac{69.5 - 70}{0.25} = -2;\quad P(Z \gt -2) = 0.9772
 a: ≈ 0.9772
 #Q 15 | Drums labeled 30 L are filled with a solution from a large vat. The amount of solution put into each drum is random with a mean 30.01 L and a standard deviation 0.1 L. What is the probability that the total amount of solution contained in 50 drums is more than 1500 L? (ESA Dec 2024)
-m: Total S = sum of 50 drums: mean 50·30.01 = 1500.5 L, sd 0.1·√50 = 0.7071 L (CLT: approximately normal)
-m: z = (1500 − 1500.5)/0.7071 = −0.71:  P(S > 1500) = P(Z > −0.71) = 0.7611
+t: \text{Total } S \text{ of 50 drums: mean } 50\cdot30.01 = 1500.5\text{ L},\quad \text{sd } 0.1\sqrt{50} = 0.7071\text{ L}\quad (\text{CLT: approximately normal})
+t: z = \frac{1500 - 1500.5}{0.7071} = -0.71:\quad P(S \gt 1500) = P(Z \gt -0.71) = 0.7611
 a: ≈ 0.76
 #Q 16 | A population has mean 75 and standard deviation 12. (a) Random samples of size 121 are taken. Find the mean and standard deviation of the sample mean. (b) How would the answers change if the size were 400 instead? (ESA Dec 2023)
-m: (a) μ_X̄ = 75,  σ_X̄ = 12/√121 = 12/11 ≈ 1.09
-m: (b) μ_X̄ = 75,  σ_X̄ = 12/√400 = 0.6
+t: \text{(a) } \mu_{\bar X} = 75,\quad \sigma_{\bar X} = \frac{12}{\sqrt{121}} = \frac{12}{11} \approx 1.09\qquad \text{(b) } \mu_{\bar X} = 75,\quad \sigma_{\bar X} = \frac{12}{\sqrt{400}} = 0.6
 a: (a) mean 75, sd ≈ 1.09 · (b) mean stays 75, sd falls to 0.6
 #T Point estimation & maximum likelihood
 #Q 17 | Write the general steps involved in Maximum Likelihood Estimation (MLE). (ESA July 2023, Dec 2023)
-p: 1. Write the likelihood of the observed sample as a function of the parameter: L(θ) = f(x₁; θ)·f(x₂; θ)·…·f(xₙ; θ) (independent observations).
-p: 2. Take logs: ln L(θ) = Σ ln f(xᵢ; θ) (same maximiser, easier to differentiate).
-p: 3. Differentiate with respect to θ and set d ln L/dθ = 0 (one equation per parameter).
-p: 4. Solve for θ̂ and check it is a maximum (second derivative < 0, or check the boundary).
+p: 1. Write the likelihood of the observed sample as a function of the parameter: \(L(\theta) = f(x_1; \theta)\,f(x_2; \theta)\cdots f(x_n; \theta)\) (independent observations).
+p: 2. Take logs: \(\ln L(\theta) = \sum \ln f(x_i; \theta)\) (same maximiser, easier to differentiate).
+p: 3. Differentiate with respect to \(\theta\) and set \(d\ln L/d\theta = 0\) (one equation per parameter).
+p: 4. Solve for \(\hat\theta\) and check it is a maximum (second derivative \(\lt 0\), or check the boundary).
 a: Likelihood → log-likelihood → derivative = 0 → solve and check the maximum
-#Q 18 | Let X ~ Bin(n, p) where n is known and p is unknown. Find the MLE of p. (ESA Dec 2023)
-m: L(p) = C(n, x)pˣ(1 − p)ⁿ⁻ˣ
-m: ln L = const + x ln p + (n − x) ln(1 − p)
-m: d/dp: x/p − (n − x)/(1 − p) = 0  →  x(1 − p) = (n − x)p  →  p = x/n
-a: p̂ = X/n (the sample proportion)
-#Q 19 | Let x₁, …, xₙ be a random sample from a population with the Poisson(λ) distribution. Find the MLE of λ. (ESA Dec 2023, Dec 2024)
-m: L(λ) = Π e^(−λ)λ^(xᵢ)/xᵢ! = e^(−nλ) λ^(Σxᵢ) / Π xᵢ!
-m: ln L = −nλ + (Σxᵢ) ln λ − Σ ln xᵢ!
-m: d/dλ: −n + Σxᵢ/λ = 0  →  λ = Σxᵢ/n
-a: λ̂ = x̄
-#Q 20 | The following data are observed frequencies of domestic accidents: Number of Accidents (0, 1, 2, 3, 4, 5) with Frequencies (447, 132, 42, 21, 3, 2). Find the MLE for λ assuming a Poisson distribution. (ESA July 2023, Dec 2024)
-m: n = 447 + 132 + 42 + 21 + 3 + 2 = 647
-m: Σx = 0·447 + 1·132 + 2·42 + 3·21 + 4·3 + 5·2 = 132 + 84 + 63 + 12 + 10 = 301
-m: λ̂ = x̄ = 301/647
-a: λ̂ ≈ 0.465
+#Q 18 | Let \(X \sim \text{Bin}(n, p)\) where \(n\) is known and \(p\) is unknown. Find the MLE of \(p\). (ESA Dec 2023)
+t: L(p) = \binom{n}{x}p^x(1 - p)^{n - x},\qquad \ln L = \text{const} + x\ln p + (n - x)\ln(1 - p)
+t: \frac{d}{dp}:\ \frac{x}{p} - \frac{n - x}{1 - p} = 0 \;\Rightarrow\; x(1 - p) = (n - x)p \;\Rightarrow\; p = \frac{x}{n}
+a: \(\hat p = X/n\) (the sample proportion)
+#Q 19 | Let \(x_1, \dots, x_n\) be a random sample from a population with the Poisson(\(\lambda\)) distribution. Find the MLE of \(\lambda\). (ESA Dec 2023, Dec 2024)
+t: L(\lambda) = \prod\frac{e^{-\lambda}\lambda^{x_i}}{x_i!} = \frac{e^{-n\lambda}\lambda^{\sum x_i}}{\prod x_i!},\qquad \ln L = -n\lambda + \left(\textstyle\sum x_i\right)\ln\lambda - \sum\ln x_i!
+t: \frac{d}{d\lambda}:\ -n + \frac{\sum x_i}{\lambda} = 0 \;\Rightarrow\; \lambda = \frac{\sum x_i}{n}
+a: \(\hat\lambda = \bar x\)
+#Q 20 | The following data are observed frequencies of domestic accidents: Number of Accidents (0, 1, 2, 3, 4, 5) with Frequencies (447, 132, 42, 21, 3, 2). Find the MLE for \(\lambda\) assuming a Poisson distribution. (ESA July 2023, Dec 2024)
+t: n = 447 + 132 + 42 + 21 + 3 + 2 = 647
+t: \textstyle\sum x = 0\cdot447 + 1\cdot132 + 2\cdot42 + 3\cdot21 + 4\cdot3 + 5\cdot2 = 132 + 84 + 63 + 12 + 10 = 301
+t: \hat\lambda = \bar x = \frac{301}{647}
+a: \(\hat\lambda \approx 0.465\)
 #T Confidence intervals: means, proportions & differences
 #Q 21 | In a sample of 100 steel wires the average breaking strength is 50 kN, with standard deviation 2 kN. Find a 95% and a 99% confidence interval for the mean breaking strength. (ESA Dec 2023)
-m: Large sample: x̄ ± z·s/√n,  s/√n = 2/10 = 0.2
-m: 95%: 50 ± 1.96·0.2 = 50 ± 0.392
-m: 99%: 50 ± 2.576·0.2 = 50 ± 0.515
+t: \text{Large sample: } \bar x \pm z\,\frac{s}{\sqrt n},\quad \frac{s}{\sqrt n} = \frac{2}{10} = 0.2
+t: 95\%:\ 50 \pm 1.96\cdot0.2 = 50 \pm 0.392\qquad 99\%:\ 50 \pm 2.576\cdot0.2 = 50 \pm 0.515
 a: 95%: (49.61, 50.39) kN · 99%: (49.48, 50.52) kN
-#Q 22 | A random sample of n = 50 males showed a mean average daily intake of dairy products equal to 756 g with a standard deviation of 35 g. Find a 95% confidence interval for the population average μ. (ESA Dec 2023)
-m: 756 ± 1.96·35/√50 = 756 ± 1.96·4.95 = 756 ± 9.70
+#Q 22 | A random sample of \(n = 50\) males showed a mean average daily intake of dairy products equal to 756 g with a standard deviation of 35 g. Find a 95% confidence interval for the population average \(\mu\). (ESA Dec 2023)
+t: 756 \pm 1.96\cdot\frac{35}{\sqrt{50}} = 756 \pm 1.96\cdot4.95 = 756 \pm 9.70
 a: (746.3, 765.7) g
 #Q 23 | In a random sample of 70 automobiles, 28 had emission levels exceeding standards. Find a 95% confidence interval for the proportion of automobiles exceeding the standard. (ESA Dec 2023)
-m: p̂ = 28/70 = 0.4;  SE = √(0.4·0.6/70) = 0.0586
-m: 0.4 ± 1.96·0.0586 = 0.4 ± 0.115
+t: \hat p = \frac{28}{70} = 0.4;\quad SE = \sqrt{\frac{0.4\cdot0.6}{70}} = 0.0586;\qquad 0.4 \pm 1.96\cdot0.0586 = 0.4 \pm 0.115
 n: The textbook (Navidi) uses the adjusted p̃ = (x + 2)/(n + 4) = 30/74 = 0.405, giving (0.294, 0.517); either method is accepted if stated.
 a: (0.285, 0.515)
 #Q 24 | A surveyed sample of 444 HIV-positive smokers had 170 reporting they used a nicotine patch. (i) Find a 95% confidence interval for the proportion. (ii) Someone claims the proportion is less than 0.40. With what level of confidence can this statement be made? (ESA Dec 2024)
-m: p̂ = 170/444 = 0.3829;  SE = √(0.3829·0.6171/444) = 0.0231
-m: (i) 0.3829 ± 1.96·0.0231 = 0.3829 ± 0.0452
-m: (ii) Upper bound 0.40 = p̂ + z·SE → z = (0.40 − 0.3829)/0.0231 = 0.74;  P(Z < 0.74) = 0.77
+t: \hat p = \frac{170}{444} = 0.3829;\quad SE = \sqrt{\frac{0.3829\cdot0.6171}{444}} = 0.0231
+t: \text{(i) } 0.3829 \pm 1.96\cdot0.0231 = 0.3829 \pm 0.0452
+t: \text{(ii) upper bound } 0.40 = \hat p + z\cdot SE \;\Rightarrow\; z = \frac{0.40 - 0.3829}{0.0231} = 0.74;\quad P(Z \lt 0.74) = 0.77
 n: With Navidi's adjusted p̃ = 172/448 = 0.3839: (i) (0.339, 0.429); (ii) z = 0.70, about 76%.
 a: (i) (0.338, 0.428) · (ii) about 77% confidence
 #Q 25 | A sample of 16 trees has a mean age 32.7 years with standard deviation 3.1 years. Assuming normal distribution, construct a 99.8% confidence interval for the mean lifetime. (ESA July 2023)
-m: Small sample, σ unknown: t with 15 df; 99.8% → t₀.₀₀₁,₁₅ = 3.733
-m: 32.7 ± 3.733·3.1/√16 = 32.7 ± 3.733·0.775 = 32.7 ± 2.893
+t: \text{Small sample, } \sigma \text{ unknown: } t \text{ with 15 df};\quad 99.8\% \Rightarrow t_{0.001,\,15} = 3.733
+t: 32.7 \pm 3.733\cdot\frac{3.1}{\sqrt{16}} = 32.7 \pm 3.733\cdot0.775 = 32.7 \pm 2.893
 a: (29.81, 35.59) years
 #Q 26 | Compare two ointments: old method (mean 105 ng, std dev 20 ng, n = 49) vs new method (mean 117 ng, std dev 15 ng, n = 35). Find a 98% confidence interval for the difference in the mean amounts recovered. (ESA July 2023)
-m: Large samples: (x̄₂ − x̄₁) ± z₀.₀₁·√(s₁²/n₁ + s₂²/n₂)
-m: √(400/49 + 225/35) = √(8.163 + 6.429) = 3.820
-m: 12 ± 2.326·3.820 = 12 ± 8.89
-a: μ_new − μ_old ∈ (3.11, 20.89) ng
+t: \text{Large samples: } (\bar x_2 - \bar x_1) \pm z_{0.01}\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}
+t: \sqrt{\frac{400}{49} + \frac{225}{35}} = \sqrt{8.163 + 6.429} = 3.820;\qquad 12 \pm 2.326\cdot3.820 = 12 \pm 8.89
+a: \(\mu_{\text{new}} - \mu_{\text{old}} \in (3.11, 20.89)\) ng
 #Q 27 | For 9 automobiles, brake pad wear mileage is: Front: 32.8, 26.6, 35.6, 36.4, 29.2, 40.9, 40.9, 34.8, 36.6. Rear: 41.2, 35.2, 46.1, 46.0, 39.9, 51.7, 51.6, 46.1, 47.3. Find a 95% confidence interval for the difference in mean lifetime. (ESA Dec 2023)
-p: Front and rear come from the same car, so the data are paired: use the differences d = rear − front.
-m: d: 8.4, 8.6, 10.5, 9.6, 10.7, 10.8, 10.7, 11.3, 10.7
-m: d̄ = 10.144,  s_d = 1.033,  t₀.₀₂₅,₈ = 2.306
-m: 10.144 ± 2.306·1.033/√9 = 10.144 ± 0.794
-a: μ_rear − μ_front ∈ (9.35, 10.94) thousand miles
+p: Front and rear come from the same car, so the data are paired: use the differences \(d = \text{rear} - \text{front}\).
+t: d:\ 8.4,\ 8.6,\ 10.5,\ 9.6,\ 10.7,\ 10.8,\ 10.7,\ 11.3,\ 10.7
+t: \bar d = 10.144,\quad s_d = 1.033,\quad t_{0.025,\,8} = 2.306;\qquad 10.144 \pm 2.306\cdot\frac{1.033}{\sqrt9} = 10.144 \pm 0.794
+a: \(\mu_{\text{rear}} - \mu_{\text{front}} \in (9.35, 10.94)\) thousand miles
 #Q 28 | 8 types of wine had tartaric acid measured before and after stabilization. Differences (Before − After): 0.27, 0.38, 0.26, 0.04, 0.02, 0.23, 0.16, 0.19. Find a 95% confidence interval for the mean difference. (ESA Dec 2024)
-m: d̄ = 1.55/8 = 0.19375,  s_d = 0.1202,  t₀.₀₂₅,₇ = 2.365
-m: 0.19375 ± 2.365·0.1202/√8 = 0.19375 ± 0.1005
+t: \bar d = \frac{1.55}{8} = 0.19375,\quad s_d = 0.1202,\quad t_{0.025,\,7} = 2.365;\qquad 0.19375 \pm 2.365\cdot\frac{0.1202}{\sqrt8} = 0.19375 \pm 0.1005
 a: (0.093, 0.294)
 #T Margin of error & sample size
 #Q 29 | In a sample of 80 ten-penny nails, the average weight was 1.56 g and standard deviation was 0.1 g. How many nails must be sampled so that a 95% confidence interval specifies the mean to within ±0.01 g? (ESA Dec 2023)
-m: E = z·σ/√n  →  n = (z·σ/E)² = (1.96·0.1/0.01)² = 19.6² = 384.16
-a: n = 385 nails (round up)
+t: E = \frac{z\sigma}{\sqrt n} \;\Rightarrow\; n = \left(\frac{z\sigma}{E}\right)^2 = \left(\frac{1.96\cdot0.1}{0.01}\right)^2 = 19.6^2 = 384.16
+a: \(n = 385\) nails (round up)
 #Q 30 | In a random sample of 53 concrete specimens, the average porosity was 21.6% with standard deviation 3.2. (a) What is the confidence level of the interval (21.0, 22.2)? (b) How many specimens must be sampled so a 90% confidence interval specifies the mean to within ±0.3? (ESA Dec 2024)
-m: (a) Half-width 0.6 = z·3.2/√53 = z·0.4396  →  z = 1.365;  level = 2Φ(1.365) − 1 = 0.828
-m: (b) n = (1.645·3.2/0.3)² = 17.55² = 307.9
-a: (a) about 83% · (b) n = 308 specimens
+t: \text{(a) half-width } 0.6 = z\cdot\frac{3.2}{\sqrt{53}} = z\cdot0.4396 \;\Rightarrow\; z = 1.365;\quad \text{level} = 2\Phi(1.365) - 1 = 0.828
+t: \text{(b) } n = \left(\frac{1.645\cdot3.2}{0.3}\right)^2 = 17.55^2 = 307.9
+a: (a) about 83% · (b) \(n = 308\) specimens

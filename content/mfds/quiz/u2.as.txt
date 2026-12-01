@@ -2,41 +2,41 @@
 #! src: Assignments | UE25MA242A_Unit_2_Merged_Assignments.pdf | questions copied unmodified; answers only where the file gives them
 
 ## L1 - Dot Product, Vector Norms, Orthogonality
-? Find the dot product of u = ( 2 , -1 , 3 ) and v = ( 1 , 4 , -2 ). Hence determine whether the angle between the vectors is acute, obtuse, or right. {AS}
+? Find the dot product of \(u = (2, -1, 3)\) and \(v = (1, 4, -2)\). Hence determine whether the angle between the vectors is acute, obtuse, or right. {AS}
 
-? Given u= (1,2,-1) and v = (3,-1,2), calculate u . v, ||u||, and ||v||. {AS}
+? Given \(u = (1,2,-1)\) and \(v = (3,-1,2)\), calculate \(u \cdot v\), \(\lVert u\rVert\), and \(\lVert v\rVert\). {AS}
 
 ? Explain the geometric interpretation of the dot product. Derive the formula for the angle between two nonzero vectors. {AS}
 
 ? Define a vector norm and state the three fundamental properties that every norm must satisfy. {AS}
 
-? Determine whether the vectors u = (1,2,-1) and v = (2,-1,0)\) are orthogonal. {AS}
+? Determine whether the vectors \(u = (1,2,-1)\) and \(v = (2,-1,0)\) are orthogonal. {AS}
 
 ? Prove that any set of nonzero, pairwise orthogonal vectors is linearly independent. {AS}
 
-? Determine the value of k for which u = (1,k,2) and v = (2,-1,1) are orthogonal. {AS}
+? Determine the value of \(k\) for which \(u = (1,k,2)\) and \(v = (2,-1,1)\) are orthogonal. {AS}
 
 ## L2 - Gram Schmidt Process,
-? Apply the Gram–Schmidt process to v1 = (1,1,0) and v2 = (1,0,1) to obtain an orthogonal set. {AS}
+? Apply the Gram–Schmidt process to \(v_1 = (1,1,0)\) and \(v_2 = (1,0,1)\) to obtain an orthogonal set. {AS}
 
-? Use the Gram–Schmidt process to construct an orthonormal basis from the vectors v 1 = (1,1,0), v2 = (1,0,1), and v3 = (0,1,1). {AS}
+? Use the Gram–Schmidt process to construct an orthonormal basis from the vectors \(v_1 = (1,1,0)\), \(v_2 = (1,0,1)\), and \(v_3 = (0,1,1)\). {AS}
 
-? Apply the Gram–Schmidt process to v1 = (1,0,1) and v2 = (0,1,1). Verify that the resulting vectors are orthogonal. {AS}
+? Apply the Gram–Schmidt process to \(v_1 = (1,0,1)\) and \(v_2 = (0,1,1)\). Verify that the resulting vectors are orthogonal. {AS}
 
 ? State the Gram–Schmidt algorithm and explain how it converts a linearly independent set into an orthogonal set. {AS}
 
 ? Why must the input vectors to the Gram–Schmidt process be linearly independent? Explain what happens if a vector in the process lies in the span of the preceding vectors. {AS}
 
 ## L3 - Orthogonal Projections, Least Squares Approximation
-? Find the orthogonal projection of b = (3,4) onto the vector a = (1,2). {AS}
+? Find the orthogonal projection of \(b = (3,4)\) onto the vector \(a = (1,2)\). {AS}
 
-? Find the projection of b = (2,1,3) onto the line spanned by a = (1,1,1). Also calculate the component of b perpendicular to a. {AS}
+? Find the projection of \(b = (2,1,3)\) onto the line spanned by \(a = (1,1,1)\). Also calculate the component of \(b\) perpendicular to \(a\). {AS}
 
 ? Explain the geometric significance of decomposing a vector into its projection onto a subspace and a component perpendicular to that subspace. {AS}
 
-? Find the least-squares solution of Ax ≈ b, where {AS}
+? Find the least-squares solution of \(Ax \approx b\), where \(A = \begin{bmatrix}1&0\\1&1\\1&2\end{bmatrix}\), \(b = \begin{bmatrix}1\\2\\2\end{bmatrix}\). {AS}
 
-? Fit a straight line y = a + bx to the data points (1,2), (2,3) and (3,5) using the least-squares method. {AS}
+? Fit a straight line \(y = a + bx\) to the data points \((1,2), (2,3)\) and \((3,5)\) using the least-squares method. {AS}
 
 ## L4 - Eigen Concepts - Eigen Values, Eigen Vectors
 ? Find the eigenvalues and corresponding eigenvectors of {AS}
@@ -47,21 +47,21 @@
 
 ? State and prove that eigenvectors corresponding to distinct eigenvalues are linearly independent. {AS}
 
-? Explain the relationship between the eigenvalues of a square matrix and its trace and determinant. Verify the relationship for {AS}
+? Explain the relationship between the eigenvalues of a square matrix and its trace and determinant. Verify the relationship for \(A = \begin{bmatrix}3&1\\0&2\end{bmatrix}\). {AS}
 
 ## L5 - Diagonalization of Matrices
-? Determine whether the matrix is diagonalizable. If it is, find P and D such that A = PDP -1. {AS}
+? Determine whether the matrix \(A = \begin{bmatrix}4&1\\2&3\end{bmatrix}\) is diagonalizable. If it is, find \(P\) and \(D\) such that \(A = PDP^{-1}\). {AS}
 
-? Determine whether the matrix is diagonalizable. Justify your answer using its eigenvalues and eigenvectors. {AS}
+? Determine whether the matrix \(A = \begin{bmatrix}1&1\\0&1\end{bmatrix}\) is diagonalizable. Justify your answer using its eigenvalues and eigenvectors. {AS}
 
 ? State the conditions under which an n x n matrix is diagonalizable. Explain the role of linearly independent eigenvectors. {AS}
 
 ? Explain why every real symmetric matrix is diagonalizable by an orthogonal matrix. What additional property does its diagonal matrix possess? {AS}
 
 ## L6 - Covariance and Positive Definite Matrices
-? Calculate the covariance matrix for the two variables \(X=(1,2,3)\) and \(Y=(2,4,5)\), using the sample covariance formula with denominator \(n-1\). {AS}
+? Calculate the covariance matrix for the two variables \(X = (1,2,3)\) and \(Y = (2,4,5)\), using the sample covariance formula with denominator \(n - 1\). {AS}
 
-? Given the covariance matrix identify the variances and covariance. Interpret the sign of the covariance. {AS}
+? Given the covariance matrix \(\Sigma = \begin{bmatrix}4&2\\2&9\end{bmatrix}\), identify the variances and covariance. Interpret the sign of the covariance. {AS}
 
 ? Define a covariance matrix and explain why it is symmetric and positive semidefinite. {AS}
 
@@ -70,7 +70,7 @@
 ? Define positive definite, negative definite, and indefinite matrices using the quadratic form {AS}
 
 ## L7 - Tests for Definiteness and Singular Value Decomposition
-? Determine whether the matrix is positive definite, negative definite, or indefinite. {AS}
+? Determine whether the matrix \(A = \begin{bmatrix}2&0\\0&3\end{bmatrix}\) is positive definite, negative definite, or indefinite. {AS}
 
 ? Use the eigenvalues to classify the definiteness of {AS}
 
@@ -78,14 +78,14 @@
 
 ? Find the singular values of {AS}
 
-? For the matrix determine its singular values and rank. {AS}
+? For the matrix \(A = \begin{bmatrix}1&0\\0&0\end{bmatrix}\), determine its singular values and rank. {AS}
 
-? Explain how the singular values of a matrix are related to the eigenvalues of A TA. Why are singular values always nonnegative? {AS}
+? Explain how the singular values of a matrix are related to the eigenvalues of \(A^TA\). Why are singular values always nonnegative? {AS}
 
 ## L9 - Dimensionality Reduction
 ? A dataset has 100 features, and PCA retains 10 principal components. Calculate the percentage reduction in dimensionality. {AS}
 
-? A dataset has eigenvalues (8,4,2,1). Calculate the percentage of total variance explained by the first two principal components. {AS}
+? A dataset has eigenvalues \((8,4,2,1)\). Calculate the percentage of total variance explained by the first two principal components. {AS}
 
 ? Explain the difference between dimensionality reduction and data compression. Discuss one advantage and one limitation of dimensionality reduction. {AS}
 

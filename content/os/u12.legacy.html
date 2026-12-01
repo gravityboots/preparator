@@ -195,7 +195,7 @@
 
 <section id="calc">
   <div class="sec-head"><h3>Scheduling calculator</h3><span class="tag">check your own numericals</span></div>
-  <p class="lead">Enter processes, pick an algorithm, and get the Gantt chart with every process's completion, turnaround, waiting and response time. It uses the same rules as the worked examples below. Ties go to the earlier arrival, then the lower process number. A running process isn't preempted by an equal one. In RR, a process arriving during a slice joins the queue before the preempted process.</p>
+  <p class="lead">Enter processes, pick an algorithm, and get the Gantt chart with every process's completion, turnaround, waiting and response time. It uses the same rules as the worked examples below. Ties go to the earlier arrival, then the lower process number. A running process isn't preempted by an equal one. In RR (round robin), a process arriving during a slice joins the queue before the preempted process.</p>
   <div class="calc">
     <div class="row">
       <label class="f">Algorithm
@@ -237,43 +237,52 @@
       <li>Early computers had no OS: programs were loaded manually and only one ran at a time.</li>
     </ul></div>
     <div class="card"><h5>Views of the OS</h5><p class="when">user vs system</p><ul>
-      <li><b>User view</b>: convenience, ease of use and performance. Users don't care about utilisation.</li>
+      <li><b>User view</b>: convenience, ease of use and performance.</li>
+      <li>Users don't care about utilisation.</li>
       <li><b>System view</b>: in shared systems, fair allocation and maximum use of CPU, memory and I/O, with no single user monopolising.</li>
-      <li>As <b>resource allocator</b> it manages resources and resolves conflicts. As <b>control program</b> it controls execution and prevents errors and misuse.</li>
+      <li>As <b>resource allocator</b> it manages resources and resolves conflicts.</li>
+      <li>As <b>control program</b> it controls execution and prevents errors and misuse.</li>
       <li>By environment: workstations (dedicated, but use shared servers), handhelds (battery, usability), embedded systems (little or no UI: cars, medical devices, appliances).</li>
     </ul></div>
     <div class="card"><h5>Four components and the kernel</h5><p class="when">structure</p><ul>
       <li><b>Hardware</b> (CPU, memory, I/O) → <b>OS</b> (controls and coordinates) → <b>application programs</b> (word processors, compilers, browsers, databases, games) → <b>users</b> (people, machines, other computers).</li>
-      <li>The <b>kernel</b> is the one program running at all times. Everything else is a <b>system program</b> (ships with the OS) or an <b>application program</b>.</li>
+      <li>The <b>kernel</b> is the one program running at all times.</li>
+      <li>Everything else is a <b>system program</b> (ships with the OS) or an <b>application program</b>.</li>
     </ul></div>
     <div class="card"><h5>System organisation</h5><p class="when">CPU, controllers, bus</p><ul>
       <li>One or more CPUs and device controllers share memory over a common <b>system bus</b>. They run concurrently and compete for memory cycles, which a <b>memory controller</b> synchronises.</li>
-      <li>Each <b>device controller</b> handles one device type and has a <b>local buffer</b> and control registers. Data moves device → buffer → main memory.</li>
+      <li>Each <b>device controller</b> handles one device type and has a <b>local buffer</b> and control registers.</li>
+      <li>Data moves device → buffer → main memory.</li>
       <li>Each controller has a <b>device driver</b> giving a uniform interface to the kernel.</li>
       <li>The controller signals completion with an <b>interrupt</b>.</li>
     </ul></div>
     <div class="card"><h5>Booting</h5><p class="when">bootstrap</p><ul>
-      <li>The <b>bootstrap program</b> runs first. It lives in <b>ROM or EEPROM</b>, which is why it is called <b>firmware</b>.</li>
+      <li>The <b>bootstrap program</b> runs first. It lives in <b>ROM or EEPROM (electrically erasable programmable read-only memory)</b>, which is why it is called <b>firmware</b>.</li>
       <li>It initialises CPU registers, memory and device controllers, then <b>loads the kernel</b>.</li>
       <li>The first user-level process is <b><code>init</code></b>, which waits for events and starts system services.</li>
     </ul></div>
     <div class="card"><h5>Interrupts</h5><p class="when">the OS is interrupt-driven</p><ul>
-      <li>An interrupt transfers control to an <b>ISR</b> found through the <b>interrupt vector</b> (a table of ISR addresses). The PC and registers are saved first.</li>
+      <li>An interrupt transfers control to an <b>ISR</b> found through the <b>interrupt vector</b> (a table of ISR addresses).</li>
+      <li>The PC and registers are saved first.</li>
       <li>Steps: save CPU state → identify the type → run the ISR → restore state → resume.</li>
       <li>Identification by <b>polling</b> (ask each device) or <b>vectored</b> interrupts (the device supplies an index).</li>
       <li>A <b>trap/exception</b> is a <b>software-generated</b> interrupt: an error or a system call.</li>
       <li>Hardware interrupts come from devices (keyboard, disk, network).</li>
     </ul></div>
     <div class="card"><h5>Storage</h5><p class="when">main, secondary, hierarchy</p><ul>
-      <li><b>Main memory</b> is the only large storage the CPU accesses directly. RAM (DRAM), <b>volatile</b>. ROM and EEPROM hold factory programs (e.g. on phones).</li>
+      <li><b>Main memory</b> is the only large storage the CPU accesses directly.</li>
+      <li>RAM (DRAM), <b>volatile</b>. ROM and EEPROM hold factory programs (e.g. on phones).</li>
       <li>Execution follows the <b>fetch → decode → execute</b> cycle of the <b>Von Neumann</b> architecture.</li>
       <li><b>Secondary</b> storage is non-volatile and large: HDD (platters, tracks, sectors, disk controller), SSD (faster), flash (cameras, PDAs).</li>
       <li>The hierarchy is organised by <b>speed, cost and volatility</b>.</li>
     </ul></div>
     <div class="card"><h5>Caching, I/O and DMA</h5><p class="when">performance</p><ul>
-      <li><b>Caching</b> happens in hardware, the OS and software: copy hot data to faster storage and check the cache first. Problems: cache size, replacement policy, management.</li>
-      <li>Storage is treated as an I/O device, and much of the OS is I/O code. The CPU either <b>waits</b> for I/O or <b>continues</b> and is interrupted later.</li>
-      <li><b>DMA</b> is for high-speed devices. The controller moves a whole block to memory with <b>no CPU per byte</b> and raises <b>one interrupt per block</b>.</li>
+      <li><b>Caching</b> happens in hardware, the OS and software: copy hot data to faster storage and check the cache first.</li>
+      <li>Problems: cache size, replacement policy, management.</li>
+      <li>Storage is treated as an I/O device, and much of the OS is I/O code.</li>
+      <li>The CPU either <b>waits</b> for I/O or <b>continues</b> and is interrupted later.</li>
+      <li><b>DMA</b> is for high-speed devices.</li>
+      <li>The controller moves a whole block to memory with <b>no CPU per byte</b> and raises <b>one interrupt per block</b>.</li>
     </ul></div>
   </div>
 </section>
@@ -288,31 +297,37 @@
     <div class="card"><h5>Multiprocessor systems</h5><p class="when">parallel = tightly coupled</p><ul>
       <li>Advantages: <b>throughput</b>, <b>economy of scale</b> (shared peripherals, memory, power), <b>reliability</b> (graceful degradation or fault tolerance).</li>
       <li><b>AMP</b>: each processor has a specific task, with a master and workers. Less flexible.</li>
-      <li><b>SMP</b>: all peers, each with its own registers and <b>private cache</b>, sharing physical memory. What modern OSs use.</li>
-      <li><b>Multicore</b>: several cores on one chip. Faster on-chip communication, lower power, better performance per watt. <code>cat /proc/cpuinfo</code> shows the cores.</li>
-      <li><b>Blade servers</b>: processor, I/O and network boards in one chassis. Each blade boots its own OS.</li>
+      <li><b>SMP</b>: all peers, each with its own registers and <b>private cache</b>, sharing physical memory.</li>
+      <li>What modern OSs use.</li>
+      <li><b>Multicore</b>: several cores on one chip.</li>
+      <li>Faster on-chip communication, lower power, better performance per watt. <code>cat /proc/cpuinfo</code> shows the cores.</li>
+      <li><b>Blade servers</b>: processor, I/O and network boards in one chassis.</li>
+      <li>Each blade boots its own OS.</li>
     </ul></div>
     <div class="card"><h5>Clustered systems</h5><p class="when">loosely coupled</p><ul>
       <li>Independent systems sharing storage over a <b>SAN</b>, for <b>high availability</b>: they survive the failure of one node.</li>
       <li><b>Asymmetric</b>: one machine sits in <b>hot-standby</b> and takes over on failure.</li>
       <li><b>Symmetric</b>: all nodes run applications and monitor each other.</li>
-      <li><b>HPC clusters</b>: applications must be parallelised, and a <b>distributed lock manager (DLM)</b> prevents conflicting access.</li>
+      <li><b>HPC (high-performance computing) clusters</b>: applications must be parallelised, and a <b>distributed lock manager (DLM)</b> prevents conflicting access.</li>
     </ul></div>
     <div class="card"><h5>Multiprogramming and multitasking</h5><p class="when">OS structure</p><ul>
       <li><b>Multiprogramming</b>: keep several jobs in memory, chosen by <b>job scheduling</b>. When one waits for I/O, switch to another, so the CPU is never idle.</li>
-      <li><b>Multitasking (time sharing)</b>: switch so often that users interact while programs run. Response time <b>&lt; 1 second</b>.</li>
+      <li><b>Multitasking (time sharing)</b>: switch so often that users interact while programs run.</li>
+      <li>Response time <b>&lt; 1 second</b>.</li>
       <li>Several ready processes need <b>CPU scheduling</b>. Too little memory needs <b>swapping</b>. <b>Virtual memory</b> runs a process not fully in memory.</li>
     </ul></div>
     <div class="card"><h5>Dual mode</h5><p class="when">protection</p><ul>
       <li><b>User mode</b> runs user programs with limited privileges. <b>Kernel mode</b> runs the OS with full hardware access.</li>
       <li>Hardware <b>mode bit</b>: <b>1 = user</b>, <b>0 = kernel</b>.</li>
-      <li><b>Privileged instructions</b> run only in kernel mode. An interrupt, trap or system call switches user → kernel automatically; the return switches back.</li>
-      <li>CPUs can have more than two modes, e.g. a <b>VMM mode</b> for virtual machines.</li>
+      <li><b>Privileged instructions</b> run only in kernel mode.</li>
+      <li>An interrupt, trap or system call switches user → kernel automatically; the return switches back.</li>
+      <li>CPUs can have more than two modes, e.g. a <b>VMM (virtual machine monitor) mode</b> for virtual machines.</li>
       <li>The OS also has to deal with infinite loops, illegal memory access and processes interfering with each other.</li>
     </ul></div>
     <div class="card"><h5>Timer</h5><p class="when">stops CPU hogging</p><ul>
       <li>Interrupts after a fixed (<b>1/60 s</b>) or variable (<b>1 ms – 1 s</b>) interval.</li>
-      <li>Built from a fixed-rate clock plus a counter. The OS sets the counter with a <b>privileged</b> instruction; each tick decrements it, and at 0 an interrupt fires.</li>
+      <li>Built from a fixed-rate clock plus a counter.</li>
+      <li>The OS sets the counter with a <b>privileged</b> instruction; each tick decrements it, and at 0 an interrupt fires.</li>
       <li>Uses: enforce CPU time limits, allow <b>preemptive scheduling</b>, break infinite loops.</li>
     </ul></div>
   </div>
@@ -351,7 +366,8 @@
   <div class="sec-head"><h3>Processes</h3><span class="tag">concept, states, PCB, queues, schedulers</span></div>
   <div class="cards">
     <div class="card"><h5>Program vs process</h5><ul>
-      <li>A <b>program</b> is passive: an executable file on disk. A <b>process</b> is active: a program in execution.</li>
+      <li>A <b>program</b> is passive: an executable file on disk.</li>
+      <li>A <b>process</b> is active: a program in execution.</li>
       <li>A program becomes a process when it is loaded into memory and starts (GUI click, command line, script).</li>
       <li>One program can be many processes, e.g. several users running the same editor. "Job" and "process" mean the same here.</li>
     </ul></div>
@@ -378,16 +394,22 @@
       <li><b>I/O status</b>: allocated devices and open files.</li>
     </ul></div>
     <div class="card"><h5>Queues and schedulers</h5><ul>
-      <li><b>Job queue</b> (every process), <b>ready queue</b> (in memory, ready), <b>device queues</b> (waiting on I/O). Processes migrate between them.</li>
-      <li><b>Short-term / CPU</b> scheduler: picks the next process to run. Runs every few <b>ms</b>, so it must be fast. Often the only scheduler.</li>
-      <li><b>Long-term / job</b> scheduler: admits processes to the ready queue. Runs every few seconds or minutes and controls the <b>degree of multiprogramming</b>.</li>
+      <li><b>Job queue</b> (every process), <b>ready queue</b> (in memory, ready), <b>device queues</b> (waiting on I/O).</li>
+      <li>Processes migrate between them.</li>
+      <li><b>Short-term / CPU</b> scheduler: picks the next process to run.</li>
+      <li>Runs every few <b>ms</b>, so it must be fast.</li>
+      <li>Often the only scheduler.</li>
+      <li><b>Long-term / job</b> scheduler: admits processes to the ready queue.</li>
+      <li>Runs every few seconds or minutes and controls the <b>degree of multiprogramming</b>.</li>
       <li><b>Medium-term</b> scheduler: <b>swaps</b> processes out to disk and back, reducing the degree of multiprogramming.</li>
     </ul></div>
     <div class="card"><h5>Context switch</h5><ul>
       <li>Save the running process's state into its PCB, then load the next one's.</li>
-      <li><b>Overhead</b>: no useful work happens while switching. The cost depends on hardware and PCB complexity.</li>
+      <li><b>Overhead</b>: no useful work happens while switching.</li>
+      <li>The cost depends on hardware and PCB complexity.</li>
       <li>CPUs with <b>multiple register sets</b> switch faster.</li>
-      <li>I/O-bound processes have many short bursts; CPU-bound ones have few long bursts. The long-term scheduler aims for a good mix.</li>
+      <li>I/O-bound processes have many short bursts; CPU-bound ones have few long bursts.</li>
+      <li>The long-term scheduler aims for a good mix.</li>
     </ul></div>
   </div>
 </section>
@@ -417,7 +439,8 @@ if (pid &lt; 0) {            <span class="c">// -1: fork failed, no child exists
   <div class="cards">
     <div class="card"><h5>Creating processes</h5><ul>
       <li>Parents create children, forming a <b>process tree</b>. Each process has a unique non-negative <b>PID</b>.</li>
-      <li>Resource sharing: all, a subset, or none. Execution: run concurrently, or the parent waits.</li>
+      <li>Resource sharing: all, a subset, or none.</li>
+      <li>Execution: run concurrently, or the parent waits.</li>
       <li>PIDs are <b>reused</b> after a process ends, but UNIX delays reuse to avoid confusion.</li>
       <li>The UNIX pattern is <code>fork()</code> then <code>exec()</code> in the child.</li>
     </ul></div>
@@ -427,7 +450,8 @@ if (pid &lt; 0) {            <span class="c">// -1: fork failed, no child exists
       <li><b>Cascading termination</b>: some OSs kill all children when the parent ends. The OS starts it.</li>
     </ul></div>
     <div class="card"><h5>Races and polling</h5><ul>
-      <li>After <code>fork</code>, the order of parent and child is unpredictable. Logic that depends on it is a <b>race condition</b>.</li>
+      <li>After <code>fork</code>, the order of parent and child is unpredictable.</li>
+      <li>Logic that depends on it is a <b>race condition</b>.</li>
       <li>A parent waits for a child with <code>wait()</code>. A child waiting for its parent has to <b>poll</b>, which wastes CPU; <b>signals</b> are the fix.</li>
     </ul></div>
     <div class="card"><h5>Life of an I/O request</h5><ul>
@@ -573,7 +597,9 @@ if (pid &gt; 0) {            <span class="c">// parent sleeps and never calls wa
   <div class="cards">
     <div class="card"><h5>Shell basics</h5><ul>
       <li>A <b>shell</b> is a command interpreter between the user and the kernel. It is <b>not</b> the OS.</li>
-      <li><b>bash</b> = Bourne Again SHell (GNU), the default on Linux. Others: sh (Bourne), csh/tcsh, ksh (Korn). Check with <code>echo $SHELL</code>.</li>
+      <li><b>bash</b> = Bourne Again SHell (GNU), the default on Linux.</li>
+      <li>Others: sh (Bourne), csh/tcsh, ksh (Korn).</li>
+      <li>Check with <code>echo $SHELL</code>.</li>
       <li>Linux is <b>case-sensitive</b>, uses <code>/</code> as the separator (DOS uses <code>\</code>), and has no real file extensions.</li>
       <li>Commands are looked up in <code>$PATH</code>. Outside it, give the path, e.g. <code>./program</code>.</li>
     </ul></div>
@@ -620,16 +646,19 @@ until [ $n -ge 5 ]; do n=$((n+1)); done     <span class="c"># until = while NOT<
   <div class="sec-head"><h3>CPU scheduling concepts</h3><span class="tag">bursts, preemption, dispatcher, criteria</span></div>
   <div class="cards">
     <div class="card"><h5>Why schedule</h5><ul>
-      <li>On one core only one process runs at a time. Multiprogramming keeps the CPU busy by switching whenever the running process has to wait.</li>
+      <li>On one core only one process runs at a time.</li>
+      <li>Multiprogramming keeps the CPU busy by switching whenever the running process has to wait.</li>
       <li>On multicore, each core is kept busy and scheduled independently.</li>
       <li>Execution alternates <b>CPU burst → I/O burst → …</b>. Utilisation peaks when one process's CPU bursts overlap another's I/O.</li>
       <li>The burst-time histogram shows many short bursts and few long ones.</li>
     </ul></div>
     <div class="card"><h5>Preemptive or not</h5><ul>
       <li>Decision points: <b>1</b> running → waiting, <b>2</b> running → ready, <b>3</b> waiting → ready, <b>4</b> terminates.</li>
-      <li>Scheduling only at 1 and 4 is <b>non-preemptive</b> (cooperative). Using 2 and 3 as well makes it <b>preemptive</b>.</li>
-      <li>Preemption can cause <b>race conditions</b> on shared data, and needs care in kernel mode and during interrupts. Kernels use mutex locks.</li>
-      <li>The ready queue can be FIFO, a priority queue, a tree or an unordered list. Entries are PCBs.</li>
+      <li>Scheduling only at 1 and 4 is <b>non-preemptive</b> (cooperative).</li>
+      <li>Using 2 and 3 as well makes it <b>preemptive</b>.</li>
+      <li>Preemption can cause <b>race conditions</b> on shared data, and needs care in kernel mode and during interrupts.</li>
+      <li>Kernels use mutex locks.</li>
+      <li>The ready queue can be FIFO (first in, first out), a priority queue, a tree or an unordered list. Entries are PCBs.</li>
     </ul></div>
     <div class="card"><h5>Dispatcher</h5><ul>
       <li>Hands the CPU to the process the short-term scheduler chose: <b>context switch → user mode → jump</b> to the right place.</li>
@@ -651,10 +680,10 @@ until [ $n -ge 5 ]; do n=$((n+1)); done     <span class="c"># until = while NOT<
   <p>Non-preemptive and FIFO: the process runs until it finishes or blocks. Simple, but the average depends heavily on arrival order. The <b>convoy effect</b> is short jobs stuck behind a long one, e.g. many I/O-bound processes behind one CPU-bound process. A poor fit for time sharing.</p>
   <div class="ex"><h5>Case 1: order P1, P2, P3</h5><p class="given">Bursts 24, 3, 3, all arriving at 0.</p><div class="gx" data-ex="fcfs1"></div></div>
   <div class="ex"><h5>Case 2: order P2, P3, P1</h5><p class="given">Same bursts; the short jobs go first.</p><div class="gx" data-ex="fcfs2"></div>
-    <p class="note">Average waiting falls from 17 to 3 just by reordering. FCFS doesn't guarantee the minimum.</p></div>
+    <p class="note">Average waiting falls from 17 to 3 just by reordering. FCFS (first come, first served) doesn't guarantee the minimum.</p></div>
 
   <h4 class="sub">SJF: shortest job first</h4>
-  <p>Picks the process with the shortest <b>next CPU burst</b>. It is <b>provably optimal</b> for average waiting time. The catch is that the next burst isn't known, so it has to be <b>predicted</b>. The non-preemptive form is SJF; the preemptive form is SRTF.</p>
+  <p>Picks the process with the shortest <b>next CPU burst</b>. It is <b>provably optimal</b> for average waiting time. The catch is that the next burst isn't known, so it has to be <b>predicted</b>. The non-preemptive form is SJF (shortest job first); the preemptive form is SRTF (shortest remaining time first).</p>
   <div class="ex"><h5>SJF example</h5><p class="given">Bursts P1 6, P2 8, P3 7, P4 3, all at 0.</p><div class="gx" data-ex="sjf"></div>
     <p class="note">FCFS on the same set (P1 → P4) averages (0 + 6 + 14 + 21) / 4 = <b>10.25</b>.</p></div>
 
@@ -716,13 +745,16 @@ until [ $n -ge 5 ]; do n=$((n+1)); done     <span class="c"># until = while NOT<
       <li>The ready queue is split by process type, e.g. <b>foreground</b> (interactive, RR) and <b>background</b> (batch, FCFS).</li>
       <li>Processes are assigned <b>permanently</b> to one queue, and each queue has its own algorithm.</li>
       <li>Between queues: <b>fixed priority</b> (all foreground first, so background can <b>starve</b>) or <b>time slices</b> (e.g. 80% RR foreground, 20% FCFS background).</li>
-      <li>A higher queue has absolute priority. A lower queue runs only when all higher ones are empty, and an arrival above preempts it.</li>
+      <li>A higher queue has absolute priority.</li>
+      <li>A lower queue runs only when all higher ones are empty, and an arrival above preempts it.</li>
     </ul></div>
     <div class="card"><h5>Multilevel feedback queue</h5><ul>
       <li>Processes <b>move between</b> queues, which allows <b>aging</b> and prevents starvation.</li>
       <li>Defined by: the number of queues, each queue's algorithm, when to <b>upgrade</b>, when to <b>demote</b>, and which queue a newcomer enters.</li>
-      <li>Example: <b>Q0</b> RR q = 8 → <b>Q1</b> RR q = 16 → <b>Q2</b> FCFS. A new process enters Q0. If it doesn't finish in 8 ms it drops to Q1; if it doesn't finish in another 16 ms it drops to Q2.</li>
-      <li>Q1 runs only when Q0 is empty, and Q2 only when both are. An arrival in Q0 preempts Q1 and Q2; an arrival in Q1 preempts Q2.</li>
+      <li>Example: <b>Q0</b> RR (round robin) q = 8 → <b>Q1</b> RR q = 16 → <b>Q2</b> FCFS. A new process enters Q0.</li>
+      <li>If it doesn't finish in 8 ms it drops to Q1; if it doesn't finish in another 16 ms it drops to Q2.</li>
+      <li>Q1 runs only when Q0 is empty, and Q2 only when both are.</li>
+      <li>An arrival in Q0 preempts Q1 and Q2; an arrival in Q1 preempts Q2.</li>
     </ul></div>
   </div>
   <div class="tbl"><table>
@@ -734,13 +766,11 @@ until [ $n -ge 5 ]; do n=$((n+1)); done     <span class="c"># until = while NOT<
 
   <h4 class="sub">Multiple-processor scheduling</h4>
   <div class="cards">
-    <div class="card"><h5>AMP vs SMP</h5><ul>
-      <li><b>Asymmetric</b>: a master does all scheduling, I/O and system work; the others run only user code. Simple, with little data sharing, but the master can become a bottleneck.</li>
-      <li><b>Symmetric</b>: every processor is <b>self-scheduling</b>, from a common ready queue or its own. All modern OSs do this.</li>
-    </ul></div>
+    <div class="card"><h5>AMP vs SMP</h5><div class="tbl"><table><tr><th></th><th>AMP (asymmetric)</th><th>SMP (symmetric)</th></tr><tr><td>Who schedules</td><td>one master does all scheduling, I/O and system work</td><td>every processor <b>schedules itself</b></td></tr><tr><td>Other CPUs</td><td>run only user code</td><td>common ready queue or their own</td></tr><tr><td>Good</td><td>simple, little data sharing</td><td>no single bottleneck; all modern OSs</td></tr><tr><td>Bad</td><td>the master can become a bottleneck</td><td>shared kernel data needs locks</td></tr></table></div></div>
     <div class="card"><h5>Affinity and load balancing</h5><ul>
       <li>Migrating a process invalidates one cache and forces another to refill, so keep it where it is: <b>affinity</b>. <b>Soft</b> means tried; <b>hard</b> means the process specifies CPUs through a system call.</li>
-      <li><b>Load balancing</b> is needed mainly with <b>per-processor queues</b>. <b>Push</b>: a periodic task moves work off busy CPUs. <b>Pull</b>: an idle CPU takes work. Often both are used.</li>
+      <li><b>Load balancing</b> is needed mainly with <b>per-processor queues</b>. <b>Push</b>: a periodic task moves work off busy CPUs. <b>Pull</b>: an idle CPU takes work.</li>
+      <li>Often both are used.</li>
       <li>Balancing works against affinity: every migration costs a warm cache.</li>
     </ul></div>
   </div>
@@ -825,28 +855,33 @@ for (time = 0; count != n; time++) {  <span class="c">// advance ONE time unit p
     <p class="note">It walks the array in index order rather than keeping a real FIFO queue, and assumes the input is sorted by arrival with no idle gaps. For staggered arrivals the order can differ from a true queue, so check those with the calculator above.</p>
   </div></details>
 </section>
-<div class="unitbar" id="unit2"><h2>Unit 2</h2><p>IPC, threads and concurrency · Prof. Pavan A C</p></div>
+<div class="unitbar" id="unit2"><h2>Unit 2</h2><p>IPC (inter-process communication), threads and concurrency · Prof. Pavan A C</p></div>
 
 <section id="u2-ipc">
   <div class="sec-head"><h3>IPC models</h3><span class="tag">shared memory vs message passing</span></div>
   <div class="cards">
     <div class="card"><h5>Cooperating processes</h5><ul>
-      <li>An <b>independent</b> process can't affect or be affected by others and shares nothing. A <b>cooperating</b> process can, usually by sharing data, so it needs IPC.</li>
+      <li>An <b>independent</b> process can't affect or be affected by others and shares nothing.</li>
+      <li>A <b>cooperating</b> process can, usually by sharing data, so it needs IPC.</li>
       <li>Reasons to cooperate: <b>information sharing</b> (a shared database), <b>computation speed-up</b> (parallel subtasks), <b>modularity</b>, <b>convenience</b> (edit, print and compile at once).</li>
       <li>Two IPC models: <b>shared memory</b> and <b>message passing</b>.</li>
     </ul></div>
     <div class="card"><h5>Shared memory</h5><ul>
-      <li>Processes share a memory region. Communication is controlled by the <b>user processes</b>; the OS provides only the mechanism.</li>
+      <li>Processes share a memory region.</li>
+      <li>Communication is controlled by the <b>user processes</b>; the OS provides only the mechanism.</li>
       <li>The <b>fastest</b> IPC, with no copying through the kernel.</li>
       <li>The hard part is <b>synchronisation</b>, done with semaphores, mutex locks or record locking.</li>
     </ul></div>
     <div class="card"><h5>Message passing</h5><ul>
       <li>No shared variables: the OS provides <code>send(message)</code> and <code>receive(message)</code>, with fixed or variable sizes.</li>
-      <li>Establish a link, then exchange messages. Physically the link is shared memory, a hardware bus or a network. Logically it is direct or indirect, synchronous or asynchronous, with automatic or explicit buffering.</li>
+      <li>Establish a link, then exchange messages.</li>
+      <li>Physically the link is shared memory, a hardware bus or a network.</li>
+      <li>Logically it is direct or indirect, synchronous or asynchronous, with automatic or explicit buffering.</li>
       <li>Design questions: how links are set up, whether a link can have more than two processes, how many links a pair can have, link capacity, message size, and one- or two-way traffic.</li>
     </ul></div>
     <div class="card"><h5>Direct vs indirect</h5><ul>
-      <li><b>Direct</b>: <code>send(P, msg)</code> / <code>receive(Q, msg)</code> name the process. Links are automatic, <b>exactly one per pair</b>, usually two-way.</li>
+      <li><b>Direct</b>: <code>send(P, msg)</code> / <code>receive(Q, msg)</code> name the process.</li>
+      <li>Links are automatic, <b>exactly one per pair</b>, usually two-way.</li>
       <li><b>Indirect</b>: through <b>mailboxes/ports</b> with unique IDs, <code>send(A, msg)</code> / <code>receive(A, msg)</code>. A link exists only if the processes share a mailbox; a link can have <b>many processes</b>; a pair can share <b>many links</b>.</li>
       <li>Mailbox operations: create, send, receive, destroy.</li>
       <li>If P1, P2 and P3 share A and P1 sends, who receives? Options: limit a link to two processes, allow one receiver at a time, or let the system pick and tell the sender.</li>
@@ -966,18 +1001,21 @@ close(sockfd);</pre></div>
     <div class="card"><h5>What a thread is</h5><ul>
       <li>The basic unit of CPU use: a <b>thread ID, program counter, register set and stack</b>.</li>
       <li>It shares the process's <b>code, data, open files and signals</b>, which makes threads lighter than processes.</li>
-      <li>In a single-threaded process, one blocking call stops everything. In a multithreaded one, other threads carry on.</li>
-      <li>Examples: browser tabs (input, network, video), a word processor (typing, spell check, grammar), a server that spawns a thread per client. RPC systems and most kernels are multithreaded.</li>
+      <li>In a single-threaded process, one blocking call stops everything.</li>
+      <li>In a multithreaded one, other threads carry on.</li>
+      <li>Examples: browser tabs (input, network, video), a word processor (typing, spell check, grammar), a server that spawns a thread per client.</li>
+      <li>RPC (remote procedure call) systems and most kernels are multithreaded.</li>
     </ul></div>
     <div class="card"><h5>Benefits</h5><ul>
       <li><b>Responsiveness</b>: the UI keeps working while another thread blocks.</li>
       <li><b>Resource sharing</b>: memory is shared by default, with no IPC needed.</li>
-      <li><b>Economy</b>: cheaper to create and switch. Solaris creates processes far more slowly than threads.</li>
+      <li><b>Economy</b>: cheaper to create and switch.</li>
+      <li>Solaris creates processes far more slowly than threads.</li>
       <li><b>Scalability</b>: threads run in parallel on multicore.</li>
       <li>Process creation is <b>heavyweight</b> (new address space); thread creation is <b>lightweight</b>.</li>
     </ul></div>
     <div class="card"><h5>Shared vs per-thread</h5><ul>
-      <li><b>Shared</b>: PID and PPID, process-group and session IDs, controlling terminal, credentials, <b>open file descriptors</b>, <b>signal dispositions</b>, cwd/root/umask, resource limits, CPU time, nice value, <b>globals and heap</b>.</li>
+      <li><b>Shared</b>: PID (process ID) and PPID (parent process ID), process-group and session IDs, controlling terminal, credentials, <b>open file descriptors</b>, <b>signal dispositions</b>, cwd/root/umask, resource limits, CPU time, nice value, <b>globals and heap</b>.</li>
       <li><b>Per thread</b> (in the TCB): <b>thread ID, signal mask, thread-specific data, errno, floating-point environment, stack, registers and PC</b>.</li>
       <li>A new thread inherits the address space, floating-point environment and signal mask; pending signals are cleared. Which thread runs first isn't guaranteed.</li>
     </ul></div>
@@ -999,9 +1037,11 @@ close(sockfd);</pre></div>
   <h4 class="sub">Pthreads</h4>
   <div class="cards">
     <div class="card"><h5>API</h5><ul>
-      <li>POSIX <b>IEEE 1003.1c</b>, a <b>specification, not an implementation</b>. Used on Solaris, Linux and macOS.</li>
-      <li><code>pthread_create(&amp;tid, attr, start_routine, arg)</code>. Don't pass the address of a local that may die. Globals, heap memory or <code>main</code>'s locals are safe.</li>
-      <li><code>pthread_join(tid, &amp;retval)</code> <b>blocks</b> until that thread ends and collects its return value. Threads never joined or detached become <b>zombie threads</b>.</li>
+      <li>POSIX (Portable Operating System Interface) <b>IEEE 1003.1c</b>, a <b>specification, not an implementation</b>. Used on Solaris, Linux and macOS.</li>
+      <li><code>pthread_create(&amp;tid, attr, start_routine, arg)</code>. Don't pass the address of a local that may die.</li>
+      <li>Globals, heap memory or <code>main</code>'s locals are safe.</li>
+      <li><code>pthread_join(tid, &amp;retval)</code> <b>blocks</b> until that thread ends and collects its return value.</li>
+      <li>Threads never joined or detached become <b>zombie threads</b>.</li>
       <li><code>pthread_exit()</code> ends only the calling thread; called in <code>main</code>, the process lives on until the other threads finish. <code>exit()</code> ends the <b>whole process</b>.</li>
       <li><b>Fork–join</b>: create workers → they work → join them → collect the results.</li>
     </ul></div>
@@ -1009,7 +1049,8 @@ close(sockfd);</pre></div>
       <li><b>PCS</b> (process-contention scope): the library schedules user threads within a process, as in many-to-one and many-to-many.</li>
       <li><b>SCS</b> (system-contention scope): kernel threads compete system-wide.</li>
       <li><code>PTHREAD_SCOPE_PROCESS</code> or <code>PTHREAD_SCOPE_SYSTEM</code>. <b>Linux and macOS allow only SYSTEM.</b> Steps: init attributes → get scope → set scope → create → join.</li>
-      <li><b>Thread pools</b>: create threads at startup and hand them tasks. Less overhead, faster dispatch, and a bound on the number of threads.</li>
+      <li><b>Thread pools</b>: create threads at startup and hand them tasks.</li>
+      <li>Less overhead, faster dispatch, and a bound on the number of threads.</li>
       <li>Cancellation: <b>asynchronous</b> (immediate; may leave locks held) or <b>deferred</b> (the thread checks at safe points; preferred).</li>
       <li>Thread states mirror process states: new, ready, running, waiting, terminated.</li>
     </ul></div>
@@ -1043,25 +1084,32 @@ int main(void) {
     <div class="card"><h5>What counts as a multiprocessor</h5><ul>
       <li>Multicore CPUs, multithreaded cores, NUMA systems, heterogeneous multiprocessing.</li>
       <li>Several CPUs give <b>load sharing</b>, but there is no single best scheduling solution.</li>
-      <li><b>AMP</b>: a master core does all scheduling, I/O and system work. Simple, but a <b>bottleneck</b>.</li>
-      <li><b>SMP</b>: each core is <b>self-scheduling</b> and any core runs system or user code. Windows, Linux, macOS, Android and iOS.</li>
+      <li><b>AMP (asymmetric multiprocessing)</b>: a master core does all scheduling, I/O and system work.</li>
+      <li>Simple, but a <b>bottleneck</b>.</li>
+      <li><b>SMP</b>: each core is <b>self-scheduling</b> and any core runs system or user code.</li>
+      <li>Windows, Linux, macOS, Android and iOS.</li>
     </ul></div>
     <div class="card"><h5>Common vs per-core ready queue</h5><ul>
       <li><b>Common queue</b>: risks two cores taking the same thread or losing one, so it needs a lock, which is <b>highly contended</b> and a bottleneck.</li>
-      <li><b>Per-core private queues</b>: no lock on the hot path and better <b>cache use</b>. The <b>most common</b> choice. The cost is uneven load, fixed by balancing.</li>
-      <li>Under SMP the kernel itself runs on several cores at once. Shared kernel structures need locks, but locks serialise, so partition state per core and synchronise only for rare cross-core work such as migration.</li>
+      <li><b>Per-core private queues</b>: no lock on the hot path and better <b>cache use</b>. The <b>most common</b> choice.</li>
+      <li>The cost is uneven load, fixed by balancing.</li>
+      <li>Under SMP the kernel itself runs on several cores at once.</li>
+      <li>Shared kernel structures need locks, but locks serialise, so partition state per core and synchronise only for rare cross-core work such as migration.</li>
     </ul></div>
     <div class="card"><h5>Memory stalls and CMT</h5><ul>
       <li>A <b>memory stall</b> is the core waiting on memory (slow memory or a <b>cache miss</b>). It can be <b>up to 50%</b> of the time.</li>
-      <li>The fix is <b>chip multithreading (CMT)</b>: two or more <b>hardware threads per core</b>, each with its own instruction pointer and registers. When one stalls, the core switches to the other.</li>
+      <li>The fix is <b>chip multithreading (CMT)</b>: two or more <b>hardware threads per core</b>, each with its own instruction pointer and registers.</li>
+      <li>When one stalls, the core switches to the other.</li>
       <li>The OS sees each hardware thread as a <b>logical CPU</b>: 4 cores × 2 threads = <b>8 logical CPUs</b>.</li>
-      <li>Intel calls it <b>hyper-threading</b> (SMT). The i7 has 2 threads per core; the Oracle SPARC M7 has 8.</li>
+      <li>Intel calls it <b>hyper-threading</b> (SMT).</li>
+      <li>The i7 has 2 threads per core; the Oracle SPARC M7 has 8.</li>
       <li>Multicore SMP is faster and more power-efficient than separate CPU chips.</li>
     </ul></div>
     <div class="card"><h5>Balancing vs affinity</h5><ul>
       <li><b>Push migration</b>: a periodic task finds an imbalance and pushes threads to idle cores. <b>Pull migration</b>: an idle core pulls a waiting thread.</li>
       <li>A thread's data fills its core's cache, making it <b>warm</b>. Migrating invalidates that cache and refills another, so SMP OSs avoid it: this is <b>processor affinity</b>.</li>
-      <li><b>Soft</b>: tried but not guaranteed. <b>Hard</b>: the thread names a set of CPUs. Linux has soft affinity plus <code>sched_setaffinity()</code> for hard.</li>
+      <li><b>Soft</b>: tried but not guaranteed. <b>Hard</b>: the thread names a set of CPUs.</li>
+      <li>Linux has soft affinity plus <code>sched_setaffinity()</code> for hard.</li>
     </ul></div>
   </div>
 </section>
@@ -1083,17 +1131,20 @@ T5 consumer  counter = register2        {counter = 4}   &lt;- should be 5</pre>
   <p class="note">Another race: two processes calling <code>fork()</code> at once read the same <code>next_available_pid</code>, so two processes get the same PID.</p>
   <div class="cards">
     <div class="card"><h5>The critical-section problem</h5><ul>
-      <li>The <b>critical section</b> is the code that touches shared data (variables, tables, files). While one process is in it, no other may be in <b>its</b> critical section.</li>
+      <li>The <b>critical section</b> is the code that touches shared data (variables, tables, files).</li>
+      <li>While one process is in it, no other may be in <b>its</b> critical section.</li>
       <li>Every process has the shape <b>entry section → critical section → exit section → remainder section</b>.</li>
     </ul></div>
     <div class="card"><h5>Three requirements</h5><ul>
       <li><b>Mutual exclusion</b>: at most one process in the critical section.</li>
-      <li><b>Progress</b>: if the critical section is free and some processes want in, the choice can't be postponed indefinitely. Only processes not in their remainder section take part in choosing.</li>
+      <li><b>Progress</b>: if the critical section is free and some processes want in, the choice can't be postponed indefinitely.</li>
+      <li>Only processes not in their remainder section take part in choosing.</li>
       <li><b>Bounded waiting</b>: there is a limit on how many times others can enter after a process has asked, so there is <b>no starvation</b>.</li>
     </ul></div>
     <div class="card"><h5>Preemptive vs non-preemptive kernels</h5><ul>
       <li><b>Non-preemptive</b>: a process in kernel mode runs until it exits, blocks or yields, so kernel data structures are free of races. Less responsive.</li>
-      <li><b>Preemptive</b>: can be preempted in kernel mode. More responsive and suits real-time, but harder to synchronise, especially on SMP.</li>
+      <li><b>Preemptive</b>: can be preempted in kernel mode.</li>
+      <li>More responsive and suits real-time, but harder to synchronise, especially on SMP.</li>
     </ul></div>
   </div>
   <h4 class="sub">Peterson's solution</h4>
@@ -1123,7 +1174,8 @@ while (true) {            <span class="c">// process Pi, with j = 1 - i</span>
   <div class="sec-head"><h3>Hardware support for synchronisation</h3><span class="tag">disable interrupts, TAS, CAS</span></div>
   <div class="cards">
     <div class="card"><h5>Why hardware</h5><ul>
-      <li>Relative speeds are unknown, interrupts and context switches can come at any time, and scheduling policies vary. Correctness needs <b>atomicity</b>, whatever the timing.</li>
+      <li>Relative speeds are unknown, interrupts and context switches can come at any time, and scheduling policies vary.</li>
+      <li>Correctness needs <b>atomicity</b>, whatever the timing.</li>
       <li>The idea behind all of it is <b>locking</b>: acquire in the entry section, release in the exit section.</li>
     </ul></div>
     <div class="card"><h5>Disabling interrupts</h5><ul>
@@ -1194,18 +1246,21 @@ else
   <div class="cards">
     <div class="card"><h5>Mutex lock</h5><ul>
       <li>The simplest tool: <code>acquire()</code> before the critical section and <code>release()</code> after, on a boolean <code>available</code>. Both are atomic, built from hardware instructions.</li>
-      <li><b>Contended</b>: a thread blocks while acquiring. <b>Uncontended</b>: the lock was free. High or low contention means many or few threads competing.</li>
+      <li><b>Contended</b>: a thread blocks while acquiring. <b>Uncontended</b>: the lock was free.</li>
+      <li>High or low contention means many or few threads competing.</li>
       <li>The notes' analogy: a library front desk managing 10 single-occupancy reading rooms and a waiting list.</li>
     </ul></div>
     <div class="card"><h5>Spinlocks</h5><ul>
-      <li>This <code>acquire</code> <b>busy-waits</b>, so it is a <b>spinlock</b> and wastes CPU while waiting. Bad for long waits and for real-time systems.</li>
+      <li>This <code>acquire</code> <b>busy-waits</b>, so it is a <b>spinlock</b> and wastes CPU while waiting.</li>
+      <li>Bad for long waits and for real-time systems.</li>
       <li>Good when the lock is held <b>briefly</b> on a <b>multiprocessor</b>: no context switch is needed, and one thread spins on one core while the holder finishes on another.</li>
     </ul></div>
     <div class="card"><h5>Semaphore</h5><ul>
       <li>An integer touched only by atomic <b><code>wait()</code> / P</b> and <b><code>signal()</code> / V</b>. More powerful than a mutex because it counts resources.</li>
       <li><b>Counting</b>: an unrestricted range, for n instances (a printer pool, rooms). <b>Binary</b>: 0 or 1, the same as a mutex.</li>
       <li>Also used for <b>ordering</b>: initialise to 0, and the later process waits for the earlier one's signal.</li>
-      <li>Making <code>wait</code> and <code>signal</code> atomic is itself a critical-section problem. Busy-waiting there is brief but still wasteful.</li>
+      <li>Making <code>wait</code> and <code>signal</code> atomic is itself a critical-section problem.</li>
+      <li>Busy-waiting there is brief but still wasteful.</li>
     </ul></div>
     <div class="card"><h5>What goes wrong</h5><ul>
       <li><b>Deadlock</b>: P0 does <code>wait(S); wait(Q)</code> while P1 does <code>wait(Q); wait(S)</code>. Each holds one and waits forever for the other.</li>
@@ -1360,12 +1415,14 @@ do {                                    <span class="c">/* philosopher i */</spa
   <div class="cards">
     <div class="card"><h5>The model</h5><ul>
       <li>Resource types R1…Rm, each with Wi instances. <b>Physical</b>: CPU, memory, printers, tape drives. <b>Logical</b>: files, semaphores, mutex locks.</li>
-      <li>Every use is <b>request → use → release</b> (e.g. open/close, wait/signal, allocate/free). Deadlock happens between request and release.</li>
+      <li>Every use is <b>request → use → release</b> (e.g. open/close, wait/signal, allocate/free).</li>
+      <li>Deadlock happens between request and release.</li>
       <li><b>Deadlock</b>: every process in a set waits for a resource held by another process in the same set.</li>
       <li>Examples: 3 CD drives, each held by one of P0–P2, and P0 asks for another. Or Pi holds the printer and wants the DVD while Pj holds the DVD and wants the printer.</li>
     </ul></div>
     <div class="card"><h5>Coffman's four conditions</h5><ul>
-      <li><b>Mutual exclusion</b>: some resource is non-shareable. Read-only files can't deadlock.</li>
+      <li><b>Mutual exclusion</b>: some resource is non-shareable.</li>
+      <li>Read-only files can't deadlock.</li>
       <li><b>Hold and wait</b>: a process holds one resource while waiting for another.</li>
       <li><b>No preemption</b>: a resource is released only voluntarily.</li>
       <li><b>Circular wait</b>: P0 waits for P1, …, Pn waits for P0.</li>
@@ -1373,12 +1430,14 @@ do {                                    <span class="c">/* philosopher i */</spa
     </ul></div>
     <div class="card"><h5>Resource-allocation graph</h5><ul>
       <li>Circles are processes; boxes are resources, with a dot per instance.</li>
-      <li><b>Request edge</b> Pi → Rj. <b>Assignment edge</b> Rj → Pi (from an instance dot). A <b>claim edge</b> (dashed) is a possible future request, used in avoidance.</li>
+      <li><b>Request edge</b> Pi → Rj. <b>Assignment edge</b> Rj → Pi (from an instance dot).</li>
+      <li>A <b>claim edge</b> (dashed) is a possible future request, used in avoidance.</li>
       <li><b>No cycle</b> → no deadlock. <b>Cycle, one instance per resource</b> → deadlock. <b>Cycle, several instances</b> → <b>maybe</b>.</li>
     </ul></div>
     <div class="card"><h5>Notes' RAG examples</h5><ul>
       <li>Deadlocked: cycles <code>P1→R1→P2→R3→P3→R2→P1</code> and <code>P2→R3→P3→R2→P2</code>. Every process is stuck.</li>
-      <li>Cycle but <b>no deadlock</b>: <code>P1→R1→P3→R2→P1</code>, but R1 and R2 have two instances each and P2 and P4 hold the others. P4 can finish and free an R2 instance, which breaks the cycle.</li>
+      <li>Cycle but <b>no deadlock</b>: <code>P1→R1→P3→R2→P1</code>, but R1 and R2 have two instances each and P2 and P4 hold the others.</li>
+      <li>P4 can finish and free an R2 instance, which breaks the cycle.</li>
     </ul></div>
   </div>
 
@@ -1403,12 +1462,14 @@ do {                                    <span class="c">/* philosopher i */</spa
   <h4 class="sub">Detection</h4>
   <div class="cards">
     <div class="card"><h5>Single-instance resources: wait-for graph</h5><ul>
-      <li>Remove the resource nodes from the RAG. An edge Pi → Pj means Pi waits for Pj.</li>
+      <li>Remove the resource nodes from the RAG (resource-allocation graph).</li>
+      <li>An edge Pi → Pj means Pi waits for Pj.</li>
       <li>A <b>cycle means deadlock</b>. Cycle detection is <b>O(n²)</b>.</li>
     </ul></div>
     <div class="card"><h5>Multiple instances: matrix algorithm</h5><ul>
       <li>Data: <b>Available</b> (a vector of m), <b>Allocation</b> (n × m), <b>Request</b> (n × m), plus Max for avoidance.</li>
-      <li>Like the Banker's safety check but with <b>Request</b> in place of Need. Cost <b>O(m × n²)</b>.</li>
+      <li>Like the Banker's safety check but with <b>Request</b> in place of Need.</li>
+      <li>Cost <b>O(m × n²)</b>.</li>
     </ul></div>
   </div>
   <pre class="m">Work = Available;
@@ -1437,7 +1498,8 @@ any Finish[i] == false  -&gt;  those Pi are deadlocked          <span class="c">
   <div class="cards">
     <div class="card"><h5>Safe, unsafe, deadlocked</h5><ul>
       <li><b>Safe</b>: there is a <b>safe sequence</b> &lt;P1…Pn&gt; in which each process can get what it still needs from what's free plus what earlier processes release.</li>
-      <li>Safe → <b>no deadlock</b>. Unsafe → deadlock <b>possible</b>, not certain. Deadlocked states are a subset of unsafe ones.</li>
+      <li>Safe → <b>no deadlock</b>. Unsafe → deadlock <b>possible</b>, not certain.</li>
+      <li>Deadlocked states are a subset of unsafe ones.</li>
       <li>The avoidance goal: <b>never enter an unsafe state</b>. This requires knowing each process's needs in advance.</li>
     </ul></div>
     <div class="card"><h5>RAG avoidance (single instance)</h5><ul>
@@ -1445,9 +1507,11 @@ any Finish[i] == false  -&gt;  those Pi are deadlocked          <span class="c">
       <li>Grant a request only if turning its claim edge into an assignment edge creates <b>no cycle</b>.</li>
     </ul></div>
     <div class="card"><h5>Banker's algorithm (multiple instances)</h5><ul>
-      <li>Named after a bank that lends only when it can still satisfy every customer. Each process <b>declares its maximum</b> up front.</li>
+      <li>Named after a bank that lends only when it can still satisfy every customer.</li>
+      <li>Each process <b>declares its maximum</b> up front.</li>
       <li>Data: <b>Available</b>, <b>Max</b>, <b>Allocation</b>, <b>Need = Max − Allocation</b>.</li>
-      <li>The <b>safety algorithm</b> checks the state. The <b>resource-request algorithm</b> decides one request by pretending to grant it and testing safety.</li>
+      <li>The <b>safety algorithm</b> checks the state.</li>
+      <li>The <b>resource-request algorithm</b> decides one request by pretending to grant it and testing safety.</li>
     </ul></div>
   </div>
   <pre class="m"><span class="c">/* safety algorithm */</span>
@@ -1502,7 +1566,8 @@ run safety:  safe -&gt; grant;  unsafe -&gt; undo the pretend and make Pi wait</
     <div class="card"><h5>Multithreaded delivery</h5><ul>
       <li>Options: deliver to the thread the signal applies to, to every thread, to certain threads, or to one designated signal thread.</li>
       <li><b>Synchronous</b> signals go to the <b>thread that caused them</b>. <b>Asynchronous</b> ones follow policy (Ctrl+C may go to all threads).</li>
-      <li>A thread can <b>block</b> signals. A signal goes to the <b>first thread not blocking it</b>, and is handled once.</li>
+      <li>A thread can <b>block</b> signals.</li>
+      <li>A signal goes to the <b>first thread not blocking it</b>, and is handled once.</li>
       <li><code>kill(pid, sig)</code> sends to a process, and doesn't necessarily kill it. <code>pthread_kill(tid, sig)</code> sends to one thread.</li>
       <li>Windows has no signals; it uses <b>APCs</b> (asynchronous procedure calls) delivered to a specific thread.</li>
     </ul></div>

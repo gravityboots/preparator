@@ -3,13 +3,27 @@ import re, html, sys
 import common as C
 from common import FONTS, widget
 def esc(s): return s.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')
+MATH=re.compile(r'\\\(.+?\\\)|\\\[.+?\\\]')
 def fmt(s):
-    s=esc(s)
+    """Inline markup → html. TeX spans (\\( … \\) and \\[ … \\], rendered by KaTeX in the browser) are kept out of the inline rules."""
+    keep=[]
+    def hide(m): keep.append(esc(m.group())); return '\x00%d\x00'%(len(keep)-1)
+    s=esc(MATH.sub(hide,s))
     s=re.sub(r'`([^`]+)`',r'<code>\1</code>',s)
     s=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',s)
     s=re.sub(r'\^\(([^)]*)\)',r'<sup>\1</sup>',s); s=re.sub(r'_\(([^)]*)\)',r'<sub>\1</sub>',s)
     s=re.sub(r'\[\[(.+?)\]\]',r'<span class="pill">\1</span>',s)
-    return s
+    return re.sub(r'\x00(\d+)\x00',lambda m:keep[int(m.group(1))],s)
+def tex(lines):
+    """Display TeX lines (t: / $ ) → html: one <div class="tx-m">\\[ … \\]</div> per formula. A line continues the previous
+    one while that one has an unclosed \\begin{…} or ends with \\\\ (so a matrix can be typed over several lines)."""
+    out=[]; cur=[]
+    for ln in lines:
+        cur.append(ln); j='\n'.join(cur)
+        if j.count('\\begin{')>j.count('\\end{') or ln.rstrip().endswith('\\\\'): continue
+        out.append(j); cur=[]
+    if cur: out.append('\n'.join(cur))
+    return ''.join('<div class="tx-m">\\[%s\\]</div>'%esc(x) for x in out)
 def attr(s): return html.escape(s,quote=True)
 def vizdiv(spec,wide=False):
     name,_,arg=spec.strip().partition(' ')
@@ -26,7 +40,7 @@ def build(src,out):
         if state['table'] and to!='table': body.append('</table></div>'); state['table']=False
     def flush_card():
         c=state['card']; state['card']=None
-        v=c['viz']; b='<div><ul>'+''.join('<li>%s</li>'%fmt(x) for x in c['b'])+'</ul>'+''.join(c['x'])+'</div>' if (c['b'] or c['x']) else '<div></div>'
+        v=c['viz']; b='<div>'+('<ul>'+''.join('<li>%s</li>'%fmt(x) for x in c['b'])+'</ul>' if c['b'] else '')+''.join(c['x'])+'</div>' if (c['b'] or c['x']) else '<div></div>'
         body.append('<details class="card tk"><summary><h5>%s</h5>%s%s<span class="one">%s</span></summary><div class="tkb%s">%s%s</div></details>'%(
             fmt(c['t']),'<span class="when">%s</span>'%fmt(c['w']) if c['w'] else '','<span class="vz">interactive</span>' if v else '',fmt(c['o']),' hv' if v and (c['b'] or c['x']) else '',b,vizdiv(v) if v else ''))
     def endsec():

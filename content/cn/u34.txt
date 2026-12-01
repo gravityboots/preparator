@@ -11,12 +11,12 @@ FOOT: Built from the Computer Networks Unit 3 and Unit 4 combined notes (UE25CS2
 > One row per fact the quiz can turn into a question.
 ### Unit 3: congestion control and transport
 :: Congestion vs flow control :: Congestion control protects the **network** (cwnd, set by the sender). Flow control protects the **receiver** (rwnd, advertised by the receiver).
-:: Sending limit :: LastByteSent − LastByteAcked ≤ **min(cwnd, rwnd)**. Rate ≈ cwnd ÷ RTT.
+:: Sending limit :: LastByteSent − LastByteAcked ≤ **min(cwnd, rwnd)**. Rate ≈ cwnd ÷ RTT (round-trip time).
 :: Congestion collapse :: 1986: throughput fell from 32 kbps to 40 bps. Jacobson's fix, 1988.
 :: Costs of congestion :: Infinite buffers: delay → ∞ as load → R/2. Finite buffers: retransmissions waste capacity (goodput R/3, or R/4 with premature timeouts). Multi-hop: upstream work is wasted, goodput → 0.
 :: Two approaches :: **End-to-end**: infer congestion from loss or delay (TCP). **Network-assisted**: routers signal (choke packet, ECN).
-:: ECN :: Router sets **CE (11)** in the IP header → receiver sets **ECE** in the TCP ACK → sender halves cwnd and sets **CWR**. Sender, receiver and router must all support it. RFC 3168.
-:: AIMD :: Additive increase: +1 MSS per RTT. Multiplicative decrease: halve on loss. Gives the sawtooth, and is fair.
+:: ECN :: Router sets **CE (11)** in the IP header → receiver sets **ECE** (ECN-Echo) in the TCP ACK (acknowledgement) → sender halves cwnd and sets **CWR** (Congestion Window Reduced). Sender, receiver and router must all support it. RFC (Request for Comments) 3168.
+:: AIMD :: Additive increase: +1 MSS (maximum segment size) per RTT. Multiplicative decrease: halve on loss. Gives the sawtooth, and is fair.
 :: Slow start :: Start at 1 MSS, **double every RTT** (+1 MSS per ACK) until ssthresh or loss. Exponential, despite the name.
 :: Congestion avoidance :: Above ssthresh: +1 MSS per RTT, i.e. MSS × (MSS ÷ cwnd) per ACK.
 :: On loss :: ssthresh = cwnd ÷ 2 in every case. **Timeout** → cwnd = 1 MSS (Tahoe and Reno). **3 duplicate ACKs** → Tahoe: 1 MSS; Reno: cwnd = ssthresh (+3), fast recovery.
@@ -24,11 +24,11 @@ FOOT: Built from the Computer Networks Unit 3 and Unit 4 combined notes (UE25CS2
 :: Initial window :: IW10 (RFC 6928): start with 10 segments ≈ 14 KB.
 :: CUBIC :: Cut to **0.7 × Wmax**; W(t) = C(t − K)³ + Wmax; growth depends on **time since loss**, not RTT. Default in Linux, Windows, macOS. RFC 9438.
 :: Other TCP flavours :: BBR (models bottleneck rate and RTT), DCTCP (ECN-proportional, data centres), LEDBAT (background, yields), Hybla / PEPs (satellite).
-:: QUIC :: Reliable transport in **user space over UDP**, with **TLS 1.3 built in**. RFC 9000. HTTP/3 runs on it.
+:: QUIC :: Reliable transport in **user space over UDP** (User Datagram Protocol), with **TLS (Transport Layer Security) 1.3 built in**. RFC 9000. HTTP/3 runs on it.
 :: QUIC handshake :: **1-RTT** for a new connection, **0-RTT** on resumption (session ticket). 0-RTT data can be replayed, so only idempotent requests.
-:: QUIC streams :: Loss on one stream doesn't block the others: no HOL blocking **across** streams (still in order within a stream).
-:: Connection ID :: Identifies a QUIC connection independently of IP and port, so it survives a Wi-Fi → cellular switch.
-:: Finding HTTP/3 :: `Alt-Svc: h3=":443"` header, or the HTTPS DNS record.
+:: QUIC streams :: Loss on one stream doesn't block the others: no HOL (head-of-line) blocking **across** streams (still in order within a stream).
+:: Connection ID :: Identifies a QUIC (Quick UDP Internet Connections) connection independently of IP and port, so it survives a Wi-Fi → cellular switch.
+:: Finding HTTP/3 :: `Alt-Svc: h3=":443"` header, or the HTTPS (HTTP Secure) DNS (Domain Name System) record.
 ### Unit 3: network layer data plane
 :: Forwarding vs routing :: Forwarding: move a packet from input to output port, **data plane**, nanoseconds, hardware. Routing: decide paths, **control plane**, milliseconds to seconds, software.
 :: Control plane styles :: **Per-router** (a routing algorithm in every router) or **SDN** (a remote controller computes and installs the tables).
@@ -39,10 +39,10 @@ FOOT: Built from the Computer Networks Unit 3 and Unit 4 combined notes (UE25CS2
 :: HOL blocking :: A packet at the front of an input queue blocks those behind it even if their output is free.
 :: Buffer sizing :: B = RTT × C (250 ms × 10 Gbps = 2.5 Gbit); with N flows RTT × C ÷ √N. Too much buffer → **bufferbloat**.
 :: Scheduling :: FIFO, priority, round robin, **WFQ** (each class gets a weighted share).
-:: AQM :: Drop or mark before the queue is full: RED, ECN. Drop-tail waits until it is full.
-:: IPv4 header :: **20 bytes** without options. TTL decremented per hop. Protocol: **6 TCP, 17 UDP, 1 ICMP**. Header checksum recomputed at every router.
+:: AQM :: Drop or mark before the queue is full: RED (random early detection), ECN (explicit congestion notification). Drop-tail waits until it is full.
+:: IPv4 header :: **20 bytes** without options. TTL (time to live) decremented per hop. Protocol: **6 TCP, 17 UDP, 1 ICMP** (Internet Control Message Protocol). Header checksum recomputed at every router.
 :: Header fields :: IHL in 32-bit words. Total length 16 bits → max 65 535 bytes. Offset 13 bits, in units of **8 bytes**. Flags: DF, MF.
-:: Fragmentation :: Done when datagram > MTU; **reassembled only at the destination**. Same ID in all fragments; MF = 1 except the last.
+:: Fragmentation :: Done when datagram > MTU (maximum transmission unit); **reassembled only at the destination**. Same ID in all fragments; MF = 1 except the last.
 :: Fragment example :: 4000-byte datagram, MTU 1500 → 1500, 1500, 1040 bytes; offsets **0, 185, 370**; MF 1, 1, 0.
 :: PMTUD :: Send with DF = 1; a router that can't forward replies with ICMP "fragmentation needed". `ping -s 1472` works on Ethernet, 1473 fails.
 :: IP address :: 32 bits, belongs to an **interface**, not a host. A router has several.
@@ -51,9 +51,9 @@ FOOT: Built from the Computer Networks Unit 3 and Unit 4 combined notes (UE25CS2
 :: Special addresses :: 127.0.0.1 loopback, 0.0.0.0 this host, 255.255.255.255 limited broadcast.
 :: Private ranges :: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.
 :: CIDR :: a.b.c.d/x: x network bits, 32 − x host bits, 2^(32−x) − 2 usable hosts.
-:: Route aggregation :: An ISP advertises one prefix for all its customers; a moved customer is reached by a **more specific** prefix, which wins by longest prefix match.
-:: Address allocation :: ICANN → regional registries (RIRs) → ISPs → organisations. IPv4 space ran out in 2011.
-:: NAT :: All devices in the local network share **one public IP**; the NAT table maps (public IP, port) ↔ (private IP, port).
+:: Route aggregation :: An ISP (Internet service provider) advertises one prefix for all its customers; a moved customer is reached by a **more specific** prefix, which wins by longest prefix match.
+:: Address allocation :: ICANN (Internet Corporation for Assigned Names and Numbers) → regional registries (RIRs) → ISPs → organisations. IPv4 space ran out in 2011.
+:: NAT :: All devices in the local network share **one public IP**; the NAT (network address translation) table maps (public IP, port) ↔ (private IP, port).
 :: NAT objections :: Routers shouldn't touch layer 4; breaks the end-to-end argument; ports are meant for processes; servers behind NAT need port forwarding.
 :: SDN :: Control plane separated from the data plane; a logically **centralised controller**; flow-based forwarding; programmable.
 :: SDN layers :: Network-control applications ↔ (**northbound API**) ↔ controller ↔ (**southbound API**, OpenFlow) ↔ switches.
@@ -62,10 +62,10 @@ FOOT: Built from the Computer Networks Unit 3 and Unit 4 combined notes (UE25CS2
 :: Match + action :: One abstraction covers a router (match IP prefix → forward), switch (match MAC → forward), firewall (match → drop) and NAT (match → rewrite).
 :: P4 :: Programs the data plane itself: **protocol-independent** parser, match-action tables, pipeline. P4Runtime is the control API.
 :: Data-centre traffic :: North–south (to and from users) and **east–west** (server to server, the majority).
-:: Leaf–spine :: Every leaf connects to every spine (Clos): any two servers are leaf → spine → leaf apart; replaces 3-tier, where STP idles links.
+:: Leaf–spine :: Every leaf connects to every spine (Clos): any two servers are leaf → spine → leaf apart; replaces 3-tier, where STP (Spanning Tree Protocol) idles links.
 :: Oversubscription :: Downlink capacity ÷ uplink capacity: 40 × 25 Gbps ÷ 4 × 100 Gbps = **2.5 : 1**.
 :: ECMP :: Spread load over equal-cost paths by hashing the **5-tuple per flow**, so a flow's packets stay in order.
-:: Data-centre transport :: TCP incast, RTOmin 200 ms is too long; **DCTCP** reacts in proportion to ECN marks; RDMA (RoCE) needs lossless PFC.
+:: Data-centre transport :: TCP incast, RTOmin 200 ms is too long; **DCTCP** reacts in proportion to ECN marks; RDMA (RoCE) needs lossless PFC (priority flow control).
 ### Unit 4: network layer control plane
 :: DHCP :: Plug-and-play addressing over **UDP: client 68, server 67**. Discover, Offer, Request, ACK (**DORA**).
 :: DHCP details :: Discover: source 0.0.0.0, destination 255.255.255.255. Renewal skips Discover and Offer. Also returns the mask, first-hop router and DNS server.
@@ -75,7 +75,7 @@ FOOT: Built from the Computer Networks Unit 3 and Unit 4 combined notes (UE25CS2
 :: IPv6 header :: **128-bit** addresses, **40-byte fixed** header. No checksum, no fragmentation at routers, options moved to extension headers.
 :: IPv6 fields :: Version, traffic class, **flow label (20 bits)**, payload length, next header, **hop limit**, source, destination.
 :: IPv6 notation :: 8 groups of 4 hex digits; drop leading zeros; one run of zero groups → `::`, **once only**.
-:: IPv6 address types :: Unicast, multicast, anycast; **no broadcast**. Global 2000::/3, link-local fe80::/10, loopback ::1, ULA fc00::/7, multicast ff00::/8.
+:: IPv6 address types :: Unicast, multicast, anycast; **no broadcast**. Global 2000::/3, link-local fe80::/10, loopback ::1, ULA (unique local address) fc00::/7, multicast ff00::/8.
 :: Tunnelling :: An IPv6 datagram is carried as the **payload of an IPv4 datagram** (protocol 41) between IPv6 routers.
 :: Routing algorithm classes :: **Link state**: global information, Dijkstra (OSPF, IS-IS). **Distance vector**: only neighbours' vectors, Bellman-Ford (RIP). Static vs dynamic.
 :: Dijkstra :: Each step adds the node with the **smallest D(v)** to N′ and relaxes its neighbours. Example 1 from u: v 2, x 1, y 2, w 3, z 4.
@@ -99,20 +99,20 @@ FOOT: Built from the Computer Networks Unit 3 and Unit 4 combined notes (UE25CS2
 :: Private MAC :: Randomised addresses have the locally-administered bit set: second hex digit **2, 6, A or E**.
 :: ARP :: Finds the MAC for an IP on the **same subnet**. Query is **broadcast**, reply is **unicast**. Table entry: IP, MAC, TTL.
 :: Across a router :: IP source and destination never change; **MAC addresses change at every hop**.
-:: Ethernet frame :: Preamble 8, destination 6, source 6, type 2, data **46–1500**, CRC 4. Min 64, max 1518 bytes.
-:: EtherType :: 0x0800 IPv4, 0x0806 ARP, 0x86DD IPv6, 0x8100 VLAN tag.
+:: Ethernet frame :: Preamble 8, destination 6, source 6, type 2, data **46–1500**, CRC (cyclic redundancy check) 4. Min 64, max 1518 bytes.
+:: EtherType :: 0x0800 IPv4, 0x0806 ARP (Address Resolution Protocol), 0x86DD IPv6, 0x8100 VLAN (virtual LAN) tag.
 :: Ethernet service :: **Connectionless** and **unreliable**: no handshake, no ACKs; a bad CRC means the frame is dropped.
 :: Hub vs switch :: Hub: physical layer, one collision domain. Switch: link layer, **one collision domain per port**, one broadcast domain.
 :: Switch :: Store-and-forward, **transparent**, plug-and-play, **self-learning**. Learns from **source** addresses; unknown destination → **flood**.
 :: Switch vs router :: Switch: layer 2, MAC table, learns by itself. Router: layer 3, IP table from routing algorithms, **separates broadcast domains**.
 :: VLAN :: One physical switch, several broadcast domains. **Trunk** ports carry all VLANs between switches.
-:: 802.1Q tag :: 4 bytes after the source MAC: TPID **0x8100**, PCP 3 bits, DEI 1 bit, **VID 12 bits** → 4094 usable VLANs. Max frame 1522.
+:: 802.1Q tag :: 4 bytes after the source MAC: TPID (tag protocol identifier) **0x8100**, PCP (priority code point) 3 bits, DEI (drop eligible indicator) 1 bit, **VID (VLAN identifier) 12 bits** → 4094 usable VLANs. Max frame 1522.
 :: Inter-VLAN routing :: Needs layer 3: router-on-a-stick (one trunk link) or a layer-3 switch with SVIs.
-:: Web request, in order :: **DHCP → ARP → DNS → TCP handshake → HTTP**.
+:: Web request, in order :: **DHCP (Dynamic Host Configuration Protocol) → ARP → DNS → TCP handshake → HTTP** (Hypertext Transfer Protocol).
 :: Line coding :: NRZ: a level per bit, clock can drift. **Manchester**: a transition every bit, self-clocking, twice the bandwidth (10BASE-T).
 :: Modulation :: ASK (amplitude), FSK (frequency), PSK (phase).
 :: 802.11 standards :: b 11 Mbps, g 54 Mbps, n 600 Mbps, ac 3.47 Gbps, ax (Wi-Fi 6) up to 14 Gbps.
-:: Wireless LAN terms :: **BSS** = an access point and its stations; **SSID** names it; channels **1, 6, 11** don't overlap in 2.4 GHz.
+:: Wireless LAN terms :: **BSS** (basic service set) = an access point and its stations; **SSID** (service set identifier) names it; channels **1, 6, 11** don't overlap in 2.4 GHz.
 :: Scanning :: **Passive**: listen for beacons. **Active**: send a probe request. Then association, then DHCP.
 :: Wireless modes :: Infrastructure (through a base station) vs **ad hoc** (no base station: MANET, VANET).
 
@@ -144,35 +144,42 @@ $ Link-layer and IPv6 sizes | MAC 48 bits · IPv6 128 bits · VLAN ID 12 bits
 === unit3 | Unit 3 | Transport-layer congestion control and the network-layer data plane
 ## u3-cong | Principles of congestion control | costs, approaches, ECN
 @ Congestion vs flow control | two different problems | Congestion: too many sources sending too fast for the network. Flow control: one sender too fast for one receiver.
-- Symptoms of congestion: long delays (queues) and packet loss (buffer overflow).
-- cwnd is computed by the sender; rwnd is advertised by the receiver; the sender obeys the smaller.
++| | Congestion control | Flow control
++| Protects | the network (routers' queues) | one receiver's buffer
++| Window | cwnd, computed by the sender | rwnd, advertised by the receiver
++| Symptom | long delays and packet loss | receiver buffer overflow
+- The sender obeys the smaller window: min(cwnd, rwnd).
 - 1986 congestion collapse: 32 kbps → 40 bps; Van Jacobson's algorithms, 1988.
 @ The three cost scenarios | why congestion hurts | Queues grow without bound, retransmissions eat capacity, and dropped packets waste the hops they already crossed.
 - **Infinite buffers**: throughput tops out at R/2 per flow, delay → ∞.
 - **Finite buffers**: offered load λ′in ≥ λin because of retransmissions; goodput R/3 when only lost packets are resent, R/4 when premature timeouts resend delivered ones.
 - **Multi-hop paths**: a packet dropped downstream wasted every upstream link; goodput can fall to 0.
 @ End-to-end vs network-assisted | two approaches | Either the hosts infer congestion from loss and delay, or routers tell them.
-- End-to-end: no router feedback. Classic TCP.
-- Network-assisted: a bit or explicit rate from the router: choke packets, ATM ABR, ECN.
++| | End-to-end | Network-assisted
++| Who detects | hosts, from loss and delay | routers, which tell the hosts
++| Signal | none from routers | a bit or an explicit rate
++| Examples | classic TCP (Transmission Control Protocol) | choke packets, ATM (Asynchronous Transfer Mode) ABR (available bit rate), ECN (explicit congestion notification)
 @ ECN | explicit congestion notification | A congested router marks the packet; the receiver echoes the mark; the sender slows down without any loss. | flow Sender::Sends data with ECT set in the IP header: "I understand ECN".|Router::Queue building up: sets the two ECN bits to CE (11) rather than dropping.|Receiver::Sees CE, sets the ECE flag in the TCP ACK.|Sender::Sees ECE, halves cwnd as if a loss occurred, and sets CWR to confirm.
-- The two ECN bits live in the IP ToS field; ECE and CWR are TCP flags.
-- Works only if sender, receiver and router all support it. RFC 3168.
+- The two ECN bits live in the IP ToS field; ECE (ECN-Echo) and CWR (Congestion Window Reduced) are TCP flags.
+- Works only if sender, receiver and router all support it.
+- RFC (Request for Comments) 3168.
 ## u3-tcp | TCP congestion control | slow start, AIMD, Tahoe, Reno, CUBIC
 @ cwnd and self-clocking | the control knob | TCP limits unACKed data to min(cwnd, rwnd) and uses arriving ACKs as its clock.
-- Rate ≈ cwnd ÷ RTT.
-- An ACK means a packet left the network, so a new one may enter.
+- Rate ≈ cwnd ÷ RTT (round-trip time).
+- An ACK (acknowledgement) means a packet left the network, so a new one may enter.
 - Loss (timeout or 3 duplicate ACKs) is the congestion signal.
-@ Slow start | exponential | Begin at 1 MSS and double every RTT until ssthresh or a loss. | cwnd
+@ Slow start | exponential | Begin at 1 MSS (maximum segment size) and double every RTT until ssthresh or a loss. | cwnd
 - +1 MSS for every ACK, which doubles the window each round.
 - Modern stacks start at 10 segments (IW10, ≈ 14 KB).
 - ssthresh is where it hands over to congestion avoidance.
 @ Congestion avoidance and AIMD | linear | Above ssthresh add 1 MSS per RTT; on loss cut multiplicatively.
 - Per ACK: cwnd += MSS × (MSS ÷ cwnd).
-- AIMD gives the sawtooth and converges to a fair share between flows.
+- AIMD (additive increase, multiplicative decrease) gives the sawtooth and converges to a fair share between flows.
 @ Tahoe vs Reno | reaction to loss | Both set ssthresh to half; Tahoe always restarts from 1 MSS, Reno halves on 3 duplicate ACKs.
 - **Timeout** (both): cwnd = 1 MSS, slow start.
 - **3 duplicate ACKs**: Tahoe → 1 MSS. Reno → fast retransmit + **fast recovery**: cwnd = ssthresh + 3 MSS, deflating to ssthresh on the new ACK.
-- Notes' trace: ssthresh 8, loss at round 8 with cwnd 12 → ssthresh 6. Tahoe then goes 1, 2, 4, 6, 7…; Reno goes 6, 7, 8…
+- Notes' trace: ssthresh 8, loss at round 8 with cwnd 12 → ssthresh 6.
+- Tahoe then goes 1, 2, 4, 6, 7…; Reno goes 6, 7, 8…
 - Three duplicate ACKs mean later segments are still arriving, so the network is not badly congested.
 | Feature | Tahoe | Reno | CUBIC
 | Timeout | cwnd = 1 | cwnd = 1 | cwnd = 1
@@ -183,22 +190,22 @@ $ Link-layer and IPv6 sizes | MAC 48 bits · IPv6 128 bits · VLAN ID 12 bits
 - Reno on a 10 Gbps, 100 ms path would need a window of about 83 333 segments and a loss rate of 2 × 10⁻¹⁰.
 - Growth is a function of real time, so flows with different RTTs grow alike.
 ~ cncalc reno
-@ Other flavours | where each fits | BBR models the path; DCTCP is for data centres; LEDBAT yields to other traffic; Hybla and PEPs handle satellite links.
+@ Other flavours | where each fits | BBR (Bottleneck Bandwidth and Round-trip propagation time) models the path; DCTCP (Data Center TCP) is for data centres; LEDBAT (Low Extra Delay Background Transport) yields to other traffic; Hybla and PEPs handle satellite links.
 - Westwood+ and Veno: wireless links, where loss isn't always congestion.
 - DCTCP (RFC 8257): cuts in proportion to the fraction of ECN-marked packets.
 - LEDBAT (RFC 6817): background transfers such as software updates.
 ## u3-quic | QUIC | transport in user space
 @ Why QUIC | five motivations | TCP is slow to set up, blocks all streams on one loss, lives in the kernel, is ossified by middleboxes and breaks on address change.
-- QUIC runs over UDP, in user space, so it can be updated with the application.
+- QUIC (Quick UDP Internet Connections) runs over UDP, in user space, so it can be updated with the application.
 - It provides connection setup, reliability, congestion control, flow control, streams, security, migration and versioning.
-@ Handshake: 1-RTT and 0-RTT | combined transport + crypto | QUIC sets up transport and TLS 1.3 together in one round trip; a returning client sends data at once. | seq Client,Server|0>1:Initial (ClientHello)::Transport parameters and the TLS 1.3 hello travel together.|1>0:Initial + Handshake (ServerHello, cert)::One round trip and both sides have keys. TCP + TLS 1.3 needs two; TCP + TLS 1.2 three.|0>1:Handshake done + HTTP request::Application data flows after 1 RTT.|1>0:Response + session ticket::The ticket lets the next connection be 0-RTT.|0>1:(next visit) 0-RTT data with first packet::No waiting at all, but replayable: only idempotent requests.
+@ Handshake: 1-RTT and 0-RTT | combined transport + crypto | QUIC sets up transport and TLS (Transport Layer Security) 1.3 together in one round trip; a returning client sends data at once. | seq Client,Server|0>1:Initial (ClientHello)::Transport parameters and the TLS 1.3 hello travel together.|1>0:Initial + Handshake (ServerHello, cert)::One round trip and both sides have keys. TCP + TLS 1.3 needs two; TCP + TLS 1.2 three.|0>1:Handshake done + HTTP request::Application data flows after 1 RTT.|1>0:Response + session ticket::The ticket lets the next connection be 0-RTT.|0>1:(next visit) 0-RTT data with first packet::No waiting at all, but replayable: only idempotent requests.
 - Three kinds of secrets: initial, handshake, application (1-RTT).
 @ Streams and head-of-line blocking | multiplexing | Each stream is delivered in order on its own, so a loss delays only the stream it belongs to.
 - HTTP/2 over TCP: one lost segment stalls every stream.
-- QUIC still has HOL blocking **within** a stream.
+- QUIC still has HOL (head-of-line) blocking **within** a stream.
 @ Connection migration and discovery | connection ID | A connection is named by its ID, not its addresses, so it survives a network change.
-- Servers advertise HTTP/3 with `Alt-Svc: h3=":443"` or the HTTPS DNS record.
-- Shortcomings: UDP is sometimes blocked or rate-limited, higher CPU cost, harder for operators to monitor, a 3× amplification limit before address validation, and adoption (about 39% of sites, 21% of traffic in the notes).
+- Servers advertise HTTP/3 with `Alt-Svc: h3=":443"` or the HTTPS (HTTP Secure) DNS (Domain Name System) record.
+- Shortcomings: UDP (User Datagram Protocol) is sometimes blocked or rate-limited, higher CPU cost, harder for operators to monitor, a 3× amplification limit before address validation, and adoption (about 39% of sites, 21% of traffic in the notes).
 | Feature | TCP + TLS | QUIC
 | Runs in | Kernel | User space, over UDP
 | Setup | 2–3 RTT | 1 RTT, or 0 RTT
@@ -207,11 +214,13 @@ $ Link-layer and IPv6 sizes | MAC 48 bits · IPv6 128 bits · VLAN ID 12 bits
 | Address change | Connection breaks | Migrates by connection ID
 ## u3-net | Network layer and router architecture | planes, lookup, queues
 @ Forwarding vs routing | two functions | Forwarding moves a packet across one router; routing decides the path across the network.
-- Data plane: local, per-router, nanoseconds, hardware.
-- Control plane: network-wide, software; per-router algorithms or an SDN controller.
++| | Forwarding (data plane) | Routing (control plane)
++| Scope | local, one router | network-wide
++| Speed | nanoseconds | seconds
++| Done in | hardware | software: per-router algorithms or an SDN (software-defined networking) controller
 - Analogy: forwarding is getting through one interchange; routing is planning the trip.
 @ Service models | best effort | IP promises nothing about delivery, order, delay or bandwidth, and that simplicity is why it scaled.
-- Alternatives: ATM CBR and ABR, IntServ (per-flow guarantees), DiffServ (classes).
+- Alternatives: ATM CBR (constant bit rate) and ABR, IntServ (per-flow guarantees), DiffServ (classes).
 @ Inside a router | four parts | Input ports look up and queue, the fabric switches, output ports queue and schedule, the processor runs the control plane. | flow Input port::Line termination, link-layer processing, then lookup.|Lookup::Match the destination against the forwarding table, at line speed, in the port itself (decentralised).|Switching fabric::Move the packet to the chosen output port: memory, bus or interconnection network.|Output queue::Buffer when packets arrive faster than the link can send; scheduling picks the next one.|Output port::Link-layer framing and transmission.
 - Destination-based forwarding uses only the destination IP; generalised forwarding matches any header fields.
 @ Longest prefix matching | lookup rule | When several entries match, the longest prefix wins. | lpm
@@ -227,13 +236,13 @@ $ Link-layer and IPv6 sizes | MAC 48 bits · IPv6 128 bits · VLAN ID 12 bits
 - Drop policy: tail drop, or priority drop; AQM (RED, ECN) acts before the queue is full.
 - Scheduling: FIFO; priority (can starve); round robin; weighted fair queuing.
 ## u3-ip | IPv4 datagram and fragmentation | header, MTU
-@ IPv4 header | 20 bytes | Version, lengths, fragmentation fields, TTL, protocol, checksum, addresses. | fields 32|Ver:4:IP version, 4.|IHL:4:Header length in 32-bit words; 5 = 20 bytes with no options.|ToS:8:DSCP (6 bits) for service class + ECN (2 bits).|Total length:16:Header + data in bytes; maximum 65 535.|Identification:16:Same value in every fragment of one datagram.|Flags:3:Reserved, DF (don't fragment), MF (more fragments).|Fragment offset:13:Position of this fragment's data, in units of 8 bytes.|TTL:8:Decremented at each router; at 0 the datagram is dropped and ICMP 11/0 is sent.|Protocol:8:Who gets the payload: 6 TCP, 17 UDP, 1 ICMP.|Header checksum:16:Covers the header only; recomputed at each hop because TTL changes.|Source address:32:Sender's IP address.|Destination address:32:Used for forwarding.
+@ IPv4 header | 20 bytes | Version, lengths, fragmentation fields, TTL (time to live), protocol, checksum, addresses. | fields 32|Ver:4:IP version, 4.|IHL:4:Header length in 32-bit words; 5 = 20 bytes with no options.|ToS:8:DSCP (6 bits) for service class + ECN (2 bits).|Total length:16:Header + data in bytes; maximum 65 535.|Identification:16:Same value in every fragment of one datagram.|Flags:3:Reserved, DF (don't fragment), MF (more fragments).|Fragment offset:13:Position of this fragment's data, in units of 8 bytes.|TTL:8:Decremented at each router; at 0 the datagram is dropped and ICMP 11/0 is sent.|Protocol:8:Who gets the payload: 6 TCP, 17 UDP, 1 ICMP.|Header checksum:16:Covers the header only; recomputed at each hop because TTL changes.|Source address:32:Sender's IP address.|Destination address:32:Used for forwarding.
 - TCP + IP add 40 bytes of header to every segment.
-@ Fragmentation and reassembly | MTU | A datagram larger than the link's MTU is split; the pieces are rejoined only at the destination. | frag
+@ Fragmentation and reassembly | MTU | A datagram larger than the link's MTU (maximum transmission unit) is split; the pieces are rejoined only at the destination. | frag
 - Offset is in 8-byte units because a 16-bit length has to fit a 13-bit field.
 - Notes: 5140 bytes, ID 345 → 1500 × 3 + 700 at offsets 0, 185, 370, 555. 520 bytes over MTU 200 → lengths 196, 196, 168 at offsets 0, 22, 44.
 @ Why fragmentation is avoided | PMTUD | Losing one fragment loses the datagram, and routers do extra work, so hosts discover the path MTU instead.
-- Path MTU discovery: send with DF = 1; a router that would have to fragment drops it and returns ICMP "fragmentation needed".
+- Path MTU discovery: send with DF = 1; a router that would have to fragment drops it and returns ICMP (Internet Control Message Protocol) "fragmentation needed".
 - Ethernet: 1500 − 20 − 8 = 1472 bytes of ping data is the largest that fits.
 - IPv6 routers never fragment.
 ## u3-addr | IPv4 addressing, subnets and CIDR | masks, VLSM, aggregation
@@ -253,16 +262,16 @@ $ Link-layer and IPv6 sizes | MAC 48 bits · IPv6 128 bits · VLAN ID 12 bits
 @ Subnet design and VLSM | sizing | Size each subnet to the next power of two above hosts + 2, largest first. | vlsm
 - Four steps: count the hosts, pick the host bits, write the mask, list the ranges.
 - 192.168.100.0/27 → 8 subnets of 32 addresses, 30 hosts each.
-@ Hierarchical addressing | aggregation | An ISP's block is split among customers and advertised to the world as one prefix.
+@ Hierarchical addressing | aggregation | An Internet service provider's (ISP's) block is split among customers and advertised to the world as one prefix.
 - 200.23.16.0/20 → eight /23 blocks.
 - If one organisation moves to another ISP, the new ISP advertises its /23; longest prefix match sends traffic there.
-- ICANN allocates to five regional registries; the last IPv4 blocks went out in 2011.
+- ICANN (Internet Corporation for Assigned Names and Numbers) allocates to five regional registries; the last IPv4 blocks went out in 2011.
 ## u3-nat | NAT | one public address
 @ How NAT works | translation table | The router rewrites the source address and port on the way out, and reverses it for replies. | cncalc nat
 - Outgoing: replace (source IP, port) with (NAT IP, new port); remember the pair.
 - Incoming: look up the destination port in the table and restore the private address.
 - Benefits: one address from the ISP, internal renumbering is free, change ISP without touching hosts, inside hosts aren't directly addressable.
-@ Controversy and port forwarding | objections | NAT makes a router work at layer 4 and breaks end-to-end addressing, yet it is everywhere.
+@ Controversy and port forwarding | objections | NAT (network address translation) makes a router work at layer 4 and breaks end-to-end addressing, yet it is everywhere.
 - A server behind NAT needs a static table entry: port forwarding (e.g. external port 25000 → an inside host).
 - The address shortage should be solved by IPv6.
 ## u3-sdn | Generalised forwarding, SDN, OpenFlow and P4 | match + action
@@ -282,24 +291,27 @@ $ Link-layer and IPv6 sizes | MAC 48 bits · IPv6 128 bits · VLAN ID 12 bits
 @ P4 | programmable data plane | P4 describes how a switch parses and processes packets, so new protocols need no new hardware.
 - Program parts: headers, parser, match-action tables, metadata, control flow (pipeline), deparser.
 - **Protocol independent** and target independent; P4Runtime installs table entries.
-- PISA is the generic architecture; PSA standardises the pipeline and externs.
+- PISA (protocol-independent switch architecture) is the generic architecture; PSA (portable switch architecture) standardises the pipeline and externs.
 ## u3-dc | Data-centre networking | leaf–spine, ECMP, DCTCP
 @ Traffic and design goals | north–south, east–west | Most traffic is between servers inside the data centre, so the fabric must have high capacity, many paths and low latency.
 @ Three-tier vs leaf–spine | topology | Leaf–spine connects every leaf to every spine, so any two servers are the same short distance apart. | cncalc oversub
-- Three-tier: ToR → aggregation → core; spanning tree blocks redundant links.
-- Leaf–spine (Clos): all links active, scale out by adding spines; pods and super-spines for larger sites.
++| | Three-tier | Leaf–spine (Clos)
++| Layers | ToR (top-of-rack) → aggregation → core | leaf ↔ every spine
++| Redundant links | blocked by spanning tree | all active
++| Grows by | bigger core switches | adding spines
+- Larger sites group leaves and spines into pods joined by super-spines.
 @ ECMP and load balancing | many equal paths | Hash a flow's 5-tuple to choose among equal-cost paths, so one flow stays on one path.
 - Per-packet spraying would reorder packets and trigger false duplicate ACKs.
 - A load balancer hides the server pool behind one address.
 @ Data-centre transport | DCTCP, RDMA | Tiny RTTs and synchronised bursts break ordinary TCP assumptions.
-- **TCP incast**: many servers reply at once, the switch buffer overflows, and the 200 ms minimum RTO dwarfs the microsecond RTT.
+- **TCP incast**: many servers reply at once, the switch buffer overflows, and the 200 ms minimum RTO (retransmission timeout) dwarfs the microsecond RTT.
 - **DCTCP**: switches mark with ECN; senders cut cwnd in proportion to the fraction marked.
-- **RoCE / RDMA** needs a lossless fabric: priority flow control gives hop-by-hop backpressure; DCQCN controls its congestion.
+- **RoCE (RDMA over Converged Ethernet) / RDMA** (remote direct memory access) needs a lossless fabric: priority flow control gives hop-by-hop backpressure; DCQCN (Data Center Quantized Congestion Notification) controls its congestion.
 === unit4 | Unit 4 | Network-layer control plane, link layer and LANs
 ## u4-dhcp | DHCP and ICMP | getting an address, reporting errors
-@ DHCP | plug and play | A host obtains its address, mask, default router and DNS server automatically, on a lease. | seq Client,DHCP server|0>1:Discover: src 0.0.0.0:68, dst 255.255.255.255:67::The client has no address, so it broadcasts. yiaddr 0.0.0.0, transaction ID 654.|1>0:Offer: yiaddr 223.1.2.4, lifetime 3600 s::From the server 223.1.2.5:67, also broadcast.|0>1:Request: yiaddr 223.1.2.4, ID 655::Still broadcast, so any other DHCP server knows its offer was declined.|1>0:ACK: yiaddr 223.1.2.4, lifetime 3600 s::The lease is confirmed. A renewal needs only Request and ACK.
-- Application-layer protocol over UDP, inside IP, inside an Ethernet broadcast frame (FF:FF:FF:FF:FF:FF).
-@ ICMP | error reporting | Routers and hosts report problems with an ICMP message carried directly in IP.
+@ DHCP | plug and play | A host obtains its address, mask, default router and DNS (Domain Name System) server automatically, on a lease. | seq Client,DHCP server|0>1:Discover: src 0.0.0.0:68, dst 255.255.255.255:67::The client has no address, so it broadcasts. yiaddr 0.0.0.0, transaction ID 654.|1>0:Offer: yiaddr 223.1.2.4, lifetime 3600 s::From the server 223.1.2.5:67, also broadcast.|0>1:Request: yiaddr 223.1.2.4, ID 655::Still broadcast, so any other DHCP server knows its offer was declined.|1>0:ACK: yiaddr 223.1.2.4, lifetime 3600 s::The lease is confirmed. A renewal needs only Request and ACK.
+- Application-layer protocol over UDP (User Datagram Protocol), inside IP, inside an Ethernet broadcast frame (FF:FF:FF:FF:FF:FF).
+@ ICMP | error reporting | Routers and hosts report problems with an ICMP (Internet Control Message Protocol) message carried directly in IP.
 - Message = type, code, plus the header and first 8 bytes of the datagram that caused it.
 | Type / code | Meaning
 | 0 / 0 | Echo reply (ping)
@@ -308,7 +320,7 @@ $ Link-layer and IPv6 sizes | MAC 48 bits · IPv6 128 bits · VLAN ID 12 bits
 | 8 / 0 | Echo request (ping)
 | 11 / 0 | TTL expired
 | 12 / 0 | Bad IP header
-@ Traceroute | TTL trick | Send probes with TTL 1, 2, 3…; each router that drops one identifies itself. | seq Source,Router 1,Router 2,Destination|0>1:UDP probe, TTL = 1::Router 1 decrements TTL to 0 and discards the probe.|1>0:ICMP 11/0 TTL expired::The reply carries router 1's address; the round trip is timed. Three probes per TTL.|0>2:UDP probe, TTL = 2::Passes router 1, expires at router 2.|2>0:ICMP 11/0 TTL expired::Second hop identified.|0>3:UDP probe, TTL = 3::Reaches the destination, addressed to an unlikely port.|3>0:ICMP 3/3 port unreachable::That reply tells the source it has arrived: stop.
+@ Traceroute | TTL trick | Send probes with TTL (time to live) 1, 2, 3…; each router that drops one identifies itself. | seq Source,Router 1,Router 2,Destination|0>1:UDP probe, TTL = 1::Router 1 decrements TTL to 0 and discards the probe.|1>0:ICMP 11/0 TTL expired::The reply carries router 1's address; the round trip is timed. Three probes per TTL.|0>2:UDP probe, TTL = 2::Passes router 1, expires at router 2.|2>0:ICMP 11/0 TTL expired::Second hop identified.|0>3:UDP probe, TTL = 3::Reaches the destination, addressed to an unlikely port.|3>0:ICMP 3/3 port unreachable::That reply tells the source it has arrived: stop.
 ## u4-v6 | IPv6 | header, notation, transition
 @ IPv6 header | 40 bytes, fixed | Bigger addresses and a simpler header that routers can process faster. | fields 32|Ver:4:6.|Traffic class:8:Priority, like IPv4's ToS.|Flow label:20:Identifies datagrams of the same flow.|Payload length:16:Bytes after the 40-byte header.|Next header:8:Upper-layer protocol or an extension header: 6 TCP, 17 UDP, 43 routing, 44 fragment, 59 none.|Hop limit:8:Same job as TTL.|Source address:128:128 bits.|Destination address:128:128 bits.
 - Removed: header checksum, fragmentation fields, options (now extension headers).
@@ -333,7 +345,8 @@ $ Link-layer and IPv6 sizes | MAC 48 bits · IPv6 128 bits · VLAN ID 12 bits
 @ Dijkstra's link-state algorithm | least-cost tree | Repeatedly add the closest node not yet in N′ and update its neighbours' costs through it. | dijkstra
 - D(v) = current least cost to v; p(v) = predecessor; N′ = nodes whose least cost is final.
 - Update: D(v) = min(D(v), D(w) + c(w, v)).
-- After k iterations the k nearest nodes are known. Paste the second example to check it: u-v:7 u-w:3 u-x:5 v-w:3 w-x:4 v-y:4 w-y:8 x-y:7 x-z:9 y-z:2.
+- After k iterations the k nearest nodes are known.
+- Paste the second example to check it: u-v:7 u-w:3 u-x:5 v-w:3 w-x:4 v-y:4 w-y:8 x-y:7 x-z:9 y-z:2.
 @ Distance vector and Bellman-Ford | neighbours only | A node's cost to y is the minimum, over its neighbours, of the link cost plus the neighbour's cost to y.
 - Each node sends its distance vector to neighbours whenever it changes.
 - Notes: D_(u)(z) = min{2 + 5, 1 + 3, 5 + 3} = 4, via x.
@@ -357,39 +370,44 @@ $ Link-layer and IPv6 sizes | MAC 48 bits · IPv6 128 bits · VLAN ID 12 bits
 @ Parity | simplest check | One parity bit detects any odd number of errors; a grid of parity bits also locates a single one. | parity2d
 - Forward error correction: the receiver fixes the bit without a retransmission.
 @ Internet checksum | transport layer | Add the 16-bit words with end-around carry and send the complement. | cksum
-- Cheap in software, but weak: used by TCP, UDP and IP, not by link layers.
+- Cheap in software, but weak: used by TCP (Transmission Control Protocol), UDP and IP, not by link layers.
 @ CRC | polynomial code | The sender appends r bits so the whole frame is divisible by the generator G. | crc
 - G has r + 1 bits and is agreed in advance; division is modulo 2 (XOR, no carries).
-- Detects every burst of r bits or fewer. Ethernet uses a 32-bit CRC.
+- Detects every burst of r bits or fewer.
+- Ethernet uses a 32-bit CRC (cyclic redundancy check).
 ## u4-mac | Multiple access protocols | partitioning, random access, turns
 @ The problem and three families | shared channel | When nodes share a broadcast channel, a protocol decides who sends; nothing else is available to coordinate.
 - Ideal: one sender gets the full rate R, M senders get R/M each, fully decentralised, simple.
-- **Channel partitioning**: TDMA, FDMA, CDMA: no collisions, wasteful at low load.
-- **Random access**: ALOHA, CSMA, CSMA/CD, CSMA/CA: efficient at low load, collisions at high load.
+- **Channel partitioning**: TDMA (time-division multiple access), FDMA (frequency-division multiple access), CDMA: no collisions, wasteful at low load.
+- **Random access**: ALOHA, CSMA (carrier-sense multiple access), CSMA/CD, CSMA/CA: efficient at low load, collisions at high load.
 - **Taking turns**: polling, token passing: overhead and a single point of failure.
 @ CSMA and collisions | listen first | Carrier sensing can't prevent collisions, because a signal takes time to reach the other nodes.
 - Longer propagation delay → greater chance two nodes each sense an idle channel.
 - Collision detection is easy on wires and hard in wireless (hence CSMA/CA there).
 @ Ethernet CSMA/CD | five steps | Sense, send, detect, jam, back off for a random time that doubles with each collision. | flow Frame ready::The NIC builds the frame from the datagram.|Sense::Channel idle → start sending. Busy → wait until idle.|Transmit::If the whole frame goes out with no collision: done.|Collision::Abort and send a 48-bit jam signal so everyone notices.|Backoff::After the n-th collision pick K from {0 … 2^m − 1}, m = min(n, 10); wait K × 512 bit times; sense again.
 ~ backoff
-- Modern switched Ethernet is full duplex with one node per port: no collisions at all. A duplex mismatch causes late collisions and errors.
+- Modern switched Ethernet is full duplex with one node per port: no collisions at all.
+- A duplex mismatch causes late collisions and errors.
 ## u4-arp | MAC addresses and ARP | 48 bits, same subnet
 @ MAC addresses | flat, portable | A 48-bit address burned into the adapter identifies it on the local link.
-- First 24 bits: manufacturer (OUI). Written as six hex bytes.
-- MAC is like an ID number (flat, moves with you); IP is like a postal address (hierarchical, depends on where you are).
+- First 24 bits: manufacturer (OUI).
+- Written as six hex bytes.
+- MAC (medium access control) is like an ID number (flat, moves with you); IP is like a postal address (hierarchical, depends on where you are).
 - Phones use randomised private MACs per network: second hex digit 2, 6, A or E.
 @ ARP | IP → MAC | To reach an IP on its own subnet, a node broadcasts "who has this IP?" and the owner replies with its MAC. | seq Host A,Host B|0>0:ARP table has no entry for B's IP::Entries are <IP, MAC, TTL> and expire after minutes.|0>1:ARP query, dst FF-FF-FF-FF-FF-FF::Broadcast: every node on the LAN receives it.|1>1:"that is my IP"; also caches A::B learns A's mapping from the query.|1>0:ARP reply, unicast to A::Carries B's MAC address.|0>0:cache <B's IP, B's MAC>::Plug-and-play: no administrator involved.|0>1:data frame to B's MAC::Now the datagram can be sent.
-- ARP spoofing: a forged reply redirects traffic to the attacker.
+- ARP (Address Resolution Protocol) spoofing: a forged reply redirects traffic to the attacker.
 @ Sending to another subnet | via the router | The frame goes to the router's MAC; the IP addresses stay the same end to end. | trace Hop~Source MAC~Dest MAC~Source IP~Dest IP|A → R~74-29-9C-E8-FF-55~E6-E9-00-17-BB-4B~111.111.111.111~222.222.222.222::A sees that B is on another subnet, so it ARPs for its first-hop router 111.111.111.110, not for B.|inside R~—~—~111.111.111.111~222.222.222.222::R strips the frame, looks up the destination IP, picks the interface 222.222.222.220.|R → B~1A-23-F9-CD-06-9B~49-BD-D2-C7-56-2A~111.111.111.111~222.222.222.222::R ARPs for B on the second subnet and builds a new frame. MAC addresses changed; IP addresses did not.
 ## u4-eth | Ethernet and switches | frames, learning
 @ Ethernet | the wired LAN | Cheap, simple and fast: from a shared bus with collisions to a switched star with none.
 - Bus (all nodes in one collision domain) → star with a switch in the centre.
-- A hub repeats bits to all ports: one collision domain. An 8-port switch: 8 collision domains, 1 broadcast domain.
+- A hub repeats bits to all ports: one collision domain.
+- An 8-port switch: 8 collision domains, 1 broadcast domain.
 - Naming: 100BASE-TX = 100 Mbps, baseband, twisted pair.
-@ Frame structure | 64 to 1518 bytes | Preamble, addresses, type, data and CRC. | fields 0|Preamble:8:7 bytes of 10101010 then 10101011: wakes the receiver and synchronises its clock.|Dest MAC:6:If it isn't this adapter's address or broadcast, the frame is discarded.|Source MAC:6:What switches learn from.|Type:2:Which network protocol gets the payload: 0x0800 IPv4, 0x0806 ARP, 0x86DD IPv6, 0x8100 VLAN tag.|Data (46–1500):0:The IP datagram. Padded up to 46 bytes; 1500 is the Ethernet MTU.|CRC:4:32-bit CRC; a frame that fails is silently dropped.
+@ Frame structure | 64 to 1518 bytes | An Ethernet frame is a preamble, two MAC addresses, a type, the data and a CRC (error check). | fields 0|Preamble:8:7 bytes of 10101010 then 10101011: wakes the receiver and synchronises its clock.|Dest MAC:6:If it isn't this adapter's address or broadcast, the frame is discarded.|Source MAC:6:What switches learn from.|Type:2:Which network protocol gets the payload: 0x0800 IPv4, 0x0806 ARP, 0x86DD IPv6, 0x8100 VLAN tag.|Data (46–1500):0:The IP datagram. Padded up to 46 bytes; 1500 is the Ethernet MTU.|CRC:4:32-bit CRC; a frame that fails is silently dropped.
 - Connectionless (no handshake) and unreliable (no ACKs): recovery is left to TCP.
 @ Switches | self-learning | A switch records which port each source address came from, then forwards, filters or floods. | sw
-- Transparent: hosts don't know it is there. Plug-and-play: no configuration.
+- Transparent: hosts don't know it is there.
+- Plug-and-play: no configuration.
 - Store-and-forward; each port is its own collision domain, so ports can run at different speeds.
 - Interconnected switches learn the same way: an unknown destination is flooded across all of them.
 | Feature | Switch | Router
@@ -400,17 +418,19 @@ $ Link-layer and IPv6 sizes | MAC 48 bits · IPv6 128 bits · VLAN ID 12 bits
 ## u4-vlan | VLANs | one switch, many LANs
 @ Why VLANs | broadcast domains | Ports are grouped so one physical switch behaves like several separate LANs.
 - Fixes: one huge broadcast domain, no isolation between departments, users who move.
-- Port-based VLAN: the port decides the VLAN. Also by SSID, or by 802.1X / RADIUS login.
+- Port-based VLAN (virtual LAN): the port decides the VLAN. Also by SSID (service set identifier), or by 802.1X / RADIUS login.
 @ Trunks and the 802.1Q tag | between switches | A trunk port carries frames of every VLAN, each marked with a 4-byte tag. | vlantag
-- **Access port**: one VLAN, untagged frames. **Trunk port**: many VLANs, tagged; the native VLAN goes untagged.
+- **Access port**: one VLAN, untagged frames.
+- **Trunk port**: many VLANs, tagged; the native VLAN goes untagged.
 - The tag sits between the source MAC and the type field; frame maximum becomes 1522 bytes.
 @ Inter-VLAN routing | needs layer 3 | Hosts in different VLANs can talk only through a router or a layer-3 switch.
 - Router-on-a-stick: one trunk link, a sub-interface per VLAN.
 - Layer-3 switch: a switched virtual interface (SVI) per VLAN.
-@ A day in the life of a web request | synthesis | Opening a page uses DHCP, ARP, DNS, TCP and HTTP in that order. | flow DHCP::Laptop gets 68.80.2.x, the router's address and the DNS server's address.|ARP::It needs the router's MAC to send anything off-subnet.|DNS::A UDP query for the name returns the web server's IP, 64.233.169.105.|TCP::Three-way handshake with the web server on port 80.|HTTP::GET goes out, the response comes back, the page is displayed.
+@ A day in the life of a web request | synthesis | Opening a page uses DHCP (Dynamic Host Configuration Protocol), ARP, DNS, TCP and HTTP (Hypertext Transfer Protocol) in that order. | flow DHCP::Laptop gets 68.80.2.x, the router's address and the DNS server's address.|ARP::It needs the router's MAC to send anything off-subnet.|DNS::A UDP query for the name returns the web server's IP, 64.233.169.105.|TCP::Three-way handshake with the web server on port 80.|HTTP::GET goes out, the response comes back, the page is displayed.
 ## u4-phy | Physical layer | signals, coding, media
 @ Signals and devices | bits on a medium | The physical layer turns bits into electrical, optical or radio signals.
-- Copper: voltage. Fibre: light. Wireless: radio waves.
+- Copper: voltage. Fibre: light.
+- Wireless: radio waves.
 - Devices: hub, repeater, modem, cables, NIC.
 - Standards bodies: ISO, IEEE, ANSI, ITU, EIA/TIA, FCC.
 @ Line coding and modulation | NRZ, Manchester | Manchester puts a transition in every bit so the receiver can recover the clock. | linecode
@@ -419,7 +439,9 @@ $ Link-layer and IPv6 sizes | MAC 48 bits · IPv6 128 bits · VLAN ID 12 bits
 - T = twisted pair; F, S, L, E, Z = fibre of increasing reach.
 ## u4-wifi | Wireless LANs | 802.11
 @ Elements and modes | infrastructure vs ad hoc | Wireless hosts connect through a base station, or directly to one another.
-- Single hop + infrastructure: Wi-Fi, cellular. Multi-hop + infrastructure: mesh. No infrastructure: Bluetooth, MANET, VANET.
+- Single hop + infrastructure: Wi-Fi, cellular.
+- Multi-hop + infrastructure: mesh.
+- No infrastructure: Bluetooth, MANET (mobile ad hoc network), VANET (vehicular ad hoc network).
 @ 802.11 standards | b, g, n, ac, ax | Each generation raised the rate: 11 Mbps, 54 Mbps, 600 Mbps, 3.47 Gbps, 14 Gbps.
 - 802.11af uses TV white space; 802.11ah (HaLow) is for low-power, long-range IoT.
 @ BSS, channels and association | joining a network | A host scans for access points, associates with one, then runs DHCP. | seq Host,Access point|1>0:Beacon (SSID, MAC)::Passive scanning: APs broadcast beacons periodically; the host listens on each channel.|0>1:Probe request::Active scanning: the host asks which APs are in range.|1>0:Probe response::APs within range answer.|0>1:Association request::The host picks one AP.|1>0:Association response::The host is now in that AP's BSS and usually runs DHCP next.

@@ -1,129 +1,118 @@
 #T Systems & Gaussian elimination
-#Q 1 | Use Gaussian Elimination to solve: a + b + c = 6, a + 2b + 2c = 11, and 2a + 3b − 4c = 3. (PYQ 2016; repeated 2016–2019)
-m: [1 1  1 |  6]   R2−R1, R3−2R1   [1 1  1 |  6]   R3−R2   [1 1  1 |  6]
-m: [1 2  2 | 11]  ─────────────→   [0 1  1 |  5]  ──────→  [0 1  1 |  5]
-m: [2 3 −4 |  3]                   [0 1 −6 | −9]           [0 0 −7 | −14]
-p: Back-substitute: −7c = −14 → c = 2; b + c = 5 → b = 3; a + b + c = 6 → a = 1.
-a: a = 1, b = 3, c = 2
-#Q 2 | Use Gaussian Elimination to decide whether the planes 6x − 3y + 3z = 2, 2x − y + z = 1, and 3x + 2y − 4z = 4 have a common point in R³. (PYQ 2016)
-m: [6 −3  3 | 2]   R1 − 3R2   [0  0  0 | −1]
-m: [2 −1  1 | 1]  ────────→   [2 −1  1 |  1]
-m: [3  2 −4 | 4]              [3  2 −4 |  4]
-p: The row 0x + 0y + 0z = −1 is impossible: the first two planes are parallel (same normal (2, −1, 1)) but different, so rank(A) = 2 < rank([A∣b]) = 3.
+#Q 1 | Use Gaussian Elimination to solve: \(a + b + c = 6\), \(a + 2b + 2c = 11\), and \(2a + 3b - 4c = 3\). (PYQ 2016; repeated 2016–2019)
+t: \left[\begin{array}{rrr|r}1&1&1&6\\1&2&2&11\\2&3&-4&3\end{array}\right]\xrightarrow[R_3 - 2R_1]{R_2 - R_1}\left[\begin{array}{rrr|r}1&1&1&6\\0&1&1&5\\0&1&-6&-9\end{array}\right]\xrightarrow{R_3 - R_2}\left[\begin{array}{rrr|r}1&1&1&6\\0&1&1&5\\0&0&-7&-14\end{array}\right]
+p: Back-substitute: \(-7c = -14 \Rightarrow c = 2\); \(b + c = 5 \Rightarrow b = 3\); \(a + b + c = 6 \Rightarrow a = 1\).
+a: \(a = 1,\ b = 3,\ c = 2\)
+#Q 2 | Use Gaussian Elimination to decide whether the planes \(6x - 3y + 3z = 2\), \(2x - y + z = 1\), and \(3x + 2y - 4z = 4\) have a common point in \(\R^3\). (PYQ 2016)
+t: \left[\begin{array}{rrr|r}6&-3&3&2\\2&-1&1&1\\3&2&-4&4\end{array}\right]\xrightarrow{R_1 - 3R_2}\left[\begin{array}{rrr|r}0&0&0&-1\\2&-1&1&1\\3&2&-4&4\end{array}\right]
+p: The row \(0x + 0y + 0z = -1\) is impossible: the first two planes are parallel (same normal \((2, -1, 1)\)) but different, so \(\operatorname{rank}(A) = 2 \lt \operatorname{rank}([A \mid b]) = 3\).
 a: No common point: the system is inconsistent.
 #Q 3 | For the same plane system, determine what happens if the right-hand side of the second equation is changed to 2/3 instead of 1. (PYQ 2016)
-p: Now R1 − 3R2 gives 0 = 2 − 3·(2/3) = 0, so the first equation is just 3 × the second: the two planes coincide. Rank(A) = rank([A∣b]) = 2 < 3 unknowns, one free variable.
-m: 2x − y + z = 2/3,  3x + 2y − 4z = 4   (z = t free)
-m: x = 16/21 + (2/7)t,  y = 6/7 + (11/7)t,  z = t
+p: Now \(R_1 - 3R_2\) gives \(0 = 2 - 3\cdot\tfrac23 = 0\), so the first equation is just 3 × the second: the two planes coincide. \(\operatorname{rank}(A) = \operatorname{rank}([A \mid b]) = 2 \lt 3\) unknowns, one free variable.
+t: 2x - y + z = \tfrac23,\quad 3x + 2y - 4z = 4\quad (z = t \text{ free})
+t: x = \tfrac{16}{21} + \tfrac27t,\quad y = \tfrac67 + \tfrac{11}{7}t,\quad z = t
 a: Consistent with infinitely many solutions: the planes meet in a line.
 #T Gauss–Jordan inverse
-#Q 4 | Use the Gauss-Jordan method to invert A = [[2, 1, 0], [−1, 2, 1], [0, −1, 2]]. (PYQ 2016; repeated 2016–2019, 2025)
-p: Row-reduce [A ∣ I] to [I ∣ A⁻¹] (det A = 12, so A is invertible):
-m: [ 2  1 0 | 1 0 0]        [1 0 0 | 5/12 −1/6  1/12]
-m: [−1  2 1 | 0 1 0]  ───→  [0 1 0 | 1/6   1/3 −1/6 ]
-m: [ 0 −1 2 | 0 0 1]        [0 0 1 | 1/12  1/6  5/12]
-p: Check: A·A⁻¹ = I.
-a: A⁻¹ = (1/12)[[5, −2, 1], [2, 4, −2], [1, 2, 5]]
+#Q 4 | Use the Gauss-Jordan method to invert \(A = \begin{bmatrix}2&1&0\\-1&2&1\\0&-1&2\end{bmatrix}\). (PYQ 2016; repeated 2016–2019, 2025)
+p: Row-reduce \([A \mid I]\) to \([I \mid A^{-1}]\) (\(\det A = 12\), so \(A\) is invertible):
+t: \left[\begin{array}{rrr|rrr}2&1&0&1&0&0\\-1&2&1&0&1&0\\0&-1&2&0&0&1\end{array}\right]\xrightarrow{\text{Gauss–Jordan}}\left[\begin{array}{rrr|rrr}1&0&0&\frac{5}{12}&-\frac16&\frac{1}{12}\\0&1&0&\frac16&\frac13&-\frac16\\0&0&1&\frac{1}{12}&\frac16&\frac{5}{12}\end{array}\right]
+p: Check: \(AA^{-1} = I\).
+a: \(A^{-1} = \frac{1}{12}\begin{bmatrix}5&-2&1\\2&4&-2\\1&2&5\end{bmatrix}\)
 #T Linear independence & span
-#Q 5 | Determine whether the vectors x = (1, 3, 2) and y = (2, 6, 4) are linearly independent or not. (PYQ 2016)
-p: y = 2x, so 2x − y = 0 is a non-trivial combination giving zero.
-a: Linearly dependent (y = 2x)
+#Q 5 | Determine whether the vectors \(x = (1, 3, 2)\) and \(y = (2, 6, 4)\) are linearly independent or not. (PYQ 2016)
+p: \(y = 2x\), so \(2x - y = 0\) is a non-trivial combination giving zero.
+a: Linearly dependent (\(y = 2x\))
 #T Fundamental subspaces
-#Q 6 | Find the basis and dimension of C(A), N(A), and N(Aᵀ) for the given matrix A. (PYQ 2017)
+#Q 6 | Find the basis and dimension of \(C(A)\), \(N(A)\), and \(N(A^T)\) for the given matrix \(A\). (PYQ 2017)
 n: The FAQ sheet leaves out the matrix. The method is below, applied to the matrix of FAQ 15.
-p: Reduce A to rref R. C(A): the pivot columns of the original A (dimension r). N(A): one special solution per free column (dimension n − r). N(Aᵀ): solve Aᵀy = 0, or read the combinations of rows that give zero rows (dimension m − r).
-m: A = [[1, 3, 3, 2], [2, 6, 9, 7], [−1, −3, 3, 4]] → R = [[1, 3, 0, −1], [0, 0, 1, 1], [0, 0, 0, 0]], r = 2
-a: C(A) = span{(1, 2, −1), (3, 9, 3)}, dim 2; N(A) = span{(−3, 1, 0, 0), (1, 0, −1, 1)}, dim 2; N(Aᵀ) = span{(5, −2, 1)}, dim 1
+p: Reduce \(A\) to rref \(R\). \(C(A)\): the pivot columns of the original \(A\) (dimension \(r\)). \(N(A)\): one special solution per free column (dimension \(n - r\)). \(N(A^T)\): solve \(A^Ty = 0\), or read the combinations of rows that give zero rows (dimension \(m - r\)).
+t: A = \begin{bmatrix}1&3&3&2\\2&6&9&7\\-1&-3&3&4\end{bmatrix}\xrightarrow{\text{rref}} R = \begin{bmatrix}1&3&0&-1\\0&0&1&1\\0&0&0&0\end{bmatrix},\quad r = 2
+a: \(C(A) = \operatorname{span}\{(1, 2, -1), (3, 9, 3)\}\), dim 2; \(N(A) = \operatorname{span}\{(-3, 1, 0, 0), (1, 0, -1, 1)\}\), dim 2; \(N(A^T) = \operatorname{span}\{(5, -2, 1)\}\), dim 1
 #T Linear transformations
-#Q 7 | Find the Range and Kernel of the transformations: (i) T(v₁, v₂) = (v₂, v₁), (ii) T(v₁, v₂, v₃) = (v₁, v₂), and (iii) T(v₁, v₂) = (v₁, v₁). (PYQ 2019)
-p: (i) Swapping is invertible: T(v) = 0 only for v = 0, and every (a, b) = T(b, a).
-p: (ii) T(v) = 0 ⇔ v₁ = v₂ = 0, v₃ anything; every (a, b) = T(a, b, 0).
-p: (iii) T(v) = 0 ⇔ v₁ = 0; outputs always have equal components.
-a: (i) ker = {0}, range = R² · (ii) ker = span{(0, 0, 1)}, range = R² · (iii) ker = span{(0, 1)}, range = span{(1, 1)}
+#Q 7 | Find the Range and Kernel of the transformations: (i) \(T(v_1, v_2) = (v_2, v_1)\), (ii) \(T(v_1, v_2, v_3) = (v_1, v_2)\), and (iii) \(T(v_1, v_2) = (v_1, v_1)\). (PYQ 2019)
+p: (i) Swapping is invertible: \(T(v) = 0\) only for \(v = 0\), and every \((a, b) = T(b, a)\).
+p: (ii) \(T(v) = 0 \iff v_1 = v_2 = 0\), \(v_3\) anything; every \((a, b) = T(a, b, 0)\).
+p: (iii) \(T(v) = 0 \iff v_1 = 0\); outputs always have equal components.
+a: (i) \(\ker = \{0\}\), range \(= \R^2\) · (ii) \(\ker = \operatorname{span}\{(0, 0, 1)\}\), range \(= \R^2\) · (iii) \(\ker = \operatorname{span}\{(0, 1)\}\), range \(= \operatorname{span}\{(1, 1)\}\)
 #T Gaussian elimination: consistency
-#Q 8 | Apply Gaussian Elimination to 2x − 3y + 4z = 7, x − y + 2z = 10, and 8x − 11y + 16z = 41. Decide whether the system is consistent and solve it if it is. What happens if the coefficient of z in the second equation is replaced by 3? (PYQ 2017; repeated 2024)
-m: [1 −1  2 | 10]   (R1 ↔ R2)       [1 −1 2 | 10]          [1 0 2 | 23]
-m: [2 −3  4 |  7]   R2−2R1, R3−8R1  [0 −1 0 | −13]  ───→   [0 1 0 | 13]
-m: [8 −11 16 | 41]                  [0 −3 0 | −39]         [0 0 0 |  0]
-p: Rank(A) = rank([A∣b]) = 2 < 3: consistent with one free variable z.
-p: With 3z in the second equation the third column is no longer 2 × the first: rank becomes 3 and the solution is unique (y = 13, then z = 0, x = 23).
-a: Consistent: x = 23 − 2z, y = 13, z free (infinitely many). With coefficient 3: unique solution x = 23, y = 13, z = 0
+#Q 8 | Apply Gaussian Elimination to \(2x - 3y + 4z = 7\), \(x - y + 2z = 10\), and \(8x - 11y + 16z = 41\). Decide whether the system is consistent and solve it if it is. What happens if the coefficient of \(z\) in the second equation is replaced by 3? (PYQ 2017; repeated 2024)
+t: \left[\begin{array}{rrr|r}1&-1&2&10\\2&-3&4&7\\8&-11&16&41\end{array}\right]\ (R_1 \leftrightarrow R_2)\xrightarrow[R_3 - 8R_1]{R_2 - 2R_1}\left[\begin{array}{rrr|r}1&-1&2&10\\0&-1&0&-13\\0&-3&0&-39\end{array}\right]\xrightarrow{}\left[\begin{array}{rrr|r}1&0&2&23\\0&1&0&13\\0&0&0&0\end{array}\right]
+p: \(\operatorname{rank}(A) = \operatorname{rank}([A \mid b]) = 2 \lt 3\): consistent with one free variable \(z\).
+p: With \(3z\) in the second equation the third column is no longer 2 × the first: rank becomes 3 and the solution is unique (\(y = 13\), then \(z = 0\), \(x = 23\)).
+a: Consistent: \(x = 23 - 2z,\ y = 13,\ z\) free (infinitely many). With coefficient 3: unique solution \(x = 23,\ y = 13,\ z = 0\)
 #T LU decomposition
-#Q 9 | Compute L and U for A = [[a, a, a, a], [a, b, b, b], [a, b, c, c], [a, b, c, d]] and find the conditions on a, b, c, d for A = LU with four pivots. (PYQ 2018; repeated 2026)
+#Q 9 | Compute \(L\) and \(U\) for \(A = \begin{bmatrix}a&a&a&a\\a&b&b&b\\a&b&c&c\\a&b&c&d\end{bmatrix}\) and find the conditions on \(a, b, c, d\) for \(A = LU\) with four pivots. (PYQ 2018; repeated 2026)
 p: Subtract row 1 from rows 2–4 (multipliers 1), then row 2 from rows 3–4, then row 3 from row 4:
-m: L = [[1, 0, 0, 0], [1, 1, 0, 0], [1, 1, 1, 0], [1, 1, 1, 1]]
-m: U = [[a, a, a, a], [0, b−a, b−a, b−a], [0, 0, c−b, c−b], [0, 0, 0, d−c]]
-a: Four pivots a, b − a, c − b, d − c, all non-zero: a ≠ 0, b ≠ a, c ≠ b, d ≠ c
-#Q 10 | Find L and U for A = [[2, 4, 1, 5, 2], [4, 5, 3, 8, 1], [2, 5, 4, 1, 8], [6, 6, 7, 3, 1]]. What is the rank of A? (PYQ 2019)
-p: Multipliers ℓ₂₁ = 2, ℓ₃₁ = 1, ℓ₄₁ = 3; then ℓ₃₂ = −1/3, ℓ₄₂ = 2; then ℓ₄₃ = 3/5.
-m: L = [[1, 0, 0, 0], [2, 1, 0, 0], [1, −1/3, 1, 0], [3, 2, 3/5, 1]]
-m: U = [[2, 4, 1, 5, 2], [0, −3, 1, −2, −3], [0, 0, 10/3, −14/3, 5], [0, 0, 0, −26/5, −2]]
-a: A = LU as above; four non-zero pivots, so rank(A) = 4
+t: L = \begin{bmatrix}1&0&0&0\\1&1&0&0\\1&1&1&0\\1&1&1&1\end{bmatrix}\qquad U = \begin{bmatrix}a&a&a&a\\0&b-a&b-a&b-a\\0&0&c-b&c-b\\0&0&0&d-c\end{bmatrix}
+a: Four pivots \(a,\ b - a,\ c - b,\ d - c\), all non-zero: \(a \ne 0,\ b \ne a,\ c \ne b,\ d \ne c\)
+#Q 10 | Find \(L\) and \(U\) for \(A = \begin{bmatrix}2&4&1&5&2\\4&5&3&8&1\\2&5&4&1&8\\6&6&7&3&1\end{bmatrix}\). What is the rank of \(A\)? (PYQ 2019)
+p: Multipliers \(\ell_{21} = 2,\ \ell_{31} = 1,\ \ell_{41} = 3\); then \(\ell_{32} = -\tfrac13,\ \ell_{42} = 2\); then \(\ell_{43} = \tfrac35\).
+t: L = \begin{bmatrix}1&0&0&0\\2&1&0&0\\1&-\frac13&1&0\\3&2&\frac35&1\end{bmatrix}\qquad U = \begin{bmatrix}2&4&1&5&2\\0&-3&1&-2&-3\\0&0&\frac{10}{3}&-\frac{14}{3}&5\\0&0&0&-\frac{26}{5}&-2\end{bmatrix}
+a: \(A = LU\) as above; four non-zero pivots, so \(\operatorname{rank}(A) = 4\)
 #T Linear independence & span
-#Q 11 | If C(A) is spanned by (1, 3, −5), (0, 5, c), and (−2, −1, 0), find c for which C(A) is a plane in R³ and for which it is all of R³. (PYQ 2018)
-m: det[[1, 0, −2], [3, 5, −1], [−5, c, 0]] = 1(0 + c) − 0 + (−2)(3c + 25) = −5c − 50
+#Q 11 | If \(C(A)\) is spanned by \((1, 3, -5)\), \((0, 5, c)\), and \((-2, -1, 0)\), find \(c\) for which \(C(A)\) is a plane in \(\R^3\) and for which it is all of \(\R^3\). (PYQ 2018)
+t: \det\begin{bmatrix}1&0&-2\\3&5&-1\\-5&c&0\end{bmatrix} = 1(0 + c) - 0 + (-2)(3c + 25) = -5c - 50
 p: The three columns span only a plane exactly when they are dependent, i.e. the determinant is 0.
-a: c = −10: C(A) is a plane; c ≠ −10: C(A) = R³
-#Q 12 | Find the special solutions to Ax = 0 when A has the preceding vectors as columns, using the value of c for the plane case. (PYQ 2018)
-m: A = [[1, 0, −2], [3, 5, −1], [−5, −10, 0]]  →  rref [[1, 0, −2], [0, 1, 1], [0, 0, 0]]
-p: Pivots in columns 1, 2; x₃ is free. Set x₃ = 1: x₁ = 2, x₂ = −1.
-a: Special solution s = (2, −1, 1); N(A) = {t(2, −1, 1)}
-#Q 13 | For what value of lambda will (1, 3, −5), (0, 5, lambda), and (−2, −1, 0) span a two-dimensional subspace? For this value of lambda, find bases for C(A) and N(Aᵀ). (PYQ 2019)
-p: As in FAQ 11, the determinant is −5λ − 50, so the span is 2-dimensional when λ = −10.
-p: C(A): the two pivot columns. N(Aᵀ): solve Aᵀy = 0, i.e. y ⟂ every column: y₁ + 3y₂ − 5y₃ = 0, 5y₂ − 10y₃ = 0 → y₂ = 2y₃, y₁ = −y₃.
-a: λ = −10; C(A) basis {(1, 3, −5), (0, 5, −10)}; N(Aᵀ) basis {(−1, 2, 1)}
-#Q 14 | If a, b, c are linearly independent vectors, determine whether the vectors a − b, b − c, and c − a are also linearly independent. (PYQ 2016)
-p: (a − b) + (b − c) + (c − a) = 0 with coefficients 1, 1, 1 (not all zero).
+a: \(c = -10\): \(C(A)\) is a plane; \(c \ne -10\): \(C(A) = \R^3\)
+#Q 12 | Find the special solutions to \(Ax = 0\) when \(A\) has the preceding vectors as columns, using the value of \(c\) for the plane case. (PYQ 2018)
+t: A = \begin{bmatrix}1&0&-2\\3&5&-1\\-5&-10&0\end{bmatrix}\xrightarrow{\text{rref}}\begin{bmatrix}1&0&-2\\0&1&1\\0&0&0\end{bmatrix}
+p: Pivots in columns 1, 2; \(x_3\) is free. Set \(x_3 = 1\): \(x_1 = 2,\ x_2 = -1\).
+a: Special solution \(s = (2, -1, 1)\); \(N(A) = \{t(2, -1, 1)\}\)
+#Q 13 | For what value of \(\lambda\) will \((1, 3, -5)\), \((0, 5, \lambda)\), and \((-2, -1, 0)\) span a two-dimensional subspace? For this value of \(\lambda\), find bases for \(C(A)\) and \(N(A^T)\). (PYQ 2019)
+p: As in FAQ 11, the determinant is \(-5\lambda - 50\), so the span is 2-dimensional when \(\lambda = -10\).
+p: \(C(A)\): the two pivot columns. \(N(A^T)\): solve \(A^Ty = 0\), i.e. \(y \perp\) every column: \(y_1 + 3y_2 - 5y_3 = 0,\ 5y_2 - 10y_3 = 0 \Rightarrow y_2 = 2y_3,\ y_1 = -y_3\).
+a: \(\lambda = -10\); \(C(A)\) basis \(\{(1, 3, -5), (0, 5, -10)\}\); \(N(A^T)\) basis \(\{(-1, 2, 1)\}\)
+#Q 14 | If \(a, b, c\) are linearly independent vectors, determine whether the vectors \(a - b\), \(b - c\), and \(c - a\) are also linearly independent. (PYQ 2016)
+p: \((a - b) + (b - c) + (c - a) = 0\) with coefficients 1, 1, 1 (not all zero).
 a: Linearly dependent: they add to the zero vector.
 #T Fundamental subspaces
-#Q 15 | Find the four fundamental subspaces for A = [[1, 3, 3, 2], [2, 6, 9, 7], [−1, −3, 3, 4]]. (PYQ 2016)
-m: R2 − 2R1, R3 + R1:  [[1, 3, 3, 2], [0, 0, 3, 3], [0, 0, 6, 6]]
-m: R3 − 2R2, R2/3, R1 − 3R2:  R = [[1, 3, 0, −1], [0, 0, 1, 1], [0, 0, 0, 0]]
-p: Rank r = 2 (pivots in columns 1 and 3); m = 3, n = 4. Free variables x₂, x₄: x₁ = −3x₂ + x₄, x₃ = −x₄.
-p: Left null space: the elimination gave row3 − 2·row2 = 0 with row2 = R2 − 2R1 and row3 = R3 + R1, i.e. R3 + R1 − 2(R2 − 2R1) = 5R1 − 2R2 + R3 = 0.
-a: C(Aᵀ) = span{(1, 3, 0, −1), (0, 0, 1, 1)} (dim 2) · C(A) = span{(1, 2, −1), (3, 9, 3)} (dim 2) · N(A) = span{(−3, 1, 0, 0), (1, 0, −1, 1)} (dim 2) · N(Aᵀ) = span{(5, −2, 1)} (dim 1)
-#Q 16 | Find matrix A such that the given set is C(A): {(b − c, 2b + c + d, 5c − 4d, d)ᵀ : b, c, d are real}. Hence find the solutions of Ax = 0 and Aᵀy = 0. (PYQ 2019)
-p: Split by the free parameters: b(1, 2, 0, 0) + c(−1, 1, 5, 0) + d(0, 1, −4, 1). These are the columns of A.
-m: A = [[1, −1, 0], [2, 1, 1], [0, 5, −4], [0, 0, 1]]   (4 × 3, rank 3)
-p: The three columns are independent (rank 3 = n), so Ax = 0 has only x = 0. N(Aᵀ) has dimension m − r = 1: solve y₁ + 2y₂ = 0, −y₁ + y₂ + 5y₃ = 0, y₂ − 4y₃ + y₄ = 0.
-a: Ax = 0 ⇒ x = 0 only; Aᵀy = 0 ⇒ y = t(10, −5, 3, 17)
+#Q 15 | Find the four fundamental subspaces for \(A = \begin{bmatrix}1&3&3&2\\2&6&9&7\\-1&-3&3&4\end{bmatrix}\). (PYQ 2016)
+t: \xrightarrow{R_2 - 2R_1,\ R_3 + R_1}\begin{bmatrix}1&3&3&2\\0&0&3&3\\0&0&6&6\end{bmatrix}\xrightarrow{R_3 - 2R_2,\ R_2/3,\ R_1 - 3R_2} R = \begin{bmatrix}1&3&0&-1\\0&0&1&1\\0&0&0&0\end{bmatrix}
+p: Rank \(r = 2\) (pivots in columns 1 and 3); \(m = 3,\ n = 4\). Free variables \(x_2, x_4\): \(x_1 = -3x_2 + x_4,\ x_3 = -x_4\).
+p: Left null space: the elimination gave \(\text{row}_3 - 2\,\text{row}_2 = 0\) with \(\text{row}_2 = R_2 - 2R_1\) and \(\text{row}_3 = R_3 + R_1\), i.e. \(R_3 + R_1 - 2(R_2 - 2R_1) = 5R_1 - 2R_2 + R_3 = 0\).
+a: \(C(A^T) = \operatorname{span}\{(1, 3, 0, -1), (0, 0, 1, 1)\}\) (dim 2) · \(C(A) = \operatorname{span}\{(1, 2, -1), (3, 9, 3)\}\) (dim 2) · \(N(A) = \operatorname{span}\{(-3, 1, 0, 0), (1, 0, -1, 1)\}\) (dim 2) · \(N(A^T) = \operatorname{span}\{(5, -2, 1)\}\) (dim 1)
+#Q 16 | Find matrix \(A\) such that the given set is \(C(A)\): \(\{(b - c,\ 2b + c + d,\ 5c - 4d,\ d)^T : b, c, d \text{ are real}\}\). Hence find the solutions of \(Ax = 0\) and \(A^Ty = 0\). (PYQ 2019)
+p: Split by the free parameters: \(b(1, 2, 0, 0) + c(-1, 1, 5, 0) + d(0, 1, -4, 1)\). These are the columns of \(A\).
+t: A = \begin{bmatrix}1&-1&0\\2&1&1\\0&5&-4\\0&0&1\end{bmatrix}\quad (4 \times 3,\ \text{rank } 3)
+p: The three columns are independent (rank \(3 = n\)), so \(Ax = 0\) has only \(x = 0\). \(N(A^T)\) has dimension \(m - r = 1\): solve \(y_1 + 2y_2 = 0,\ -y_1 + y_2 + 5y_3 = 0,\ y_2 - 4y_3 + y_4 = 0\).
+a: \(Ax = 0 \Rightarrow x = 0\) only; \(A^Ty = 0 \Rightarrow y = t(10, -5, 3, 17)\)
 #T Linear transformations
-#Q 17 | Let T: R³ → R³ be defined by T(x, y, z) = (x − y + z + t, x + y + 2z − t, x + y + 3z − 3t). Find the basis and dimension of Range(T). (PYQ 2018; repeated 2016–2019, 2024)
+#Q 17 | Let \(T: \R^3 \to \R^3\) be defined by \(T(x, y, z) = (x - y + z + t,\ x + y + 2z - t,\ x + y + 3z - 3t)\). Find the basis and dimension of Range(\(T\)). (PYQ 2018; repeated 2016–2019, 2024)
 n: The formula uses four variables x, y, z, t, so T is really a map R⁴ → R³; it is solved that way.
-m: A = [[1, −1, 1, 1], [1, 1, 2, −1], [1, 1, 3, −3]]  →  rref [[1, 0, 0, 3], [0, 1, 0, 0], [0, 0, 1, −2]]
-p: Three pivots, so rank 3 = dimension of the codomain: the range is all of R³.
-a: Range(T) = R³, dimension 3, basis e.g. the pivot columns (1, 1, 1), (−1, 1, 1), (1, 2, 3)
-#Q 18 | For the same transformation T, find the basis and dimension of Kernel(T). (PYQ 2018)
-p: From the rref, t is free: x = −3t, y = 0, z = 2t. Rank–nullity: 4 = 3 + 1.
-a: Kernel(T) = span{(−3, 0, 2, 1)}, dimension 1
-#Q 19 | Determine the Kernel and Range of T([x, y, z]ᵀ) = [x + 2y − z, y + z, x + y − 2z]ᵀ. (PYQ 2019)
-m: A = [[1, 2, −1], [0, 1, 1], [1, 1, −2]]  →  rref [[1, 0, −3], [0, 1, 1], [0, 0, 0]]
-p: z free: x = 3z, y = −z. The range is spanned by the pivot columns 1 and 2 (the third column is −3·col1 + col2).
-a: Kernel = span{(3, −1, 1)}; Range = span{(1, 0, 1), (2, 1, 1)} (a plane in R³)
-#Q 20 | For the preceding transformation, find the dimensions of the null space and column space of the matrix of T. (PYQ 2019; repeated 2022)
-a: dim N(A) = 1, dim C(A) = 2 (1 + 2 = 3 = number of columns)
+t: A = \begin{bmatrix}1&-1&1&1\\1&1&2&-1\\1&1&3&-3\end{bmatrix}\xrightarrow{\text{rref}}\begin{bmatrix}1&0&0&3\\0&1&0&0\\0&0&1&-2\end{bmatrix}
+p: Three pivots, so rank 3 = dimension of the codomain: the range is all of \(\R^3\).
+a: Range(\(T\)) \(= \R^3\), dimension 3, basis e.g. the pivot columns \((1, 1, 1), (-1, 1, 1), (1, 2, 3)\)
+#Q 18 | For the same transformation \(T\), find the basis and dimension of Kernel(\(T\)). (PYQ 2018)
+p: From the rref, \(t\) is free: \(x = -3t,\ y = 0,\ z = 2t\). Rank–nullity: \(4 = 3 + 1\).
+a: Kernel(\(T\)) \(= \operatorname{span}\{(-3, 0, 2, 1)\}\), dimension 1
+#Q 19 | Determine the Kernel and Range of \(T([x, y, z]^T) = [x + 2y - z,\ y + z,\ x + y - 2z]^T\). (PYQ 2019)
+t: A = \begin{bmatrix}1&2&-1\\0&1&1\\1&1&-2\end{bmatrix}\xrightarrow{\text{rref}}\begin{bmatrix}1&0&-3\\0&1&1\\0&0&0\end{bmatrix}
+p: \(z\) free: \(x = 3z,\ y = -z\). The range is spanned by the pivot columns 1 and 2 (the third column is \(-3\cdot\text{col}_1 + \text{col}_2\)).
+a: Kernel \(= \operatorname{span}\{(3, -1, 1)\}\); Range \(= \operatorname{span}\{(1, 0, 1), (2, 1, 1)\}\) (a plane in \(\R^3\))
+#Q 20 | For the preceding transformation, find the dimensions of the null space and column space of the matrix of \(T\). (PYQ 2019; repeated 2022)
+a: \(\dim N(A) = 1\), \(\dim C(A) = 2\) (\(1 + 2 = 3\) = number of columns)
 #T Fundamental subspaces
-#Q 21 | If C(A) is spanned by (0, 1, 1), (1, 2, 3), (4, 5, 6), and (7, 8, 9), find all vectors that span the left null space of A. (PYQ 2018)
-p: Take these as the columns of a 3 × 4 matrix. det[[0, 1, 4], [1, 2, 5], [1, 3, 6]] = 0 − 1(6 − 5) + 4(3 − 2) = 3 ≠ 0, so the first three columns are independent and rank r = 3 = m.
-p: dim N(Aᵀ) = m − r = 3 − 3 = 0.
-a: N(Aᵀ) = {0}: only the zero vector (C(A) is all of R³)
-#Q 22 | For the preceding A, determine whether b = (4, −2, 2) belongs to the left null space. (PYQ 2018)
-p: The left null space contains only 0; also directly, Aᵀb has first entry (0, 1, 1)·(4, −2, 2) = 0 but second entry (1, 2, 3)·(4, −2, 2) = 6 ≠ 0.
-a: No, b is not in N(Aᵀ)
-#Q 23 | For the preceding A, find the dimensions of the row space and left null space. (PYQ 2018)
-a: dim C(Aᵀ) = r = 3; dim N(Aᵀ) = m − r = 0
-#Q 24 | If the row space is spanned by (2, 4, 6, 4), (2, 5, 7, 6), and (2, 3, 5, c), find c for which C(A) is a plane in R³ or all of R³. (PYQ 2019)
-m: R2 − R1 = (0, 1, 1, 2);  R3 − R1 = (0, −1, −1, c − 4);  (R3 − R1) + (R2 − R1) = (0, 0, 0, c − 2)
-p: Rank 2 (C(A) a plane in R³) exactly when the last row vanishes.
-a: c = 2: C(A) is a plane; c ≠ 2: rank 3 and C(A) = R³
-#Q 25 | For the plane case in the preceding question, identify the free variables and write the special solutions of Ax = 0. (PYQ 2019)
-m: c = 2:  R = [[1, 0, 1, −2], [0, 1, 1, 2], [0, 0, 0, 0]]
-p: Pivots in columns 1, 2; free variables x₃, x₄. x₁ = −x₃ + 2x₄, x₂ = −x₃ − 2x₄.
-a: Free: x₃, x₄; special solutions (−1, −1, 1, 0) and (2, −2, 0, 1)
+#Q 21 | If \(C(A)\) is spanned by \((0, 1, 1)\), \((1, 2, 3)\), \((4, 5, 6)\), and \((7, 8, 9)\), find all vectors that span the left null space of \(A\). (PYQ 2018)
+p: Take these as the columns of a 3 × 4 matrix. \(\det\begin{bmatrix}0&1&4\\1&2&5\\1&3&6\end{bmatrix} = 0 - 1(6 - 5) + 4(3 - 2) = 3 \ne 0\), so the first three columns are independent and rank \(r = 3 = m\).
+p: \(\dim N(A^T) = m - r = 3 - 3 = 0\).
+a: \(N(A^T) = \{0\}\): only the zero vector (\(C(A)\) is all of \(\R^3\))
+#Q 22 | For the preceding \(A\), determine whether \(b = (4, -2, 2)\) belongs to the left null space. (PYQ 2018)
+p: The left null space contains only 0; also directly, \(A^Tb\) has first entry \((0, 1, 1)\cdot(4, -2, 2) = 0\) but second entry \((1, 2, 3)\cdot(4, -2, 2) = 6 \ne 0\).
+a: No, \(b\) is not in \(N(A^T)\)
+#Q 23 | For the preceding \(A\), find the dimensions of the row space and left null space. (PYQ 2018)
+a: \(\dim C(A^T) = r = 3\); \(\dim N(A^T) = m - r = 0\)
+#Q 24 | If the row space is spanned by \((2, 4, 6, 4)\), \((2, 5, 7, 6)\), and \((2, 3, 5, c)\), find \(c\) for which \(C(A)\) is a plane in \(\R^3\) or all of \(\R^3\). (PYQ 2019)
+t: R_2 - R_1 = (0, 1, 1, 2);\quad R_3 - R_1 = (0, -1, -1, c - 4);\quad (R_3 - R_1) + (R_2 - R_1) = (0, 0, 0, c - 2)
+p: Rank 2 (\(C(A)\) a plane in \(\R^3\)) exactly when the last row vanishes.
+a: \(c = 2\): \(C(A)\) is a plane; \(c \ne 2\): rank 3 and \(C(A) = \R^3\)
+#Q 25 | For the plane case in the preceding question, identify the free variables and write the special solutions of \(Ax = 0\). (PYQ 2019)
+t: c = 2:\quad R = \begin{bmatrix}1&0&1&-2\\0&1&1&2\\0&0&0&0\end{bmatrix}
+p: Pivots in columns 1, 2; free variables \(x_3, x_4\). \(x_1 = -x_3 + 2x_4,\ x_2 = -x_3 - 2x_4\).
+a: Free: \(x_3, x_4\); special solutions \((-1, -1, 1, 0)\) and \((2, -2, 0, 1)\)
 #T Vector spaces
-#Q 26 | Find the basis and dimension of the space of all vectors in Rⁿ whose components add to zero. (PYQ 2018)
-p: It is the null space of the 1 × n matrix [1 1 … 1] (rank 1), so its dimension is n − 1. x₁ is the pivot; x₂ … xₙ are free.
-a: Basis {e₁ − e₂, e₁ − e₃, …, e₁ − eₙ} (e.g. (1, −1, 0, …, 0)); dimension n − 1
-#Q 27 | Find the basis and dimension of the space of all vectors in Rⁿ whose components are equal. (PYQ 2018)
-p: Every such vector is (k, k, …, k) = k(1, 1, …, 1).
-a: Basis {(1, 1, …, 1)}; dimension 1
+#Q 26 | Find the basis and dimension of the space of all vectors in \(\R^n\) whose components add to zero. (PYQ 2018)
+p: It is the null space of the \(1 \times n\) matrix \(\begin{bmatrix}1&1&\cdots&1\end{bmatrix}\) (rank 1), so its dimension is \(n - 1\). \(x_1\) is the pivot; \(x_2 \dots x_n\) are free.
+a: Basis \(\{e_1 - e_2,\ e_1 - e_3,\ \dots,\ e_1 - e_n\}\) (e.g. \((1, -1, 0, \dots, 0)\)); dimension \(n - 1\)
+#Q 27 | Find the basis and dimension of the space of all vectors in \(\R^n\) whose components are equal. (PYQ 2018)
+p: Every such vector is \((k, k, \dots, k) = k(1, 1, \dots, 1)\).
+a: Basis \(\{(1, 1, \dots, 1)\}\); dimension 1

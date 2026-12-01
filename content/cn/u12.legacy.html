@@ -378,7 +378,7 @@ html{scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px))}
 
   </div>
 </section>
-<div class="unitbar" id="unit1"><h2>Unit 1</h2><p>Computer networks and the Internet · Application layer: principles, Web, HTTP and HTTPS</p></div>
+<div class="unitbar" id="unit1"><h2>Unit 1</h2><p>Computer networks and the Internet · Application layer: principles, Web, HTTP (Hypertext Transfer Protocol) and HTTPS (HTTP Secure)</p></div>
 
 <section id="u1-intro">
   <div class="sec-head"><h3>The Internet &amp; protocols</h3><span class="tag">1.1–1.2</span></div>
@@ -393,7 +393,8 @@ html{scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px))}
       <li><b>Packet switches</b> forward packets (chunks of data): <b>routers</b> and <b>switches</b>.</li>
       <li><b>Communication links</b>: fiber, copper, radio, satellite. Their transmission rate is the <b>bandwidth</b>.</li>
       <li><b>Networks</b>: devices, routers and links managed by one organisation (home, enterprise, mobile, ISP, content provider, data centre).</li>
-      <li>Protocols everywhere: HTTP, Skype, TCP, IP, WiFi, 4G, Ethernet. Standards: <b>RFCs</b> from the <b>IETF</b>.</li>
+      <li>Protocols everywhere: HTTP, Skype, TCP (Transmission Control Protocol), IP, WiFi, 4G, Ethernet.</li>
+      <li>Standards: <b>RFCs</b> from the <b>IETF (Internet Engineering Task Force)</b>.</li>
     </ul></div>
     <div class="card"><h5>Service view</h5><p class="when">what it does</p><ul>
       <li><b>Infrastructure that provides services to applications</b>: Web, streaming, teleconferencing, e-mail, games, e-commerce, social media.</li>
@@ -402,7 +403,8 @@ html{scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px))}
     </ul></div>
     <div class="card"><h5>Protocols</h5><p class="when">the definition MCQs quote</p><ul>
       <li>Protocols define the <b>format, order of messages</b> sent and received among network entities, and the <b>actions taken</b> on message transmission and receipt.</li>
-      <li>Human protocol: "Hi" → "Hi" → "Got the time?" → "2:00". Network protocol: TCP connection request → response → <code>GET</code> → file.</li>
+      <li>Human protocol: "Hi" → "Hi" → "Got the time?" → "2:00".</li>
+      <li>Network protocol: TCP connection request → response → <code>GET</code> → file.</li>
       <li>All communication activity in the Internet is governed by protocols.</li>
     </ul></div>
   </div>
@@ -412,25 +414,28 @@ html{scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px))}
   <div class="sec-head"><h3>Network edge, access networks &amp; physical media</h3><span class="tag">1.3</span></div>
   <div class="cards">
     <div class="card"><h5>The edge</h5><p class="when">hosts and access</p><ul>
-      <li>The edge holds <b>hosts</b>: clients and servers. Servers mostly sit in <b>data centres</b> (tens to hundreds of Gbps links, hundreds to thousands of servers).</li>
+      <li>The edge holds <b>hosts</b>: clients and servers.</li>
+      <li>Servers mostly sit in <b>data centres</b> (tens to hundreds of Gbps links, hundreds to thousands of servers).</li>
       <li><b>Access networks</b> connect an end system to the <b>first (edge) router</b>. Residential, institutional (school, company), mobile (WiFi, 4G/5G).</li>
       <li>What to look for: <b>transmission rate</b> (bps) and <b>shared or dedicated</b> access.</li>
       <li>The <b>network core</b> is the mesh of interconnected routers behind the edge.</li>
     </ul></div>
     <div class="card"><h5>DSL</h5><p class="when">telephone line, dedicated</p><ul>
-      <li>Uses the existing telephone line to the central office <b>DSLAM</b> (DSL access multiplexer). Data goes to the Internet; voice to the telephone network.</li>
+      <li>Uses the existing telephone line to the central office <b>DSLAM (DSL access multiplexer)</b> (DSL access multiplexer).</li>
+      <li>Data goes to the Internet; voice to the telephone network.</li>
       <li>Voice and data at different frequencies: <b>0–4 kHz</b> ordinary phone, <b>4–50 kHz</b> upstream, <b>50 kHz–1 MHz</b> downstream.</li>
       <li><b>24–52 Mbps down, 3.5–16 Mbps up</b> — asymmetric, on a <b>dedicated</b> line.</li>
     </ul></div>
     <div class="card"><h5>Cable (HFC)</h5><p class="when">shared coax</p><ul>
-      <li><b>Hybrid fiber coax</b>: a network of cable and fiber attaches homes to the ISP router at the <b>cable headend</b>, whose <b>CMTS</b> (cable modem termination system) talks to cable modems.</li>
+      <li><b>Hybrid fiber coax</b>: a network of cable and fiber attaches homes to the ISP (Internet service provider) router at the <b>cable headend</b>, whose <b>CMTS (cable modem termination system)</b> (cable modem termination system) talks to cable modems.</li>
       <li>Data and TV on different frequencies (<b>FDM</b>) over a <b>shared</b> cable: homes share the access network.</li>
       <li>Asymmetric: <b>40 Mbps–1.2 Gbps down, 30–100 Mbps up</b>.</li>
     </ul></div>
     <div class="card"><h5>Home, enterprise, wireless</h5><p class="when">rates to remember</p><ul>
-      <li><b>Home</b>: cable/DSL modem, router + firewall + NAT, WiFi AP (54, 450 Mbps), wired Ethernet (1 Gbps), often in one box.</li>
+      <li><b>Home</b>: cable/DSL modem, router + firewall + NAT (network address translation), WiFi AP (54, 450 Mbps), wired Ethernet (1 Gbps), often in one box.</li>
       <li><b>Enterprise</b>: mix of switches and routers; Ethernet 100 Mbps, 1 Gbps, 10 Gbps; WiFi 11, 54, 450 Mbps.</li>
-      <li><b>WLAN</b>: within ~100 ft of a building, 802.11b/g/n, 11/54/450 Mbps (up to 100s Mbps). Connects through a base station / <b>access point</b>.</li>
+      <li><b>WLAN (wireless LAN)</b>: within ~100 ft of a building, 802.11b/g/n, 11/54/450 Mbps (up to 100s Mbps).</li>
+      <li>Connects through a base station / <b>access point</b>.</li>
       <li><b>Wide-area cellular</b>: run by the operator, 10s of km, 10s of Mbps, 4G (5G coming).</li>
     </ul></div>
     <div class="card"><h5>Hosts send packets</h5><p class="when">where L/R first appears</p><ul>
@@ -439,14 +444,15 @@ html{scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px))}
     </ul></div>
     <div class="card"><h5>Guided media</h5><p class="when">copper, coax, fiber</p><ul>
       <li>A <b>bit</b> propagates between transmitter/receiver pairs; the <b>physical link</b> is what lies between them.</li>
-      <li><b>Twisted pair</b>: two insulated copper wires, UTP and STP. <b>Cat 5</b>: 100 Mbps and 1 Gbps Ethernet. <b>Cat 6</b>: 10 Gbps.</li>
+      <li><b>Twisted pair</b>: two insulated copper wires, UTP (unshielded twisted pair) and STP (shielded twisted pair). <b>Cat 5</b>: 100 Mbps and 1 Gbps Ethernet. <b>Cat 6</b>: 10 Gbps.</li>
       <li><b>Coax</b>: two <b>concentric</b> copper conductors, bidirectional, <b>broadband</b> (many frequency channels, 100s Mbps each).</li>
       <li><b>Fiber</b>: glass carrying light pulses (one pulse = one bit); 10s–100s Gbps point-to-point; <b>low error rate</b>, repeaters far apart, <b>immune to electromagnetic noise</b>.</li>
     </ul></div>
     <div class="card"><h5>Unguided media</h5><p class="when">wireless radio</p><ul>
       <li>Signal carried in the electromagnetic spectrum, no wire; <b>broadcast and half-duplex</b>.</li>
       <li>Environment effects: <b>reflection, obstruction by objects, interference</b>.</li>
-      <li>Terrestrial microwave: up to <b>45 Mbps</b> channels. WiFi: up to 100s Mbps. 4G: ~10s Mbps.</li>
+      <li>Terrestrial microwave: up to <b>45 Mbps</b> channels.</li>
+      <li>WiFi: up to 100s Mbps. 4G: ~10s Mbps.</li>
       <li>Satellite: up to <b>45 Mbps per channel</b>, <b>280 ms end-to-end delay</b>; geosynchronous vs low-earth-orbit.</li>
     </ul></div>
   </div>
@@ -457,19 +463,22 @@ html{scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px))}
   <div class="cards">
     <div class="card"><h5>Packet switching</h5><p class="when">store-and-forward</p><ul>
       <li>Hosts break application messages into <b>packets</b>; routers forward them link by link; each packet goes at <b>full link capacity</b>.</li>
-      <li><b>Store and forward</b>: the whole packet must reach the router before it goes out on the next link. Source → router → destination costs <b>2L/R</b> with zero propagation.</li>
+      <li><b>Store and forward</b>: the whole packet must reach the router before it goes out on the next link.</li>
+      <li>Source → router → destination costs <b>2L/R</b> with zero propagation.</li>
       <li>One-hop example: L = 10 Kbits, R = 100 Mbps → <b>0.1 ms</b>.</li>
       <li>If arrival rate exceeds the output link rate for a while, packets <b>queue</b>, and are <b>dropped</b> when the buffer fills.</li>
     </ul></div>
     <div class="card"><h5>Routing vs forwarding</h5><p class="when">two core functions</p><ul>
-      <li><b>Forwarding</b>: <b>local</b> action. Move an arriving packet from the input link to the right output link using the <b>local forwarding table</b> and a header value (destination address).</li>
+      <li><b>Forwarding</b>: <b>local</b> action.</li>
+      <li>Move an arriving packet from the input link to the right output link using the <b>local forwarding table</b> and a header value (destination address).</li>
       <li><b>Routing</b>: <b>global</b> action. <b>Routing algorithms</b> decide source-to-destination paths and fill the forwarding tables.</li>
     </ul></div>
     <div class="card"><h5>Circuit switching</h5><p class="when">reserved resources</p><ul>
       <li>End-to-end resources <b>allocated and reserved</b> for a call (telephone networks).</li>
-      <li><b>Dedicated</b>, no sharing, circuit-like (<b>guaranteed</b>) performance. A circuit segment sits <b>idle</b> if the call doesn't use it.</li>
+      <li><b>Dedicated</b>, no sharing, circuit-like (<b>guaranteed</b>) performance.</li>
+      <li>A circuit segment sits <b>idle</b> if the call doesn't use it.</li>
       <li><b>FDM</b>: spectrum split into narrow bands, one per call, each at the band's max rate.</li>
-      <li><b>TDM</b>: time split into frames of slots; a call gets periodic slots and transmits at the (wider) band's max rate, but only in its slots.</li>
+      <li><b>TDM (time-division multiplexing)</b>: time split into frames of slots; a call gets periodic slots and transmits at the (wider) band's max rate, but only in its slots.</li>
     </ul></div>
     <div class="card"><h5>Why packet switching</h5><p class="when">the 35-user example</p><ul>
       <li>1 Gbps link; each user needs 100 Mbps when active and is active 10% of the time.</li>
@@ -477,10 +486,7 @@ html{scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px))}
       <li>Great for <b>bursty</b> data: resource sharing, simpler, no call setup.</li>
       <li>But congestion is possible → delay and loss → protocols for reliable transfer and congestion control are needed.</li>
     </ul></div>
-    <div class="card"><h5>Packet vs circuit table</h5><p class="when">from the slides</p><ul>
-      <li><b>Packet</b>: connectionless, designed for data, flexible, packets may arrive out of order and are reassembled at the destination, store-and-forward, <b>network layer</b>, bandwidth used dynamically, transmission delay.</li>
-      <li><b>Circuit</b>: connection-oriented, designed for voice, inflexible, in-order delivery, FDM and TDM, <b>physical layer</b>, bandwidth fixed (wasted if idle), <b>call-setup delay</b>.</li>
-    </ul></div>
+    <div class="card"><h5>Packet vs circuit table</h5><p class="when">from the slides</p><div class="tbl"><table><tr><th></th><th>Packet switching</th><th>Circuit switching</th></tr><tr><td>Connection</td><td>connectionless</td><td>set up first</td></tr><tr><td>Designed for</td><td>data</td><td>voice</td></tr><tr><td>Flexibility</td><td>flexible</td><td>inflexible</td></tr><tr><td>Order</td><td>any order, reassembled at the end</td><td>in order</td></tr><tr><td>How</td><td>store-and-forward</td><td>FDM or TDM slots</td></tr><tr><td>Layer</td><td><b>network</b></td><td><b>physical</b></td></tr><tr><td>Bandwidth</td><td>used dynamically</td><td>fixed, wasted when idle</td></tr><tr><td>Delay</td><td>transmission (and queuing)</td><td><b>call setup</b></td></tr></table></div></div>
     <div class="card"><h5>Network of networks</h5><p class="when">how ISPs connect</p><ul>
       <li>Connecting every access ISP to every other: <b>O(N²)</b> links, doesn't scale.</li>
       <li>Structure 1: one global transit ISP (customer–provider agreements). 2: competing global ISPs. 3: those ISPs connect by <b>peering links</b> and <b>IXPs</b> (Internet exchange points). 4: <b>regional ISPs</b> connect access nets to them. 5: <b>content provider networks</b> (Google, Microsoft, Akamai) run their own.</li>
@@ -494,15 +500,20 @@ html{scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px))}
   <div class="sec-head"><h3>Delay, loss &amp; throughput</h3><span class="tag">1.5</span></div>
   <div class="cards">
     <div class="card"><h5>The four delays</h5><p class="when">d<sub>nodal</sub> = d<sub>proc</sub> + d<sub>queue</sub> + d<sub>trans</sub> + d<sub>prop</sub></p><ul>
-      <li><b>d<sub>proc</sub></b>: check bit errors, choose output link. Typically &lt; ms.</li>
+      <li><b>d<sub>proc</sub></b>: check bit errors, choose output link.</li>
+      <li>Typically &lt; ms.</li>
       <li><b>d<sub>queue</sub></b>: wait at the output link; depends on the router's congestion; µs to ms.</li>
       <li><b>d<sub>trans</sub> = L/R</b>: push the packet onto the link.</li>
       <li><b>d<sub>prop</sub> = d/s</b>: one bit travels the link; s ≈ 2×10<sup>8</sup> m/s.</li>
     </ul></div>
     <div class="card"><h5>Transmission vs propagation</h5><p class="when">the favourite trap</p><ul>
-      <li><b>Transmission</b>: time for the router to push out the packet. A function of <b>L and R</b>. <b>Nothing to do with distance</b>.</li>
-      <li><b>Propagation</b>: time for a bit to travel router to router. A function of <b>distance and medium</b>. <b>Nothing to do with L or R</b>.</li>
-      <li>So: move the receiver further → only d<sub>prop</sub> grows. Increase bandwidth → only d<sub>trans</sub> falls. Bigger packets → d<sub>trans</sub> grows.</li>
+      <li><b>Transmission</b>: time for the router to push out the packet.</li>
+      <li>A function of <b>L and R</b>. <b>Nothing to do with distance</b>.</li>
+      <li><b>Propagation</b>: time for a bit to travel router to router.</li>
+      <li>A function of <b>distance and medium</b>. <b>Nothing to do with L or R</b>.</li>
+      <li>So: move the receiver further → only d<sub>prop</sub> grows.</li>
+      <li>Increase bandwidth → only d<sub>trans</sub> falls.</li>
+      <li>Bigger packets → d<sub>trans</sub> grows.</li>
     </ul></div>
     <div class="card"><h5>Caravan analogy</h5><p class="when">cars = bits, caravan = packet</p><ul>
       <li>10 cars, toll booth takes <b>12 s per car</b>, next booth 100 km away at 100 km/h.</li>
@@ -513,18 +524,23 @@ html{scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px))}
       <li>Unlike the others, d<sub>queue</sub> varies from packet to packet; describe it by average, variance, and probability of exceeding a value.</li>
       <li>Depends on arrival rate, link rate, and whether traffic arrives <b>periodically or in bursts</b>.</li>
       <li><b>I = La/R</b>. <b>~0</b>: small delay. <b>→ 1</b>: delay grows sharply. <b>&gt; 1</b>: more work arrives than can be served, average delay <b>infinite</b>. Design for I ≤ 1.</li>
-      <li>One packet every L/R s: no queue. N packets together every N·L/R s: the k-th waits (k−1)L/R, average <b>(N−1)L/2R</b>.</li>
+      <li>One packet every L/R s: no queue.</li>
+      <li>N packets together every N·L/R s: the k-th waits (k−1)L/R, average <b>(N−1)L/2R</b>.</li>
     </ul></div>
     <div class="card"><h5>Loss and traceroute</h5><p class="when">real delays</p><ul>
       <li>A buffer has finite capacity; a packet arriving to a full buffer is <b>dropped</b>, then retransmitted by the previous node, the source, or not at all.</li>
-      <li><b>traceroute</b> sends 3 packets to each router i on the path (TTL = i); router i replies; the sender times each. <code>*</code> = no response. RFC 1393.</li>
-      <li>Delays can <b>decrease</b> at a later hop because queuing varies between probes. The big jump in the example is the trans-oceanic link.</li>
+      <li><b>traceroute</b> sends 3 packets to each router i on the path (TTL = i); router i replies; the sender times each. <code>*</code> = no response.</li>
+      <li>RFC (Request for Comments) 1393.</li>
+      <li>Delays can <b>decrease</b> at a later hop because queuing varies between probes.</li>
+      <li>The big jump in the example is the trans-oceanic link.</li>
     </ul></div>
     <div class="card"><h5>Throughput</h5><p class="when">the bottleneck rule</p><ul>
       <li>Rate (bits per unit time) at which bits go sender → receiver. <b>Instantaneous</b> or <b>average</b>.</li>
       <li>Two links: throughput = <b>min(R<sub>s</sub>, R<sub>c</sub>)</b>. The <b>bottleneck link</b> constrains end-to-end throughput.</li>
       <li>32 Mbit MP3, R<sub>s</sub> = 2 Mbps, R<sub>c</sub> = 1 Mbps → <b>32 s</b>.</li>
-      <li>10 connections fairly share backbone R: per-connection min(R<sub>c</sub>, R<sub>s</sub>, R/10). R<sub>s</sub> = 2, R<sub>c</sub> = 1, R = 5 Mbps → <b>500 kbps</b> each. In practice R<sub>c</sub> or R<sub>s</sub> is often the bottleneck.</li>
+      <li>10 connections fairly share backbone R: per-connection min(R<sub>c</sub>, R<sub>s</sub>, R/10).</li>
+      <li>R<sub>s</sub> = 2, R<sub>c</sub> = 1, R = 5 Mbps → <b>500 kbps</b> each.</li>
+      <li>In practice R<sub>c</sub> or R<sub>s</sub> is often the bottleneck.</li>
     </ul></div>
   </div>
 </section>
@@ -533,16 +549,24 @@ html{scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px))}
   <div class="sec-head"><h3>Protocol layers &amp; encapsulation</h3><span class="tag">1.6</span></div>
   <div class="cards">
     <div class="card"><h5>Why layers</h5><p class="when">airline analogy</p><ul>
-      <li>Air travel as layers: ticket, baggage, gates, runway, airplane routing. Each layer implements a service using its own actions and the layer below.</li>
+      <li>Air travel as layers: ticket, baggage, gates, runway, airplane routing.</li>
+      <li>Each layer implements a service using its own actions and the layer below.</li>
       <li><b>Explicit structure</b> identifies the pieces of a complex system and their relationships (a reference model).</li>
       <li><b>Modularity</b> eases maintenance: change a layer's implementation and the rest doesn't notice.</li>
       <li>The slides also ask: is layering considered harmful? (duplicated functions, layers needing info from other layers).</li>
     </ul></div>
     <div class="card"><h5>Internet (TCP/IP) stack</h5><p class="when">5 layers</p><ul>
-      <li><b>Application</b>: network apps. IMAP, SMTP, HTTP. Unit: <b>message</b>.</li>
-      <li><b>Transport</b>: process-to-process; segmentation and reassembly, sockets, connection, flow and error control. TCP, UDP. Unit: <b>segment</b>.</li>
-      <li><b>Network</b>: route datagrams source → destination (addressing, routing). IP, routing protocols. Unit: <b>datagram</b>.</li>
-      <li><b>Link</b>: between neighbouring elements (framing, addressing, flow and error control). Ethernet, 802.11, PPP. Unit: <b>frame</b>.</li>
+      <li><b>Application</b>: network apps.</li>
+      <li>IMAP (Internet Message Access Protocol), SMTP (Simple Mail Transfer Protocol), HTTP. Unit: <b>message</b>.</li>
+      <li><b>Transport</b>: process-to-process; segmentation and reassembly, sockets, connection, flow and error control.</li>
+      <li>TCP, UDP (User Datagram Protocol).</li>
+      <li>Unit: <b>segment</b>.</li>
+      <li><b>Network</b>: route datagrams source → destination (addressing, routing).</li>
+      <li>IP, routing protocols.</li>
+      <li>Unit: <b>datagram</b>.</li>
+      <li><b>Link</b>: between neighbouring elements (framing, addressing, flow and error control).</li>
+      <li>Ethernet, 802.11, PPP (Point-to-Point Protocol).</li>
+      <li>Unit: <b>frame</b>.</li>
       <li><b>Physical</b>: bits on the wire. Unit: <b>bit</b>.</li>
     </ul></div>
     <div class="card"><h5>OSI model</h5><p class="when">7 layers, ISO, late 1970s</p><ul>
@@ -555,7 +579,8 @@ html{scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px))}
     <div class="card"><h5>Encapsulation</h5><p class="when">headers on the way down</p><ul>
       <li>Source: message <b>M</b> → segment <b>H<sub>t</sub> M</b> → datagram <b>H<sub>n</sub> H<sub>t</sub> M</b> → frame <b>H<sub>l</sub> H<sub>n</sub> H<sub>t</sub> M</b>.</li>
       <li>Each layer adds its header to the payload from above; the destination strips them in reverse (<b>decapsulation</b>).</li>
-      <li>A <b>switch</b> implements link and physical; a <b>router</b> implements network, link and physical. Hosts implement all five.</li>
+      <li>A <b>switch</b> implements link and physical; a <b>router</b> implements network, link and physical.</li>
+      <li>Hosts implement all five.</li>
     </ul></div>
   </div>
 </section>
@@ -616,9 +641,12 @@ html{scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px))}
       <li>Peers connect intermittently and change IPs → <b>complex management</b>.</li>
     </ul></div>
     <div class="card"><h5>Processes and sockets</h5><p class="when">the door</p><ul>
-      <li><b>Process</b>: a program running in a host. Same host → inter-process communication (OS). Different hosts → <b>exchange messages</b>.</li>
-      <li><b>Client process</b> initiates; <b>server process</b> waits to be contacted. P2P apps have both.</li>
-      <li>A <b>socket</b> is like a door: the sender shoves the message out and relies on the transport on the other side. Two sockets per exchange.</li>
+      <li><b>Process</b>: a program running in a host. Same host → inter-process communication (OS).</li>
+      <li>Different hosts → <b>exchange messages</b>.</li>
+      <li><b>Client process</b> initiates; <b>server process</b> waits to be contacted.</li>
+      <li>P2P apps have both.</li>
+      <li>A <b>socket</b> is like a door: the sender shoves the message out and relies on the transport on the other side.</li>
+      <li>Two sockets per exchange.</li>
       <li>Above the socket: controlled by the <b>app developer</b>. Below: controlled by the <b>OS</b>.</li>
     </ul></div>
     <div class="card"><h5>Addressing processes</h5><p class="when">IP + port</p><ul>
@@ -636,9 +664,7 @@ html{scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px))}
       <li><b>Throughput</b>: multimedia needs a minimum; <b>elastic</b> apps use whatever they get.</li>
       <li><b>Security</b>: encryption, data integrity.</li>
     </ul></div>
-    <div class="card"><h5>TCP vs UDP service</h5><p class="when">what each promises</p><ul>
-      <li><b>TCP</b>: reliable transport, <b>flow control</b> (don't overwhelm receiver), <b>congestion control</b> (throttle when network overloaded), <b>connection-oriented</b>. No timing, minimum throughput or security.</li>
-      <li><b>UDP</b>: unreliable data transfer. No reliability, flow control, congestion control, timing, throughput guarantee, security or connection setup.</li>
+    <div class="card"><h5>TCP vs UDP service</h5><p class="when">what each promises</p><div class="tbl"><table><tr><th></th><th>TCP</th><th>UDP</th></tr><tr><td>Reliable delivery</td><td>yes</td><td>no</td></tr><tr><td>Flow control</td><td>yes</td><td>no</td></tr><tr><td>Congestion control</td><td>yes</td><td>no</td></tr><tr><td>Connection setup</td><td>yes</td><td>no</td></tr><tr><td>Guarantees</td><td>no timing, throughput or security</td><td>none</td></tr></table></div><ul>
       <li>Why UDP then? Less overhead, no setup; apps add what they need.</li>
     </ul></div>
   </div>
@@ -666,7 +692,8 @@ html{scroll-padding-top:calc(5rem + env(safe-area-inset-top,0px))}
     <div class="card"><h5>HTTP overview</h5><p class="when">RFC 1945, RFC 2616</p><ul>
       <li>HyperText Transfer Protocol: the Web's application-layer protocol, <b>client/server</b>. The browser requests, receives and displays; the server (Apache, IIS) sends objects.</li>
       <li>Uses <b>TCP</b>: client opens a connection to <b>port 80</b>, server accepts, HTTP messages are exchanged, connection closes.</li>
-      <li><b>Stateless</b>: the server keeps no information about past requests. Stateful protocols are complex: history must be kept, and after a crash the views of state must be reconciled.</li>
+      <li><b>Stateless</b>: the server keeps no information about past requests.</li>
+      <li>Stateful protocols are complex: history must be kept, and after a crash the views of state must be reconciled.</li>
     </ul></div>
     <div class="card"><h5>Non-persistent HTTP</h5><p class="when">HTTP/1.0 style</p><ul>
       <li>At most <b>one object</b> per TCP connection; multiple objects need multiple connections.</li>
@@ -719,13 +746,15 @@ Persistent, no pipelining:                    2 RTT + 10 × 1 RTT</pre>
     </ul></div>
     <div class="card"><h5>Web cache (proxy server)</h5><p class="when">answer without the origin</p><ul>
       <li>Browser is configured to send all requests to the cache. <b>Hit</b>: cache returns the object. <b>Miss</b>: cache asks the origin, stores the object, returns it.</li>
-      <li>The cache is <b>both a server</b> (to the client) <b>and a client</b> (to the origin). Usually installed by the ISP.</li>
+      <li>The cache is <b>both a server</b> (to the client) <b>and a client</b> (to the origin).</li>
+      <li>Usually installed by the ISP.</li>
       <li>Why: <b>lower response time</b>, <b>less access-link traffic</b>, lets small content providers deliver effectively; also anonymity and activity logging.</li>
     </ul></div>
     <div class="card"><h5>Conditional GET</h5><p class="when">304 Not Modified</p><ul>
       <li>Goal: don't send the object if the cache's copy is current — no transmission delay, lower link utilisation.</li>
       <li>Cache puts the date of its copy in <code>If-modified-since: &lt;date&gt;</code>.</li>
-      <li>Unchanged → <code>HTTP/1.0 304 Not Modified</code> with no object. Changed → <code>200 OK</code> with the data.</li>
+      <li>Unchanged → <code>HTTP/1.0 304 Not Modified</code> with no object.</li>
+      <li>Changed → <code>200 OK</code> with the data.</li>
     </ul></div>
   </div>
   <h4 class="sub">The caching example</h4>
@@ -760,26 +789,30 @@ Option 2: cache with hit rate 0.4
     </ul></div>
     <div class="card"><h5>HTTPS</h5><p class="when">HTTP + TLS, port 443</p><ul>
       <li>HTTP with encryption: all browser ↔ server traffic encrypted both ways; attackers can't read it and you know who you're talking to.</li>
-      <li>Uses <b>TLS</b> (successor of <b>SSL</b>, Secure Sockets Layer). <b>Port 443</b>.</li>
+      <li>Uses <b>TLS</b> (successor of <b>SSL (Secure Sockets Layer)</b>, Secure Sockets Layer). <b>Port 443</b>.</li>
       <li>Based on public/private keys: anything encrypted with Bob's <b>public</b> key can only be decrypted with Bob's <b>private</b> key.</li>
       <li>The server's <b>SSL certificate</b> is issued by a third-party <b>CA</b>.</li>
       <li>Benefits: better Google ranking, browser labels, security, customer trust.</li>
     </ul></div>
     <div class="card"><h5>How SSL works</h5><p class="when">the slide's 5 steps</p><ul>
-      <li>1. Browser requests a secure page. 2. Server sends its <b>public key with its certificate</b> (signed by a CA). 3. Browser <b>verifies the CA's signature</b> (padlock).</li>
-      <li>4. Browser creates a <b>symmetric (shared) key</b>, encrypts it with the server's public key and sends it. 5. Server decrypts it with its <b>private key</b>.</li>
+      <li>1. Browser requests a secure page. 2.</li>
+      <li>Server sends its <b>public key with its certificate</b> (signed by a CA). 3.</li>
+      <li>Browser <b>verifies the CA's signature</b> (padlock).</li>
+      <li>4. Browser creates a <b>symmetric (shared) key</b>, encrypts it with the server's public key and sends it. 5.</li>
+      <li>Server decrypts it with its <b>private key</b>.</li>
       <li>Asymmetric algorithms establish identity and trust; the <b>symmetric</b> key then encrypts the traffic (fast).</li>
     </ul></div>
     <div class="card"><h5>TLS 1.3</h5><p class="when">RFC 8446</p><ul>
       <li>Legacy SSL handshakes needed <b>2 RTT</b>; TLS 1.3 needs <b>1 RTT</b> because the ClientHello already carries Diffie-Hellman key shares and cipher suites.</li>
       <li>Returning clients with a <b>pre-shared key</b> can use <b>0-RTT</b>, sending data in the first flight (risk: <b>replay attacks</b>).</li>
-      <li>RC4, MD5 and RSA key transport removed; only <b>AEAD</b> ciphers (AES-GCM, ChaCha20).</li>
-      <li>Mandatory ephemeral Diffie-Hellman → <b>forward secrecy</b>: a stolen private key can't decrypt old recordings. The certificate is sent encrypted.</li>
+      <li>RC4 (Rivest Cipher 4), MD5 (Message Digest 5) and RSA (Rivest–Shamir–Adleman) key transport removed; only <b>AEAD (authenticated encryption with associated data)</b> ciphers (AES-GCM, ChaCha20).</li>
+      <li>Mandatory ephemeral Diffie-Hellman → <b>forward secrecy</b>: a stolen private key can't decrypt old recordings.</li>
+      <li>The certificate is sent encrypted.</li>
       <li>Authentication: <b>X.509</b> certificate + CA signature, and the server <b>signs a handshake message</b> with its private key to prove ownership.</li>
     </ul></div>
   </div>
 </section>
-<div class="unitbar" id="unit2"><h2>Unit 2</h2><p>Application layer: DNS, P2P, sockets, other protocols · Transport layer: mux/demux, UDP, reliable data transfer, TCP</p></div>
+<div class="unitbar" id="unit2"><h2>Unit 2</h2><p>Application layer: DNS (Domain Name System), P2P, sockets, other protocols · Transport layer: mux/demux, UDP (User Datagram Protocol), reliable data transfer, TCP (Transmission Control Protocol)</p></div>
 
 <section id="u2-dns">
   <div class="sec-head"><h3>DNS: hierarchy, resolution, caching</h3><span class="tag">2.3</span></div>
@@ -797,11 +830,12 @@ Option 2: cache with hit rate 0.4
     </ul></div>
     <div class="card"><h5>Why not one central server</h5><p class="when">doesn't scale</p><ul>
       <li><b>Single point of failure</b>, <b>traffic volume</b>, <b>distant</b> database, <b>maintenance</b>.</li>
-      <li>Comcast DNS alone: <b>600 billion</b> queries a day. Akamai: <b>2.2 trillion</b>.</li>
+      <li>Comcast DNS alone: <b>600 billion</b> queries a day.</li>
+      <li>Akamai: <b>2.2 trillion</b>.</li>
     </ul></div>
     <div class="card"><h5>The hierarchy</h5><p class="when">root → TLD → authoritative</p><ul>
       <li>Getting <code>www.amazon.com</code>: ask a <b>root</b> server for the .com server → ask <b>.com</b> for amazon.com's server → ask <b>amazon.com's authoritative</b> server for the IP.</li>
-      <li><b>Root</b>: contact of last resort; the Internet can't work without it; <b>13 logical</b> root "servers", each replicated many times (~200 in the US); managed by <b>ICANN</b>; secured with <b>DNSSEC</b>.</li>
+      <li><b>Root</b>: contact of last resort; the Internet can't work without it; <b>13 logical</b> root "servers", each replicated many times (~200 in the US); managed by <b>ICANN (Internet Corporation for Assigned Names and Numbers)</b>; secured with <b>DNSSEC (DNS Security Extensions)</b>.</li>
       <li><b>TLD</b>: .com, .org, .net, .edu, .aero, .jobs, .museums, country domains (.cn, .uk, .fr, .ca, .jp). <b>Network Solutions</b> runs .com and .net; <b>Educause</b> runs .edu.</li>
       <li><b>Authoritative</b>: an organisation's own servers with official name → IP mappings; run by the organisation or a provider.</li>
     </ul></div>
@@ -811,20 +845,25 @@ Option 2: cache with hit rate 0.4
       <li>Find it with <code>ipconfig /all</code> (Windows) or <code>scutil --dns</code> (macOS).</li>
     </ul></div>
     <div class="card"><h5>Iterated vs recursive</h5><p class="when">who does the walking</p><ul>
-      <li><b>Iterated</b>: the contacted server replies with the <b>name of the next server</b> — "I don't know this name, but ask this server". The <b>local DNS server walks</b>; load is spread. Used local ↔ root/TLD/authoritative.</li>
-      <li><b>Recursive</b>: the contacted server resolves the name <b>on your behalf</b>; heavy load at upper levels. Used host ↔ local resolver.</li>
+      <li><b>Iterated</b>: the contacted server replies with the <b>name of the next server</b> — "I don't know this name, but ask this server".</li>
+      <li>The <b>local DNS server walks</b>; load is spread.</li>
+      <li>Used local ↔ root/TLD/authoritative.</li>
+      <li><b>Recursive</b>: the contacted server resolves the name <b>on your behalf</b>; heavy load at upper levels.</li>
+      <li>Used host ↔ local resolver.</li>
       <li>The <b>RA</b> (recursion available) flag says whether a server will recurse; root and TLD servers never set it.</li>
     </ul></div>
     <div class="card"><h5>Caching and TTL</h5><p class="when">best effort</p><ul>
       <li>apricot.nyu.edu asks dns.nyu.edu for cnn.com; an hour later kiwi.nyu.edu asks too — the second answer comes from the cache.</li>
       <li>Any server that learns a mapping <b>caches</b> it; entries disappear after the <b>TTL</b>. TLD servers are usually cached, so <b>root servers are rarely visited</b>.</li>
-      <li>Cached entries can be stale: an IP change isn't known Internet-wide <b>until all TTLs expire</b>. Update/notify mechanisms: <b>RFC 2136</b>.</li>
+      <li>Cached entries can be stale: an IP change isn't known Internet-wide <b>until all TTLs expire</b>. Update/notify mechanisms: <b>RFC (Request for Comments) 2136</b>.</li>
       <li>Planned change: lower the TTL early, wait for the old TTL to drain, change, raise the TTL back.</li>
     </ul></div>
     <div class="card"><h5>Zones and DNSSEC</h5><p class="when">administration and trust</p><ul>
-      <li>A <b>domain</b> is a naming subtree; a <b>zone</b> is an administrative boundary grouping contiguous domains and subdomains under one authority. A domain can be split into zones to delegate control (e.g. cse.pes.edu).</li>
+      <li>A <b>domain</b> is a naming subtree; a <b>zone</b> is an administrative boundary grouping contiguous domains and subdomains under one authority.</li>
+      <li>A domain can be split into zones to delegate control (e.g. cse.pes.edu).</li>
       <li>The example.com zone holds records only for names not in a delegated subdomain.</li>
-      <li><b>DNSSEC</b> adds <b>RRSIG</b> signatures; trust chains root → TLD → authoritative. It gives <b>authentication and integrity, not confidentiality</b>, and prevents cache poisoning/spoofing. Staleness is still TTL's job.</li>
+      <li><b>DNSSEC</b> adds <b>RRSIG (resource record signature)</b> signatures; trust chains root → TLD → authoritative. It gives <b>authentication and integrity, not confidentiality</b>, and prevents cache poisoning/spoofing.</li>
+      <li>Staleness is still TTL's job.</li>
     </ul></div>
   </div>
 <pre class="m">Iterated (engineering.nyu.edu → gaia.cs.umass.edu)        Recursive
@@ -856,7 +895,7 @@ messages: 8 (4 queries + 4 replies)                        messages: 8, but uppe
     <div class="card"><h5>Inserting records</h5><p class="when">Network Utopia</p><ul>
       <li>Register <code>networkutopia.com</code> at a <b>registrar</b> (Network Solutions); give the names and IPs of your primary and secondary authoritative servers.</li>
       <li>The registrar puts <b>two RRs into the .com TLD</b>: <code>(networkutopia.com, dns1.networkutopia.com, NS)</code> and <code>(dns1.networkutopia.com, 212.212.212.1, A)</code>.</li>
-      <li>You run the authoritative server at 212.212.212.1 with an <b>A</b> record for www and an <b>MX</b> record for the domain.</li>
+      <li>You run the authoritative server at 212.212.212.1 with an <b>A</b> record for www and an <b>MX (mail exchanger)</b> record for the domain.</li>
     </ul></div>
     <div class="card"><h5>Emulating a resolver with dig</h5><p class="when">demo steps</p><ul>
       <li><code>dig @a.root-servers.net www.example.net</code>: no answer; <b>AUTHORITY</b> section points to .net servers, <b>ADDITIONAL</b> gives their IPs.</li>
@@ -884,18 +923,23 @@ messages: 8 (4 queries + 4 replies)                        messages: 8, but uppe
     <div class="card"><h5>P2P distribution</h5><p class="when">peers upload too</p><ul>
       <li>Server uploads <b>at least one copy</b>: F/u<sub>s</sub>. Each client still needs F/d<sub>min</sub>.</li>
       <li>Clients together download <b>NF bits</b> at most at the system's total upload rate <b>u<sub>s</sub> + Σu<sub>i</sub></b>.</li>
-      <li><b>D<sub>P2P</sub> ≥ max{F/u<sub>s</sub>, F/d<sub>min</sub>, NF/(u<sub>s</sub> + Σu<sub>i</sub>)}</b> — a lower bound. The last term grows with N, but so does the denominator, since each peer brings capacity.</li>
+      <li><b>D<sub>P2P</sub> ≥ max{F/u<sub>s</sub>, F/d<sub>min</sub>, NF/(u<sub>s</sub> + Σu<sub>i</sub>)}</b> — a lower bound.</li>
+      <li>The last term grows with N, but so does the denominator, since each peer brings capacity.</li>
       <li>Slide example: F/u = 1 hour, u<sub>s</sub> = 10u: client-server rises linearly with N; P2P levels off below 1 hour.</li>
     </ul></div>
     <div class="card"><h5>BitTorrent basics</h5><p class="when">torrent, tracker, chunks</p><ul>
-      <li>File divided into <b>256 KB chunks</b> (slide: "256Kb"). A <b>torrent</b> is the group of peers exchanging chunks of a file.</li>
-      <li>A <b>tracker</b> tracks the peers in a torrent. A new peer registers, gets a peer list, connects to a subset ("<b>neighbours</b>").</li>
-      <li>It uploads chunks while downloading; neighbours change; <b>churn</b>: peers come and go. With the whole file, a peer may leave (selfish) or stay (altruistic).</li>
+      <li>File divided into <b>256 KB chunks</b> (slide: "256Kb").</li>
+      <li>A <b>torrent</b> is the group of peers exchanging chunks of a file.</li>
+      <li>A <b>tracker</b> tracks the peers in a torrent.</li>
+      <li>A new peer registers, gets a peer list, connects to a subset ("<b>neighbours</b>").</li>
+      <li>It uploads chunks while downloading; neighbours change; <b>churn</b>: peers come and go.</li>
+      <li>With the whole file, a peer may leave (selfish) or stay (altruistic).</li>
     </ul></div>
     <div class="card"><h5>Requesting and sending</h5><p class="when">rarest first, tit-for-tat</p><ul>
       <li>Alice periodically asks neighbours which chunks they have and requests missing chunks <b>rarest first</b>.</li>
       <li><b>Tit-for-tat</b>: she sends to the <b>4 peers</b> sending to her at the highest rate; others are <b>choked</b>. Re-evaluate the top 4 every <b>10 s</b>.</li>
-      <li>Every <b>30 s</b> she <b>optimistically unchokes</b> a random peer, which may join the top 4. Higher upload rate → better partners → faster download.</li>
+      <li>Every <b>30 s</b> she <b>optimistically unchokes</b> a random peer, which may join the top 4.</li>
+      <li>Higher upload rate → better partners → faster download.</li>
       <li>Extras: pieces (mini-chunks), pipelining, random first selection, endgame mode, anti-snubbing.</li>
     </ul></div>
   </div>
@@ -967,7 +1011,8 @@ while True:
     </ul></div>
     <div class="card"><h5>TCP sockets</h5><p class="when">connection first</p><ul>
       <li>The server process must be running with a <b>welcoming socket</b>. The client creates a socket naming the server's IP and port; creating/connecting it makes client TCP <b>establish a connection</b>.</li>
-      <li>On contact, server TCP creates a <b>new socket</b> for that client (<code>accept()</code>), so it can serve many clients; client <b>source IP and port</b> distinguish them. The server has <b>two sockets</b>.</li>
+      <li>On contact, server TCP creates a <b>new socket</b> for that client (<code>accept()</code>), so it can serve many clients; client <b>source IP and port</b> distinguish them.</li>
+      <li>The server has <b>two sockets</b>.</li>
       <li>Reliable, in-order <b>byte stream</b> ("pipe"). <code>recv</code> returns bytes only, not an address.</li>
     </ul></div>
     <div class="card"><h5>Which call belongs where</h5><p class="when">MCQ matching</p><ul>
@@ -987,7 +1032,7 @@ while True:
     </ul></div>
     <div class="card"><h5>SMTP</h5><p class="when">mail transmission</p><ul>
       <li>Internet standard for sending e-mail; <b>TCP port 25</b>.</li>
-      <li>Messages are <b>stored and forwarded</b> (relayed) to the destination; connections secured with SSL.</li>
+      <li>Messages are <b>stored and forwarded</b> (relayed) to the destination; connections secured with SSL (Secure Sockets Layer).</li>
     </ul></div>
     <div class="card"><h5>DHCP</h5><p class="when">dynamic addresses</p><ul>
       <li>Assigns IP addresses dynamically; addresses are <b>leased</b> and may change.</li>
@@ -996,7 +1041,8 @@ while True:
     </ul></div>
     <div class="card"><h5>SNMP</h5><p class="when">management</p><ul>
       <li>Exchanges management information between network devices.</li>
-      <li>Components: <b>SNMP manager</b>, <b>managed devices</b>, <b>SNMP agents</b>, <b>MIB</b> (Management Information Base). Ports 161, 162; runs over UDP.</li>
+      <li>Components: <b>SNMP (Simple Network Management Protocol) manager</b>, <b>managed devices</b>, <b>SNMP agents</b>, <b>MIB (management information base)</b> (Management Information Base).</li>
+      <li>Ports 161, 162; runs over UDP.</li>
     </ul></div>
     <div class="card"><h5>Telnet and SSH</h5><p class="when">remote login</p><ul>
       <li>Let admins access and manage remote devices.</li>
@@ -1024,7 +1070,8 @@ while True:
   <div class="sec-head"><h3>Transport services, multiplexing &amp; demultiplexing</h3><span class="tag">3.1–3.2</span></div>
   <div class="cards">
     <div class="card"><h5>Transport layer</h5><p class="when">process to process</p><ul>
-      <li>Logical communication between <b>application processes</b> on different hosts. Runs in <b>end systems</b> only.</li>
+      <li>Logical communication between <b>application processes</b> on different hosts.</li>
+      <li>Runs in <b>end systems</b> only.</li>
       <li>Sender: breaks messages into <b>segments</b>, sets header fields, passes them to IP. Receiver: checks headers, reassembles, <b>demultiplexes</b> up to the right socket.</li>
       <li>Ann's 12 kids write to Bill's 12 kids: houses = <b>hosts</b>, kids = <b>processes</b>, letters = <b>messages</b>. Network layer = host to host; transport = process to process, relying on and enhancing the network layer.</li>
     </ul></div>
@@ -1063,11 +1110,14 @@ while True:
     <div class="card"><h5>Segment header</h5><p class="when">32 bits wide</p><ul>
       <li>Source port (16) | Dest port (16)</li>
       <li><b>Length</b> (16): length in bytes of the <b>whole UDP segment, header included</b> | <b>Checksum</b> (16)</li>
-      <li>Then the application data (payload). Header = 4 × 16 bits = <b>8 bytes</b>.</li>
+      <li>Then the application data (payload).</li>
+      <li>Header = 4 × 16 bits = <b>8 bytes</b>.</li>
     </ul></div>
     <div class="card"><h5>Checksum</h5><p class="when">detect flipped bits</p><ul>
       <li>Sender treats the segment (UDP header, data, and IP addresses) as <b>16-bit integers</b>, adds them with <b>one's-complement</b> addition (carry out of the top bit is <b>wrapped around</b> and added back), then <b>complements</b> the sum.</li>
-      <li>Receiver recomputes. Not equal → error detected. Equal → no error detected, <b>but there may still be errors</b>.</li>
+      <li>Receiver recomputes.</li>
+      <li>Not equal → error detected.</li>
+      <li>Equal → no error detected, <b>but there may still be errors</b>.</li>
       <li><b>Weak protection</b>: if flips cancel (a 0→1 and a 1→0 in the same column of two words), the checksum doesn't change.</li>
     </ul></div>
   </div>
@@ -1098,7 +1148,8 @@ Three words (slides): 0110011001100000 + 0101010101010101 + 1000111100001100
     <div class="card"><h5>rdt 2.0's fatal flaw</h5><p class="when">corrupted ACK/NAK</p><ul>
       <li>If the ACK/NAK is corrupted, the sender doesn't know what happened at the receiver, and a blind retransmission might create a <b>duplicate</b>.</li>
       <li>Fix (2.1): retransmit on a garbled ACK/NAK, add a <b>sequence number</b>, and have the receiver <b>discard</b> duplicates (not deliver them up).</li>
-      <li>Two seq numbers suffice because stop-and-wait has only one packet outstanding. The receiver can't know whether its last ACK/NAK arrived OK.</li>
+      <li>Two seq numbers suffice because stop-and-wait has only one packet outstanding.</li>
+      <li>The receiver can't know whether its last ACK/NAK arrived OK.</li>
     </ul></div>
     <div class="card"><h5>rdt 3.0</h5><p class="when">the alternating-bit protocol</p><ul>
       <li>Sender waits a "reasonable" time for the ACK and retransmits on <b>timeout</b>.</li>
@@ -1136,15 +1187,10 @@ Three words (slides): 0110011001100000 + 0101010101010101 + 1000111100001100
     <div class="card"><h5>Selective Repeat</h5><p class="when">individual ACKs</p><ul>
       <li>Receiver <b>individually ACKs</b> every correct packet and <b>buffers</b> out-of-order ones for in-order delivery later.</li>
       <li>Sender keeps (conceptually) <b>a timer per unACKed packet</b>; a timeout resends <b>only that packet</b>. Window over N consecutive seq #s.</li>
-      <li>Dilemma: with too few seq #s the receiver may take an old packet for a new one. Need <b>seq space ≥ 2 × window size</b>.</li>
+      <li>Dilemma: with too few seq #s the receiver may take an old packet for a new one.</li>
+      <li>Need <b>seq space ≥ 2 × window size</b>.</li>
     </ul></div>
-    <div class="card"><h5>GBN vs SR at a glance</h5><p class="when">MCQ contrasts</p><ul>
-      <li>ACKs: GBN cumulative; SR individual.</li>
-      <li>Timers: GBN one (oldest); SR one per packet.</li>
-      <li>On loss: GBN resends the lost packet and everything after it; SR resends just the lost one.</li>
-      <li>Receiver buffer: GBN none needed; SR buffers out-of-order packets.</li>
-      <li>Max window with k-bit seq #s <span class="pill">beyond notes</span>: GBN 2<sup>k</sup> − 1; SR 2<sup>k−1</sup>.</li>
-    </ul></div>
+    <div class="card"><h5>GBN vs SR at a glance</h5><p class="when">MCQ contrasts</p><div class="tbl"><table><tr><th></th><th>Go-Back-N</th><th>Selective Repeat</th></tr><tr><td>ACKs</td><td>cumulative</td><td>individual</td></tr><tr><td>Timers</td><td>one (oldest unACKed)</td><td>one per packet</td></tr><tr><td>On loss</td><td>resend it and everything after</td><td>resend just the lost one</td></tr><tr><td>Receiver buffer</td><td>none needed</td><td>holds out-of-order packets</td></tr><tr><td>Max window</td><td>2<sup>k</sup> − 1</td><td>2<sup>k−1</sup></td></tr></table></div><ul><li>Max window is for k-bit sequence numbers <span class="pill">beyond notes</span>.</li></ul></div>
   </div>
 </section>
 
@@ -1155,7 +1201,7 @@ Three words (slides): 0110011001100000 + 0101010101010101 + 1000111100001100
       <li><b>Point-to-point</b>: one sender, one receiver.</li>
       <li><b>Reliable, in-order byte stream</b>: no message boundaries.</li>
       <li><b>Pipelined</b>: congestion and flow control set the window.</li>
-      <li><b>Full duplex</b>: data both ways on one connection. <b>MSS</b>: maximum segment size.</li>
+      <li><b>Full duplex</b>: data both ways on one connection. <b>MSS (maximum segment size)</b>: maximum segment size.</li>
       <li><b>Connection-oriented</b>: a handshake initialises both sides' state. <b>Flow controlled</b>.</li>
     </ul></div>
     <div class="card"><h5>Segment structure</h5><p class="when">32 bits wide</p><ul>
@@ -1164,15 +1210,17 @@ Three words (slides): 0110011001100000 + 0101010101010101 + 1000111100001100
       <li><b>Acknowledgement number (32)</b>: seq # of the <b>next byte expected</b>; cumulative.</li>
       <li>Head len (4) | not used (4) | flags C E U A P R S F (8) | <b>receive window (16)</b>: bytes the receiver will accept.</li>
       <li>Checksum (16) | urgent data pointer (16) | options (variable) | data.</li>
-      <li>Flags: <b>U</b> urgent, <b>A</b> ACK valid, <b>P</b> push now, <b>R/S/F</b> RST, SYN, FIN (connection management), <b>C/E</b> congestion notification.</li>
+      <li>Flags: <b>U</b> urgent, <b>A</b> ACK valid, <b>P</b> push now, <b>R/S/F</b> RST (reset), SYN, FIN (connection management), <b>C/E</b> congestion notification.</li>
     </ul></div>
     <div class="card"><h5>Seq and ACK numbers</h5><p class="when">the Telnet echo</p><ul>
-      <li>Seq # = byte-stream number of the <b>first byte</b> in the segment's data. ACK # = next byte expected from the other side.</li>
+      <li>Seq # = byte-stream number of the <b>first byte</b> in the segment's data.</li>
+      <li>ACK # = next byte expected from the other side.</li>
       <li>Out-of-order segments: the TCP spec doesn't say — <b>up to the implementor</b>.</li>
       <li>A types 'C': <code>Seq=42, ACK=79, 'C'</code>. B echoes: <code>Seq=79, ACK=43, 'C'</code>. A ACKs: <code>Seq=43, ACK=80</code>.</li>
     </ul></div>
     <div class="card"><h5>RTT and timeout</h5><p class="when">EWMA</p><ul>
-      <li>Timeout must exceed RTT, but RTT varies. Too short → premature timeouts; too long → slow reaction to loss.</li>
+      <li>Timeout must exceed RTT (round-trip time), but RTT varies.</li>
+      <li>Too short → premature timeouts; too long → slow reaction to loss.</li>
       <li><b>SampleRTT</b>: time from sending a segment to its ACK; <b>ignore retransmissions</b>; average recent samples.</li>
       <li>EstimatedRTT = (1 − α)·EstimatedRTT + α·SampleRTT, <b>α = 0.125</b> (exponential weighted moving average).</li>
       <li>DevRTT = (1 − β)·DevRTT + β·|SampleRTT − EstimatedRTT|, <b>β = 0.25</b>.</li>
@@ -1205,8 +1253,10 @@ Three words (slides): 0110011001100000 + 0101010101010101 + 1000111100001100
     </ul></div>
     <div class="card"><h5>3-way handshake</h5><p class="when">agree to connect</p><ul>
       <li>1. Client → <b>SYN</b>, SYNbit=1, Seq=x. Client state <b>SYN_SENT</b>.</li>
-      <li>2. Server → <b>SYNACK</b>, SYNbit=1, Seq=y, ACKbit=1, ACKnum=x+1. Server state <b>SYN_RCVD</b>.</li>
-      <li>3. Client → <b>ACK</b>, ACKbit=1, ACKnum=y+1; may carry client data. Client <b>ESTAB</b>; server ESTAB on receipt.</li>
+      <li>2. Server → <b>SYNACK</b>, SYNbit=1, Seq=y, ACKbit=1, ACKnum=x+1.</li>
+      <li>Server state <b>SYN_RCVD</b>.</li>
+      <li>3. Client → <b>ACK</b>, ACKbit=1, ACKnum=y+1; may carry client data.</li>
+      <li>Client <b>ESTAB</b>; server ESTAB on receipt.</li>
       <li>Why 3 and not 2 <span class="pill">beyond notes</span>: a 2-way handshake can be fooled by delayed duplicate requests and retransmissions, leaving half-open connections.</li>
     </ul></div>
     <div class="card"><h5>Closing</h5><p class="when">FIN each way</p><ul>
@@ -1705,7 +1755,7 @@ GBN: window ≤ 2³ − 1 = 7</pre>
 DevRTT       = 0.75 × 5 + 0.25 × |120 − 102.5| = 3.75 + 4.375 = 8.125 ms
 Timeout      = 102.5 + 4 × 8.125 = 135 ms</pre>
     <div class="ans"><b>Answer</b> 102.5 ms · 8.125 ms · 135 ms.</div>
-    <p class="note">This follows the notes' order (EstimatedRTT first). RFC 6298 updates DevRTT first with the old estimate: |120 − 100| gives DevRTT 8.75 ms and a 137.5 ms timeout. Use your teacher's order.</p>
+    <p class="note">This follows the notes' order (EstimatedRTT first). RFC (Request for Comments) 6298 updates DevRTT first with the old estimate: |120 − 100| gives DevRTT 8.75 ms and a 137.5 ms timeout. Use your teacher's order.</p>
   </div></details>
 
   <details class="q"><summary><span class="t">RcvBuffer = 4096 bytes, LastByteRcvd = 3000, LastByteRead = 1000. What rwnd does the receiver advertise?</span><span class="k">flow control</span></summary><div class="body">
@@ -1791,7 +1841,7 @@ TLD cached:     skip root → 6</pre>
   // ---------- utilisation ----------
   watch(['uR', 'uRu', 'uL', 'uT', 'uN'], function () {
     var R = num($('uR').value) * num($('uRu').value), L = num($('uL').value), RTT = num($('uT').value) / 1000, N = Math.max(1, Math.round(num($('uN').value) || 1)), out = $('uOut');
-    if (!(R > 0) || !(L > 0) || !(RTT >= 0)) { out.innerHTML = '<p class="warnline">Enter a positive rate and packet size, and an RTT of at least 0.</p>'; return; }
+    if (!(R > 0) || !(L > 0) || !(RTT >= 0)) { out.innerHTML = '<p class="warnline">Enter a positive rate and packet size, and an RTT (round-trip time) of at least 0.</p>'; return; }
     var tr = L / R, U = Math.min(1, N * tr / (RTT + tr)), need = Math.ceil((RTT + tr) / tr);
     out.innerHTML = kv([['L/R', t(tr)], ['RTT + L/R', t(RTT + tr)], ['utilisation U', '<b>' + sig(U, 4) + '</b>' + (N * tr / (RTT + tr) > 1 ? ' (capped at 1)' : '')], ['effective throughput U·R', sig(U * R / 1e6, 4) + ' Mbps'], ['window for U = 1', need + ' packets']]);
   });

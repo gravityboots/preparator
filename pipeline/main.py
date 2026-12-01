@@ -120,7 +120,7 @@ def quiz_pages(S):
     sets = [('quiz', files)]
     if any(p == 'mcq' for p, _, _ in site.nav_items(S)): sets.append(('mcq', [f for f in files if f.endswith('mcq.txt')]))
     for p, fs in sets:
-        data, files_src = quiz.finish(quiz.load(S['id'], os.path.join(WORK, 'books'), fs))
+        data, files_src = quiz.finish(quiz.load(S['id'], os.path.join(WORK, 'books'), fs), quiz.load_pins(CONTENT, S['id']))
         qs = data['q']; hp = sum(1 for q in qs if q.get('hp')); of = sum(1 for q in qs if q.get('of'))
         by = {}
         for q in qs: by[q['s']] = by.get(q['s'], 0) + 1

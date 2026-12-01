@@ -1,7 +1,7 @@
 """content/<subj>/esa.txt (written by tools/esax.py, hand-editable) → the ESA PYQs page: one section per paper,
 one question card per question part (summary = label, marks and the start of the question; open it for all of it)."""
 import re, os, html, hashlib, struct
-from dsl import fmt, esc
+from dsl import fmt, esc, tex
 
 IMGROOT = ''   # content/<subj>, set by render(): crops are 150 dpi, shown at 0.6x so their text matches the page text
 
@@ -37,10 +37,11 @@ def qkey(Q):
     return hashlib.sha1(norm.encode()).hexdigest()[:10]
 
 def load_answers(path):
-    """esa_ans.txt: '## <qkey> [<qkey> …]  # note' then '> para', '- bullet', 4-space pre, '= final answer', '>> raw html'. → {qkey: html}"""
-    out, key, keys, parts, pre, ul = {}, None, [], [], [], []
+    """esa_ans.txt: '## <qkey> [<qkey> …]  # note' then '> para', '- bullet', 4-space pre, '$ tex' (display formula; consecutive lines join), '= final answer', '>> raw html'. → {qkey: html}"""
+    out, key, keys, parts, pre, ul, tx = {}, None, [], [], [], [], []
     def flush_inner():
         if pre: parts.append('<pre class="m">%s</pre>' % esc('\n'.join(pre))); pre.clear()
+        if tx: parts.append(tex(tx)); tx.clear()
         if ul: parts.append('<ul>%s</ul>' % ''.join('<li>%s</li>' % x for x in ul)); ul.clear()
     def flush():
         flush_inner()
@@ -52,10 +53,13 @@ def load_answers(path):
         if not ln.strip() or ln.startswith('# '): continue
         if key is None: raise SystemExit('%s:%d: text before the first ## key' % (path, n))
         if ln.startswith('    '):
-            if ul: flush_inner()
+            if ul or tx: flush_inner()
             pre.append(ln[4:]); continue
+        if ln.startswith('$ ') or ln == '$':
+            if pre or ul: flush_inner()
+            tx.append(ln[2:]); continue
         if ln.startswith('- '):
-            if pre: flush_inner()
+            if pre or tx: flush_inner()
             ul.append(fmt(ln[2:])); continue
         flush_inner()
         if ln.startswith('= '): parts.append('<div class="ans"><b>Answer</b> %s</div>' % fmt(ln[2:]))

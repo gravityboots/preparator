@@ -70,10 +70,12 @@
       <p class="when">C revision</p>
       <ul>
         <li>C passes <b>only by value</b>: the argument is copied into the parameter and never copied back. <code>swap(a, b)</code> swaps the copies.</li>
-        <li>To change a caller's variable, pass its address. To change a caller's <b>pointer</b>, pass a pointer to that pointer.</li>
+        <li>To change a caller's variable, pass its address.</li>
+        <li>To change a caller's <b>pointer</b>, pass a pointer to that pointer.</li>
         <li>Re-pointing a pointer parameter (<code>q = &amp;temp</code>) changes nothing outside.</li>
         <li>A call builds an <b>activation record</b>: return address, parameters, locals, temporaries and a return slot. It is popped on return.</li>
-        <li>Returning <code>&amp;local</code> gives a <b>dangling pointer</b>: access but no location. Dereferencing it is undefined.</li>
+        <li>Returning <code>&amp;local</code> gives a <b>dangling pointer</b>: access but no location.</li>
+        <li>Dereferencing it is undefined.</li>
         <li>The order of argument evaluation is undefined: <code>f(a++, a)</code> may be <code>f(10, 10)</code> or <code>f(10, 11)</code>.</li>
         <li><b>Aliasing</b>: <code>what(&amp;a, &amp;a)</code> makes both parameters the same variable and can surprise you (the notes' GCD example ends at 0).</li>
       </ul>
@@ -91,10 +93,13 @@
       <h5>Interface vs implementation, and make</h5>
       <p class="when">C revision</p>
       <ul>
-        <li>A <b>declaration</b> (prototype) is the interface: argument count, types, order and return type. The <b>definition</b> is the implementation.</li>
-        <li>Put the interface in a <code>.h</code> with an include guard. Client and implementation both include it and never see each other.</li>
+        <li>A <b>declaration</b> (prototype) is the interface: argument count, types, order and return type.</li>
+        <li>The <b>definition</b> is the implementation.</li>
+        <li>Put the interface in a <code>.h</code> with an include guard.</li>
+        <li>Client and implementation both include it and never see each other.</li>
         <li><b>make</b> records <b>target : sources</b>, followed by tab-indented commands. It rebuilds only what depends on a changed file.</li>
-        <li>Compile each <code>.c</code> with <code>-c</code> to a <code>.o</code>, then link. Changing only the implementation means relinking, not touching client code.</li>
+        <li>Compile each <code>.c</code> with <code>-c</code> to a <code>.o</code>, then link.</li>
+        <li>Changing only the implementation means relinking, not touching client code.</li>
       </ul>
     </div>
     <div class="card">
@@ -106,15 +111,18 @@
         <li>Partial initialization zero-fills the rest: <code>int c[5] = {11, 22}</code>.</li>
         <li>Legal pointer arithmetic: pointer ± int, and pointer − pointer <b>within the same array</b> (which counts elements). Nothing else.</li>
         <li><code>(*p)++</code> increments the value; <code>*p++</code> reads, then advances the pointer.</li>
-        <li>An array parameter is always a pointer: <code>sizeof(arr)</code> inside is the pointer size. Pass the size separately, pass begin/end, or use a sentinel.</li>
+        <li>An array parameter is always a pointer: <code>sizeof(arr)</code> inside is the pointer size.</li>
+        <li>Pass the size separately, pass begin/end, or use a sentinel.</li>
       </ul>
     </div>
     <div class="card">
       <h5>Two-dimensional arrays</h5>
       <p class="when">C revision</p>
       <ul>
-        <li>An array of arrays, stored <b>row-major</b> as one linear block. The name degenerates to a <b>pointer to a row</b>.</li>
-        <li>addr(a[i][j]) = base + (i × columns + j) × element size. Without the column count you can't find a[i].</li>
+        <li>An array of arrays, stored <b>row-major</b> as one linear block.</li>
+        <li>The name degenerates to a <b>pointer to a row</b>.</li>
+        <li>addr(a[i][j]) = base + (i × columns + j) × element size.</li>
+        <li>Without the column count you can't find a[i].</li>
         <li>A parameter must fix the column count: <code>int x[][4]</code> or <code>int (*x)[4]</code>. <code>int x[][]</code> is an error.</li>
         <li><code>*(*(a + 3) + 2)</code> is <code>a[3][2]</code>. The GNU forward parameter declaration lets the sizes be variables.</li>
       </ul>
@@ -123,10 +131,12 @@
       <h5>Structures and typedef</h5>
       <p class="when">C revision</p>
       <ul>
-        <li>A named collection of (usually) different types. Field offsets are fixed at compile time, so access is random.</li>
+        <li>A named collection of (usually) different types.</li>
+        <li>Field offsets are fixed at compile time, so access is random.</li>
         <li><b>Size ≥ sum of fields</b> because of alignment <b>padding</b>. <code>#pragma pack(1)</code> trades speed for space and isn't portable.</li>
         <li>Structs <b>don't decay</b>. Assignment and passing do a <b>memberwise copy</b>, even of array fields. There is no <code>==</code> on structs.</li>
-        <li>Passing by value costs time and space. Pass a pointer to modify, or a <code>const</code> pointer to only read.</li>
+        <li>Passing by value costs time and space.</li>
+        <li>Pass a pointer to modify, or a <code>const</code> pointer to only read.</li>
         <li>Designated initializers: <code>{.name = "pes", .marks = 45}</code>. The rest become 0.</li>
         <li><code>typedef struct node node_t;</code> gives the client one opaque name so the layout can change later.</li>
       </ul>
@@ -138,19 +148,26 @@
         <li><code>malloc(bytes)</code> returns <code>void *</code> or NULL. <code>calloc(n, size)</code> zero-fills. <code>realloc</code> may move the block and copy the old values. <code>free</code> returns the block.</li>
         <li>malloc keeps <b>bookkeeping</b> for each block, which is why <code>free</code> takes no size and releases the <b>whole</b> block.</li>
         <li>Undefined: freeing a non-heap pointer, a pointer malloc didn't return (<code>free(p + 1)</code>), or freeing twice.</li>
-        <li><b>Garbage</b> is a location with no access (e.g. <code>p</code> overwritten). C has no GC, so garbage is a <b>memory leak</b>.</li>
-        <li><b>Dangling</b> is access with no location. After <code>free(q)</code>, every alias of that block dangles. Dereferencing, not the pointer, is the danger.</li>
-        <li>Struct copy is <b>shallow</b>: pointer fields alias. Freeing through one copy leaves the other dangling.</li>
+        <li><b>Garbage</b> is a location with no access (e.g. <code>p</code> overwritten).</li>
+        <li>C has no GC (garbage collector), so garbage is a <b>memory leak</b>.</li>
+        <li><b>Dangling</b> is access with no location.</li>
+        <li>After <code>free(q)</code>, every alias of that block dangles.</li>
+        <li>Dereferencing, not the pointer, is the danger.</li>
+        <li>Struct copy is <b>shallow</b>: pointer fields alias.</li>
+        <li>Freeing through one copy leaves the other dangling.</li>
       </ul>
     </div>
     <div class="card">
       <h5>Type, ADT and data structure</h5>
       <p class="when">Concept of type</p>
       <ul>
-        <li>A <b>type</b> fixes the legal values and the operations, never how they're done. No language can supply every real-world type.</li>
-        <li>An <b>ADT</b> is a user-made type: an interface of operations. The interface is sacred; the implementation can change without affecting the client.</li>
+        <li>A <b>type</b> fixes the legal values and the operations, never how they're done.</li>
+        <li>No language can supply every real-world type.</li>
+        <li>An <b>ADT</b> is a user-made type: an interface of operations.</li>
+        <li>The interface is sacred; the implementation can change without affecting the client.</li>
         <li><b>Inversion of dependency</b>: client and implementor both depend on the unchanging interface, not on each other.</li>
-        <li>A <b>data structure</b> arranges elements to support some operations efficiently, under time and space limits. No arrangement is "right", only right for a purpose.</li>
+        <li>A <b>data structure</b> arranges elements to support some operations efficiently, under time and space limits.</li>
+        <li>No arrangement is "right", only right for a purpose.</li>
       </ul>
     </div>
     <div class="card">
@@ -158,19 +175,25 @@
       <p class="when">Dynamic data structures</p>
       <ul>
         <li>List ADT: ordinal positions, <b>sequential</b> access only, and insert/delete in <b>a few operations</b> once the position is known.</li>
-        <li>A <b>self-referential struct</b> holds a <i>pointer</i> to its own type. Holding the struct itself is a compile error (infinite size).</li>
-        <li><code>cur = cur-&gt;next</code> is "the most important statement in data structures". You can't <code>++</code> through nodes.</li>
+        <li>A <b>self-referential struct</b> holds a <i>pointer</i> to its own type.</li>
+        <li>Holding the struct itself is a compile error (infinite size).</li>
+        <li><code>cur = cur-&gt;next</code> is "the most important statement in data structures".</li>
+        <li>You can't <code>++</code> through nodes.</li>
         <li>Freeing: <b>save the link before free</b>. <code>free(head)</code> alone turns the rest of the list into garbage.</li>
-        <li>Ordered insert has four cases: empty, beginning, middle, end. Walk with <b>prev</b> trailing <b>cur</b>, since a singly list is one-way traffic.</li>
+        <li>Ordered insert has four cases: empty, beginning, middle, end.</li>
+        <li>Walk with <b>prev</b> trailing <b>cur</b>, since a singly list is one-way traffic.</li>
       </ul>
     </div>
     <div class="card">
       <h5>Header node</h5>
       <p class="when">Linked list continued</p>
       <ul>
-        <li>A dummy node, created in <code>init_list</code>, that holds no user data. The list is <b>empty when <code>head-&gt;next == NULL</code></b>.</li>
-        <li><code>head</code> never changes, so the empty-list and insert-at-beginning cases vanish. Insert becomes one loop and two assignments.</li>
-        <li>Only <code>init_list</code>, display (skip one node) and insert change. The client just relinks.</li>
+        <li>A dummy node, created in <code>init_list</code>, that holds no user data.</li>
+        <li>The list is <b>empty when <code>head-&gt;next == NULL</code></b>.</li>
+        <li><code>head</code> never changes, so the empty-list and insert-at-beginning cases vanish.</li>
+        <li>Insert becomes one loop and two assignments.</li>
+        <li>Only <code>init_list</code>, display (skip one node) and insert change.</li>
+        <li>The client just relinks.</li>
       </ul>
     </div>
     <div class="card">
@@ -178,21 +201,26 @@
       <p class="when">Stack</p>
       <ul>
         <li>Operates at one end, the <b>top</b>: <b>LIFO</b>. push, pop, peek, is_empty, is_full. No traversal.</li>
-        <li>Array version: <code>top = -1</code> means empty, and top is the index of the current top. Changing that convention changes every function.</li>
-        <li>List version: <code>top</code> is a node pointer. Push links the new node to the old top <i>then</i> moves top. Pop copies the key, moves top, then frees.</li>
+        <li>Array version: <code>top = -1</code> means empty, and top is the index of the current top.</li>
+        <li>Changing that convention changes every function.</li>
+        <li>List version: <code>top</code> is a node pointer.</li>
+        <li>Push links the new node to the old top <i>then</i> moves top.</li>
+        <li>Pop copies the key, moves top, then frees.</li>
         <li>A list's <code>is_full</code> has to <b>try a malloc</b> (and free it).</li>
         <li>Swapping array for list leaves the header's functions unchanged, but the struct changed, so the client <b>recompiles</b> without editing.</li>
-        <li>Uses: stack frames, undo/redo, bracket matching, expression conversion and evaluation, DFS, backtracking.</li>
+        <li>Uses: stack frames, undo/redo, bracket matching, expression conversion and evaluation, DFS (depth-first search), backtracking.</li>
       </ul>
     </div>
     <div class="card">
       <h5>Bracket matching</h5>
       <p class="when">Applications of stack</p>
       <ul>
-        <li>Equal counts aren't enough: <code>)(</code> is wrong. For each opener <b>push</b>; for each closer <b>pop</b>.</li>
+        <li>Equal counts aren't enough: <code>)(</code> is wrong.</li>
+        <li>For each opener <b>push</b>; for each closer <b>pop</b>.</li>
         <li>For several kinds, push a <b>different marker per kind</b>. The notes push the matching closer, so the check is <code>pop() == ch</code>.</li>
         <li>With one marker, <code>([)]</code> wrongly passes.</li>
-        <li>Invalid <b>immediately</b> if a closer meets an empty stack or a mismatch. Invalid <b>at the end</b> if the stack isn't empty (unclosed openers).</li>
+        <li>Invalid <b>immediately</b> if a closer meets an empty stack or a mismatch.</li>
+        <li>Invalid <b>at the end</b> if the stack isn't empty (unclosed openers).</li>
         <li>Mid-scan, an empty stack means balanced so far; a non-empty one means more lefts than rights.</li>
       </ul>
     </div>
@@ -220,10 +248,14 @@
       <h5>Skiplist</h5>
       <p class="when">Multilist and skiplist</p>
       <ul>
-        <li>A <b>sorted</b> list with extra levels of forward pointers, like express buses. Level 0 has every node; each higher level has roughly half.</li>
-        <li>Search starts at the top level and moves right while the next key ≤ target. When the next key is <b>greater, drop down a level</b> at the same node.</li>
-        <li>It makes <b>search</b> faster, not full traversal, and costs more memory. Insert and delete use the same top-down walk.</li>
-        <li>Uses: in-memory ordered data, concurrent structures, an alternative to balanced trees. Implementation isn't in the syllabus.</li>
+        <li>A <b>sorted</b> list with extra levels of forward pointers, like express buses.</li>
+        <li>Level 0 has every node; each higher level has roughly half.</li>
+        <li>Search starts at the top level and moves right while the next key ≤ target.</li>
+        <li>When the next key is <b>greater, drop down a level</b> at the same node.</li>
+        <li>It makes <b>search</b> faster, not full traversal, and costs more memory.</li>
+        <li>Insert and delete use the same top-down walk.</li>
+        <li>Uses: in-memory ordered data, concurrent structures, an alternative to balanced trees.</li>
+        <li>Implementation isn't in the syllabus.</li>
       </ul>
     </div>
     <div class="card">
@@ -231,8 +263,10 @@
       <p class="when">Multilist and skiplist</p>
       <ul>
         <li>A list of lists, where <b>one physical node can sit on several lists</b> through several pointers.</li>
-        <li><b>Sparse matrix</b>: store only non-zeros, each on its row list (right pointer) and column list (down pointer). Trades time for memory.</li>
-        <li><b>Student ↔ course</b>: one node per enrolment, traversable by student or by course. No duplicate copies to keep in sync.</li>
+        <li><b>Sparse matrix</b>: store only non-zeros, each on its row list (right pointer) and column list (down pointer).</li>
+        <li>Trades time for memory.</li>
+        <li><b>Student ↔ course</b>: one node per enrolment, traversable by student or by course.</li>
+        <li>No duplicate copies to keep in sync.</li>
         <li>The cost is complicated pointer management and fiddly insert/delete.</li>
         <li>Keep the component independent of the container: a term of a polynomial shouldn't point to its own kind.</li>
       </ul>
@@ -516,8 +550,10 @@ push(&amp;stack, ch);
       <h5>Circular linked list</h5>
       <p class="when">Circular list</p>
       <ul>
-        <li>The last node links back to the first; nothing is NULL. You hold a pointer to <b>one</b> node. One node means <code>node-&gt;next == node</code>.</li>
-        <li>Same interface as a singly list. Insert goes <b>after</b> the held node; delete removes the node <b>following</b> the one you hold.</li>
+        <li>The last node links back to the first; nothing is NULL. You hold a pointer to <b>one</b> node.</li>
+        <li>One node means <code>node-&gt;next == node</code>.</li>
+        <li>Same interface as a singly list.</li>
+        <li>Insert goes <b>after</b> the held node; delete removes the node <b>following</b> the one you hold.</li>
         <li>Traverse with <b>do-while</b>, stopping when you're back at the start, and check for empty first. <code>while (p != head)</code> runs 0 times; <code>while (p != NULL)</code> never stops.</li>
         <li>Holding the <b>tail</b> (as your cll does) gives both ends at once: <code>tail-&gt;next</code> is the first node.</li>
         <li>Uses: round robin, turn-taking, playlists, slideshows, token rings.</li>
@@ -538,10 +574,12 @@ push(&amp;stack, ch);
       <ul>
         <li>Each node has <b>prev</b> and <b>next</b>; the list keeps <b>head</b> and <b>tail</b>. Empty means both NULL. <code>head == tail</code> means empty or one node.</li>
         <li>Inserting in the middle changes <b>4 links</b>. Set <code>cur-&gt;prev-&gt;next</code> before overwriting <code>cur-&gt;prev</code>.</li>
-        <li>Boundaries: empty (both head and tail change), at the front (head), at the end (tail). Deleting can change head, tail or both.</li>
-        <li>Trades one extra pointer per node for time. Moving back, inserting before and deleting a given node take a few steps.</li>
+        <li>Boundaries: empty (both head and tail change), at the front (head), at the end (tail).</li>
+        <li>Deleting can change head, tail or both.</li>
+        <li>Trades one extra pointer per node for time.</li>
+        <li>Moving back, inserting before and deleting a given node take a few steps.</li>
         <li>It does <b>not</b> make search faster.</li>
-        <li>Uses: browser history, undo/redo, LRU cache, playlists.</li>
+        <li>Uses: browser history, undo/redo, LRU (least recently used) cache, playlists.</li>
       </ul>
     </div>
     <div class="card">
@@ -549,8 +587,9 @@ push(&amp;stack, ch);
       <p class="when">Queue</p>
       <ul>
         <li>Two ends: add at the <b>rear</b>, remove at the <b>front</b>. <b>FIFO</b>, first come first served.</li>
-        <li>Operations: init, enqueue, dequeue, peek, is_empty, is_full, deinit. Nothing may leave from the middle.</li>
-        <li>Uses: printer spooler, batch CPU scheduling, BFS, simulation, message queues, toll booths.</li>
+        <li>Operations: init, enqueue, dequeue, peek, is_empty, is_full, deinit.</li>
+        <li>Nothing may leave from the middle.</li>
+        <li>Uses: printer spooler, batch CPU scheduling, BFS (breadth-first search), simulation, message queues, toll booths.</li>
       </ul>
     </div>
     <div class="card">
@@ -570,7 +609,8 @@ push(&amp;stack, ch);
       <ul>
         <li>Advance indices with <b><code>i = (i + 1) % MAXSIZE</code></b>, so freed slots at the start get reused.</li>
         <li>A plain linear array signals full once rear hits the end, even if the front has freed slots.</li>
-        <li><b>Waste one slot</b> and the same test, <code>front == rear</code>, means empty <i>before</i> advancing front and full <i>after</i> advancing rear. Capacity is MAXSIZE − 1.</li>
+        <li><b>Waste one slot</b> and the same test, <code>front == rear</code>, means empty <i>before</i> advancing front and full <i>after</i> advancing rear.</li>
+        <li>Capacity is MAXSIZE − 1.</li>
         <li>front and rear can start at <b>any valid index</b> as long as they're equal.</li>
       </ul>
     </div>
@@ -579,8 +619,10 @@ push(&amp;stack, ch);
       <p class="when">Priority queue</p>
       <ul>
         <li>Each element has a priority, and dequeue removes the <b>highest priority</b>. Ties are served <b>FIFO</b>.</li>
-        <li>"Highest" might mean the largest number (the notes) or the smallest (Unix <code>nice</code>). Always check which one a question uses.</li>
-        <li>Same interface as a queue. The work moves between enqueue and dequeue depending on the implementation.</li>
+        <li>"Highest" might mean the largest number (the notes) or the smallest (Unix <code>nice</code>).</li>
+        <li>Always check which one a question uses.</li>
+        <li>Same interface as a queue.</li>
+        <li>The work moves between enqueue and dequeue depending on the implementation.</li>
         <li>Uses: CPU scheduling, ER triage, packet scheduling, Dijkstra, Prim, Huffman, event simulation.</li>
       </ul>
     </div>
@@ -588,9 +630,12 @@ push(&amp;stack, ch);
       <h5>Unordered list or array</h5>
       <p class="when">Priority queue</p>
       <ul>
-        <li><b>Enqueue</b>: add at the rear or end, a few operations. Arrival order is kept, so FIFO among ties is free.</li>
-        <li><b>Dequeue</b>: scan everything for the maximum (proportional to n). Use strict <code>&gt;</code> so the earliest of equal priorities wins.</li>
-        <li>The list version unlinks with <code>max_prev</code>/<code>max_cur</code>, fixing front and rear at the boundaries. The array version shifts left to close the gap.</li>
+        <li><b>Enqueue</b>: add at the rear or end, a few operations.</li>
+        <li>Arrival order is kept, so FIFO among ties is free.</li>
+        <li><b>Dequeue</b>: scan everything for the maximum (proportional to n).</li>
+        <li>Use strict <code>&gt;</code> so the earliest of equal priorities wins.</li>
+        <li>The list version unlinks with <code>max_prev</code>/<code>max_cur</code>, fixing front and rear at the boundaries.</li>
+        <li>The array version shifts left to close the gap.</li>
         <li>The list isn't broken for being messy: order is enforced at removal time.</li>
       </ul>
     </div>
@@ -600,8 +645,9 @@ push(&amp;stack, ch);
       <ul>
         <li><b>Enqueue</b> finds the spot (proportional to n). <b>Dequeue</b> takes from one end in a few operations.</li>
         <li>Ordered list: highest at the <b>front</b>. Walk while <code>cur priority &gt;= new</code>, so the new job goes <b>after</b> its equals.</li>
-        <li>Ordered array: highest at the <b>end</b>, so dequeue is <code>key[--n]</code> with no shifting. Shift right while <code>&gt;=</code>, so the new job lands <b>left</b> of its equals.</li>
-        <li>The <code>&gt;=</code> is what keeps ties FIFO. With <code>&gt;</code>, ties would come out LIFO.</li>
+        <li>Ordered array: highest at the <b>end</b>, so dequeue is <code>key[--n]</code> with no shifting.</li>
+        <li>Shift right while <code>&gt;=</code>, so the new job lands <b>left</b> of its equals.</li>
+        <li>The <code>&gt;=</code> is what keeps ties FIFO. With <code>&gt;</code>, ties would come out LIFO (last in, first out).</li>
         <li>A heap makes both operations proportional to log₂ n (later in the course).</li>
       </ul>
     </div>
@@ -609,11 +655,13 @@ push(&amp;stack, ch);
       <h5>Trees</h5>
       <p class="when">Tree</p>
       <ul>
-        <li>Non-linear, for one-to-many relationships. A tree is empty, or a root plus subtrees.</li>
+        <li>Non-linear, for one-to-many relationships.</li>
+        <li>A tree is empty, or a root plus subtrees.</li>
         <li>Terms: root, parent, child, sibling, leaf (external), internal, edge, path, ancestor, descendant, subtree.</li>
         <li><b>Degree</b> of a node is its number of children; of a tree, the maximum over nodes. <b>Depth</b> is edges from the root (root = 0). <b>Height</b> is the longest path down to a leaf (leaf = 0).</li>
         <li>Acyclic and connected, with <b>n − 1 edges</b>: add one and you get a cycle, remove one and you get a forest.</li>
-        <li>A forest is disjoint trees; removing the root yields one. In an ordered tree, the order of children matters.</li>
+        <li>A forest is disjoint trees; removing the root yields one.</li>
+        <li>In an ordered tree, the order of children matters.</li>
       </ul>
     </div>
     <div class="card">
@@ -621,18 +669,23 @@ push(&amp;stack, ch);
       <p class="when">Tree</p>
       <ul>
         <li>At most two children, distinguished as <b>left</b> and <b>right</b>. The definition is recursive, so the functions are too.</li>
-        <li><b>Inorder</b>: left, root, right. The notes' example gives D B E A C F.</li>
+        <li><b>Inorder</b>: left, root, right.</li>
+        <li>The notes' example gives D B E A C F.</li>
         <li>Any tree becomes binary with <b>first child → left, next sibling → right</b>.</li>
-        <li>In a <b>BST</b>, smaller keys go left and the rest right, so a new node always lands as a leaf. The recursive insert <b>returns the subtree root</b>, which the caller assigns.</li>
-        <li><code>tree_t</code> wraps the root; each tree function calls a static recursive function on nodes. Deinit frees both subtrees before the root.</li>
+        <li>In a <b>BST</b>, smaller keys go left and the rest right, so a new node always lands as a leaf.</li>
+        <li>The recursive insert <b>returns the subtree root</b>, which the caller assigns.</li>
+        <li><code>tree_t</code> wraps the root; each tree function calls a static recursive function on nodes.</li>
+        <li>Deinit frees both subtrees before the root.</li>
       </ul>
     </div>
     <div class="card">
       <h5>Deque and composition</h5>
       <p class="when">Deque</p>
       <ul>
-        <li>Double-ended queue (pronounced "deck"): add and remove at <b>both</b> ends. A DLL keeps all four operations cheap.</li>
-        <li>Don't edit a working structure; <b>extend</b> it. C has no inheritance, so use <b>composition</b>: a stack <i>contains</i> a <code>dll_t</code> and delegates each call.</li>
+        <li>Double-ended queue (pronounced "deck"): add and remove at <b>both</b> ends.</li>
+        <li>A DLL keeps all four operations cheap.</li>
+        <li>Don't edit a working structure; <b>extend</b> it.</li>
+        <li>C has no inheritance, so use <b>composition</b>: a stack <i>contains</i> a <code>dll_t</code> and delegates each call.</li>
         <li>In C++, stack and queue are adaptors built this way on top of deque, list or vector.</li>
         <li>High cohesion, low coupling: the container never looks inside its component.</li>
       </ul>

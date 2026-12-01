@@ -2,180 +2,180 @@
 #! src: Question bank | MFAD_Unit1_QB.pdf | questions copied unmodified; answers and explanations as given in the file
 
 ## Systems of Linear Equations & Row Picture
-? Solve by the row approach: 2x − 3y = 1 and x + 3y = −2. Then describe how the row picture changes if the right-hand side of the second equation is changed. {easy QB}
+? Solve by the row approach: \(2x - 3y = 1\) and \(x + 3y = -2\). Then describe how the row picture changes if the right-hand side of the second equation is changed. {easy QB}
 
 ? For two equations in two unknowns, describe the row-picture interpretation of (i) one solution, (ii) no solution, and (iii) infinitely many solutions. {easy QB}
 
-? Represent x+y=4 and 2x+2y=8 as an augmented matrix and interpret the corresponding lines. {easy QB}
+? Represent \(x + y = 4\) and \(2x + 2y = 8\) as an augmented matrix and interpret the corresponding lines. {easy QB}
 
-? Given 3x−y=5 and 6x−2y=10, determine whether the equations represent the same line, parallel lines, or intersecting lines. {easy QB}
+? Given \(3x - y = 5\) and \(6x - 2y = 10\), determine whether the equations represent the same line, parallel lines, or intersecting lines. {easy QB}
 
-? Explain geometrically what it means for three planes in R³ to have a common point of intersection. {easy QB}
+? Explain geometrically what it means for three planes in \(\R^3\) to have a common point of intersection. {easy QB}
 
 ## Gaussian Elimination, REF & Consistency
-? Use Gaussian elimination to solve x−2y−3z=0, y+z=−8, and −x+y+2z=3. {easy QB}
+? Use Gaussian elimination to solve \(x - 2y - 3z = 0\), \(y + z = -8\), and \(-x + y + 2z = 3\). {easy QB}
 
-? Reduce the augmented matrix of x+y=3, 2x−y=0 to row-echelon form and identify the pivots. {easy QB}
+? Reduce the augmented matrix of \(x + y = 3,\ 2x - y = 0\) to row-echelon form and identify the pivots. {easy QB}
 
-? Use elimination to determine whether x+2y=4 and 2x+4y=9 are consistent. {easy QB}
+? Use elimination to determine whether \(x + 2y = 4\) and \(2x + 4y = 9\) are consistent. {easy QB}
 
 ? State the three elementary row operations and explain why they preserve the solution set. {easy QB}
 
 ? After Gaussian elimination gives an upper-triangular system, explain how back-substitution obtains the unknowns. {easy QB}
 
 ## Rank, Pivots & Consistency of Systems
-? For an m×n matrix A, state the relationship among rank, number of columns, and nullity. {easy QB}
+? For an \(m \times n\) matrix \(A\), state the relationship among rank, number of columns, and nullity. {easy QB}
 
-? For a 3×5 matrix of rank 3, determine the number of free variables in Ax=b when the system is consistent. {easy QB}
+? For a \(3 \times 5\) matrix of rank 3, determine the number of free variables in \(Ax = b\) when the system is consistent. {easy QB}
 
-? Given an augmented row [0 0 0 ∣ 5], state what it tells you about consistency. {easy QB}
+? Given an augmented row \(\left[\begin{array}{ccc|c}0&0&0&5\end{array}\right]\), state what it tells you about consistency. {easy QB}
 
-? Given a 4×6 matrix with rank 4, determine the nullity. {easy QB}
+? Given a \(4 \times 6\) matrix with rank 4, determine the nullity. {easy QB}
 
 ? Explain what a pivot column tells you about the corresponding column of a matrix. {easy QB}
 
 ## LU / LDU Decomposition
-? State the shapes and diagonal property of L and U in A=LU. {easy QB}
+? State the shapes and diagonal property of \(L\) and \(U\) in \(A = LU\). {easy QB}
 
 ? In LU factorization without row exchanges, explain what entries below the diagonal of L represent. {easy QB}
 
-? For A=LDU, identify the role of D and explain how it relates to pivots. {easy QB}
+? For \(A = LDU\), identify the role of \(D\) and explain how it relates to pivots. {easy QB}
 
-? Write the general lower-triangular and upper-triangular forms of 3×3 matrices L and U used in LU factorization. {easy QB}
+? Write the general lower-triangular and upper-triangular forms of \(3 \times 3\) matrices \(L\) and \(U\) used in LU factorization. {easy QB}
 
 ? State a condition on the pivots under which an ordinary LU factorization without row exchanges can be formed. {easy QB}
 
 ## Gauss–Jordan Inverse
-? Describe the augmented-matrix setup [A∣I] used by Gauss–Jordan to find AT. {easy QB}
+? Describe the augmented-matrix setup \([A \mid I]\) used by Gauss–Jordan to find \(A^{-1}\). {easy QB}
 
-? If [A∣I] reduces to [I∣B], state the relationship between B and A. {easy QB}
+? If \([A \mid I]\) reduces to \([I \mid B]\), state the relationship between \(B\) and \(A\). {easy QB}
 
 ? Explain why a square matrix whose RREF is not I does not have an inverse. {easy QB}
 
-? Use Gauss–Jordan elimination to find the inverse of [[1,2],[3,4]]. {easy QB}
+? Use Gauss–Jordan elimination to find the inverse of \(\begin{bmatrix}1&2\\3&4\end{bmatrix}\). {easy QB}
 
 ## Vector Spaces & Subspaces
 ? Define a vector space and give the closure properties required for a subset to be a subspace. {easy QB}
 
-? Determine whether W={(x,y):x=2y} is a subspace of R² and justify. {easy QB}
+? Determine whether \(W = \{(x,y) : x = 2y\}\) is a subspace of \(\R^2\) and justify. {easy QB}
 
-? Define the null space N(A) of an m×n matrix A. {easy QB}
+? Define the null space \(N(A)\) of an \(m \times n\) matrix \(A\). {easy QB}
 
 ## Four Fundamental Subspaces
-? Name the four fundamental subspaces of an m×n matrix A. {easy QB}
+? Name the four fundamental subspaces of an \(m \times n\) matrix \(A\). {easy QB}
 
 ? State the ambient space of the column space C(A) and row space C(AT). {easy QB}
 
-? State the dimensions of C(A), C(AT), N(A), and N(A T) when rank(A)=r for an m×n matrix. {easy QB}
+? State the dimensions of \(C(A)\), \(C(A^T)\), \(N(A)\), and \(N(A^T)\) when \(\operatorname{rank}(A) = r\) for an \(m \times n\) matrix. {easy QB}
 
 ? Explain why C(A) and N(AT) are subspaces of the same Euclidean space. {easy QB}
 
 ## Linear Independence, Basis & Dimension
-? Determine whether (1,3,2) and (2,6,4) are linearly independent. {easy QB}
+? Determine whether \((1,3,2)\) and \((2,6,4)\) are linearly independent. {easy QB}
 
 ? State the definition of a basis of a vector space. {easy QB}
 
-? For three vectors in R², explain whether they can be linearly independent. {easy QB}
+? For three vectors in \(\R^2\), explain whether they can be linearly independent. {easy QB}
 
-? If a subspace of R4 has dimension 4, identify the subspace. {easy QB}
+? If a subspace of \(\R^4\) has dimension 4, identify the subspace. {easy QB}
 
 ## Linear Transformations, Kernel & Range
-? For T(x,y,z)=(5x−3y+z,4y+2z,5x+3y), write its standard matrix. {easy QB}
+? For \(T(x,y,z) = (5x - 3y + z,\ 4y + 2z,\ 5x + 3y)\), write its standard matrix. {easy QB}
 
-? For T(x,y,z)=(2x+3y,3y−z), compute T(0,1,−1). {easy QB}
+? For \(T(x,y,z) = (2x + 3y,\ 3y - z)\), compute \(T(0,1,-1)\). {easy QB}
 
-? For a linear transformation T, explain how columns of its standard matrix are obtained from T(e1),T(e2),…. {easy QB}
+? For a linear transformation \(T\), explain how columns of its standard matrix are obtained from \(T(e_1), T(e_2), \dots\). {easy QB}
 
-? For T:R³→R², explain the meaning of kernel and range. {easy QB}
+? For \(T: \R^3 \to \R^2\), explain the meaning of kernel and range. {easy QB}
 
 ## Systems of Linear Equations & Row Picture
-? Solve the 4-variable system by Gaussian elimination and back-substitution: x+y+z+w=4, 2x+3y+z+2w=9, x+2y+2z+w=7, and 3x+4y+3z+3w=13. {medium QB}
+? Solve the 4-variable system by Gaussian elimination and back-substitution: \(x + y + z + w = 4\), \(2x + 3y + z + 2w = 9\), \(x + 2y + 2z + w = 7\), and \(3x + 4y + 3z + 3w = 13\). {medium QB}
 
-? For three planes represented by Ax=b, explain how row reduction distinguishes a unique intersection, no common intersection, and infinitely many common points. {medium QB}
+? For three planes represented by \(Ax = b\), explain how row reduction distinguishes a unique intersection, no common intersection, and infinitely many common points. {medium QB}
 
-? Consider x+y+z=2, x+2y+3z=1, and y+2z=0. Use elimination to identify the consistency condition. {medium QB}
+? Consider \(x + y + z = 2\), \(x + 2y + 3z = 1\), and \(y + 2z = 0\). Use elimination to identify the consistency condition. {medium QB}
 
 ? A system has one equation replaced by a modified right-hand side. Explain how the row picture and augmented matrix can be used to decide whether the new system remains consistent. {medium QB}
 
 ? For a system with fewer independent equations than unknowns, explain why infinitely many solutions can occur when the system is consistent. {medium QB}
 
 ## Gaussian Elimination, REF & Consistency
-? Apply Gaussian elimination to 2x−3y+4z=7, x−y+2z=10, and 8x−11y+16z=41. Decide consistency and solve if possible. {medium QB}
+? Apply Gaussian elimination to \(2x - 3y + 4z = 7\), \(x - y + 2z = 10\), and \(8x - 11y + 16z = 41\). Decide consistency and solve if possible. {medium QB}
 
 ? For a parameterized system, determine parameter values for which a pivot disappears and the solution changes from unique to non-unique. {medium QB}
 
-? Use row reduction to determine whether b belongs to the column space of A for a given augmented matrix [A∣b]. {medium QB}
+? Use row reduction to determine whether \(b\) belongs to the column space of \(A\) for a given augmented matrix \([A \mid b]\). {medium QB}
 
-? A reduced system contains the row 0=0. Explain its effect on the number of solutions. {medium QB}
+? A reduced system contains the row \(0 = 0\). Explain its effect on the number of solutions. {medium QB}
 
-? A reduced system contains the row 0=1. Explain why this makes the system inconsistent. {medium QB}
+? A reduced system contains the row \(0 = 1\). Explain why this makes the system inconsistent. {medium QB}
 
 ## Rank, Pivots & Consistency of Systems
-? A matrix A has 5 columns and rank 3. Determine dim N(A) and explain the number of free variables in Ax=0. {medium QB}
+? A matrix \(A\) has 5 columns and rank 3. Determine \(\dim N(A)\) and explain the number of free variables in \(Ax = 0\). {medium QB}
 
 ? For a matrix with rank r, explain how pivot columns of A and pivot columns of an echelon form are related. {medium QB}
 
-? Determine whether a consistent 4×4 system with rank 3 can have a unique solution. {medium QB}
+? Determine whether a consistent \(4 \times 4\) system with rank 3 can have a unique solution. {medium QB}
 
-? Given a 3×5 matrix with four nonzero rows after elimination, explain why rank cannot exceed 3. {medium QB}
+? Given a \(3 \times 5\) matrix with four nonzero rows after elimination, explain why rank cannot exceed 3. {medium QB}
 
-? For Ax=b, explain the equivalence between consistency and b belonging to C(A). {medium QB}
+? For \(Ax = b\), explain the equivalence between consistency and \(b\) belonging to \(C(A)\). {medium QB}
 
 ## LU / LDU Decomposition
-? Compute L and U for A=[[a,a,a,a],[a,b,b,b],[a,b,c,c],[a,b,c,d]] and state conditions on a,b,c,d for four pivots. {medium QB}
+? Compute \(L\) and \(U\) for \(A = \begin{bmatrix}a&a&a&a\\a&b&b&b\\a&b&c&c\\a&b&c&d\end{bmatrix}\) and state conditions on \(a, b, c, d\) for four pivots. {medium QB}
 
-? Compute L and U for A=[[6,7,9,8],[8,7,9,5],[4,3,3,1],[2,1,1,0]] and use the factorization to determine rank. {medium QB}
+? Compute \(L\) and \(U\) for \(A = \begin{bmatrix}6&7&9&8\\8&7&9&5\\4&3&3&1\\2&1&1&0\end{bmatrix}\) and use the factorization to determine rank. {medium QB}
 
-? Find L and U for A=[[2,4,1,5,2],[4,5,3,8,1],[2,5,4,1,8],[6,6,7,3,1]] and determine rank. {medium QB}
+? Find \(L\) and \(U\) for \(A = \begin{bmatrix}2&4&1&5&2\\4&5&3&8&1\\2&5&4&1&8\\6&6&7&3&1\end{bmatrix}\) and determine rank. {medium QB}
 
-? Explain how a row interchange affects standard LU factorization and state the form PA=LU. {medium QB}
+? Explain how a row interchange affects standard LU factorization and state the form \(PA = LU\). {medium QB}
 
-? Given an LU factorization, explain how Ax=b can be solved using two triangular systems. {medium QB}
+? Given an LU factorization, explain how \(Ax = b\) can be solved using two triangular systems. {medium QB}
 
 ## Gauss–Jordan Inverse
-? Use Gauss–Jordan elimination to invert A=[[2,1,0],[−1,2,−1],[0,−1,2]]. {medium QB}
+? Use Gauss–Jordan elimination to invert \(A = \begin{bmatrix}2&1&0\\-1&2&-1\\0&-1&2\end{bmatrix}\). {medium QB}
 
-? Use Gauss–Jordan elimination to invert a nonsingular 3×3 matrix with integer entries and verify AA T=I. {medium QB}
+? Use Gauss–Jordan elimination to invert a nonsingular \(3 \times 3\) matrix with integer entries and verify \(AA^{-1} = I\). {medium QB}
 
-? Explain how a zero row appearing in the left half of [A∣I] prevents A from being invertible. {medium QB}
+? Explain how a zero row appearing in the left half of \([A \mid I]\) prevents \(A\) from being invertible. {medium QB}
 
-? Given ATB=I, determine B in terms of A. {medium QB}
+? Given \(A^{-1}B = I\), determine \(B\) in terms of \(A\). {medium QB}
 
 ## Vector Spaces & Subspaces
-? Let W={(x,y,z):x−2y+3z=0}. Find a basis and dimension of W. {medium QB}
+? Let \(W = \{(x,y,z) : x - 2y + 3z = 0\}\). Find a basis and dimension of \(W\). {medium QB}
 
-? Find a basis for the intersection of x−2y+3z=0 with the xy-plane. {medium QB}
+? Find a basis for the intersection of \(x - 2y + 3z = 0\) with the \(xy\)-plane. {medium QB}
 
-? Construct a matrix whose row space has basis (1,0,1) and (1,2,0), and explain why these vectors cannot simultaneously be a basis for its row space and null space. {medium QB}
+? Construct a matrix whose row space has basis \((1,0,1)\) and \((1,2,0)\), and explain why these vectors cannot simultaneously be a basis for its row space and null space. {medium QB}
 
-? For A=[[2,3,5,2],[2,5,7,6],[2,4,6,4]], find a basis for C(A) and N(A). {medium QB}
+? For \(A = \begin{bmatrix}2&3&5&2\\2&5&7&6\\2&4&6&4\end{bmatrix}\), find a basis for \(C(A)\) and \(N(A)\). {medium QB}
 
 ## Four Fundamental Subspaces
-? For A=[[2,3,5,2],[2,5,7,6],[2,4,6,4]], determine dim C(A), dim N(A), dim C(A), and dim N(A). {medium QB}
+? For \(A = \begin{bmatrix}2&3&5&2\\2&5&7&6\\2&4&6&4\end{bmatrix}\), determine \(\dim C(A)\), \(\dim N(A)\), \(\dim C(A^T)\), and \(\dim N(A^T)\). {medium QB}
 
-? For a matrix whose column space is spanned by (0,1,1),(1,2,3),(4,5,6),(7,8,9), find the dimension of its left null space. {medium QB}
+? For a matrix whose column space is spanned by \((0,1,1), (1,2,3), (4,5,6), (7,8,9)\), find the dimension of its left null space. {medium QB}
 
 ? Explain why row space C(A) and null space N(A) are orthogonal complements in R. {medium QB}
 
 ? Explain why column space C(A) and left null space N(A) are orthogonal complements in R. {medium QB}
 
 ## Linear Independence, Basis & Dimension
-? Decide whether (1,1,0,0),(1,0,1,0),(0,0,1,1),(0,1,0,1) are linearly independent and determine the dimension of their span. {medium QB}
+? Decide whether \((1,1,0,0), (1,0,1,0), (0,0,1,1), (0,1,0,1)\) are linearly independent and determine the dimension of their span. {medium QB}
 
-? If a,b,c are linearly independent, analyze whether a−b,b−c,c−a are linearly independent. {medium QB}
+? If \(a, b, c\) are linearly independent, analyze whether \(a - b,\ b - c,\ c - a\) are linearly independent. {medium QB}
 
-? For A=[[1,2,4],[2,6,8],[a,b,c]], determine conditions on a and b for rank 3, rank 2, and rank 1. {medium QB}
+? For \(A = \begin{bmatrix}1&2&4\\2&6&8\\a&b&c\end{bmatrix}\), determine conditions on \(a\) and \(b\) for rank 3, rank 2, and rank 1. {medium QB}
 
 ? If a set spans a vector space and is linearly independent, state what can be concluded about the set. {medium QB}
 
 ## Linear Transformations, Kernel & Range
-? Find the standard matrix of T(x,y,z)=(2x+3y,3y−z) and compute T(1,−1,2). {medium QB}
+? Find the standard matrix of \(T(x,y,z) = (2x + 3y,\ 3y - z)\) and compute \(T(1,-1,2)\). {medium QB}
 
-? For reflection T(x,y)=(y,x), find the standard matrix and T(3,4). {medium QB}
+? For reflection \(T(x,y) = (y,x)\), find the standard matrix and \(T(3,4)\). {medium QB}
 
-? For L:R³→R² defined by L(x1,x2,x3)=(−x1+x2+x3,x2+x3), find L(e1), L(e2), L(e3), and express L(x) using them. {medium QB}
+? For \(L: \R^3 \to \R^2\) defined by \(L(x_1,x_2,x_3) = (-x_1 + x_2 + x_3,\ x_2 + x_3)\), find \(L(e_1), L(e_2), L(e_3)\), and express \(L(x)\) using them. {medium QB}
 
-? Given L(1,0,1)=(−1,1,0,2), L(0,1,1)=(0,6,−2,0), and L(−1,1,1)=(4,−2,1,0), determine L(1,2,−1). {medium QB}
+? Given \(L(1,0,1) = (-1,1,0,2)\), \(L(0,1,1) = (0,6,-2,0)\), and \(L(-1,1,1) = (4,-2,1,0)\), determine \(L(1,2,-1)\). {medium QB}
 
 ## Systems of Linear Equations & Row Picture
 ? For a parameterized right-hand side b(t), determine all t for which three planes have a common point. {hard QB}
@@ -187,7 +187,7 @@
 ## Gaussian Elimination, REF & Consistency
 ? For a parameterized coefficient matrix, find parameter values that create a zero pivot and classify the resulting system. {hard QB}
 
-? Use elimination on a symbolic augmented matrix to derive the exact condition on b1,b2,b3,b4 for consistency. {hard QB}
+? Use elimination on a symbolic augmented matrix to derive the exact condition on \(b_1, b_2, b_3, b_4\) for consistency. {hard QB}
 
 ? Given a row-reduced augmented matrix with two free variables, write the complete solution in parametric- vector form. {hard QB}
 
@@ -196,72 +196,72 @@
 ? Construct a consistent system whose coefficient matrix has rank 2 and four unknowns, and state its solution dimension. {hard QB}
 
 ## Rank, Pivots & Consistency of Systems
-? For an m×n matrix of rank r, prove using rank-nullity that dim N(A)=n−r and dim N(AT)=m−r. {hard QB}
+? For an \(m \times n\) matrix of rank \(r\), prove using rank-nullity that \(\dim N(A) = n - r\) and \(\dim N(A^T) = m - r\). {hard QB}
 
 ? Given a matrix with three pivot columns, determine bases for C(A) from the original matrix and for its row space from an echelon form. {hard QB}
 
-? If C(A) is a plane in R³ and A has three columns, determine rank and nullity and describe the special solutions. {hard QB}
+? If \(C(A)\) is a plane in \(\R^3\) and \(A\) has three columns, determine rank and nullity and describe the special solutions. {hard QB}
 
-? If A is 3×4 and rank(A)=2, determine dimensions of all four fundamental subspaces. {hard QB}
+? If \(A\) is \(3 \times 4\) and \(\operatorname{rank}(A) = 2\), determine dimensions of all four fundamental subspaces. {hard QB}
 
-? A vector b is known not to be in C(A). Explain how Ax=b appears after row reduction. {hard QB}
+? A vector \(b\) is known not to be in \(C(A)\). Explain how \(Ax = b\) appears after row reduction. {hard QB}
 
 ## LU / LDU Decomposition
-? For A=[[a,a,a,a],[a,b,b,b],[a,b,c,c],[a,b,c,d]], derive L and U and identify exactly which expressions must be nonzero for four pivots. {hard QB}
+? For \(A = \begin{bmatrix}a&a&a&a\\a&b&b&b\\a&b&c&c\\a&b&c&d\end{bmatrix}\), derive \(L\) and \(U\) and identify exactly which expressions must be nonzero for four pivots. {hard QB}
 
-? Given A=LU, show how columns of L encode elimination multipliers and explain how D separates pivot scaling in A=LDU. {hard QB}
+? Given \(A = LU\), show how columns of \(L\) encode elimination multipliers and explain how \(D\) separates pivot scaling in \(A = LDU\). {hard QB}
 
-? For a matrix requiring row interchanges, explain why PA=LU is used and how P records swaps. {hard QB}
+? For a matrix requiring row interchanges, explain why \(PA = LU\) is used and how \(P\) records swaps. {hard QB}
 
-? Given L and U for a matrix, compute det(A) from diagonal entries and explain the role of a permutation matrix. {hard QB}
+? Given \(L\) and \(U\) for a matrix, compute \(\det(A)\) from diagonal entries and explain the role of a permutation matrix. {hard QB}
 
 ? Compare LU and LDU factorizations and state when separating pivots into D is useful. {hard QB}
 
 ## Gauss–Jordan Inverse
-? Carry out a complete Gauss–Jordan inversion of a 3×3 matrix and verify the result by multiplication. {hard QB}
+? Carry out a complete Gauss–Jordan inversion of a \(3 \times 3\) matrix and verify the result by multiplication. {hard QB}
 
-? Given the reduced form of [A∣I], determine whether A is invertible and extract A T when it exists. {hard QB}
+? Given the reduced form of \([A \mid I]\), determine whether \(A\) is invertible and extract \(A^{-1}\) when it exists. {hard QB}
 
-? Explain the equivalence, for an n×n matrix, among invertibility, n pivots, RREF(A)=I, and trivial null space. {hard QB}
+? Explain the equivalence, for an \(n \times n\) matrix, among invertibility, \(n\) pivots, \(\operatorname{RREF}(A) = I\), and trivial null space. {hard QB}
 
-? Use systems Ax1=e1 and Ax2=e2 to construct the first two columns of AT. {hard QB}
+? Use systems \(Ax_1 = e_1\) and \(Ax_2 = e_2\) to construct the first two columns of \(A^{-1}\). {hard QB}
 
 ## Vector Spaces & Subspaces
 ? Construct a nontrivial subspace of R defined by a homogeneous linear equation, then find a basis and dimension. {hard QB}
 
-? Given two spanning vectors for a subspace of R2, determine a basis for its orthogonal complement using homogeneous equations. {hard QB}
+? Given two spanning vectors for a subspace of \(\R^2\), determine a basis for its orthogonal complement using homogeneous equations. {hard QB}
 
-? Explain why the space of vectors in R3 whose components add to zero is a subspace and find its dimension. {hard QB}
+? Explain why the space of vectors in \(\R^3\) whose components add to zero is a subspace and find its dimension. {hard QB}
 
-? Explain why the space of vectors in R1 whose components are all equal is one-dimensional and give a basis. {hard QB}
+? Explain why the space of vectors in \(\R^1\) whose components are all equal is one-dimensional and give a basis. {hard QB}
 
-? Find a basis and dimension for the vector space of all symmetric 2×2 matrices. {hard QB}
+? Find a basis and dimension for the vector space of all symmetric \(2 \times 2\) matrices. {hard QB}
 
 ## Four Fundamental Subspaces
-? For A=[[1,1,2,2,3],[2,1,2,1,3],[0,3,1,2,6]], find all four fundamental subspaces, their dimensions, and bases. {hard QB}
+? For \(A = \begin{bmatrix}1&1&2&2&3\\2&1&2&1&3\\0&3&1&2&6\end{bmatrix}\), find all four fundamental subspaces, their dimensions, and bases. {hard QB}
 
-? For C(A) spanned by (0,1,1),(1,2,3),(4,5,6),(7,8,9), find a basis for the left null space and test whether b=(4,−2,2) belongs to it. {hard QB}
+? For \(C(A)\) spanned by \((0,1,1), (1,2,3), (4,5,6), (7,8,9)\), find a basis for the left null space and test whether \(b = (4,-2,2)\) belongs to it. {hard QB}
 
-? Construct A whose column space is {(b−c,2b+c+d,5c−4d,d) where b,c,d∈R}; then find bases for N(A) and N(AT). {hard QB}
+? Construct \(A\) whose column space is \(\{(b - c,\ 2b + c + d,\ 5c - 4d,\ d) : b, c, d \in \R\}\); then find bases for \(N(A)\) and \(N(A^T)\). {hard QB}
 
-? If row space is spanned by (2,4,6,4),(2,5,7,6),(2,3,5,c), determine c for which C(A) is a plane in R³ or all of R³, and find special solutions in the plane case. {hard QB}
+? If row space is spanned by \((2,4,6,4), (2,5,7,6), (2,3,5,c)\), determine \(c\) for which \(C(A)\) is a plane in \(\R^3\) or all of \(\R^3\), and find special solutions in the plane case. {hard QB}
 
 ## Linear Independence, Basis & Dimension
-? For u=(2,1,0), v=(1,−1,2), w=(0,3,−4), derive the condition on (a,b,c) for membership in their span and decide whether they span R³. {hard QB}
+? For \(u = (2,1,0)\), \(v = (1,-1,2)\), \(w = (0,3,-4)\), derive the condition on \((a,b,c)\) for membership in their span and decide whether they span \(\R^3\). {hard QB}
 
-? For A=[[1,2,4],[2,6,8],[a,b,c]], determine a,b for rank 3, rank 2, and rank 1, and find a basis for N(A) in the rank-2 case with a=22. {hard QB}
+? For \(A = \begin{bmatrix}1&2&4\\2&6&8\\a&b&c\end{bmatrix}\), determine \(a, b\) for rank 3, rank 2, and rank 1, and find a basis for \(N(A)\) in the rank-2 case with \(a = 22\). {hard QB}
 
-? Given four vectors in R2, determine whether they form a basis by constructing the matrix with those vectors as columns and analyzing rank. {hard QB}
+? Given four vectors in \(\R^2\), determine whether they form a basis by constructing the matrix with those vectors as columns and analyzing rank. {hard QB}
 
 ? A set of vectors spans a two-dimensional subspace. Determine a basis and explain how linear dependence identifies redundant vectors. {hard QB}
 
 ## Linear Transformations, Kernel & Range
 ? Define a linear transformation. State the necessary and sufficient conditions for a mapping L:V→W to be a linear transformation. Explain the kernel and range of a linear transformation. {hard QB}
 
-? For L:R³→R specified on three vectors, determine L(1,2,−1) by expressing the vector as a linear combination of the given vectors. {hard QB}
+? For \(L: \R^3 \to \R\) specified on three vectors, determine \(L(1,2,-1)\) by expressing the vector as a linear combination of the given vectors. {hard QB}
 
-? For T:R³→R³ defined by T(x,y,z)=(x−y+z,x+y+2z,x+y+3z), find bases and dimensions of its range and kernel. {hard QB}
+? For \(T: \R^3 \to \R^3\) defined by \(T(x,y,z) = (x - y + z,\ x + y + 2z,\ x + y + 3z)\), find bases and dimensions of its range and kernel. {hard QB}
 
-? Determine kernel and range of T([x,y,z])=[x+2y−z,y+z,x+y−2z]■ and give their dimensions. {hard QB}
+? Determine kernel and range of \(T([x,y,z]^T) = [x + 2y - z,\ y + z,\ x + y - 2z]^T\) and give their dimensions. {hard QB}
 
-? Let L:M2x2→M2x2 be L(X)=BX. Find the matrix representation of L with respect to the standard basis and explain how each basis matrix is mapped. {hard QB}
+? Let \(L: M_{2\times2} \to M_{2\times2}\) be \(L(X) = BX\). Find the matrix representation of \(L\) with respect to the standard basis and explain how each basis matrix is mapped. {hard QB}

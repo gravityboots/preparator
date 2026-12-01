@@ -24,7 +24,7 @@ SE (CIE self-evaluation quizzes from the course website), SP (sample question pa
 """
 import re, os, json, hashlib, fnmatch, html, glob
 from bs4 import BeautifulSoup
-from dsl import fmt, esc
+from dsl import fmt, esc, tex
 
 DIFF = {'easy': 'e', 'medium': 'm', 'hard': 'h', 'e': 'e', 'm': 'm', 'h': 'h'}
 
@@ -81,12 +81,16 @@ def parse(path, unit, src):
     def flush():
         nonlocal cur
         if cur:
+            close_apre()
             if cur['code']: cur['c'] = '\n'.join(cur['code'])
-            if cur['apre']: cur['ans_parts'].append('<pre class="m">%s</pre>' % esc('\n'.join(cur['apre'])))
             qs.append(cur)
         cur = None
     def close_apre():
         if cur and cur['apre']: cur['ans_parts'].append('<pre class="m">%s</pre>' % esc('\n'.join(cur['apre']))); cur['apre'] = []
+        if cur and cur['tx']:
+            t = tex(cur['tx']); cur['tx'] = []
+            if cur['seen_ans']: cur['ans_parts'].append(t)
+            else: cur['q'] += t
     for n, ln in enumerate(lines, 1):
         if ln.startswith('#! src:'):
             flush(); p = [x.strip() for x in ln[7:].split('|')]
@@ -100,10 +104,14 @@ def parse(path, unit, src):
             continue
         if ln.startswith('? '):
             flush(); text, md = meta(ln[2:])
-            cur = dict(unit=unit, topic=topic, q=fmt(text.strip()), code=[], o=[], a=None, e='', ans_parts=[], apre=[], img=[], seen_ans=False, src=sl, **md)
+            cur = dict(unit=unit, topic=topic, q=fmt(text.strip()), code=[], o=[], a=None, e='', ans_parts=[], apre=[], tx=[], img=[], seen_ans=False, src=sl, **md)
             continue
         if cur is None: raise SystemExit('%s:%d: line outside a question: %s' % (path, n, ln))
+        if ln.startswith('$ ') or ln == '$':
+            if cur['apre']: close_apre()
+            cur['tx'].append(ln[2:]); continue
         if ln.startswith('    '):
+            if cur['tx']: close_apre()
             (cur['apre'] if cur['seen_ans'] else cur['code']).append(ln[4:]); continue
         close_apre()
         if ln.startswith('+ '): cur['q'] += '<br>' + fmt(ln[2:]); continue
@@ -119,7 +127,7 @@ def parse(path, unit, src):
     flush()
     for q in qs:
         if 'ans_parts' in q: q['ans'] = ''.join(q.pop('ans_parts'))
-        for k in ('code', 'apre', 'seen_ans'): q.pop(k, None)
+        for k in ('code', 'apre', 'tx', 'seen_ans'): q.pop(k, None)
     return qs
 
 def guess_diff(q):
@@ -129,9 +137,11 @@ def guess_diff(q):
     if q.get('o'): return 'e' if n < 110 else 'm' if n < 260 else 'h'
     return 'e' if n < 80 else 'm' if n < 200 else 'h'
 
-def finish(qs):
+def finish(qs, pins=None):
     """Assign ids, topics index, default difficulty. Every question is kept, so counts match the sources exactly;
-    a repeat of an earlier question gets its own id (hash + occurrence number), the first copy keeps the plain hash."""
+    a repeat of an earlier question gets its own id (hash + occurrence number), the first copy keeps the plain hash.
+    pins = {new id: old id} (content/<subj>/quiz/pins.json, written by tools/pin.py) keeps saved progress across rewordings."""
+    pins = pins or {}
     seen, out, topics, srcs = {}, [], [], []
     for q in qs:
         sl = q.get('src')
@@ -140,6 +150,7 @@ def finish(qs):
         i = qid(re.sub(r'<[^>]+>', ' ', q['q']), [re.sub(r'<[^>]+>', ' ', o) for o in q.get('o', [])])
         k = seen.get(i, 0); seen[i] = k + 1
         if k: i = hashlib.sha1(('%s#%d' % (i, k)).encode()).hexdigest()[:10]
+        i = pins.get(i, i)
         key = (q['unit'], q['topic'], sl['label'])
         if key not in topics: topics.append(key)
         d = dict(id=i, u=q['unit'], t=topics.index(key), q=q['q'])
@@ -164,6 +175,10 @@ def load(subj_dir, books_dir, files):
         m = re.match(r'u(\d)\.', os.path.basename(f))
         qs += parse(f, int(m.group(1)) if m else 1, src)
     return qs
+
+def load_pins(content, sid):
+    p = os.path.join(content, sid, 'quiz', 'pins.json')
+    return json.load(open(p, encoding='utf8')) if os.path.exists(p) else {}
 
 def subject_files(content, sid):
     fs = sorted(glob.glob(os.path.join(content, sid, 'quiz', '*.txt')))

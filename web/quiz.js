@@ -96,6 +96,7 @@ function card(q,i){var h='<article class="qz-q mcq'+(q.hp?' is-hp':'')+'" data-i
     '<div class="qz-self hidden"><span>How did you do?</span><button type="button" class="btn" data-self="r">Got it</button><button type="button" class="btn" data-self="w">Missed it</button></div></div>';
   h+='<div class="qz-rate"><span>Rate difficulty</span>'+['e','m','h'].map(function(d){return '<button type="button" data-rate="'+d+'" class="'+(st.rt[q.id]===d?'on':'')+'">'+DN[d]+'</button>'}).join('')+'</div>';
   return h+'</article>'}
+function M(el){if(window.mathify)mathify(el)}
 function record(id,ok){var r=st.r[id]||{n:0,c:0};r.n++;if(ok)r.c++;r.l=ok?'r':'w';r.t=Date.now();st.r[id]=r}
 function paint(el){var id=el.dataset.id,q=BY[id],ses=st.cur,a=ses.ans[id],show=!ses.exam||ses.done;
   if(isMcq(q)){var os=$$('.opt',el),ex=$('.exp',el);el.classList.remove('done','right','wrong');os.forEach(function(o){o.classList.remove('is-right','is-wrong','sel')});ex.classList.add('hidden');
@@ -104,7 +105,7 @@ function paint(el){var id=el.dataset.id,q=BY[id],ses=st.cur,a=ses.ans[id],show=!
     el.classList.add('done');if(q.a!==null&&q.a!==undefined){os[q.a].classList.add('is-right');if(a!==q.a&&a>=0)os[a].classList.add('is-wrong');el.classList.add(a===q.a?'right':'wrong')}
     else if(a>=0)os[a].classList.add('sel');
     var v=q.a===null||q.a===undefined?'No key in the source':a===q.a?'Correct':a<0?'Answer '+L[q.a]:'Answer '+L[q.a];
-    ex.innerHTML='<b>'+v+'</b>'+(q.e||'');ex.classList.remove('hidden')}
+    ex.innerHTML='<b>'+v+'</b>'+(q.e||'');M(ex);ex.classList.remove('hidden')}
   else{var ans=$('.qz-ans',el),self=$('.qz-self',el),btn=$('.qz-show',el);el.classList.remove('right','wrong','done');
     var open=a==='shown'||a==='r'||a==='w';btn.hidden=open||(ses.exam&&!ses.done);ans.classList.toggle('hidden',!(open&&show)&&!(ses.exam&&ses.done));
     if(ses.exam&&ses.done){ans.classList.remove('hidden');btn.hidden=true}
@@ -123,7 +124,7 @@ function head(){var ses=st.cur,ids=ses.ids,ans=0,right=0,wr=0,pend=0;
 function renderRun(){var ses=st.cur;if(!ses){run.hidden=true;renderSide();return}run.hidden=false;
   run.innerHTML='<div class="qz-head"></div><div class="qz-list">'+ses.ids.filter(function(id){return BY[id]}).map(function(id,i){return card(BY[id],i)}).join('')+'</div>'+
     (ses.exam&&!ses.done?'<div class="qz-go"><button type="button" class="btn pri" id="qz-submit2">Submit answers</button></div>':'');
-  $$('.qz-q',run).forEach(paint);head()}
+  $$('.qz-q',run).forEach(paint);M($('.qz-list',run));head()}
 run.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var ses=st.cur,el=b.closest('.qz-q');
   if(b.id==='qz-new'){st.cur=null;save();run.hidden=true;renderSide();setup.scrollIntoView({behavior:'smooth'});return}
   if(b.id==='qz-redo'){start(Q.filter(function(q){return wrong(q.id)}).map(function(q){return q.id}),0);return}

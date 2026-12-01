@@ -2,6 +2,6 @@
 #! src: Notes | UE25MA242A_Unit_3_Merged_Notes.pdf | questions copied unmodified; answers follow the notes' worked steps
 
 ## Notes: Maximum likelihood
-? Let X₁, …, Xₙ be a random sample from a population with the Bernoulli(p) distribution. Find the MLE of p. {NT}
-> L(p) = Π p^(xᵢ)(1 − p)^(1 − xᵢ) = p^(Σxᵢ)(1 − p)^(n − Σxᵢ).
-> ln L = (Σxᵢ) ln p + (n − Σxᵢ) ln(1 − p); d/dp = Σxᵢ/p − (n − Σxᵢ)/(1 − p) = 0 gives p̂ = Σxᵢ/n = X̄ (the sample proportion).
+? Let \(X_1, \dots, X_n\) be a random sample from a population with the Bernoulli(\(p\)) distribution. Find the MLE of \(p\). {NT}
+> \(L(p) = \prod p^{x_i}(1 - p)^{1 - x_i} = p^{\sum x_i}(1 - p)^{n - \sum x_i}\).
+> \(\ln L = (\sum x_i)\ln p + (n - \sum x_i)\ln(1 - p)\); \(\frac{d}{dp} = \frac{\sum x_i}{p} - \frac{n - \sum x_i}{1 - p} = 0\) gives \(\hat p = \sum x_i/n = \bar X\) (the sample proportion).

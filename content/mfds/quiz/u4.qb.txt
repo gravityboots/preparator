@@ -2,13 +2,13 @@
 #! src: Question bank | Question_Bank_pdf.pdf | questions copied unmodified; answers and explanations as given in the file
 
 ## Level 1
-? A sample of 50 copper wires had a mean resistance of 1.03 mΩ with a population standard deviation of 0.1 mΩ. Let μ represent the mean resistance of copper wires of this type. {easy QB}
+? A sample of 50 copper wires had a mean resistance of 1.03 mΩ with a population standard deviation of 0.1 mΩ. Let \(\mu\) represent the mean resistance of copper wires of this type. {easy QB}
 + a. State the null and alternative hypotheses for testing whether the mean resistance is greater than 1 mΩ.
 + b. Compute the test statistic.
 + c. Find the P-value.
 + d. State your conclusion at the 5% significance level.
 
-? A certain type of automobile engine emits a mean of 100 mg of oxides of nitrogen (NOx) per second at 100 horsepower. A modification to the engine design has been proposed that may reduce NOx emissions. A sample of 50 modified engines are built and tested. The sample mean NOx emission is 92 mg/s. Assume the population standard deviation is σ = 21 mg/s. {easy QB}
+? A certain type of automobile engine emits a mean of 100 mg of oxides of nitrogen (NOx) per second at 100 horsepower. A modification to the engine design has been proposed that may reduce NOx emissions. A sample of 50 modified engines are built and tested. The sample mean NOx emission is 92 mg/s. Assume the population standard deviation is \(\sigma = 21\) mg/s. {easy QB}
 + a. State the null and alternative hypotheses.
 + b. Compute the test statistic.
 + c. Find the P-value.
@@ -20,7 +20,7 @@
 + c. Find the P-value.
 + d. State your conclusion.
 
-? A sample of 80 employees at a certain firm averaged 4.5 sick days this year. Over the past few years, employees have taken a mean of 5.4 sick days. The population standard deviation is 2.7 days. Let μ represent the mean number of sick days for all employees of the firm. {easy QB}
+? A sample of 80 employees at a certain firm averaged 4.5 sick days this year. Over the past few years, employees have taken a mean of 5.4 sick days. The population standard deviation is 2.7 days. Let \(\mu\) represent the mean number of sick days for all employees of the firm. {easy QB}
 + a. State the null and alternative hypotheses for testing whether the mean number of sick days has decreased.
 + b. Compute the test statistic.
 + c. Find the P-value.
@@ -31,36 +31,36 @@
 + b. Is the result statistically significant at the 1% level? Explain.
 + c. Is the null hypothesis rejected at the 10% level? Explain.
 
-? A test is made of the hypotheses H₀: μ ≤ 10 versus H₁: μ > 10. For each of the following situations, determine whether the decision was correct, a Type I error occurred, or a Type II error occurred. {easy QB}
-+ a. μ = 8, H₀ is rejected.
-+ b. μ = 10, H₀ is not rejected.
-+ c. μ = 14, H₀ is not rejected.
-+ d. μ = 12, H₀ is rejected.
+? A test is made of the hypotheses \(H_0: \mu \le 10\) versus \(H_1: \mu \gt 10\). For each of the following situations, determine whether the decision was correct, a Type I error occurred, or a Type II error occurred. {easy QB}
++ a. \(\mu = 8\), \(H_0\) is rejected.
++ b. \(\mu = 10\), \(H_0\) is not rejected.
++ c. \(\mu = 14\), \(H_0\) is not rejected.
++ d. \(\mu = 12\), \(H_0\) is rejected.
 
-? A vendor claims that no more than 10% of the parts they supply are defective. Let p denote the actual proportion of parts that are defective. A test is made of the hypotheses H₀: p ≤ 0.10 versus H₁: p > 0.10. {easy QB}
-+ a. The claim is true, and H₀ is rejected. What type of error is this?
-+ b. The claim is false, and H₀ is rejected. What type of decision is this?
-+ c. The claim is true, and H₀ is not rejected. What type of decision is this?
-+ d. The claim is false, and H₀ is not rejected. What type of error is this?
+? A vendor claims that no more than 10% of the parts they supply are defective. Let p denote the actual proportion of parts that are defective. A test is made of the hypotheses \(H_0: p \le 0.10\) versus \(H_1: p \gt 0.10\). {easy QB}
++ a. The claim is true, and \(H_0\) is rejected. What type of error is this?
++ b. The claim is false, and \(H_0\) is rejected. What type of decision is this?
++ c. The claim is true, and \(H_0\) is not rejected. What type of decision is this?
++ d. The claim is false, and \(H_0\) is not rejected. What type of error is this?
 
-? A 95% confidence interval for the mean diameter (in cm) of steel rods manufactured on a certain extrusion machine is computed to be (14.73, 14.91). {easy QB}
+? A 95% confidence interval for the mean diameter (in cm) of steel rods manufactured on a certain extrusion machine is computed to be \((14.73, 14.91)\). {easy QB}
 + a. True or false: The probability that the mean diameter of rods manufactured by this process is between 14.73 and 14.91 is 95%. Explain.
-+ b. If we test H₀: μ = 14.80 versus H₁: μ ≠ 14.80 at α = 0.05, what is the conclusion?
-+ c. If we test H₀: μ = 15.00 versus H₁: μ ≠ 15.00 at α = 0.05, what is the conclusion?
++ b. If we test \(H_0: \mu = 14.80\) versus \(H_1: \mu \ne 14.80\) at \(\alpha = 0.05\), what is the conclusion?
++ c. If we test \(H_0: \mu = 15.00\) versus \(H_1: \mu \ne 15.00\) at \(\alpha = 0.05\), what is the conclusion?
 
-? A 95% confidence interval for a population mean is found to be (48.2, 51.8). {easy QB}
+? A 95% confidence interval for a population mean is found to be \((48.2, 51.8)\). {easy QB}
 + a. What is the sample mean?
 + b. What is the margin of error?
 + c. If the sample size were increased, what would happen to the margin of error?
-+ d. For testing H₀: μ = 50 versus H₁: μ ≠ 50 at α = 0.05, what is the conclusion?
++ d. For testing \(H_0: \mu = 50\) versus \(H_1: \mu \ne 50\) at \(\alpha = 0.05\), what is the conclusion?
 
-? A scientist computes a 90% confidence interval to be (4.38, 6.02). Using the same data, a 95% confidence interval is computed to be (4.22, 6.18) and a 99% confidence interval to be (3.91, 6.49). {easy QB}
-+ a. For testing H₀: μ = 4 versus H₁: μ ≠ 4, what can you say about the P-value?
-+ b. For testing H₀: μ = 5 versus H₁: μ ≠ 5, what can you say about the P-value?
-+ c. For testing H₀: μ = 6 versus H₁: μ ≠ 6, what can you say about the P-value?
+? A scientist computes a 90% confidence interval to be \((4.38, 6.02)\). Using the same data, a 95% confidence interval is computed to be \((4.22, 6.18)\) and a 99% confidence interval to be \((3.91, 6.49)\). {easy QB}
++ a. For testing \(H_0: \mu = 4\) versus \(H_1: \mu \ne 4\), what can you say about the P-value?
++ b. For testing \(H_0: \mu = 5\) versus \(H_1: \mu \ne 5\), what can you say about the P-value?
++ c. For testing \(H_0: \mu = 6\) versus \(H_1: \mu \ne 6\), what can you say about the P-value?
 
-? A 99% confidence interval for μ is (5.1, 5.8). {easy QB}
-+ a. Someone wants to use the data from which this confidence interval was constructed to test H₀: μ = 6 versus H₁: μ ≠ 6. What can you say about the P-value?
+? A 99% confidence interval for \(\mu\) is \((5.1, 5.8)\). {easy QB}
++ a. Someone wants to use the data from which this confidence interval was constructed to test \(H_0: \mu = 6\) versus \(H_1: \mu \ne 6\). What can you say about the P-value?
 + b. If the sample size were increased, would the confidence interval become wider or narrower?
 + c. If the confidence level were decreased to 95%, would the interval become wider or narrower?
 
@@ -161,17 +161,17 @@
 + c. If the P-value is 0.08, what is the decision?
 + d. If the null hypothesis is actually true, what is the maximum probability of rejecting it?
 
-? A test is made of H₀: μ = 100 versus H₁: μ ≠ 100. The population standard deviation is σ = 15, and n = 36. The test is conducted at the 5% level. {easy QB}
-+ a. Find the rejection region in terms of x̄.
-+ b. If x̄ = 104, what is the decision?
-+ c. If x̄ = 107, what is the decision?
-+ d. What is the level of the test if the critical values are x̄ = 95 and x̄ = 105?
+? A test is made of \(H_0: \mu = 100\) versus \(H_1: \mu \ne 100\). The population standard deviation is \(\sigma = 15\), and \(n = 36\). The test is conducted at the 5% level. {easy QB}
++ a. Find the rejection region in terms of \(\bar x\).
++ b. If \(\bar x = 104\), what is the decision?
++ c. If \(\bar x = 107\), what is the decision?
++ d. What is the level of the test if the critical values are \(\bar x = 95\) and \(\bar x = 105\)?
 
-? A quality control engineer tests whether the mean diameter of bolts is 5 mm. The hypotheses are H₀: μ = 5 versus H₁: μ ≠ 5. {easy QB}
+? A quality control engineer tests whether the mean diameter of bolts is 5 mm. The hypotheses are \(H_0: \mu = 5\) versus \(H_1: \mu \ne 5\). {easy QB}
 + a. What is a Type I error in this context?
 + b. What is a Type II error in this context?
-+ c. If the engineer rejects H₀, what conclusion is drawn?
-+ d. If the engineer fails to reject H₀, what conclusion is drawn?
++ c. If the engineer rejects \(H_0\), what conclusion is drawn?
++ d. If the engineer fails to reject \(H_0\), what conclusion is drawn?
 
 ? A test has a Type I error probability of 0.05 and a Type II error probability of 0.20. {easy QB}
 + a. What is the power of the test?
@@ -179,43 +179,43 @@
 + c. If the sample size is increased, what happens to the Type II error probability?
 + d. If the significance level is decreased, what happens to the Type II error probability?
 
-? A test has power 0.90 when μ = 15. {easy QB}
-+ a. What is the probability of rejecting H₀ when μ = 15?
-+ b. What is the probability of a Type II error when μ = 15?
+? A test has power 0.90 when \(\mu = 15\). {easy QB}
++ a. What is the probability of rejecting \(H_0\) when \(\mu = 15\)?
++ b. What is the probability of a Type II error when \(\mu = 15\)?
 + c. If the sample size is increased, what happens to the power?
 + d. If the significance level is increased, what happens to the power?
 
-? A test of H₀: μ = 50 versus H₁: μ > 50 has power 0.80 when μ = 55 and power 0.95 when μ = 60. {easy QB}
+? A test of \(H_0: \mu = 50\) versus \(H_1: \mu \gt 50\) has power 0.80 when \(\mu = 55\) and power 0.95 when \(\mu = 60\). {easy QB}
 + a. Which alternative value (55 or 60) is easier to detect? Explain.
-+ b. What is the probability of a Type II error when μ = 55?
-+ c. What is the probability of a Type II error when μ = 60?
-+ d. If the sample size is increased, what happens to the power at μ = 55?
++ b. What is the probability of a Type II error when \(\mu = 55\)?
++ c. What is the probability of a Type II error when \(\mu = 60\)?
++ d. If the sample size is increased, what happens to the power at \(\mu = 55\)?
 
-? A researcher wants to test H₀: μ = 100 versus H₁: μ > 100 with σ = 20. A sample of n = 64 is taken. {easy QB}
-+ a. If the true mean is 105, what is the power of the test at α = 0.05?
-+ b. If the true mean is 110, what is the power of the test at α = 0.05?
+? A researcher wants to test \(H_0: \mu = 100\) versus \(H_1: \mu \gt 100\) with \(\sigma = 20\). A sample of \(n = 64\) is taken. {easy QB}
++ a. If the true mean is 105, what is the power of the test at \(\alpha = 0.05\)?
++ b. If the true mean is 110, what is the power of the test at \(\alpha = 0.05\)?
 + c. If the sample size is increased to 100, what happens to the power?
 + d. If the significance level is decreased to 0.01, what happens to the power?
 
-? A test has power 0.75 when μ = 10 and power 0.92 when μ = 12. {easy QB}
-+ a. What is the probability of a Type II error when μ = 10?
-+ b. What is the probability of a Type II error when μ = 12?
+? A test has power 0.75 when \(\mu = 10\) and power 0.92 when \(\mu = 12\). {easy QB}
++ a. What is the probability of a Type II error when \(\mu = 10\)?
++ b. What is the probability of a Type II error when \(\mu = 12\)?
 + c. What is the probability of a Type I error?
-+ d. If the sample size is increased, what happens to the power at μ = 10?
++ d. If the sample size is increased, what happens to the power at \(\mu = 10\)?
 
-? A one-tailed test and a two-tailed test are conducted on the same data with the same α = 0.05. {easy QB}
+? A one-tailed test and a two-tailed test are conducted on the same data with the same \(\alpha = 0.05\). {easy QB}
 + a. Which test has higher power when the effect is in the specified direction? Explain.
 + b. Which test has higher power when the effect is in the opposite direction? Explain.
 + c. If the sample size is increased, what happens to the power of both tests?
 + d. If the significance level is decreased, what happens to the power of both tests?
 
-? A test of H₀: μ = 50 versus H₁: μ ≠ 50 has power 0.85 when μ = 55. {easy QB}
-+ a. What is the probability of a Type II error when μ = 55?
+? A test of \(H_0: \mu = 50\) versus \(H_1: \mu \ne 50\) has power 0.85 when \(\mu = 55\). {easy QB}
++ a. What is the probability of a Type II error when \(\mu = 55\)?
 + b. If the sample size is doubled, what happens to the power?
 + c. If the population standard deviation is larger than expected, what happens to the power?
 + d. If the true mean is 60 instead of 55, what happens to the power?
 
-? A researcher conducts a hypothesis test and obtains a P-value of 0.07. The test was two-tailed with α = 0.05. {easy QB}
+? A researcher conducts a hypothesis test and obtains a P-value of 0.07. The test was two-tailed with \(\alpha = 0.05\). {easy QB}
 + a. What is the decision at the 5% significance level?
 + b. If the researcher had used a one-tailed test in the direction of the observed effect, what would the P-value be?
 + c. Would the decision change at the 5% level using the one-tailed P-value? Explain.
@@ -231,10 +231,10 @@
 + a. Should the researcher use a larger or smaller sample size? Explain.
 + b. Should the researcher use a higher or lower significance level? Explain.
 + c. Should the researcher use a one-tailed or two-tailed test? Explain.
-+ d. Should the researcher measure the variable more precisely (reducing σ)? Explain.
++ d. Should the researcher measure the variable more precisely (reducing \(\sigma\))? Explain.
 
 ## Level 2
-? A sample of 65 electric motors had a mean efficiency of 0.595 with a standard deviation of 0.05. Let μ represent the mean efficiency of electric motors of this type. {medium QB}
+? A sample of 65 electric motors had a mean efficiency of 0.595 with a standard deviation of 0.05. Let \(\mu\) represent the mean efficiency of electric motors of this type. {medium QB}
 + a. State the null and alternative hypotheses for testing whether the mean efficiency is less than 0.6.
 + b. Compute the test statistic.
 + c. Find the P-value.
@@ -264,45 +264,45 @@
 + c. What is the appropriate conclusion about the null hypothesis?
 + d. Can we conclude that the null hypothesis is true? Explain.
 
-? A researcher performs a hypothesis test and rejects H₀. {medium QB}
+? A researcher performs a hypothesis test and rejects \(H_0\). {medium QB}
 + a. What type of error could have been made?
 + b. What is the probability of making this type of error?
 + c. If the consequence of a Type I error is severe, what should the researcher do?
 + d. If the consequence of a Type II error is severe, what should the researcher do?
 
-? A hypothesis test has P = 0.04. {medium QB}
+? A hypothesis test has \(P = 0.04\). {medium QB}
 + a. Is the result statistically significant at the 5% level?
 + b. Is the result statistically significant at the 1% level?
 + c. Is the null hypothesis rejected at the 5% level?
 + d. Is the null hypothesis rejected at the 1% level?
 
-? A 95% confidence interval for a population mean is (28.4, 31.6). {medium QB}
+? A 95% confidence interval for a population mean is \((28.4, 31.6)\). {medium QB}
 + a. What is the sample mean?
 + b. What is the margin of error?
-+ c. For testing H₀: μ = 30 versus H₁: μ ≠ 30 at α = 0.05, what is the conclusion?
-+ d. For testing H₀: μ = 32 versus H₁: μ ≠ 32 at α = 0.05, what is the conclusion?
++ c. For testing \(H_0: \mu = 30\) versus \(H_1: \mu \ne 30\) at \(\alpha = 0.05\), what is the conclusion?
++ d. For testing \(H_0: \mu = 32\) versus \(H_1: \mu \ne 32\) at \(\alpha = 0.05\), what is the conclusion?
 
-? A 90% confidence interval for μ is (4.38, 6.02). A 95% confidence interval is (4.22, 6.18) and a 99% confidence interval is (3.91, 6.49). {medium QB}
-+ a. For testing H₀: μ = 4 versus H₁: μ ≠ 4, what can you say about the P-value?
-+ b. For testing H₀: μ = 5 versus H₁: μ ≠ 5, what can you say about the P-value?
-+ c. For testing H₀: μ = 6 versus H₁: μ ≠ 6, what can you say about the P-value?
-+ d. For testing H₀: μ = 3.5 versus H₁: μ ≠ 3.5, what can you say about the P-value?
+? A 90% confidence interval for \(\mu\) is \((4.38, 6.02)\). A 95% confidence interval is \((4.22, 6.18)\) and a 99% confidence interval is \((3.91, 6.49)\). {medium QB}
++ a. For testing \(H_0: \mu = 4\) versus \(H_1: \mu \ne 4\), what can you say about the P-value?
++ b. For testing \(H_0: \mu = 5\) versus \(H_1: \mu \ne 5\), what can you say about the P-value?
++ c. For testing \(H_0: \mu = 6\) versus \(H_1: \mu \ne 6\), what can you say about the P-value?
++ d. For testing \(H_0: \mu = 3.5\) versus \(H_1: \mu \ne 3.5\), what can you say about the P-value?
 
 ? A sample of 10 measurements has a mean of 55 and a standard deviation of 6. {medium QB}
 + a. Construct a 95% confidence interval for the population mean.
-+ b. Test H₀: μ = 60 versus H₁: μ < 60 at α = 0.05.
++ b. Test \(H_0: \mu = 60\) versus \(H_1: \mu \lt 60\) at \(\alpha = 0.05\).
 + c. What is the P-value?
 + d. What is the conclusion?
 
 ? A sample of 16 light bulbs has a mean lifetime of 1217 hours and a standard deviation of 52 hours. {medium QB}
 + a. Construct a 95% confidence interval for the mean lifetime.
-+ b. Test H₀: μ = 1200 versus H₁: μ > 1200 at α = 0.05.
++ b. Test \(H_0: \mu = 1200\) versus \(H_1: \mu \gt 1200\) at \(\alpha = 0.05\).
 + c. What is the P-value?
 + d. What is the conclusion?
 
 ? A sample of 8 observations from a normal population has a sample mean of 24.5 and a sample standard deviation of 3.2. {medium QB}
 + a. Construct a 95% confidence interval for the population mean.
-+ b. Test H₀: μ = 26 versus H₁: μ ≠ 26 at α = 0.05.
++ b. Test \(H_0: \mu = 26\) versus \(H_1: \mu \ne 26\) at \(\alpha = 0.05\).
 + c. What is the P-value?
 + d. What is the conclusion?
 
@@ -361,31 +361,31 @@
     Suburban        180           520            300
     Rural           90            380            430
 
-? A quality control engineer tests whether the mean weight of cereal boxes is 500 g. The hypotheses are H₀: μ = 500 versus H₁: μ ≠ 500. {medium QB}
+? A quality control engineer tests whether the mean weight of cereal boxes is 500 g. The hypotheses are \(H_0: \mu = 500\) versus \(H_1: \mu \ne 500\). {medium QB}
 + a. What is a Type I error in this context?
 + b. What is a Type II error in this context?
-+ c. If the engineer rejects H₀, what conclusion is drawn?
-+ d. If the engineer fails to reject H₀, what conclusion is drawn?
++ c. If the engineer rejects \(H_0\), what conclusion is drawn?
++ d. If the engineer fails to reject \(H_0\), what conclusion is drawn?
 
-? A test has power 0.85 when μ = 20. {medium QB}
-+ a. What is the probability of rejecting H₀ when μ = 20?
-+ b. What is the probability of a Type II error when μ = 20?
+? A test has power 0.85 when \(\mu = 20\). {medium QB}
++ a. What is the probability of rejecting \(H_0\) when \(\mu = 20\)?
++ b. What is the probability of a Type II error when \(\mu = 20\)?
 + c. If the sample size is increased, what happens to the power?
 + d. If the significance level is increased, what happens to the power?
 
-? A test of H₀: μ = 100 versus H₁: μ > 100 has power 0.75 when μ = 110 and power 0.92 when μ = 120. {medium QB}
+? A test of \(H_0: \mu = 100\) versus \(H_1: \mu \gt 100\) has power 0.75 when \(\mu = 110\) and power 0.92 when \(\mu = 120\). {medium QB}
 + a. Which alternative value is easier to detect? Explain.
-+ b. What is the probability of a Type II error when μ = 110?
-+ c. What is the probability of a Type II error when μ = 120?
-+ d. If the sample size is increased, what happens to the power at μ = 110?
++ b. What is the probability of a Type II error when \(\mu = 110\)?
++ c. What is the probability of a Type II error when \(\mu = 120\)?
++ d. If the sample size is increased, what happens to the power at \(\mu = 110\)?
 
-? A test of H₀: μ = 100 versus H₁: μ ≠ 100 has power 0.90 when μ = 110. {medium QB}
-+ a. What is the probability of a Type II error when μ = 110?
+? A test of \(H_0: \mu = 100\) versus \(H_1: \mu \ne 100\) has power 0.90 when \(\mu = 110\). {medium QB}
++ a. What is the probability of a Type II error when \(\mu = 110\)?
 + b. If the sample size is doubled, what happens to the power?
 + c. If the population standard deviation is larger than expected, what happens to the power?
 + d. If the true mean is 120 instead of 110, what happens to the power?
 
-? A hypothesis test is conducted and the test statistic is z = 1.85. The test is two-tailed. {medium QB}
+? A hypothesis test is conducted and the test statistic is \(z = 1.85\). The test is two-tailed. {medium QB}
 + a. Find the P-value.
 + b. Is the result significant at the 5% level?
 + c. Is the result significant at the 10% level?
@@ -395,48 +395,48 @@
 + a. Should the researcher use a larger or smaller sample size? Explain.
 + b. Should the researcher use a higher or lower significance level? Explain.
 + c. Should the researcher use a one-tailed or two-tailed test? Explain.
-+ d. Should the researcher measure the variable more precisely (reducing σ)? Explain.
++ d. Should the researcher measure the variable more precisely (reducing \(\sigma\))? Explain.
 
 ## Level 3
 ? A process manufactures ball bearings with diameters normally distributed with mean 2.505 cm and standard deviation 0.008 cm. A sample of 100 bearings has a mean diameter of 2.507 cm. {hard QB}
-+ a. Test H₀: μ = 2.505 versus H₁: μ ≠ 2.505 at α = 0.05.
++ a. Test \(H_0: \mu = 2.505\) versus \(H_1: \mu \ne 2.505\) at \(\alpha = 0.05\).
 + b. Compute the P-value.
 + c. What is the conclusion?
 + d. If the process mean is recalibrated to 2.5 cm, what proportion of ball bearings will meet the specification of 2.5 ± 0.01 cm?
 
 ? A chemical process produces yields with population standard deviation 5. A sample of 50 runs has a mean yield of 82. {hard QB}
-+ a. Test H₀: μ ≤ 80 versus H₁: μ > 80 at α = 0.05.
++ a. Test \(H_0: \mu \le 80\) versus \(H_1: \mu \gt 80\) at \(\alpha = 0.05\).
 + b. Compute the P-value.
 + c. What is the conclusion?
 + d. What is the power of the test if the true mean is 83?
 
 ? A sample of 70 steel connecting rods subject to fatigue testing had an average fatigue strength of 408.2 MPa. Assume the population standard deviation is 72.9 MPa. {hard QB}
 + a. Construct a 95% confidence interval for the mean fatigue strength.
-+ b. Test H₀: μ = 400 versus H₁: μ ≠ 400 at α = 0.05.
++ b. Test \(H_0: \mu = 400\) versus \(H_1: \mu \ne 400\) at \(\alpha = 0.05\).
 + c. What is the P-value?
 + d. What is the conclusion?
 
-? A 95% confidence interval for μ is (94.6, 98.3). {hard QB}
-+ a. For testing H₀: μ = 100 versus H₁: μ ≠ 100 at α = 0.05, what is the conclusion?
+? A 95% confidence interval for \(\mu\) is \((94.6, 98.3)\). {hard QB}
++ a. For testing \(H_0: \mu = 100\) versus \(H_1: \mu \ne 100\) at \(\alpha = 0.05\), what is the conclusion?
 + b. If a researcher obtains a P-value of 0.12 for this test, is there a contradiction? Explain.
 + c. What is the sample mean?
 + d. What is the margin of error?
 
-? A scientist computes a 90% confidence interval as (7.12, 9.48). A 95% confidence interval is (6.85, 9.75) and a 99% confidence interval is (6.32, 10.28). {hard QB}
-+ a. For testing H₀: μ = 6 versus H₁: μ ≠ 6, what is the P-value range?
-+ b. For testing H₀: μ = 8 versus H₁: μ ≠ 8, what is the P-value range?
-+ c. For testing H₀: μ = 10 versus H₁: μ ≠ 10, what is the P-value range?
-+ d. For testing H₀: μ = 6.5 versus H₁: μ ≠ 6.5, what is the P-value range?
+? A scientist computes a 90% confidence interval as \((7.12, 9.48)\). A 95% confidence interval is \((6.85, 9.75)\) and a 99% confidence interval is \((6.32, 10.28)\). {hard QB}
++ a. For testing \(H_0: \mu = 6\) versus \(H_1: \mu \ne 6\), what is the P-value range?
++ b. For testing \(H_0: \mu = 8\) versus \(H_1: \mu \ne 8\), what is the P-value range?
++ c. For testing \(H_0: \mu = 10\) versus \(H_1: \mu \ne 10\), what is the P-value range?
++ d. For testing \(H_0: \mu = 6.5\) versus \(H_1: \mu \ne 6.5\), what is the P-value range?
 
 ? A sample of 15 resistors has a mean resistance of 220 ohms and a standard deviation of 12 ohms. {hard QB}
 + a. Construct a 95% confidence interval for the true mean resistance.
-+ b. Test H₀: μ = 225 versus H₁: μ ≠ 225 at α = 0.05.
++ b. Test \(H_0: \mu = 225\) versus \(H_1: \mu \ne 225\) at \(\alpha = 0.05\).
 + c. What is the P-value?
 + d. What is the conclusion?
 
 ? A sample of 20 batteries has a mean lifetime of 48 hours and a standard deviation of 5 hours. {hard QB}
 + a. Construct a 95% confidence interval for the mean lifetime.
-+ b. Test H₀: μ = 45 versus H₁: μ > 45 at α = 0.05.
++ b. Test \(H_0: \mu = 45\) versus \(H_1: \mu \gt 45\) at \(\alpha = 0.05\).
 + c. What is the P-value?
 + d. What is the conclusion?
 
@@ -490,19 +490,19 @@
     Tablet         180                     220                         100
     Smart TV       120                     280                         400
 
-? A quality control engineer tests whether the mean tensile strength of cables is 1500 psi. The hypotheses are H₀: μ = 1500 versus H₁: μ ≠ 1500. {hard QB}
+? A quality control engineer tests whether the mean tensile strength of cables is 1500 psi. The hypotheses are \(H_0: \mu = 1500\) versus \(H_1: \mu \ne 1500\). {hard QB}
 + a. What is a Type I error in this context?
 + b. What is a Type II error in this context?
-+ c. If the engineer rejects H₀, what conclusion is drawn?
-+ d. If the engineer fails to reject H₀, what conclusion is drawn?
++ c. If the engineer rejects \(H_0\), what conclusion is drawn?
++ d. If the engineer fails to reject \(H_0\), what conclusion is drawn?
 
-? A test has power 0.70 when μ = 25 and power 0.88 when μ = 30. {hard QB}
-+ a. What is the probability of a Type II error when μ = 25?
-+ b. What is the probability of a Type II error when μ = 30?
+? A test has power 0.70 when \(\mu = 25\) and power 0.88 when \(\mu = 30\). {hard QB}
++ a. What is the probability of a Type II error when \(\mu = 25\)?
++ b. What is the probability of a Type II error when \(\mu = 30\)?
 + c. What is the probability of a Type I error?
-+ d. If the sample size is increased, what happens to the power at μ = 25?
++ d. If the sample size is increased, what happens to the power at \(\mu = 25\)?
 
-? A researcher performs a hypothesis test and finds z = −2.10. The test is two-tailed with α = 0.05. {hard QB}
+? A researcher performs a hypothesis test and finds \(z = -2.10\). The test is two-tailed with \(\alpha = 0.05\). {hard QB}
 + a. What is the P-value?
 + b. What is the decision at the 5% level?
 + c. If the test were left-tailed, what would the P-value be? What is the decision at the 5% level?
@@ -512,4 +512,4 @@
 + a. Should the researcher use a larger or smaller sample size? Explain.
 + b. Should the researcher use a higher or lower significance level? Explain.
 + c. Should the researcher use a one-tailed or two-tailed test? Explain.
-+ d. Should the researcher measure the variable more precisely (reducing σ)? Explain.
++ d. Should the researcher measure the variable more precisely (reducing \(\sigma\))? Explain.
