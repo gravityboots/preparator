@@ -93,7 +93,6 @@ p: For \(\bar X = (X_1 + \dots + X_n)/n\):
 t: \text{(a) } E(\bar X) = \mu \Rightarrow \text{Bias}(\bar X) = 0\qquad \text{(b) } \operatorname{Var}(\bar X) = \frac{\sigma^2}{n}\qquad \text{(c) } \text{MSE}(\bar X) = \operatorname{Var}(\bar X) + \text{Bias}^2 = \frac{\sigma^2}{n}
 p: Thus \(\bar X\) is unbiased and its MSE equals \(\sigma^2/n\).
 #Q 13 | \(X_i\) are a random sample from \(N(\mu, \sigma^2)\), where \(\mu\) is known. Find the log-likelihood for \(\sigma^2\), the MLE, its bias and MSE.
-b: excluded
 p: The likelihood is
 t: L(\sigma^2) = \prod \frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left\{-\frac{(X_i - \mu)^2}{2\sigma^2}\right\}
 p: Taking logs:
@@ -105,7 +104,6 @@ p: Also, \(\sum(X_i - \mu)^2/\sigma^2 \sim \chi^2_n\). Hence
 t: \operatorname{Var}(\hat\sigma^2) = \frac{\sigma^4}{n^2} \times 2n = \frac{2\sigma^4}{n},\qquad \text{MSE}(\hat\sigma^2) = \text{Var} + \text{Bias}^2 = \frac{2\sigma^4}{n}
 #T Maximum likelihood estimate (normal)
 #Q 14 | \(X_i\) are a random sample from \(N(\mu, 1)\). Find the MLE of \(\mu\).
-b: excluded
 p: The likelihood is proportional to
 t: L(\mu) = \exp\!\left[-\tfrac12\sum(X_i - \mu)^2\right],\qquad \ell(\mu) = \text{constant} - \tfrac12\sum(X_i - \mu)^2
 p: Differentiate and set equal to zero:
@@ -114,7 +112,6 @@ p: Second derivative: \(d^2\ell/d\mu^2 = -n \lt 0\), so this is the maximum.
 a: \(\hat\mu_{\text{MLE}} = \bar X\).
 #T Multivariate normal & MAP
 #Q 15 | \(X_i\) are a random sample from \(N(\mu, \sigma^2)\). Find the MLEs of \(\mu\) and \(\sigma\).
-b: excluded
 p: The log-likelihood is
 t: \ell(\mu, \sigma^2) = -\frac n2\ln(2\pi) - \frac n2\ln(\sigma^2) - \frac{\sum(X_i - \mu)^2}{2\sigma^2}
 p: Differentiate with respect to \(\mu\):
@@ -124,31 +121,26 @@ t: \frac{\partial\ell}{\partial(\sigma^2)} = -\frac{n}{2\sigma^2} + \frac{\sum(X
 t: \hat\mu_{\text{MLE}} = \bar X,\qquad \hat\sigma_{\text{MLE}} = \sqrt{\frac1n\sum(X_i - \bar X)^2}
 p: Note: the MLE uses \(n\) in the denominator, not \(n - 1\).
 #Q 16 | Define the multivariate normal distribution.
-b: excluded
 p: A random vector \(X = (X_1, \dots, X_p)^T\) has a \(p\)-dimensional multivariate normal distribution with mean vector \(\mu\) and covariance matrix \(\Sigma\) if every linear combination \(a^TX\) is normally distributed for every constant vector \(a\).
 p: When \(\Sigma\) is positive definite, its density is
 t: f(x) = \frac{1}{(2\pi)^{p/2}\,\lvert\Sigma\rvert^{1/2}}\exp\!\left\{-\tfrac12(x - \mu)^T\Sigma^{-1}(x - \mu)\right\}
 p: Here \(\mu\) is the \(p \times 1\) mean vector and \(\Sigma\) is the \(p \times p\) covariance matrix.
 #T Confidence intervals
 #Q 17 | \(n = 100\), \(\bar x = 12.05\) oz, \(\sigma = 0.1\) oz. Find 95%, 85%, and 99% confidence intervals and comment on confidence level.
-b: excluded
 p: Since \(\sigma\) is known, use the large-sample z interval \(\bar x \pm z_{\alpha/2}\,\sigma/\sqrt n\), with \(SE = 0.1/\sqrt{100} = 0.01\) oz.
 t: \text{(a) } 95\%:\ z = 1.96,\ ME = 1.96(0.01) = 0.0196,\quad CI = (12.05 - 0.0196,\ 12.05 + 0.0196) = (12.0304,\ 12.0696)\text{ oz}
 t: \text{(b) } 85\%:\ \alpha = 0.15,\ \alpha/2 = 0.075,\ z \approx 1.440,\ ME \approx 1.440(0.01) = 0.01440,\quad CI \approx (12.0356,\ 12.0644)\text{ oz}
 t: \text{(c) } 99\%:\ z = 2.576,\ ME \approx 2.576(0.01) = 0.02576,\quad CI \approx (12.0242,\ 12.0758)\text{ oz}
 p: <strong>(d)</strong> As the confidence level increases, the critical z-value increases, so the margin of error and interval width increase. Higher confidence produces a wider interval.
 #Q 18 | A 95% confidence interval for a mean is (48.2, 51.8). Find the sample mean and margin of error. What happens to margin of error if sample size increases?
-b: excluded
 t: \text{(a) } \bar x = \frac{48.2 + 51.8}{2} = 50.0\qquad \text{(b) } E = \frac{51.8 - 48.2}{2} = 1.8
 p: <strong>(c)</strong> For a fixed confidence level and population standard deviation, \(E = z\sigma/\sqrt n\). Therefore, increasing \(n\) decreases the margin of error (approximately in proportion to \(1/\sqrt n\)).
 #Q 19 | \(n = 114\) and 95% CI for mean reduction is (0.88, 1.02) mmol/L. Find sample mean and sample standard deviation.
-b: excluded
 t: \text{(a) } \bar x = \frac{0.88 + 1.02}{2} = 0.95\text{ mmol/L},\qquad E = \frac{1.02 - 0.88}{2} = 0.07
 p: <strong>(b)</strong> Since \(\sigma\) is unknown and the problem asks for the sample standard deviation, use \(E = t_{0.025,113}\,s/\sqrt{114}\). For df = 113, \(t_{0.025,113} \approx 1.981\). Thus
 t: s = \frac{E\sqrt n}{t} = \frac{0.07\sqrt{114}}{1.981} \approx 0.377\text{ mmol/L}
 a: \(\bar x = 0.95\) mmol/L; \(s \approx 0.377\) mmol/L.
 #Q 20 | \(n = 80\), \(\bar x = 1217\) h, \(\sigma = 52\) h. Find 95% and 98% CIs, and the confidence level for the claim \(1208 \lt \mu \lt 1226\).
-b: excluded
 t: SE = \frac{52}{\sqrt{80}} \approx 5.813
 t: \text{(a) } 95\%:\ z = 1.96,\ E = 1.96(5.813) \approx 11.594,\quad CI \approx (1217 - 11.594,\ 1217 + 11.594) = (1205.41,\ 1228.59)\text{ h}
 t: \text{(b) } 98\%:\ z \approx 2.326,\ E \approx 2.326(5.813) = 13.52,\quad CI \approx (1203.48,\ 1230.52)\text{ h}
@@ -157,11 +149,9 @@ t: z = \frac{9\sqrt{80}}{52} \approx 1.548,\qquad \text{Confidence level} = 2\Ph
 a: approximately 87.8% confidence.
 #T Large-sample confidence intervals for the mean
 #Q 21 | \(n = 70\), \(\bar x = 408.2\) MPa, \(\sigma = 72.9\) MPa. Find a 95% confidence interval.
-b: excluded
 t: SE = \frac{72.9}{\sqrt{70}} \approx 8.713\text{ MPa}
 t: \bar x \pm 1.96\,SE = 408.2 \pm 1.96(8.713) \approx 408.2 \pm 17.08 \;\Rightarrow\; CI \approx (391.12,\ 425.28)\text{ MPa}
 #Q 22 | \(n = 100\) gives a 95% CI for a proportion with margin of error \(\pm 0.06\). If \(n\) increases to 400, find the approximate width of the new CI.
-b: excluded
 p: For a fixed confidence level and approximately fixed population proportion, margin of error \(E\) is proportional to \(1/\sqrt n\). Original \(E_1 = 0.06\) at \(n_1 = 100\); new \(n_2 = 400 = 4n_1\). Therefore:
 t: E_2 = E_1\sqrt{\frac{n_1}{n_2}} = 0.06\sqrt{\frac{100}{400}} = \frac{0.06}{2} = 0.03
 p: So the new interval is approximately \(\pm 0.03\), giving total width \(2(0.03) = 0.06\).

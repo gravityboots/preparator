@@ -53,6 +53,7 @@ details.tk[open]>summary{border-bottom:1px solid var(--line-soft)}
 .vsvg .ln.hi,.vsvg .hi .ln{stroke:var(--green);stroke-width:2.2}.vsvg .ln.h2{stroke:var(--blue);stroke-width:2}.vsvg .ln.bad{stroke:var(--red);stroke-width:2}.vsvg .ln.off{opacity:.18}
 .vsvg .hi .b,.vsvg .b.hi{fill:var(--green-wash);stroke:var(--green);stroke-width:2}.vsvg .h2 .b,.vsvg .b.h2{fill:var(--blue-wash);stroke:var(--blue)}
 .vsvg .bad .b,.vsvg .b.bad{fill:var(--red-wash);stroke:var(--red)}.vsvg .am .b{stroke:var(--amber);stroke-width:2}
+.vsvg .sh{fill:var(--green);fill-opacity:.28;stroke:none}.vsvg .sh.am{fill:var(--amber);fill-opacity:.42}.vsvg .sh.bad{fill:var(--red);fill-opacity:.5}
 .vsvg .g{transition:opacity .35s}.vsvg .g.off{opacity:.15}.vsvg .off .b{opacity:.5}
 .arh{fill:var(--ink-faint)}
 .flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}

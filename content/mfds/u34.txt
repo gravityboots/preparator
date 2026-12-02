@@ -5,7 +5,7 @@ INTRO: Key takeaways as one-liners that open into the detail and a calculator or
 SPLIT: Unit 3 | Sampling, random variables, binomial and normal distributions, central limit theorem, point estimation, bias and MSE, maximum likelihood, multivariate normal, MAP, confidence intervals. ;; Unit 4 | Hypothesis tests for a mean and a proportion, P-values, small-sample t tests, tests and confidence intervals, chi-squared tests, ANOVA, fixed-level testing, errors and power, simple linear regression. ;; How to use it | Read the one-liners. Open a card when the line isn't enough. Then work the class-work problems and open each solution to check.
 FILTER: Filter — try bias, CLT, likelihood, margin, P-value, power, ANOVA, slope…
 JS: la.js,prob.js
-FOOT: Built from the Unit 3 and Unit 4 combined slides and notes (UE25MA242A; text: Navidi) and the class-work problem and solution sheets. The class-work solutions are typed from the official keys, so they are searchable; Unit 3 problems 13–22 are kept and tagged "excluded". The calculators were checked against table values (z 1.96, t 2.262 for 9 df, χ² 9.488 for 4 df, F 3.239 for 3 and 16 df).
+FOOT: Built from the Unit 3 and Unit 4 combined slides and notes (UE25MA242A; text: Navidi) and the class-work problem and solution sheets. The class-work solutions are typed from the official keys, so they are searchable. The calculators were checked against table values (z 1.96, t 2.262 for 9 df, χ² 9.488 for 4 df, F 3.239 for 3 and 16 df).
 === u3 | Unit 3 — reference | Probability and statistical modelling
 ## u3-take | Key takeaways | from the slides and notes
 > One card per topic, in the order the unit teaches them.
@@ -151,8 +151,8 @@ $ Sample size | \(n = \left(\dfrac{z_{\alpha/2}\,\sigma}{E}\right)^2\) ;; propor
 - Compute power: find the rejection region under \(H_0\), then its probability under the alternative.
 - A power of 0.80 or more is usually considered acceptable.
 +| | \(H_0\) true | \(H_0\) false
-+| Reject \(H_0\) | Type I error, probability \(\alpha\) | Correct: power \(= 1 - \beta\)
-+| Do not reject | Correct | Type II error, probability \(\beta\)
++| Reject | Type I error: \(\alpha\) | Correct, power: \(1 - \beta\)
++| Don't reject | Correct | Type II error: \(\beta\)
 @ Correlation | \(r\) | The correlation coefficient measures how closely points follow a straight line, from −1 to 1.
 - \(r = \dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}\); no units; unchanged by shifting or rescaling either variable.
 - \(r = \pm1\): points exactly on a line. \(r = 0\): no linear relationship (there may be a curved one).
@@ -192,7 +192,7 @@ $ Regression inference | \(s^2 = \text{SSE}/(n - 2)\), \(\text{SSE} = S_{yy} - \
 | \(P \le 0.01\) | Strong evidence against \(H_0\)
 ~ htest
 ~ crit
-=== cw3 | Unit 3 — official questions | Class-work problems 1–28 typed from the official key (13–22 carry an "excluded" tag, as on your sheet), then the 30 Unit 3 FAQs, worked here
+=== cw3 | Unit 3 — official questions | Class-work problems 1–28 typed from the official key, then the 30 Unit 3 FAQs, worked here
 %%TYPED:u3%%
 %%FAQ:mfds/faq_u3.txt:3%%
 === cw4 | Unit 4 — official questions | The 20 class-work problems from the official key, then the 30 Unit 4 FAQs (levels 1–3), worked here

@@ -10,11 +10,12 @@ build's intermediate step and get cut into per-unit pages.
 - Simplicity and efficiency first: concise without losing anything examinable.
 - Takeaway cards = **one line**; clicking expands to a short explanation plus an interactive/animated visual **only if it helps**.
 - Same design language everywhere: IBM Plex Sans body, IBM Plex Mono code, **Golos Text 500** for headings, topic headers
-  and the bar (`--head-font`; `--serif` is redefined to it). **Dark only**: OLED black page, anthracite greys for cards and
-  fields (tokens on `html:root[data-theme]` in theme.css; pages carry `data-theme="dark"`).
+  and the bar (`--head-font`; `--serif` is redefined to it). **Dark by default**: OLED black page, anthracite greys for cards and
+  fields (tokens on `html:root[data-theme]` in theme.css). Light mode = the bar's Lucide sun/moon button: only the second token block
+  (`[data-theme="light"]`), saved in localStorage `lcp-theme`, applied in `<head>` by pages.py. Put every colour in a token, never in a rule.
 - UI: Docker-site style — dark blurred floating bar (title left, subjects right, dropdowns grow out of the bar); the page
   scrolls under the bar from the very top. Sticky side outline with **no box** (same layer as the content); the main content has no box either, just margins equal
-  to the bar's, over a soft blurred green glow (CSS on `body.lcp::before`). Borderless filled surfaces; hairlines only
+  to the bar's, on a plain page (the owner tried a green background glow and dropped it as distracting). Borderless filled surfaces; hairlines only
   where they carry meaning (tables, inputs, right/wrong state).
 - Visuals: small text (12px SVG labels), never overlap or overflow (also at 390px).
 - Code is in the owner's naming style: container pointer `p`, `temp`, `cur`, `prev`, `key`, no trailing underscores, course function names kept.
@@ -129,7 +130,7 @@ Always run `python3 pipeline/dsacode.py check content/dsa/codeXX.txt` after edit
 - Display lines: `t:` (CWP/FAQ typed format, `qt:` in the question), `$ ` (esa_ans.txt and quiz DSL). Each line is one formula; a line
   continues the previous one only while a `\begin{…}` is open or it ends with `\\`. Never a bare `|` in DSL lines (`\mid`, `\lvert`, `\lVert`);
   in raw-HTML lines (`p:`, `>>`) write `\lt`/`\gt`. `#Q` lines are HTML-escaped (write `<` there, not `&lt;`).
-- `cw_u3.txt` is now in the typed format (`b: excluded` puts a badge), no longer frozen PDF text.
+- `cw_u3.txt` is now in the typed format (`b: text` puts a badge on a question; badge text is part of the quiz id), no longer frozen PDF text.
 - Quiz ids hash the question text: `content/<subj>/quiz/pins.json` maps new ids to old ones (`tools/pin.py snapshot|apply <subj>`;
   apply realigns by text when a file's question count changed, and appends changed ESA keys to their `##` lines).
 - The MFDS quiz banks, esa.txt and the class work were retyped by hand (garbled extractions rebuilt from the PDFs): re-running
@@ -153,7 +154,7 @@ and `bigview()` (the "Larger view" full-window overlay that moves the widget nod
   filtering). The DSA book keeps an empty `<style>` for dsacode.py.
 - dsl.py always emits a `<style>` because dsacode.py appends its CSS to the first `<style>`.
 - The window scrolls (no inner scroll container); the bar is fixed and content passes under it. book.js highlights the
-  outline from the viewport. bg.js is gone (the glow is pure CSS).
+  outline from the viewport. bg.js is gone.
 - ESA card CSS needs `details.q.tx.esa>summary` (vcore's `details.q.tx>summary{display:block}` otherwise wins).
 - MFDS Q&A Units 1–2 answers are references to the PDF (matrices don't survive extraction); Unit 3 answers are transcribed.
 

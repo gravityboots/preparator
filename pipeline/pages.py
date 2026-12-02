@@ -21,6 +21,14 @@ def nav_items(S):
     if S.get('esa', True): it.append(('esa', 'ESA PYQs', 'end-semester papers'))
     return it
 
+# light/dark toggle: Lucide "sun" and "moon" (ISC licence), theme.css shows the one to switch to
+THEME_BTN = ('<button type="button" class="lcp-th" id="lcp-th" aria-label="Switch between light and dark mode" title="Light / dark">'
+             '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/>'
+             '<path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+             '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>')
+# saved theme, applied before the first paint
+THEME_JS = "<script>try{if(localStorage.getItem('lcp-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=color-scheme]').content='light'}}catch(e){}</script>\n"
+
 def bar(subjects, cur_s, cur_p, root):
     btns, menus = [], []
     for S in subjects:
@@ -31,8 +39,8 @@ def bar(subjects, cur_s, cur_p, root):
             for p, lab, sm in nav_items(S))
         menus.append('<div class="lcp-menu" data-s="%s" aria-label="%s"><p class="lcp-mh">%s</p><div class="lcp-mi">%s</div></div>' % (S['id'], S['label'], html.escape(S['name']), links))
     return ('<header class="lcp-bar" id="lcp-bar"><div class="lcp-row"><a class="lcp-brand" href="%sindex.html">The Low Cholesterol Preparator 9000<sup>™</sup></a>'
-            '<nav class="lcp-subj" aria-label="Subjects">%s</nav></div><div class="lcp-dd" id="lcp-dd"><div class="lcp-ddi">%s</div></div></header>'
-            % (root, ''.join(btns), ''.join(menus)))
+            '<nav class="lcp-subj" aria-label="Subjects">%s</nav>%s</div><div class="lcp-dd" id="lcp-dd"><div class="lcp-ddi">%s</div></div></header>'
+            % (root, ''.join(btns), THEME_BTN, ''.join(menus)))
 
 CREDIT = '<p class="lcp-credit">bowl icon by Ameya SK · Noun Project</p>'
 
@@ -54,7 +62,7 @@ def page(subjects, *, title, cur_s, cur_p, body_attrs='', side, main, pre_style=
     js = ''.join(s if s.startswith('<script') else '<script src="%s%s"></script>' % (A, s) for s in scripts)
     js += '<script src="%sshell.js"></script>' % A
     side_html = ('<aside class="lcp-side"><details class="lcp-toc" open><summary>Contents</summary><div class="rail">%s</div></details>%s</aside>' % (side, CREDIT)) if side is not None else ''
-    return ('<!DOCTYPE html>\n<html lang="en" data-theme="dark">\n<head>\n<meta name="color-scheme" content="dark">\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+    return ('<!DOCTYPE html>\n<html lang="en" data-theme="dark">\n<head>\n<meta charset="utf-8">\n<meta name="color-scheme" content="dark">\n' + THEME_JS + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             '<title>%s</title>\n<link rel="icon" type="image/png" sizes="64x64" href="%sfavicon.png"><link rel="icon" type="image/svg+xml" href="%sfavicon.svg">\n'
             '%s\n%s\n%s</head>\n<body class="lcp%s" data-book="%s" data-page="%s/%s"%s>\n%s\n'
             '<div class="lcp-wrap">%s<main class="lcp-main" tabindex="-1">\n%s\n</main></div>\n%s\n</body>\n</html>\n') % (

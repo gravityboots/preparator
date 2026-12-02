@@ -27,6 +27,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur){var s=
 document.addEventListener('click',function(e){if(cur&&!bar.contains(e.target))close()});
 bar.addEventListener('focusout',function(e){if(cur&&!bar.contains(e.relatedTarget))t=setTimeout(close,120)});
 
+var th=document.getElementById('lcp-th');
+if(th)th.addEventListener('click',function(){var n=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=n;
+  document.querySelector('meta[name=color-scheme]').content=n;try{localStorage.setItem('lcp-theme',n)}catch(e){}});
+
 var toc=document.querySelector('.lcp-toc');
 if(toc&&window.matchMedia&&matchMedia('(max-width:900px)').matches)toc.open=false;
 
