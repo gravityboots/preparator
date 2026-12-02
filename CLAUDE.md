@@ -13,6 +13,7 @@ build's intermediate step and get cut into per-unit pages.
   and the bar (`--head-font`; `--serif` is redefined to it). **Dark by default**: OLED black page, anthracite greys for cards and
   fields (tokens on `html:root[data-theme]` in theme.css). Light mode = the bar's Lucide sun/moon button: only the second token block
   (`[data-theme="light"]`), saved in localStorage `lcp-theme`, applied in `<head>` by pages.py. Put every colour in a token, never in a rule.
+  Title joke: hovering the bar's title swaps "Cholesterol" for "Cortisol" (`.sw` in theme.css, width difference from shell.js).
 - UI: Docker-site style — dark blurred floating bar (title left, subjects right, dropdowns grow out of the bar); the page
   scrolls under the bar from the very top. Sticky side outline with **no box** (same layer as the content); the main content has no box either, just margins equal
   to the bar's, on a plain page (the owner tried a green background glow and dropped it as distracting). Borderless filled surfaces; hairlines only

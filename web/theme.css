@@ -18,7 +18,7 @@ html:root[data-theme]{
   --amber:#C9A227; --red:#D9776B; --red-wash:rgba(217,119,107,.11);
   --bar:rgba(10,11,12,.78); --bar-ring:rgba(255,255,255,.08); --bar-ink:#e8ece9; --bar-dim:#8a9690; --bar-hi:rgba(255,255,255,.08); --bar-acc:#6CC195;
   --shadow:0 12px 40px rgba(0,0,0,.45); --shadow-sm:0 10px 36px rgba(0,0,0,.18); --shadow-qz:0 10px 30px rgba(0,0,0,.5);
-  --wire:#3b4340; --gate:#5d6763; --arrow:#4a5350; --overlay:rgba(0,0,0,.86);
+  --wire:#3b4340; --gate:#5d6763; --arrow:#4a5350; --overlay:rgba(0,0,0,.86); --bloom:50%;
   --fig:invert(.88) hue-rotate(180deg);   /* figures are black-on-white scans */
   /* type */
   --head-font:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif; --serif:var(--head-font);
@@ -35,7 +35,7 @@ html:root[data-theme="light"]{
   --amber:#86690a; --red:#b2463a; --red-wash:rgba(178,70,58,.1);
   --bar:rgba(255,255,255,.8); --bar-ring:rgba(18,38,29,.1); --bar-ink:#1f2a26; --bar-dim:#63716a; --bar-hi:rgba(18,38,29,.07); --bar-acc:#22724b;
   --shadow:0 12px 36px rgba(18,38,29,.14); --shadow-sm:0 8px 28px rgba(18,38,29,.08); --shadow-qz:0 8px 24px rgba(18,38,29,.1);
-  --wire:#b3bfb9; --gate:#84938c; --arrow:#9aa8a1; --overlay:rgba(28,40,35,.6); --fig:none;
+  --wire:#b3bfb9; --gate:#84938c; --arrow:#9aa8a1; --overlay:rgba(28,40,35,.6); --bloom:20%; --fig:none;
   color-scheme:light;
 }
 @media (max-width:1100px){html:root[data-theme]{--gx:24px;--gy:14px}}
@@ -54,6 +54,18 @@ body.lcp{background:var(--bg);min-height:100vh;color:var(--ink)}
 .lcp-brand{font:500 19px/1.15 var(--head-font);color:var(--bar-ink);text-decoration:none;white-space:nowrap;margin-right:auto}
 .lcp-brand sup{font-size:10px;color:var(--bar-acc);margin-left:1px}
 .lcp-brand:hover{color:var(--head);text-decoration:none}
+.lcp-brand span{display:inline-block}.lcp-brand,.lcp-brand sup{transition:text-shadow .42s ease}
+/* title hover: "Cortisol" drops in from above, "Cholesterol" is kicked out downwards, the rest closes the gap (--sw: width difference, shell.js).
+   Only transforms, so the link's hover area never changes size and every part reverses from wherever it is. */
+.sw{position:relative}.sw-b{position:absolute;left:0;top:0;opacity:0;transform:translateY(-1.5em);user-select:none}
+.sw-a,.sw-b,.sw-r{transition:transform .42s cubic-bezier(.3,1.3,.5,1),opacity .34s cubic-bezier(.1,.8,.3,1)}
+.sw-a{transform-origin:20% 50%}
+@media (hover:hover){
+  .lcp-brand:hover,.lcp-brand:hover sup{text-shadow:0 0 14px color-mix(in srgb,currentColor var(--bloom),transparent)}   /* mild bloom in the text's own colour */
+  .lcp-brand:hover .sw-a{opacity:0;transform:translateY(2em) rotate(7deg)}
+  .lcp-brand:hover .sw-b{opacity:1;transform:none}
+  .lcp-brand:hover .sw-r{transform:translateX(calc(-1*var(--sw,0px)))}
+}
 .lcp-subj{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:100%}
 .lcp-subj::-webkit-scrollbar{display:none}
 .lcp-th{flex:none;display:grid;place-items:center;width:36px;height:36px;margin-left:-12px;padding:0;border:0;border-radius:9px;background:none;color:var(--bar-dim);cursor:pointer}

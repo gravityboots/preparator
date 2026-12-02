@@ -27,6 +27,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur){var s=
 document.addEventListener('click',function(e){if(cur&&!bar.contains(e.target))close()});
 bar.addEventListener('focusout',function(e){if(cur&&!bar.contains(e.relatedTarget))t=setTimeout(close,120)});
 
+var brand=bar.querySelector('.lcp-brand');   /* title hover (theme.css .sw): how far the rest of the title moves left */
+brand.addEventListener('mouseenter',function(){brand.style.setProperty('--sw',brand.querySelector('.sw-a').offsetWidth-brand.querySelector('.sw-b').offsetWidth+'px')});
 var th=document.getElementById('lcp-th');
 if(th)th.addEventListener('click',function(){var n=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=n;
   document.querySelector('meta[name=color-scheme]').content=n;try{localStorage.setItem('lcp-theme',n)}catch(e){}});

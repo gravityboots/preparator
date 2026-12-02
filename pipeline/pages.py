@@ -38,7 +38,7 @@ def bar(subjects, cur_s, cur_p, root):
             root, S['id'], p, ' aria-current="page"' if (S['id'], p) == (cur_s, cur_p) else '', lab, html.escape(sm))
             for p, lab, sm in nav_items(S))
         menus.append('<div class="lcp-menu" data-s="%s" aria-label="%s"><p class="lcp-mh">%s</p><div class="lcp-mi">%s</div></div>' % (S['id'], S['label'], html.escape(S['name']), links))
-    return ('<header class="lcp-bar" id="lcp-bar"><div class="lcp-row"><a class="lcp-brand" href="%sindex.html">The Low Cholesterol Preparator 9000<sup>™</sup></a>'
+    return ('<header class="lcp-bar" id="lcp-bar"><div class="lcp-row"><a class="lcp-brand" href="%sindex.html">The Low <span class="sw"><span class="sw-a">Cholesterol</span><span class="sw-b" aria-hidden="true">Cortisol</span></span> <span class="sw-r">Preparator 9000<sup>™</sup></span></a>'
             '<nav class="lcp-subj" aria-label="Subjects">%s</nav>%s</div><div class="lcp-dd" id="lcp-dd"><div class="lcp-ddi">%s</div></div></header>'
             % (root, ''.join(btns), THEME_BTN, ''.join(menus)))
 
