@@ -6,6 +6,81 @@ function redo(el,fields,fn,sels){var c=V.ctl(el),d=H('div',{}),ins,ss;el.appendC
 function bin(n,w){var s=(n>>>0).toString(2);while(s.length<w)s='0'+s;return s.slice(-w)}
 function hex(n,w){var s=(n>>>0).toString(16).toUpperCase();while(s.length<(w||8))s='0'+s;return '0x'+s}
 function num(s){s=String(s).trim().replace(/_/g,'');var neg=s[0]==='-';if(neg)s=s.slice(1);var v=/^0x/i.test(s)?parseInt(s,16):/^0b/i.test(s)?parseInt(s.slice(2),2):parseInt(s,10);if(isNaN(v))throw 0;return neg?-v:v}
+/* ---------- gate-level diagrams (Units 1–2): click an input box to flip it; a wire at 1 is green, Z dashed, X red ---------- */
+function LP(p){return 'M'+p.map(function(q){return q[0]+','+q[1]}).join(' L')}
+function Ltx(par,x,y,t,cls,anc){var q=String(t).split('_'),e=V.S('text',{x:x,y:y,class:cls||'lb','text-anchor':anc||'start'},[q[0]]);if(q[1])e.appendChild(V.S('tspan',{dy:3,class:'sb'},[q[1]]));par.appendChild(e);return e}
+function Lwire(par,pts,dots){var g=V.S('g',{class:'w'});g.appendChild(V.S('path',{d:LP(pts),class:'wl'}));(dots||[]).forEach(function(d){g.appendChild(V.S('circle',{cx:d[0],cy:d[1],r:2.6,class:'dt'}))});par.appendChild(g);return g}
+function Lval(g,x){g.setAttribute('class','w'+(x===1?' on':x==='z'?' z':x==='x'?' x':''))}
+function Lpoly(p){return V.S('polygon',{points:p.map(function(q){return q.join(',')}).join(' '),class:'bx'})}
+function Lrect(x,y,w,h,rx){return V.S('rect',{x:x,y:y,width:w,height:h,rx:rx||3,class:'bx'})}
+function Lctl(par,pts){var g=V.S('g',{class:'c'});g.appendChild(V.S('path',{d:LP(pts),class:'cwl'}));par.appendChild(g);return g}
+function Lsv(par,w,h){var s=V.svg(par,w,h);s.classList.add('scd');return s}
+/* gate pointing right, centred on y; returns its group, output point o and input pins i */
+function Lgate(par,t,x,y,n,w,h){var tri=/^(not|notl|buf)$/.test(t),bub=/^(nand|nor|xnor|not|notl)$/.test(t),g=V.S('g',{class:'gt'}),d,ox,ins=[],i,c,top,r;
+ n=n||2;w=w||(tri?24:34);h=h||(tri?22:Math.max(28,n*14));top=y-h/2;c=w*.28;
+ if(t==='notl'){g.appendChild(V.S('path',{d:'M'+(x+w)+','+top+' L'+(x+6)+','+y+' L'+(x+w)+','+(top+h)+' Z',class:'bx'}));g.appendChild(V.S('circle',{cx:x+3,cy:y,r:3,class:'bx'}));par.appendChild(g);return{g:g,o:[x,y],i:[[x+w,y]]}}
+ if(tri){ox=x+w-(bub?6:0);d='M'+x+','+top+' L'+ox+','+y+' L'+x+','+(top+h)+' Z';ins=[[x,y]]}
+ else if(/or/.test(t)){ox=x+w;d='M'+x+','+top+' Q'+(x+w*.6)+','+top+' '+ox+','+y+' Q'+(x+w*.6)+','+(top+h)+' '+x+','+(top+h)+' Q'+(x+c)+','+y+' '+x+','+top+' Z';
+  for(i=0;i<n;i++){var s=(i+.5)/n;ins.push([x+(t.charAt(0)==='x'?-6:0)+2*s*(1-s)*c,top+h*s])}}
+ else{r=h/2;ox=x+w;d='M'+x+','+top+' H'+(ox-r)+' A'+r+','+r+' 0 0 1 '+(ox-r)+','+(top+h)+' H'+x+' Z';for(i=0;i<n;i++)ins.push([x,top+h*(i+.5)/n])}
+ g.appendChild(V.S('path',{d:d,class:'bx'}));if(t.charAt(0)==='x')g.appendChild(V.S('path',{d:'M'+(x-6)+','+top+' Q'+(x-6+c)+','+y+' '+(x-6)+','+(top+h),class:'ckl'}));
+ if(bub){g.appendChild(V.S('circle',{cx:ox+3,cy:y,r:3,class:'bx'}));ox+=6}par.appendChild(g);return{g:g,o:[ox,y],i:ins}}
+/* 2:1 mux pointing right: input 0 above, 1 below, select from underneath */
+function Lmux(par,x,y,h){var g=V.S('g',{class:'gt'});g.appendChild(Lpoly([[x,y-h/2],[x+24,y-h/2+8],[x+24,y+h/2-8],[x,y+h/2]]));Ltx(g,x+4,y-h/4-3,'0','bt');Ltx(g,x+4,y+h/4+10,'1','bt');
+ var mi=[y-h/4,y+h/4].map(function(yy){var p=V.S('path',{d:LP([[x,yy],[x+24,y]]),class:'mi'});g.appendChild(p);return p});par.appendChild(g);return{g:g,o:[x+24,y],i:[[x,y-h/4],[x,y+h/4],[x+12,y+h/2-4]],mi:mi}}
+/* block with named left pins (">" draws a clock wedge) and one output */
+function Lbox(par,x,y,w,h,sp){var g=V.S('g',{class:'gt'});g.appendChild(Lrect(x,y,w,h,4));
+ var ins=sp.p.map(function(p){var yy=y+p[1];if(p[0]==='>')g.appendChild(V.S('path',{d:'M'+x+','+(yy-5)+' l7,5 l-7,5',class:'ckl'}));else Ltx(g,x+5,yy+4,p[0],'bt');return[x,yy]});
+ Ltx(g,x+w-5,y+sp.q[1]+4,sp.q[0],'bt','end');if(sp.l)Ltx(g,x+w/2,y+h/2+(sp.s?0:4),sp.l,'bn','middle');if(sp.s)Ltx(g,x+w/2,y+h/2+14,sp.s,'bt','middle');par.appendChild(g);return{g:g,o:[x+w,y+sp.q[1]],i:ins}}
+/* click-to-flip input box centred on (x,y), label left (default), 't' above or 'r' right */
+function Lin(par,x,y,lab,fn,lp){var g=V.S('g',{class:'blk lin',tabindex:'0',role:'button','aria-label':'flip '+lab.replace('_','')}),t;g.appendChild(Lrect(x-11,y-9,22,18,4));t=Ltx(g,x,y+4,'0','bn','middle');par.appendChild(g);
+ Ltx(par,lp==='t'?x:lp==='r'?x+16:x-16,lp==='t'?y-14:y+4,lab,'lb',lp==='t'?'middle':lp==='r'?'start':'end');
+ g.addEventListener('click',fn);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}});
+ return function(v){t.textContent=v;g.setAttribute('class','blk lin'+(v===1?' sel':''))}}
+function Lout(par,x,y,lab){var g=V.S('g',{class:'gt'}),t;g.appendChild(Lrect(x-11,y-9,22,18,4));t=Ltx(g,x,y+4,'','bn','middle');par.appendChild(g);if(lab)Ltx(par,x+16,y+4,lab,'lb');
+ return function(v){t.textContent=v===1||v===0?v:String(v).toUpperCase();g.setAttribute('class','gt'+(v===1?' sel':v==='x'?' bad':''))}}
+/* a netlist drawn and simulated: o.in [[name,x,y,label,'t'|'r'|'fix']], o.g [[id,type,x,y,[sources],w,h,fn(values,prev),boxspec]],
+   o.w [[signal,[points: [x,y] | 'input' | 'gate' (its output) | 'gate.k' (input pin k) | number (vertical jog at that x)],dots]],
+   o.out [[signal,x,y,label]], o.lab [[x,y,text,cls,anchor]], o.v start values, o.pre(v) before each settle, o.key(id,v) gates to outline, o.cap(v), o.flip(name) */
+function Lckt(par,o){var v=o.v||{},G={},I={},W=[],IN=[],OU=[],gw=V.S('g',{}),gg=V.S('g',{});par.appendChild(gw);par.appendChild(gg);
+ o.g.forEach(function(d){var t=d[1],r=t==='mux'?Lmux(gg,d[2],d[3],d[6]||56):t==='box'?Lbox(gg,d[2],d[3],d[5],d[6],d[8]):t==='none'?{o:[d[2],d[3]],i:[]}:Lgate(gg,t,d[2],d[3],d[4].length,d[5],d[6]);G[d[0]]=r;if(!(d[0]in v))v[d[0]]=0});
+ o.in.forEach(function(d){var nm=d[0],fix=d[4]==='fix';I[nm]=[d[1]+(fix?14:11),d[2]];if(!(nm in v))v[nm]=0;
+  if(fix)Ltx(gg,d[1]+11,d[2]+4,d[3]||nm,'lb','end');else IN.push([nm,Lin(gg,d[1],d[2],d[3]||nm,function(){if(o.flip)o.flip(nm);else{v[nm]=1-v[nm];draw()}},d[4])])});
+ function pt(s){var k=s.split('.');return k.length>1?G[k[0]].i[+k[1]]:G[s]?G[s].o:I[s]}
+ o.w.forEach(function(d){var a=d[1],r=[];a.forEach(function(p,k){var q=typeof p==='string'?pt(p):p;if(typeof q==='number'){var nx=a[k+1];nx=typeof nx==='string'?pt(nx):nx;r.push([q,r[r.length-1][1]],[q,nx[1]])}else r.push(q)});W.push([d[0],Lwire(gw,r,d[2])])});
+ (o.out||[]).forEach(function(d){OU.push([d[0],Lout(gg,d[1],d[2],d[3])])});
+ (o.lab||[]).forEach(function(d){Ltx(gg,d[0],d[1],d[2],d[3]||'bt',d[4]||'middle')});
+ function gv(d,a,prev){if(d[7])return d[7](a,prev);var t=d[1];if(t==='mux')return a[2]===1?a[1]:a[0];a=a.map(function(x){return x===1});
+  var b=t.replace(/^n(?=and|or)/,'').replace(/^xn/,'x').replace('notl','not'),r=b==='and'?a.every(Boolean):b==='or'?a.some(Boolean):b==='xor'?a.filter(Boolean).length%2===1:b==='not'?!a[0]:a[0];
+  if(/^(nand|nor|xnor)$/.test(t))r=!r;return r?1:0}
+ function draw(){if(o.pre)o.pre(v);for(var it=0;it<16;it++){var ch=0;o.g.forEach(function(d){var r=gv(d,d[4].map(function(s){return v[s]}),v[d[0]]);if(r!==v[d[0]]){v[d[0]]=r;ch=1}});if(!ch)break}
+  W.forEach(function(w){Lval(w[1],v[w[0]])});IN.forEach(function(x){x[1](v[x[0]])});OU.forEach(function(x){x[1](v[x[0]])});
+  o.g.forEach(function(d){var r=G[d[0]];if(r.mi)r.mi.forEach(function(p,i){p.setAttribute('class','mi'+((v[d[4][2]]===1?1:0)===i?' on':''))});if(r.g)r.g.setAttribute('class','gt'+(o.key&&o.key(d[0],v)?' key':''))});
+  if(o.cap)o.cap(v)}
+ draw();return{v:v,draw:draw}}
+/* the ALU of the Unit 4 processors (slides' Fig. 5.15), shared by the U2 ALU card and the single-cycle widget's ALU tab;
+   s = {A, B, bb, sum, y, zero} already formatted for display */
+function aluSvg(F,s){var d=V.H('div',{}),sv=Lsv(d,440,322),f=F&3,inv=F>>2,R={};
+ [['a0',[[150,22],[150,150]],[[150,150]]],['aad',[[150,150],[150,170]]],['ah1',[[150,150],[287,150]],[[287,150]]],['ado',[[287,150],[287,170]]],['ah2',[[287,150],[347,150],[347,170]]],
+  ['b0',[[300,22],[300,40]],[[300,40]]],['bs',[[300,40],[300,100]]],['bi',[[300,40],[260,40],[260,56]]],['bi2',[[260,84],[260,100]]],['bb',[[280,118],[280,140]],[[280,140]]],
+  ['bad',[[280,140],[210,140],[210,170]]],['bh1',[[280,140],[303,140]],[[303,140]]],['bdo',[[303,140],[303,170]]],['bh2',[[303,140],[363,140],[363,170]]],
+  ['s',[[180,200],[180,250]],[[180,216]]],['slt',[[180,216],[130,216],[130,224]]],['slt2',[[130,242],[130,250]]],['yo',[[295,202],[295,250]]],['ya',[[355,201],[355,250]]],['y',[[245,270],[245,300]]]].forEach(function(w){R[w[0]]=Lwire(sv,w[1],w[2])});
+ var on={a0:1,b0:1,bb:1,y:1};on[inv?'bi':'bs']=1;if(inv)on.bi2=1;if(f>=2){on.aad=on.bad=on.s=1;if(f===3)on.slt=on.slt2=1}else{on.ah1=on.bh1=1;if(f===1)on.ado=on.bdo=1;else on.ah2=on.bh2=1}
+ for(var k in R)R[k].setAttribute('class','w'+(on[k]?' on':''));
+ function gb(shape,lab,used){var g=V.S('g',{class:'blk'+(used?'':' dim2')});g.appendChild(shape);sv.appendChild(g);if(lab)Ltx(g,lab[0],lab[1],lab[2],lab[3]||'bn','middle');return g}
+ gb(Lpoly([[250,56],[270,56],[260,76]]),0,inv);gb(V.S('circle',{cx:260,cy:80,r:4,class:'bx'}),0,inv);
+ var m2=gb(Lpoly([[245,100],[315,100],[305,118],[255,118]]),0,1);Ltx(m2,260,112,'1','bt','middle');Ltx(m2,300,112,'0','bt','middle');m2.appendChild(V.S('path',{d:LP([[inv?260:300,100],[280,118]]),class:'mi on'}));
+ gb(Lpoly([[130,170],[175,170],[180,178],[185,170],[230,170],[215,200],[145,200]]),[180,193,'+'],f>=2);
+ gb(V.S('path',{d:'M280,170 Q295,178 310,170 Q310,190 295,202 Q280,190 280,170 Z',class:'bx'}),0,f===1);
+ gb(V.S('path',{d:'M340,170 H370 V186 A15,15 0 0 1 340,186 Z',class:'bx'}),0,f===0);
+ gb(Lrect(116,224,28,18),[130,237,'ZE','bt'],f===3);
+ var m4=gb(Lpoly([[110,250],[380,250],[366,270],[124,270]]),0,1),X=[355,295,180,130];[3,2,1,0].forEach(function(i){Ltx(m4,X[i],263,String(i),'bt','middle')});m4.appendChild(V.S('path',{d:LP([[X[f],250],[245,270]]),class:'mi on'}));
+ Lctl(sv,[[310,109],[392,109]]).setAttribute('class','c'+(inv?' on':''));Ltx(sv,396,113,'F_2','cl');Ltx(sv,396,128,String(inv),'cv');
+ Lctl(sv,[[230,185],[244,185]]).setAttribute('class','c'+(inv?' on':''));Ltx(sv,248,189,'C_in','cl');
+ Lctl(sv,[[373,260],[400,260]]).setAttribute('class','c on');Ltx(sv,404,264,'F_1:0','cl');Ltx(sv,404,280,bin(f,2),'cv');
+ [[150,14,s.la||'A = SrcA'],[300,14,s.lb||'B = SrcB']].forEach(function(l){Ltx(sv,l[0],l[1],l[2],'lb','middle')});Ltx(sv,136,212,'[31]','bt');Ltx(sv,186,233,'S','lb');
+ Ltx(sv,156,64,s.A,'vl');Ltx(sv,inv?266:306,inv?36:72,s.B,'vl');Ltx(sv,286,134,s.bb,'vl');if(f>=2)Ltx(sv,186,246,s.sum,'vl');Ltx(sv,251,296,(s.ly||'Y = ALUResult')+' = '+s.y,'vl');
+ Ltx(sv,251,314,'Zero = (Y == 0) = '+s.zero,'cl');return d}
 /* ---------- Quine-McCluskey + K-map ---------- */
 function qm(n,ones,dcs){if(!ones.length)return{t:[],s:'0'};var cur={},pis={},k;ones.concat(dcs).forEach(function(v){cur[v+':0']={v:v,m:0}});
  while(Object.keys(cur).length){var keys=Object.keys(cur),used={},nx={};for(var i=0;i<keys.length;i++)for(var j=i+1;j<keys.length;j++){var a=cur[keys[i]],b=cur[keys[j]];if(a.m!==b.m)continue;var d=a.v^b.v;if(d&&!(d&(d-1))){used[keys[i]]=used[keys[j]]=1;var t={v:a.v&~d,m:a.m|d};nx[t.v+':'+t.m]=t}}
@@ -33,24 +108,124 @@ V.r.gates=function(el){var G={AND:function(a,b){return a&b},OR:function(a,b){ret
  g='AND',A=0,B=0,c=V.ctl(el),o=V.out(el),cap=V.cap(el);V.sel(c,'gate',Object.keys(G),function(e){g=e.target.value;draw()});var ba=V.btn(c,'A = 0',function(){A=1-A;draw()}),bb=V.btn(c,'B = 0',function(){B=1-B;draw()});
  function draw(){var one=g==='NOT'||g==='BUF';ba.textContent='A = '+A;bb.textContent='B = '+B;bb.style.display=one?'none':'';var h='<table><tr><th>A</th>'+(one?'':'<th>B</th>')+'<th>Y = '+E[g]+'</th></tr>';
   (one?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]]).forEach(function(r){var on=r[0]===A&&(one||r[1]===B);h+='<tr><td class="'+(on?'hi':'')+'">'+r[0]+'</td>'+(one?'':'<td class="'+(on?'hi':'')+'">'+r[1]+'</td>')+'<td class="'+(on?'hi':'')+'"><b>'+G[g](r[0],r[1])+'</b></td></tr>'});o.innerHTML=h+'</table>';cap.innerHTML='<b>'+g+'</b>: '+N[g]}draw()};
-/* ---------- mux / decoder ---------- */
-V.r.mux=function(el,a){var dec=a==='dec',d=[0,1,1,0],s=[0,0],c=V.ctl(el),o=V.out(el),cap=V.cap(el),bs=[];
- function draw(){var k=s[1]*2+s[0];bs.forEach(function(b){b.textContent=b._l()});if(dec){o.innerHTML='<table><tr><th>A1</th><th>A0</th><th>Y3</th><th>Y2</th><th>Y1</th><th>Y0</th></tr>'+[0,1,2,3].map(function(r){return '<tr>'+[r>>1,r&1,r===3?1:0,r===2?1:0,r===1?1:0,r===0?1:0].map(function(x){return '<td class="'+(r===k?'hi':'')+'">'+x+'</td>'}).join('')+'</tr>'}).join('')+'</table>';cap.innerHTML='Input '+s[1]+s[0]+' → only <b>Y'+k+'</b> is 1 (one-hot). An N-input decoder has 2^N outputs; each output is one <b>minterm</b>, so OR-ing outputs builds any function.'}
-  else{o.innerHTML='<table><tr><th>S1 S0</th><th>Y</th></tr>'+[0,1,2,3].map(function(r){return '<tr><td class="'+(r===k?'hi':'')+'">'+bin(r,2)+'</td><td class="'+(r===k?'hi':'')+'">D'+r+' = '+d[r]+'</td></tr>'}).join('')+'</table>';cap.innerHTML='Select = '+s[1]+s[0]+' → Y = D'+k+' = <b>'+d[k]+'</b>. A 4:1 mux needs 2 select lines (N:1 needs log₂N) and can implement any 2-input function as a lookup table: put the truth-table column on D0–D3.'}}
- if(!dec)d.forEach(function(_,i){var b=V.btn(c,'',function(){d[i]=1-d[i];draw()});b._l=function(){return 'D'+i+' = '+d[i]};bs.push(b)});[1,0].forEach(function(i){var b=V.btn(c,'',function(){s[i]=1-s[i];draw()});b._l=function(){return(dec?'A':'S')+i+' = '+s[i]};bs.push(b)});draw()};
+/* ---------- mux / decoder: gate level (select lines and their inverses run down as rails) + truth table ---------- */
+V.r.mux=function(el,a){var dec=a==='dec',S1=dec?'A1':'S1',S0=dec?'A0':'S0',sv,o,cap,v={},R={},k,
+ sig={150:S1,170:'n1',190:S0,210:'n0'},ins=[[S1,40,22,S1.charAt(0)+'_1'],[S0,40,74,S0.charAt(0)+'_0']],g=[['n1','not',92,44,[S1]],['n0','not',92,96,[S0]]],out=[],
+ w=[[S1,[S1,[150,22]],[[80,22]]],[S1,[[80,22],[80,44],'n1.0']],['n1',['n1',[170,44]]],[S0,[S0,[190,74]],[[80,74]]],[S0,[[80,74],[80,96],'n0.0']],['n0',['n0',[210,96]]]];
+ el.classList.add('scp','lgd');sv=Lsv(el,dec?380:450,dec?275:320);o=V.out(el);cap=V.cap(el);
+ function tap(x,y,pin){(R[x]=R[x]||[]).push(y);w.push([sig[x],[[x,y],pin]])}
+ for(k=0;k<4;k++){var c=dec?130+40*k:140+50*k,x1=k>>1?150:170,x0=k&1?190:210,id='a'+k;
+  if(dec){g.push([id,'and',250,c,[sig[x1],sig[x0]]]);tap(x1,c-7,id+'.0');tap(x0,c+7,id+'.1');w.push([id,[id,[309,c]]]);out.push([id,320,c,'Y_'+k])}
+  else{ins.push(['D'+k,40,c-14,'D_'+k]);v['D'+k]=[0,1,1,0][k];g.push([id,'and',250,c,['D'+k,sig[x1],sig[x0]],34,42]);w.push(['D'+k,['D'+k,id+'.0']]);tap(x1,c,id+'.1');tap(x0,c+14,id+'.2');w.push([id,[id,[312,298,298,312][k],'y.'+k]])}}
+ if(!dec){g.push(['y','or',330,215,['a0','a1','a2','a3'],34,56]);w.push(['y',['y',[401,215]]]);out.push(['y',412,215,'Y'])}
+ [[150,22],[170,44],[190,74],[210,96]].forEach(function(p){var ys=R[p[0]].sort(function(x,y){return x-y});w.push([sig[p[0]],[p,[p[0],ys[ys.length-1]]],ys.slice(0,-1).map(function(y){return[p[0],y]})])});
+ Lckt(sv,{in:ins,g:g,w:w,out:out,v:v,key:function(id,v){return id==='a'+(2*v[S1]+v[S0])},cap:function(v){var k=2*v[S1]+v[S0];
+  if(dec){o.innerHTML='<table><tr><th>A1</th><th>A0</th><th>Y3</th><th>Y2</th><th>Y1</th><th>Y0</th></tr>'+[0,1,2,3].map(function(r){return '<tr>'+[r>>1,r&1,r===3?1:0,r===2?1:0,r===1?1:0,r===0?1:0].map(function(x){return '<td class="'+(r===k?'hi':'')+'">'+x+'</td>'}).join('')+'</tr>'}).join('')+'</table>';
+   cap.innerHTML='Click A1 or A0. Input '+v[S1]+v[S0]+' → only <b>Y'+k+'</b> is 1 (one-hot): each AND gate checks for one input pattern, so each output is one <b>minterm</b> and OR-ing outputs builds any function. An N-input decoder has 2^N outputs.'}
+  else{o.innerHTML='<table><tr><th>S1 S0</th><th>Y</th></tr>'+[0,1,2,3].map(function(r){return '<tr><td class="'+(r===k?'hi':'')+'">'+bin(r,2)+'</td><td class="'+(r===k?'hi':'')+'">D'+r+' = '+v['D'+r]+'</td></tr>'}).join('')+'</table>';
+   cap.innerHTML='Click any input box. Select = '+v[S1]+v[S0]+' opens only the <b>blue AND gate</b>, so Y = D'+k+' = <b>'+v['D'+k]+'</b>: Y = D0·S1′S0′ + D1·S1′S0 + D2·S1S0′ + D3·S1S0. N:1 needs log₂N select lines; with the truth-table column on D0–D3 it implements any 2-input function (a lookup table).'}}})};
+/* ---------- encoders ---------- */
+V.r.enc=function(el){var c=V.ctl(el),box=V.H('div',{}),cap,pri=true,v={Y3:0,Y2:1,Y1:1,Y0:0};el.classList.add('scp','lgd');el.appendChild(box);cap=V.cap(el);
+ V.sel(c,'',['pri=priority encoder','plain=plain 4:2 encoder'],function(e){pri=e.target.value==='pri';build()});
+ function build(){box.innerHTML='';var sv=Lsv(box,430,pri?325:240),ins=[['Y3',40,24,'Y_3'],['Y2',40,58,'Y_2'],['Y1',40,92,'Y_1'],['Y0',40,126,'Y_0']],out=[['a1',390,160,'A_1'],['a0',390,210,'A_0']],
+  g=[['a1','or',310,160,['Y3','Y2']]],w=[['a1',['a1',[379,160]]],['a0',['a0',[379,210]]],['Y3',[[120,153],'a1.0']],['Y3',[[120,203],'a0.0']],['Y2',[[140,167],'a1.1']]];
+  if(pri){g.push(['n2','not',196,222,['Y2']],['p','and',240,229,['n2','Y1']],['a0','or',310,210,['Y3','p']],['vv','or',310,290,['Y3','Y2','Y1','Y0'],34,56]);out.push(['vv',390,290,'V']);
+   w.push(['Y3',['Y3',[120,24],[120,269]],[[120,153],[120,203]]],['Y3',[[120,269],'vv.0']],['Y2',['Y2',[140,58],[140,283]],[[140,167],[140,222]]],['Y2',[[140,222],'n2.0']],['Y2',[[140,283],'vv.1']],
+    ['Y1',['Y1',[160,92],[160,297]],[[160,250]]],['Y1',[[160,250],[232,250],[232,236],'p.1']],['Y1',[[160,297],'vv.2']],['Y0',['Y0',[180,126],[180,311]]],['Y0',[[180,311],'vv.3']],['n2',['n2','p.0']],['p',['p',290,'a0.1']],['vv',['vv',[379,290]]])}
+  else{g.push(['a0','or',310,210,['Y3','Y1']]);w.push(['Y3',['Y3',[120,24],[120,203]],[[120,153]]],['Y2',['Y2',[140,58],[140,167]]],['Y1',['Y1',[160,92],[160,217]]],['Y1',[[160,217],'a0.1']])}
+  Lckt(sv,{in:ins,g:g,w:w,out:out,v:v,cap:function(v){var on=[3,2,1,0].filter(function(i){return v['Y'+i]}),A=''+v.a1+v.a0;
+   cap.innerHTML=pri?(on.length?'Highest active input: <b>Y'+on[0]+'</b> → A1A0 = <b>'+A+'</b>, V = 1. '+(on.length>1?'The lower ones are ignored: Y2′ blocks Y1 from A0 whenever Y2 is 1. ':''):'No input is active: <b>V = 0</b> marks A1A0 = 00 as meaningless. ')+'A1 = Y3 + Y2, A0 = Y3 + Y2′Y1, V = Y3 + Y2 + Y1 + Y0.'
+    :'A1 = Y3 + Y2, A0 = Y3 + Y1 (Y0 needs no gate: its code is 00). '+(on.length>1?'<span class="bad">'+on.length+' inputs are 1</span>: A1A0 = '+A+' is the OR of their codes, which is nonsense. A priority encoder fixes that.':on.length?'One-hot input Y'+on[0]+' → A1A0 = <b>'+A+'</b>.':'All inputs 0 gives 00, the same as Y0 = 1.')}})}
+ build()};
+/* ---------- tristate buffers on a shared bus ---------- */
+V.r.tri=function(el){el.classList.add('scp','lgd');var sv=Lsv(el,380,140),cap;cap=V.cap(el);
+ function drv(a){return a[1]===1?a[0]:'z'}
+ Lckt(sv,{in:[['EA',40,14,'EN_A'],['A',40,50],['EB',40,84,'EN_B'],['B',40,120]],v:{A:1,EA:1,B:0,EB:0},
+  g:[['ya','buf',150,50,['A','EA'],30,22,drv],['yb','buf',150,120,['B','EB'],30,22,drv],['y','none',260,85,['ya','yb'],0,0,function(a){return a[0]==='z'?a[1]:a[1]==='z'?a[0]:a[0]===a[1]?a[0]:'x'}]],
+  w:[['A',['A','ya.0']],['EA',['EA',[165,14],[165,44.5]]],['B',['B','yb.0']],['EB',['EB',[165,84],[165,114.5]]],['ya',['ya',[260,50],[260,85]]],['yb',['yb',[260,120],[260,85]]],['y',[[260,85],[319,85]],[[260,85]]]],
+  out:[['y',330,85,'Y']],cap:function(v){cap.innerHTML=(v.y==='z'?'No driver is enabled: the bus <b>floats (Z)</b>, driven by nothing.':v.y==='x'?'<span class="bad">Contention</span>: both drivers are on and disagree, so Y is <b>X</b> (wasted power, maybe damage).':'Y = <b>'+v.y+'</b>, from '+(v.ya!=='z'&&v.yb!=='z'?'both drivers (they agree)':v.ya!=='z'?'driver A':'driver B')+'.')+' A tristate buffer passes its input when enabled and outputs Z (dashed) when not, so several drivers can share one bus as long as only one is on.'}})};
+/* ---------- 4-bit register: four D flip-flops on one clock ---------- */
+V.r.reg4=function(el){el.classList.add('scp','lgd');var c=V.ctl(el),sv=Lsv(el,440,168),cap=V.cap(el),d=[1,0,1,1],q=[0,0,0,0],X=[70,160,250,340],gw=V.S('g',{}),gg=V.S('g',{}),CK=[],sD=[],sQ=[],wD=[],wQ=[],fl=0;
+ sv.appendChild(gw);sv.appendChild(gg);Ltx(gg,30,128,'CLK','lb','end');CK.push(Lwire(gw,[[34,124],[X[3]-12,124]],X.slice(0,3).map(function(x){return[x-12,124]})));
+ X.forEach(function(x,r){var b=V.S('g',{class:'gt'});CK.push(Lwire(gw,[[x-12,124],[x-12,92],[x,92]]));b.appendChild(Lrect(x,56,60,50,4));Ltx(b,x+30,72,'D','bt','middle');Ltx(b,x+30,101,'Q','bt','middle');b.appendChild(V.S('path',{d:'M'+x+',87 l7,5 l-7,5',class:'ckl'}));gg.appendChild(b);
+  wD[r]=Lwire(gw,[[x+30,39],[x+30,56]]);sD[r]=Lin(gg,x+30,30,'D_'+(3-r),function(){d[r]=1-d[r];draw()},'t');wQ[r]=Lwire(gw,[[x+30,106],[x+30,141]]);sQ[r]=Lout(gg,x+30,150,'Q_'+(3-r))});
+ function draw(m){X.forEach(function(x,r){sD[r](d[r]);Lval(wD[r],d[r]);sQ[r](q[r]);Lval(wQ[r],q[r])});CK.forEach(function(w){Lval(w,fl)});
+  cap.innerHTML=(m||'Click the D boxes, then press <b>Clock ↑</b>.')+' Q = <b>'+q.join('')+'</b>. A register is N flip-flops sharing one clock: all N bits load together at the rising edge and hold until the next one.'}
+ V.btn(c,'Clock ↑',function(){var o=q.join('');q=d.slice();fl=1;draw('Rising edge: every flip-flop copied its D at once ('+o+' → '+q.join('')+').');setTimeout(function(){fl=0;draw('Rising edge: every flip-flop copied its D at once ('+o+' → '+q.join('')+').')},350)});
+ V.btn(c,'Reset',function(){q=[0,0,0,0];draw('Reset: all four cleared.')});draw()};
+/* ---------- latch / flip-flop schematics, driven by V.r.latch ---------- */
+function latchSch(ty,fq){var sr=ty==='sr',tp=sr?'R':'S′',bt=sr?'S':'R′',gt=sr?'nor':'nand',ff={p:[['D',35],['>',55]],q:['Q',35],l:'DFF'};
+ return {sr:1,srn:1}[ty]?{W:340,H:170,in:[[tp,40,43],[bt,40,137]],g:[['q',gt,150,50,[tp,'qb']],['qb',gt,150,130,['q',bt]]],
+  w:[[tp,[tp,'q.0']],[bt,[bt,'qb.1']],['q',['q',[289,50]],[[215,50]]],['q',[[215,50],[215,72],[125,108],[125,123],'qb.0']],['qb',['qb',[289,130]],[[215,130]]],['qb',[[215,130],[215,108],[135,72],[135,57],'q.1']]],
+  out:[['q',300,50,'Q'],['qb',300,130,'Q̄']]}
+ :ty==='dl'?{W:420,H:165,in:[['D',40,43],['CLK',40,90]],g:[['nd','not',100,43,['D']],['r','and',170,50,['nd','CLK']],['s','and',170,130,['CLK','D']],['q','nor',250,50,['r','qb']],['qb','nor',250,130,['q','s']]],
+  w:[['D',['D','nd.0'],[[80,43]]],['D',[[80,43],[80,137],'s.1']],['nd',['nd','r.0']],['CLK',['CLK',[140,90]],[[140,90]]],['CLK',[[140,90],[140,57],'r.1']],['CLK',[[140,90],[140,123],'s.0']],
+   ['r',['r',225,'q.0']],['s',['s',225,'qb.1']],['q',['q',[369,50]],[[315,50]]],['q',[[315,50],[315,72],[244,108],[244,123],'qb.0']],['qb',['qb',[369,130]],[[315,130]]],['qb',[[315,130],[315,108],[238,72],[238,57],'q.1']]],
+  out:[['q',380,50,'Q'],['qb',380,130,'Q̄']],lab:[[214,44,'R'],[214,146,'S']]}
+ :ty==='dff'?{W:490,H:155,in:[['D',40,50],['CLK',40,120,'CLK','fix']],g:[['nc','not',100,120,['CLK']],['m','box',150,25,['D','nc'],100,70,function(a,p){return a[1]===1?a[0]:p},{p:[['D',25],['CLK',55]],q:['Q',25],l:'D latch',s:'master'}],
+   ['q','box',310,25,['m','CLK'],100,70,fq,{p:[['D',25],['CLK',55]],q:['Q',25],l:'D latch',s:'slave'}]],
+  w:[['D',['D','m.0']],['CLK',['CLK','nc.0'],[[80,120]]],['CLK',[[80,120],[80,142],[285,142],[285,80],'q.1']],['nc',['nc',135,'m.1']],['m',['m','q.0']],['q',['q',[439,50]]]],out:[['q',450,50,'Q']],lab:[[280,44,'N1']]}
+ :ty==='en'?{W:460,H:150,in:[['D',40,74],['EN',40,130]],g:[['m','mux',180,60,['q','D','EN'],24,56],['q','box',270,25,['m'],70,70,fq,ff]],
+  w:[['D',['D','m.1']],['EN',['EN',[192,130],'m.2']],['m',['m','q.0']],['q',['q',[409,60]],[[365,60]]],['q',[[365,60],[365,14],[160,14],[160,46],'m.0']]],out:[['q',420,60,'Q']]}
+ :ty==='rst'?{W:460,H:130,in:[['D',64,53],['RESET',64,110]],g:[['nr','not',110,110,['RESET']],['a','and',170,60,['D','nr']],['q','box',270,25,['a'],70,70,fq,ff]],
+  w:[['D',['D','a.0']],['RESET',['RESET','nr.0']],['nr',['nr',150,'a.1']],['a',['a','q.0']],['q',['q',[409,60]]]],out:[['q',420,60,'Q']]}
+ :ty==='t'?{W:460,H:130,in:[['T',40,53]],g:[['x','xor',170,60,['T','q']],['q','box',270,25,['x'],70,70,fq,ff]],
+  w:[['T',['T','x.0']],['x',['x','q.0']],['q',['q',[409,60]],[[365,60]]],['q',[[365,60],[365,115],[150,115],[150,67],'x.1']]],out:[['q',420,60,'Q']],lab:[[237,52,'T ⊕ Q']]}
+ :{W:470,H:145,in:[['J',40,38],['K',40,88]],g:[['nk','not',100,88,['K']],['nq','notl',300,12,['q']],['a1','and',170,45,['J','nq']],['a2','and',170,95,['nk','q']],['o','or',230,70,['a1','a2']],['q','box',290,35,['o'],70,70,fq,ff]],
+  w:[['J',['J','a1.0']],['K',['K','nk.0']],['nk',['nk','a2.0']],['a1',['a1',215,'o.0']],['a2',['a2',215,'o.1']],['o',['o','q.0']],['q',['q',[419,70]],[[385,70]]],['q',[[385,70],[385,12],'nq.0']],['nq',['nq',[150,12],[150,52],'a1.1']],['q',[[385,70],[385,130],[150,130],[150,102],'a2.1']]],
+  out:[['q',430,70,'Q']],lab:[[230,26,'Q′']]}}
+/* ---------- half and full adder ---------- */
+V.r.fa=function(el){var c=V.ctl(el),box=V.H('div',{}),cap,full=true,v={A:1,B:1,Cin:0};el.classList.add('scp','lgd');el.appendChild(box);cap=V.cap(el);
+ V.sel(c,'',['full=full adder','half=half adder'],function(e){full=e.target.value==='full';build()});
+ function build(){box.innerHTML='';var sv=Lsv(box,430,full?185:160);
+  Lckt(sv,full?{in:[['A',40,30],['B',40,70],['Cin',40,117,'C_in']],v:v,g:[['p','xor',140,50,['A','B'],34,40],['s','xor',260,60,['p','Cin'],34,40],['g1','and',140,157,['A','B']],['t','and',230,110,['p','Cin']],['co','or',300,135,['t','g1']]],
+   w:[['A',['A',120,'p.0'],[[90,30]]],['A',[[90,30],[90,150],'g1.0']],['B',['B',120,'p.1'],[[100,70]]],['B',[[100,70],[100,164],'g1.1']],['p',['p','s.0'],[[200,50]]],['p',[[200,50],[200,103],'t.0']],['Cin',['Cin','t.1'],[[215,117]]],['Cin',[[215,117],[215,70],'s.1']],
+    ['t',['t',282,'co.0']],['g1',['g1',270,'co.1']],['s',['s',[369,60]]],['co',['co',[369,135]]]],out:[['s',380,60,'S'],['co',380,135,'C_out']],lab:[[218,43,'A ⊕ B']],
+   cap:function(v){cap.innerHTML='A + B + C<sub>in</sub> = '+v.A+' + '+v.B+' + '+v.Cin+' = '+(v.A+v.B+v.Cin)+' = binary <b>'+v.co+v.s+'</b>. S = A ⊕ B ⊕ C<sub>in</sub> (odd number of 1s); C<sub>out</sub> = AB + (A ⊕ B)C<sub>in</sub>, which equals the majority AB + AC<sub>in</sub> + BC<sub>in</sub>. Two half adders and an OR.'}}
+  :{in:[['A',40,30],['B',40,70]],v:v,g:[['s','xor',140,50,['A','B'],34,40],['co','and',140,130,['A','B']]],
+   w:[['A',['A',120,'s.0'],[[90,30]]],['A',[[90,30],[90,123],'co.0']],['B',['B',120,'s.1'],[[100,70]]],['B',[[100,70],[100,137],'co.1']],['s',['s',[249,50]]],['co',['co',[249,130]]]],out:[['s',260,50,'S'],['co',260,130,'C_out']],
+   cap:function(v){cap.innerHTML='A + B = '+v.A+' + '+v.B+' = binary <b>'+v.co+v.s+'</b>. S = A ⊕ B, C<sub>out</sub> = AB. No carry-in, so it can only be the first bit of an adder.'}})}
+ build()};
+/* ---------- 4-bit equality comparator ---------- */
+V.r.eqc=function(el){el.classList.add('scp','lgd');var sv=Lsv(el,420,230),cap=V.cap(el),ins=[],g=[],w=[],v={A3:1,A2:0,A1:1,A0:1,B3:1,B2:0,B1:0,B0:1};
+ for(var r=0;r<4;r++){var k=3-r,c=32+56*r;ins.push(['A'+k,40,c-11,'A_'+k],['B'+k,40,c+11,'B_'+k]);g.push(['x'+k,'xnor',140,c,['A'+k,'B'+k],34,44]);w.push(['A'+k,['A'+k,'x'+k+'.0']],['B'+k,['B'+k,'x'+k+'.1']],['x'+k,['x'+k,[235,220,220,235][r],'eq.'+r]])}
+ g.push(['eq','and',270,116,['x3','x2','x1','x0'],34,56]);w.push(['eq',['eq',[369,116]]]);
+ Lckt(sv,{in:ins,g:g,w:w,out:[['eq',380,116,'Eq']],v:v,cap:function(v){var a=0,b=0;for(var k=0;k<4;k++){a|=v['A'+k]<<k;b|=v['B'+k]<<k}
+  cap.innerHTML='A = '+bin(a,4)+' ('+a+'), B = '+bin(b,4)+' ('+b+'): Eq = <b>'+v.eq+'</b>. Each XNOR is 1 when its pair of bits match; the AND needs all four. For A &lt; B there is no shortcut: subtract and look at the sign of A − B (what the ALU\'s SLT does).'}})};
+/* ---------- 4-bit barrel shifter (left): one layer of 2:1 muxes per bit of the shift amount ---------- */
+function barrel(el){var box=V.H('div',{}),a=[1,1,0,1],sh=[1,0],sv,cap,gw=V.S('g',{}),gg=V.S('g',{}),wA=[],wL=[],wY=[],sA=[],sY=[],M1=[],M2=[],C=[];el.appendChild(box);sv=Lsv(box,460,200);cap=V.cap(box);sv.appendChild(gw);sv.appendChild(gg);
+ function xi(i){return 60+(3-i)*84}
+ function mux(x,y){var g=V.S('g',{class:'gt'});g.appendChild(Lpoly([[x-20,y],[x+20,y],[x+12,y+20],[x-12,y+20]]));Ltx(g,x-10,y+12,'0','bt','middle');Ltx(g,x+10,y+12,'1','bt','middle');
+  var mi=[-10,10].map(function(dx){var p=V.S('path',{d:LP([[x+dx,y],[x,y+20]]),class:'mi'});g.appendChild(p);return p});gg.appendChild(g);return mi}
+ C[0]=Lctl(gw,[[373,82],[40,82]]);C[1]=Lctl(gw,[[373,142],[40,142]]);
+ for(var i=0;i<4;i++){var x=xi(i);(function(i){sA[i]=Lin(gg,x,30,'A_'+i,function(){a[i]=1-a[i];draw()},'t')})(i);
+  wA[i]=[Lwire(gw,[[x,39],[x,50],[x-10,50],[x-10,72]],i<3?[[x,50]]:[])];if(i<3)wA[i].push(Lwire(gw,[[x,50],[x-74,64],[x-74,72]]));
+  if(i===0)Ltx(gg,x+10,68,'0','bt','middle');M1[i]=mux(x,72);
+  wL[i]=[Lwire(gw,[[x,92],[x,100],[x-10,100],[x-10,132]],i<2?[[x,100]]:[])];if(i<2)wL[i].push(Lwire(gw,[[x,100],[x-158,124],[x-158,132]]));
+  if(i<2)Ltx(gg,x+10,128,'0','bt','middle');M2[i]=mux(x,132);wY[i]=Lwire(gw,[[x,152],[x,171]]);sY[i]=Lout(gg,x,180,'Y_'+i)}
+ var s0=Lin(gg,384,82,'shift 1',function(){sh[1]=1-sh[1];draw()},'r'),s1=Lin(gg,384,142,'shift 2',function(){sh[0]=1-sh[0];draw()},'r');
+ function draw(){var L=[],Y=[],k=sh[0]*2+sh[1],i;for(i=0;i<4;i++)L[i]=sh[1]?(i>=1?a[i-1]:0):a[i];for(i=0;i<4;i++)Y[i]=sh[0]?(i>=2?L[i-2]:0):L[i];
+  for(i=0;i<4;i++){sA[i](a[i]);wA[i].forEach(function(w){Lval(w,a[i])});wL[i].forEach(function(w){Lval(w,L[i])});Lval(wY[i],Y[i]);sY[i](Y[i]);
+   M1[i].forEach(function(p,j){p.setAttribute('class','mi'+(j===sh[1]?' on':''))});M2[i].forEach(function(p,j){p.setAttribute('class','mi'+(j===sh[0]?' on':''))})}
+  s0(sh[1]);s1(sh[0]);C[0].setAttribute('class','c'+(sh[1]?' on':''));C[1].setAttribute('class','c'+(sh[0]?' on':''));
+  cap.innerHTML='Shift amount '+sh[0]+sh[1]+' = '+k+': A = '+a.slice().reverse().join('')+' → Y = A &lt;&lt; '+k+' = <b>'+Y.slice().reverse().join('')+'</b>. Each layer of 2:1 muxes either passes its bits straight down (0) or takes them from 2^layer places to the right (1), filling with 0. log₂N layers give any shift in one step. A right shifter takes from the left instead (the sign bit for arithmetic); a rotator feeds the bits that fall off back in.'}
+ draw()}
 /* ---------- latches and flip-flops with waveforms ---------- */
 V.r.latch=function(el,a){var T={sr:{n:'SR latch (NOR)',i:['S','R'],d:[0,0]},srn:{n:'S′R′ latch (NAND)',i:['S′','R′'],d:[1,1]},dl:{n:'D latch',i:['CLK','D'],d:[0,0]},dff:{n:'D flip-flop',i:['D'],d:[0],ck:1},en:{n:'Enabled D flip-flop',i:['EN','D'],d:[1,0],ck:1},rst:{n:'Resettable D flip-flop',i:['RESET','D'],d:[0,1],ck:1},t:{n:'T flip-flop',i:['T'],d:[1],ck:1},jk:{n:'JK flip-flop',i:['J','K'],d:[1,1],ck:1}},
- ty=T[a]?a:'sr',q=0,inv=false,inp,hist,c=V.ctl(el),c2=V.ctl(el),s=V.svg(el,520,150),cap=V.cap(el),sel=V.sel(c,'',Object.keys(T).map(function(k){return k+'='+T[k].n}),function(e){ty=e.target.value;setup()});sel.value=ty;
+ ty=T[a]?a:'sr',q=0,inv=false,inp,hist,ck,c=V.ctl(el),sch=V.H('div',{}),c2=V.ctl(el),s=V.svg(el,520,150),cap=V.cap(el),sel=V.sel(c,'',Object.keys(T).map(function(k){return k+'='+T[k].n}),function(e){ty=e.target.value;setup()});sel.value=ty;
  function rec(clk){var r={Q:q};T[ty].i.forEach(function(n,i){r[n]=inp[i]});if(T[ty].ck)r.CLK=clk;hist.push(r);if(hist.length>18)hist.shift()}
  function level(){var m='';inv=false;if(ty==='sr'){if(inp[0]&&inp[1]){q=0;inv=true;m='<span class="bad">S = R = 1 is invalid</span>: both outputs are forced to 0, so Q̄ is no longer the complement of Q.'}else if(inp[0]){q=1;m='S = 1 <b>sets</b> Q to 1.'}else if(inp[1]){q=0;m='R = 1 <b>resets</b> Q to 0.'}else m='S = R = 0: the latch <b>remembers</b>. Q stays '+q+'.'}
   if(ty==='srn'){if(!inp[0]&&!inp[1]){q=1;inv=true;m='<span class="bad">S′ = R′ = 0 is invalid</span>: both outputs go to 1.'}else if(!inp[0]){q=1;m='S′ = 0 (active low) <b>sets</b> Q.'}else if(!inp[1]){q=0;m='R′ = 0 (active low) <b>resets</b> Q.'}else m='Both inputs 1: <b>hold</b>. Inputs are active-low, the reverse of the NOR latch.'}
   if(ty==='dl'){if(inp[0]){q=inp[1];m='CLK = 1: <b>transparent</b>, Q follows D.'}else m='CLK = 0: <b>opaque</b>, Q holds '+q+' whatever D does.'}return m}
  function edge(){var m;if(ty==='dff'){q=inp[0];m='Rising edge: Q takes the value D had <b>at the edge</b>. Changes to D between edges are ignored.'}if(ty==='en'){if(inp[0]){q=inp[1];m='EN = 1: Q ← D.'}else m='EN = 0: the clock edge is ignored, Q holds.'}if(ty==='rst'){if(inp[0]){q=0;m='RESET = 1 at the edge: Q ← 0 (synchronous reset).'}else{q=inp[1];m='RESET = 0: behaves as a D flip-flop.'}}
   if(ty==='t'){if(inp[0]){q=1-q;m='T = 1: Q <b>toggles</b>. A T flip-flop with T = 1 divides the clock frequency by 2.'}else m='T = 0: hold.'}if(ty==='jk'){var j=inp[0],k=inp[1];if(j&&k){q=1-q;m='J = K = 1: <b>toggle</b> (the case the SR latch forbids).'}else if(j){q=1;m='J = 1, K = 0: set.'}else if(k){q=0;m='J = 0, K = 1: reset.'}else m='J = K = 0: hold.'}return m}
- function draw(m){bs.forEach(function(b){b.textContent=b._l()});s.innerHTML='';var names=(T[ty].ck?['CLK']:[]).concat(T[ty].i,['Q']),w=440/18;s.setAttribute('viewBox','0 0 520 '+(names.length*30+10));
+ function draw(m){bs.forEach(function(b){b.textContent=b._l()});ck.draw();s.innerHTML='';var names=(T[ty].ck?['CLK']:[]).concat(T[ty].i,['Q']),w=440/18;s.setAttribute('viewBox','0 0 520 '+(names.length*30+10));
   names.forEach(function(n,r){var y0=10+r*30,p='';V.txt(s,6,y0+16,n,'s '+(n==='Q'?'gr':'dim'),'start');hist.forEach(function(h,i){var y=y0+(h[n]?4:20),x=60+i*w;p+=(i?'L'+x+','+y:'M'+x+','+y)+' L'+(x+w)+','+y+' '});s.appendChild(S('path',{d:p,class:'ln '+(n==='Q'?'hi':''),fill:'none','stroke-width':n==='Q'?2.2:1.5}))});
   cap.innerHTML=(m||'')+' <b>Q = '+q+'</b>, Q̄ = '+(inv?q:1-q)+'.'}
- var bs=[];function setup(){c2.innerHTML='';bs=[];inp=T[ty].d.slice();q=0;hist=[];T[ty].i.forEach(function(n,i){var b=V.btn(c2,'',function(){inp[i]=1-inp[i];var m=T[ty].ck?'Input changed; nothing happens until the clock edge.':level();rec(0);draw(m)});b._l=function(){return n+' = '+inp[i]};bs.push(b)});
+ el.classList.add('scp','lgd');el.insertBefore(sch,c2);
+ var bs=[];function setup(){c2.innerHTML='';bs=[];inp=T[ty].d.slice();q=0;hist=[];sch.innerHTML='';var sp=latchSch(ty,function(){return q});
+  sp.v={};sp.flip=function(n){var i=T[ty].i.indexOf(n);if(i>=0)bs[i].click()};sp.pre=function(v){T[ty].i.forEach(function(n,i){v[n]=inp[i]});if(!T[ty].ck){v.q=q;v.qb=inv?q:1-q}};ck=Lckt(Lsv(sch,sp.W,sp.H),sp);
+ T[ty].i.forEach(function(n,i){var b=V.btn(c2,'',function(){inp[i]=1-inp[i];var m=T[ty].ck?'Input changed; nothing happens until the clock edge.':level();rec(0);draw(m)});b._l=function(){return n+' = '+inp[i]};bs.push(b)});
   if(T[ty].ck){var b=V.btn(c2,'Clock ↑',function(){var m=edge();rec(1);rec(0);draw(m)});b._l=function(){return 'Clock ↑'};bs.push(b)}var m=T[ty].ck?'Edge-triggered: set the inputs, then press <b>Clock ↑</b>.':level();rec(0);rec(0);draw(m)}setup()};
 /* ---------- FSMs ---------- */
 V.r.traffic=function(el){var st=0,TA=1,TB=0,P=[[120,50],[340,50],[340,160],[120,160]],N=['S0','S1','S2','S3'],O=[['green','red'],['yellow','red'],['red','green'],['red','yellow']],s=V.svg(el,460,210),c=V.ctl(el),cap=V.cap(el),g=[],e=[],ba,bb;
@@ -64,21 +239,34 @@ V.r.seqdet=function(el){redo(el,['Input bits=0110100=12'],function(d,v){var b=v[
   b.forEach(function(x,i){var ey=es===1&&x===1?1:0,eb=es;es=x===0?1:0;ms=x===0?1:(ms===1?2:0);var my=ms===2?1:0;cm+=my;ce+=ey;h+='<tr><td>'+(i+1)+'</td><td>'+x+'</td><td>S'+ms+'</td><td class="'+(my?'hi':'')+'">'+my+'</td><td>S'+eb+'</td><td class="'+(ey?'hi':'')+'">'+ey+'</td></tr>'});
   V.out(d).innerHTML=h+'</table>';V.cap(d).innerHTML='Detecting the pattern <b>01</b>. <b>Moore</b>: 3 states (S0 nothing, S1 seen 0, S2 seen 01), output is a property of the state, so Y rises <b>one clock edge after</b> the 1 arrives. <b>Mealy</b>: 2 states, output = (state S1 AND input 1), so Y rises <b>in the same cycle</b>. Both report '+cm+' match(es). Mealy: fewer states, faster, but its output can glitch with the input.'})};
 /* ---------- arithmetic ---------- */
-V.r.adder=function(el){redo(el,['A=1011=6','B=0110=6','Bits=4=2'],function(d,v,sv){var n=Math.max(2,Math.min(8,+v[2]|0)),p=function(x){x=x.trim();return /^[01]+$/.test(x)&&x.length>1?parseInt(x,2):num(x)},A=p(v[0])&((1<<n)-1),B=p(v[1])&((1<<n)-1),sub=sv[0]==='sub',Bx=sub?(~B)&((1<<n)-1):B,cy=[sub?1:0],sm=[];
+V.r.adder=function(el){el.classList.add('scp','lgd');redo(el,['A=1011=6','B=0110=6','Bits=4=2'],function(d,v,sv){var n=Math.max(2,Math.min(8,+v[2]|0)),p=function(x){x=x.trim();return /^[01]+$/.test(x)&&x.length>1?parseInt(x,2):num(x)},A=p(v[0])&((1<<n)-1),B=p(v[1])&((1<<n)-1),sub=sv[0]==='sub',Bx=sub?(~B)&((1<<n)-1):B,cy=[sub?1:0],sm=[];
   for(var i=0;i<n;i++){var a=A>>i&1,b=Bx>>i&1,ci=cy[i];sm.push(a^b^ci);cy.push((a&b)|(a&ci)|(b&ci))}var S_=sm.reduce(function(t,x,i){return t|x<<i},0),ov=cy[n]!==cy[n-1],sg=function(x){return x>=1<<(n-1)?x-(1<<n):x};
+  var W=110+n*70+80,sg_=Lsv(V.H('div',{}),W,128),gw=V.S('g',{}),gg=V.S('g',{});d.appendChild(sg_.parentNode);sg_.appendChild(gw);sg_.appendChild(gg);
+  for(var j=0;j<n;j++){var x=110+(n-1-j)*70,aj=A>>j&1,bj=Bx>>j&1,fb=V.S('g',{class:'gt'});Ltx(gg,x+13,12,'A'+j,'bt','middle');Ltx(gg,x+33,12,(sub?'B′':'B')+j,'bt','middle');Ltx(gg,x+13,28,aj,'vl','middle');Ltx(gg,x+33,28,bj,'vl','middle');
+   Lval(Lwire(gw,[[x+13,32],[x+13,46]]),aj);Lval(Lwire(gw,[[x+33,32],[x+33,46]]),bj);fb.appendChild(Lrect(x,46,46,44,4));Ltx(fb,x+23,72,'FA','bn','middle');gg.appendChild(fb);
+   Lval(Lwire(gw,[[x+23,90],[x+23,106]]),sm[j]);Ltx(gg,x+23,121,'S'+j+' = '+sm[j],'lb','middle');Lval(Lwire(gw,[[x+46,68],[x+(j?70:76),68]]),cy[j]);if(j)Ltx(gg,x+58,63,cy[j],'vl','middle')}
+  Ltx(gg,110+(n-1)*70+80,72,'Cin = '+cy[0],'lb');Lval(Lwire(gw,[[110,68],[80,68]]),cy[n]);Ltx(gg,76,72,'Cout = '+cy[n],'lb','end');
   function row(l,f){var h='<tr><td>'+l+'</td>';for(var i=n;i>=0;i--)h+='<td>'+f(i)+'</td>';return h+'</tr>'}
-  V.out(d).innerHTML='<table>'+row('bit',function(i){return i===n?'':i})+row('carry in',function(i){return '<span class="'+(cy[i]?'bad':'dim')+'">'+cy[i]+'</span>'})+row('A',function(i){return i===n?'':A>>i&1})+row(sub?'B′ (inverted)':'B',function(i){return i===n?'':Bx>>i&1})+row('<b>sum</b>',function(i){return i===n?'':'<b>'+sm[i]+'</b>'})+'</table>';
+  d.appendChild(V.H('div',{class:'vo'}));d.lastChild.innerHTML='<table>'+row('bit',function(i){return i===n?'':i})+row('carry in',function(i){return '<span class="'+(cy[i]?'bad':'dim')+'">'+cy[i]+'</span>'})+row('A',function(i){return i===n?'':A>>i&1})+row(sub?'B′ (inverted)':'B',function(i){return i===n?'':Bx>>i&1})+row('<b>sum</b>',function(i){return i===n?'':'<b>'+sm[i]+'</b>'})+'</table>';
   V.cap(d).innerHTML='Each full adder: S = A ⊕ B ⊕ Cin, Cout = AB + ACin + BCin. The carry <b>ripples</b> from bit 0 upward, so delay = N × t<sub>FA</sub>. '+(sub?'Subtraction = A + B′ + 1 (carry-in 1): two\'s complement. ':'')+'Result '+bin(S_,n)+': unsigned '+S_+(cy[n]&&!sub?' with carry out (unsigned overflow)':'')+'; two\'s complement '+sg(A)+(sub?' − ':' + ')+sg(B)+' = '+sg(S_)+(ov?' <span class="bad">signed overflow</span> (carry into the sign bit ≠ carry out)':'')+'.'},[['','add=A + B','sub=A − B']])};
-V.r.shift=function(el){V.calc(el,['Value (binary)=11001=10','Shift amount=2=2'],function(v){var s=v[0].replace(/[^01]/g,''),n=s.length,k=+v[1]|0;if(!n||k<0||k>n)throw 0;var z='0'.repeat(k),sg=s[0].repeat(k),u=parseInt(s,2),sv=u>=1<<(n-1)?u-(1<<n):u;
+V.r.shift=function(el){el.classList.add('scp','lgd');barrel(el);V.calc(el,['Value (binary)=11001=10','Shift amount=2=2'],function(v){var s=v[0].replace(/[^01]/g,''),n=s.length,k=+v[1]|0;if(!n||k<0||k>n)throw 0;var z='0'.repeat(k),sg=s[0].repeat(k),u=parseInt(s,2),sv=u>=1<<(n-1)?u-(1<<n):u;
  function r(l,x,note){return '<tr><td>'+l+'</td><td class="hi"><code>'+x+'</code></td><td>'+note+'</td></tr>'}
  return '<table>'+r('Logical left  &lt;&lt;',s.slice(k)+z,'fill with 0s; × 2^'+k+' (if nothing overflows)')+r('Logical right  &gt;&gt;',z+s.slice(0,n-k),'fill with 0s; unsigned ÷ 2^'+k+': '+u+' → '+(u>>k))+r('Arithmetic right  &gt;&gt;&gt;',sg+s.slice(0,n-k),'fill with the <b>sign bit</b>; signed ÷ 2^'+k+': '+sv+' → '+(sv>>k))+r('Rotate left  ROL',s.slice(k)+s.slice(0,k),'bits leaving the left re-enter on the right')+r('Rotate right  ROR',s.slice(n-k)+s.slice(0,n-k),'bits leaving the right re-enter on the left')+'</table>An N-bit shifter is built from N N:1 multiplexers. Arithmetic left shift is the same as logical left.'})};
-V.r.alu=function(el){redo(el,['A=25=8','B=32=8'],function(d,v,sv){var A=num(v[0])|0,B=num(v[1])|0,F=+sv[0],bb=(F&4)?~B:B,sum=(A+bb+((F&4)?1:0))|0,y,ex;
+V.r.alu=function(el){el.classList.add('scp','lgd');redo(el,['A=25=8','B=32=8'],function(d,v,sv){var A=num(v[0])|0,B=num(v[1])|0,F=+sv[0],bb=(F&4)?~B:B,sum=(A+bb+((F&4)?1:0))|0,y,ex;
   switch(F&3){case 0:y=A&bb;ex='AND';break;case 1:y=A|bb;ex='OR';break;case 2:y=sum;ex=(F&4)?'A + B′ + 1':'A + B';break;default:y=(sum>>>31);ex='zero-extended sign bit of A − B'}
-  V.out(d).innerHTML='<table><tr><td>A</td><td><code>'+bin(A,32)+'</code></td><td>'+A+'</td></tr><tr><td>'+((F&4)?'B′':'B')+'</td><td><code>'+bin(bb,32)+'</code></td><td>'+bb+'</td></tr><tr><td><b>Y</b></td><td class="hi"><code>'+bin(y,32)+'</code></td><td><b>'+y+'</b></td></tr></table>';
-  V.cap(d).innerHTML='F<sub>2:0</sub> = '+bin(F,3)+'. <b>F<sub>2</sub> = '+(F>>2)+'</b> '+((F&4)?'inverts B and feeds a carry-in of 1':'passes B unchanged')+'; F<sub>1:0</sub> = '+bin(F&3,2)+' selects '+ex+'. '+((F&7)===7?'SLT: A − B = '+sum+'; its sign bit is '+(sum>>>31)+', so Y = '+y+' ('+A+(y?' &lt; ':' ≥ ')+B+').':'')+' Zero flag = '+(y===0?1:0)+'.'},[['F','2=010  A + B','6=110  A − B','0=000  A AND B','1=001  A OR B','4=100  A AND B′','5=101  A OR B′','7=111  SLT']])};
-V.r.mult=function(el){V.calc(el,['A (multiplicand)=0101=6','B (multiplier)=0111=6'],function(v){var a=v[0].replace(/[^01]/g,''),b=v[1].replace(/[^01]/g,'');if(!a||!b||a.length>6||b.length>6)throw 0;var A=parseInt(a,2),n=b.length,w=a.length+n,rows='';
+  d.appendChild(aluSvg(F,{A:A,B:B,bb:bb|0,sum:sum,y:y|0,zero:y===0?1:0,la:'A',lb:'B',ly:'Y'}));
+  d.appendChild(V.H('div',{class:'vo'}));d.lastChild.innerHTML='<table><tr><td>A</td><td><code>'+bin(A,32)+'</code></td><td>'+A+'</td></tr><tr><td>'+((F&4)?'B′':'B')+'</td><td><code>'+bin(bb,32)+'</code></td><td>'+bb+'</td></tr><tr><td><b>Y</b></td><td class="hi"><code>'+bin(y,32)+'</code></td><td><b>'+y+'</b></td></tr></table>';
+  V.cap(d).innerHTML='F<sub>2:0</sub> = '+bin(F,3)+'. <b>F<sub>2</sub> = '+(F>>2)+'</b> '+((F&4)?'inverts B and feeds a carry-in of 1':'passes B unchanged')+'; F<sub>1:0</sub> = '+bin(F&3,2)+' picks mux input '+(F&3)+': '+ex+'. Green = the path in use, faded = blocks whose result the mux throws away. '+((F&7)===7?'SLT: A − B = '+sum+'; its sign bit is '+(sum>>>31)+', so Y = '+y+' ('+A+(y?' &lt; ':' ≥ ')+B+'). ':'')+'Zero = '+(y===0?1:0)+'. This is the same ALU as in the Unit 4 processors, where F is the ALU decoder\'s ALUControl.'},[['F','2=010  A + B','6=110  A − B','0=000  A AND B','1=001  A OR B','4=100  A AND B′','5=101  A OR B′','7=111  SLT']])};
+V.r.mult=function(el){el.classList.add('scp','lgd');V.calc(el,['A (multiplicand)=0101=6','B (multiplier)=0111=6'],function(v){var a=v[0].replace(/[^01]/g,''),b=v[1].replace(/[^01]/g,'');if(!a||!b||a.length>6||b.length>6)throw 0;var A=parseInt(a,2),n=b.length,w=a.length+n,rows='';
  for(var i=0;i<n;i++){var bit=+b[n-1-i],pp=bit?A<<i:0;rows+='<tr><td>B'+i+' = '+bit+'</td><td><code>'+bin(pp,w).replace(/^0+(?=.)/,function(m){return ' '.repeat(m.length)})+'</code></td><td>A AND B'+i+', shifted left '+i+'</td></tr>'}
- var P=A*parseInt(b,2);return '<table>'+rows+'<tr><td><b>P</b></td><td class="hi"><code>'+bin(P,w)+'</code></td><td>'+A+' × '+parseInt(b,2)+' = <b>'+P+'</b></td></tr></table>Each partial product is an AND of A with one bit of B; the rows are summed by adders. An N × N multiplier gives a <b>2N-bit</b> product and needs N² AND gates.'})};
+ var P=A*parseInt(b,2),m=a.length,cols=m+n,tmp=V.H('div',{}),W=40+cols*34+112,yb=26+n*30,sv=Lsv(tmp,W,yb+64),i,j,k;
+ function cx(k){return 40+(cols-1-k)*34+17}
+ for(k=0;k<cols;k++)Ltx(sv,cx(k),12,'2^'+k,'bt','middle');
+ for(i=0;i<n;i++){var bi=+b[n-1-i],y=34+i*30;for(j=0;j<m;j++){var bit=(A>>j&1)&bi,g=Lgate(sv,'and',cx(i+j)-12,y,2,24,20);g.g.setAttribute('class','gt'+(bit?' sel':''));Ltx(sv,cx(i+j)-3,y+4,bit,bit?'bn':'bt','middle')}
+  Ltx(sv,cx(0)+24,y+4,'B'+i+' = '+bi+' → '+(bi?'A':'0')+(i?' ≪ '+i:''),'bt')}
+ sv.appendChild(Lrect(cx(cols-1)-15,yb,cols*34-4,20,4));Ltx(sv,(cx(cols-1)+cx(0))/2,yb+14,'adders sum each column, carries move left','bt','middle');
+ for(k=0;k<cols;k++){var pk=P>>k&1;Lval(Lwire(sv,[[cx(k),yb+20],[cx(k),yb+32]]),pk);Lout(sv,cx(k),yb+42,'')(pk)}Ltx(sv,cx(0)+24,yb+46,'P','lb');
+ return tmp.innerHTML+'<table>'+rows+'<tr><td><b>P</b></td><td class="hi"><code>'+bin(P,w)+'</code></td><td>'+A+' × '+parseInt(b,2)+' = <b>'+P+'</b></td></tr></table>Each partial product is an AND of A with one bit of B; the rows are summed by adders. An N × N multiplier gives a <b>2N-bit</b> product and needs N² AND gates.'})};
 V.r.numsys=function(el){V.calc(el,['Decimal value=-6=6','Bits=4=2'],function(v){var x=+v[0]|0,n=+v[1]|0;if(!(n>=2&&n<=16))throw 0;var M=1<<n,ok=function(lo,hi){return x>=lo&&x<=hi},a=Math.abs(x);
  function r(l,val,rng){return '<tr><td>'+l+'</td><td class="'+(val?'hi':'')+'"><code>'+(val||'not representable')+'</code></td><td>'+rng+'</td></tr>'}
  return '<table><tr><th>system</th><th>'+n+'-bit pattern</th><th>range</th></tr>'+r('Unsigned',ok(0,M-1)?bin(x,n):'','0 … '+(M-1))+r('Sign / magnitude',ok(-(M/2-1),M/2-1)?(x<0?'1':'0')+bin(a,n-1):'',(-(M/2-1))+' … '+(M/2-1)+' (two zeros)')+r('Two\'s complement',ok(-M/2,M/2-1)?bin(x<0?M+x:x,n):'',(-M/2)+' … '+(M/2-1))+'</table>'+(ok(-M/2,M/2-1)?'Hex: <code>'+hex(x<0?M+x:x,Math.ceil(n/4))+'</code>. '+(x<0?'Two\'s complement of a negative number: write '+a+' = '+bin(a,n)+', invert → '+bin(~a,n)+', add 1 → <b>'+bin(M+x,n)+'</b>. ':'')+'Sign-extended to '+(n*2)+' bits: <code>'+(x<0?'1':'0').repeat(n)+bin(x<0?M+x:x,n)+'</code>. The MSB has weight −2^'+(n-1)+'.':'')})};
@@ -288,27 +476,7 @@ V.r.sc=function(el){
   return [d,'<b>Main decoder</b> (opcode → control signals and ALUOp)<table><tr><th>Instruction</th><th>Op<sub>5:0</sub></th>'+SN.map(function(n){return '<th>'+n+'</th>'}).join('')+'</tr>'+
    MO.map(function(o){return row([MD[o][0],bin(o,6)].concat(MD[o].slice(1)),o===S.op)}).join('')+'</table><b>ALU decoder</b> (ALUOp and funct → ALUControl)<table><tr><th>ALUOp<sub>1:0</sub></th><th>Funct</th><th>ALUControl<sub>2:0</sub></th></tr>'+
    AD.map(function(r,i){return row(r,i===ai)}).join('')+'</table><div class="cap">op = '+bin(S.op,6)+' → <b>'+S.k+'</b> row → ALUOp = '+c[6]+(fu?' (look at funct) → funct = '+bin(S.fn,6)+' ('+FU[S.fn][0]+')':c[6]==='00'?' (add)':' (subtract)')+' → ALUControl = <b>'+bin(S.F,3)+'</b>. ALUOp is never 11, so the table can use X1 and 1X; R-type funct always starts 10, so those two bits are ignored.</div>']}
- function aluTab(){var d=V.H('div',{}),sv=V.svg(d,440,322),F=S.F,f=F&3,inv=F>>2,R={},A=fm(S.A),B=fm(S.B);sv.classList.add('scd');
-  [['a0',[[150,22],[150,150]],[[150,150]]],['aad',[[150,150],[150,170]]],['ah1',[[150,150],[287,150]],[[287,150]]],['ado',[[287,150],[287,170]]],['ah2',[[287,150],[347,150],[347,170]]],
-   ['b0',[[300,22],[300,40]],[[300,40]]],['bs',[[300,40],[300,100]]],['bi',[[300,40],[260,40],[260,56]]],['bi2',[[260,84],[260,100]]],['bb',[[280,118],[280,140]],[[280,140]]],
-   ['bad',[[280,140],[210,140],[210,170]]],['bh1',[[280,140],[303,140]],[[303,140]]],['bdo',[[303,140],[303,170]]],['bh2',[[303,140],[363,140],[363,170]]],
-   ['s',[[180,200],[180,250]],[[180,216]]],['slt',[[180,216],[130,216],[130,224]]],['slt2',[[130,242],[130,250]]],['yo',[[295,202],[295,250]]],['ya',[[355,201],[355,250]]],['y',[[245,270],[245,300]]]].forEach(function(w){wire(sv,R,w[0],0,w[1],w[2])});
-  var on={a0:1,b0:1,bb:1,y:1};on[inv?'bi':'bs']=1;if(inv)on.bi2=1;if(f>=2){on.aad=on.bad=on.s=1;if(f===3)on.slt=on.slt2=1}else{on.ah1=on.bh1=1;if(f===1)on.ado=on.bdo=1;else on.ah2=on.bh2=1}
-  for(var k in R)R[k].g.setAttribute('class','w'+(on[k]?' on':''));
-  function gb(shape,lab,used){var g=V.S('g',{class:'blk'+(used?'':' dim2')});g.appendChild(shape);sv.appendChild(g);if(lab)tx(g,lab[0],lab[1],lab[2],lab[3]||'bn','middle');return g}
-  gb(poly([[250,56],[270,56],[260,76]]),0,inv);gb(V.S('circle',{cx:260,cy:80,r:4,class:'bx'}),0,inv);
-  var m2=gb(poly([[245,100],[315,100],[305,118],[255,118]]),0,1);tx(m2,260,112,'1','bt','middle');tx(m2,300,112,'0','bt','middle');m2.appendChild(V.S('path',{d:P([[inv?260:300,100],[280,118]]),class:'mi on'}));
-  gb(poly([[130,170],[175,170],[180,178],[185,170],[230,170],[215,200],[145,200]]),[180,193,'+'],f>=2);
-  gb(V.S('path',{d:'M280,170 Q295,178 310,170 Q310,190 295,202 Q280,190 280,170 Z',class:'bx'}),0,f===1);
-  gb(V.S('path',{d:'M340,170 H370 V186 A15,15 0 0 1 340,186 Z',class:'bx'}),0,f===0);
-  gb(rect(116,224,28,18),[130,237,'ZE','bt'],f===3);
-  var m4=gb(poly([[110,250],[380,250],[366,270],[124,270]]),0,1),X=[355,295,180,130];[3,2,1,0].forEach(function(i){tx(m4,X[i],263,String(i),'bt','middle')});m4.appendChild(V.S('path',{d:P([[X[f],250],[245,270]]),class:'mi on'}));
-  ctl(sv,[[310,109],[392,109]]).setAttribute('class','c'+(inv?' on':''));tx(sv,396,113,'F_2','cl');tx(sv,396,128,String(inv),'cv');
-  ctl(sv,[[230,185],[244,185]]).setAttribute('class','c'+(inv?' on':''));tx(sv,248,189,'C_in','cl');
-  ctl(sv,[[373,260],[400,260]]).setAttribute('class','c on');tx(sv,404,264,'F_1:0','cl');tx(sv,404,280,bin(f,2),'cv');
-  [[150,14,'A = SrcA'],[300,14,'B = SrcB']].forEach(function(l){tx(sv,l[0],l[1],l[2],'lb','middle')});tx(sv,136,212,'[31]','bt');tx(sv,186,233,'S','lb');
-  tx(sv,156,64,A,'vl');tx(sv,inv?266:306,inv?36:72,B,'vl');tx(sv,286,134,fm(S.bb),'vl');if(f>=2)tx(sv,186,246,fm(S.sum),'vl');tx(sv,251,296,'Y = ALUResult = '+fm(S.y),'vl');
-  tx(sv,251,314,'Zero = (Y == 0) = '+S.zero,'cl');
+ function aluTab(){var F=S.F,f=F&3,inv=F>>2,A=fm(S.A),d=aluSvg(F,{A:A,B:fm(S.B),bb:fm(S.bb),sum:fm(S.sum),y:fm(S.y),zero:S.zero});
   return [d,'<table><tr><td>A</td><td><code>'+bin(S.A,32)+'</code></td><td>'+A+'</td></tr><tr><td>'+(inv?'B′':'B')+'</td><td><code>'+bin(S.bb,32)+'</code></td><td>'+fm(S.bb)+'</td></tr><tr><td><b>Y</b></td><td class="hi"><code>'+bin(S.y,32)+'</code></td><td><b>'+fm(S.y)+'</b></td></tr></table>'+
    '<div class="cap">ALUControl = F<sub>2:0</sub> = <b>'+bin(F,3)+'</b>. F<sub>2</sub> = '+inv+(inv?' inverts B and sets the adder\'s carry-in, so the adder gives A + B′ + 1 = A − B':' passes B unchanged')+'; F<sub>1:0</sub> = '+bin(f,2)+' picks mux input '+f+' ('+['AND','OR','adder','SLT: the adder\'s sign bit, zero-extended'][f]+'): '+opx()+'. Zero = '+S.zero+(S.k==='beq'?(S.zero?': equal, so beq branches.':': not equal, so beq falls through.'):'.')+'</div>'+
    '<table><tr><th>F<sub>2:0</sub></th><th>Function</th></tr>'+FT.map(function(n,i){return row([bin(i,3),n],i===F)}).join('')+'</table>']}

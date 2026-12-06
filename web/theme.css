@@ -340,6 +340,14 @@ details.q.dcw .body img.thumb{margin:0;width:auto;max-width:min(100%,560px);max-
 .scp-ov>.viz.scp{max-width:1680px;margin:0 auto;background:var(--card);overflow:visible}
 .scp-ov .scp-f{overflow-x:auto}.scp-ov .scm{min-width:900px}
 @media (min-width:1200px){.scp-ov .scp-b{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:20px;align-items:start}.scp-ov .scp-p{margin-top:0;max-height:calc(96vh - 110px);overflow-y:auto}}
+/* gate-level diagrams of the Unit 1–2 blocks (dlcd.js Lckt and friends): the .scp look inline in a card; input boxes flip on click */
+.viz.lgd .scd text{stroke:var(--codebg)}.viz.lgd .scd .gt text,.viz.lgd .scd .blk text,.viz.lgd .scd .bn{stroke:var(--field)}
+.viz.lgd .vsvg{margin:2px 0 6px}
+.scp .lin:focus{outline:none}.scp .lin:focus-visible .bx{stroke:var(--green);stroke-width:2}
+.scp .gt .bx{transition:stroke .2s,fill .2s}.scp .gt.key .bx{stroke:var(--blue);stroke-width:1.6}
+.scp .gt.sel .bx{stroke:var(--green);fill:var(--green-wash);stroke-width:1.6}.scp .gt.bad .bx{stroke:var(--red);stroke-width:1.6}
+.scp .sel text.bn,.scp .bad text.bn{stroke:none}
+.scp .w.z .wl{stroke-dasharray:4 3}.scp .w.x .wl{stroke:var(--red);stroke-width:2.4}.scp .w.x .dt{fill:var(--red)}
 /* multicycle control FSM (dlcd.js V.r.mfsm) shares the .scp look */
 .scp .mfa{fill:var(--arrow)}.scp .mfg{fill:var(--green)}
 .scp .wl.hl{stroke:var(--green);stroke-width:2.4}

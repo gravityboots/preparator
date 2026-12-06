@@ -156,7 +156,7 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 - Logic with a mux: use it as a lookup table, with variables on the select lines.
 @ Decoder | one-hot | A decoder turns an N-bit code into 2^N one-hot outputs. | mux dec
 - Used for memory wordlines and for building SOP logic with one OR gate per output.
-@ Encoders | one-hot → binary | An encoder outputs the index of its one active input; a priority encoder picks the highest active input.
+@ Encoders | one-hot → binary | An encoder outputs the index of its one active input; a priority encoder picks the highest active input. | enc
 - 4:2 encoder: A1 = Y3 + Y2, A0 = Y3 + Y1. 8:3: A2 = Y7 + Y6 + Y5 + Y4, A1 = Y7 + Y6 + Y3 + Y2, A0 = Y7 + Y5 + Y3 + Y1.
 - Decimal-to-BCD: 10 inputs, 4 outputs (A3 = Y9 + Y8, A0 = Y9 + Y7 + Y5 + Y3 + Y1).
 - A plain encoder gives nonsense if two inputs are 1 (0110 would OR the codes 10 and 01).
@@ -164,7 +164,7 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 - V (valid) = 0 only when no input is 1.
 + Y3Y2Y1Y0 → A1A0 V:  0000 → XX 0 · 0001 → 00 1 · 001X → 01 1 · 01XX → 10 1 · 1XXX → 11 1
 + A1 = Y3 + Y2 · A0 = Y3 + Y2′Y1 · V = Y3 + Y2 + Y1 + Y0
-@ X and Z | illegal and floating | X means the value is unknown or contended; Z means the node is driven by nothing.
+@ X and Z | illegal and floating | X means the value is unknown or contended; Z means the node is driven by nothing. | tri
 - Contention: two outputs drive a node to opposite values → wasted power, maybe damage.
 - A **tristate buffer** outputs Z when its enable is 0, which lets several chips share a bus.
 - In a truth table, X also means "don't care".
@@ -207,7 +207,7 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 - D → JK: D = JQ′ + K′Q. JK → D: J = D, K = D′. JK → T: J = K = T. D → T: D = T ⊕ Q.
 + Excitation (Q → Q⁺):  0 → 0: JK 0X, SR 0X, T 0, D 0  ·  0 → 1: JK 1X, SR 10, T 1, D 1
 + 1 → 0: JK X1, SR 01, T 1, D 0  ·  1 → 1: JK X0, SR X0, T 0, D 1
-@ Registers | N flip-flops | A bank of flip-flops with a common clock stores a multi-bit value.
+@ Registers | N flip-flops | A bank of flip-flops with a common clock stores a multi-bit value. | reg4
 ## u1-sync | Synchronous sequential logic | rules of composition
 @ Problem circuits | astable, races | Uncontrolled feedback either oscillates or depends on which gate happens to be faster.
 - Ring of three inverters: no stable state; each node toggles every 3 ns, period 6 ns (1 ns gates).
@@ -263,7 +263,7 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 - A synchroniser, two flip-flops in series, gives the first a full cycle to resolve.
 
 ## u2-add | Adders and subtractors | ripple, lookahead, prefix
-@ Half and full adders | one bit | A full adder adds A, B and a carry-in to give a sum and a carry-out.
+@ Half and full adders | one bit | A full adder adds A, B and a carry-in to give a sum and a carry-out. | fa
 - S = A ⊕ B ⊕ C_in. C_out = AB + AC_in + BC_in (the majority function).
 @ Ripple-carry adder | simple, slow | Chain N full adders; the carry must ripple through all of them. | adder
 - t_ripple = N × t_FA: 32 × 300 ps = 9.6 ns.
@@ -279,7 +279,7 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 @ Prefix adder | log depth | Combine generate and propagate signals pairwise in a tree, so all carries arrive after log₂N levels. | dcalc addt
 - t_PA = t_pg + log₂N·t_pg_prefix + t_XOR.
 - Fastest of the three, at the cost of the most gates and wiring.
-@ Subtractor and comparators | reuse the adder | Subtract by adding the two's complement; compare by subtracting.
+@ Subtractor and comparators | reuse the adder | Subtract by adding the two's complement; compare by subtracting. | eqc
 - A − B = A + B′ + 1.
 - Equality comparator: XNOR (exclusive NOR) each pair of bits and AND the results.
 - A < B: the sign bit of A − B (for signed numbers, watch for overflow).
@@ -310,5 +310,5 @@ FOOT: Built from the DLCD Unit 1 and Unit 2 slides (UE25CS251A, units as in the 
 - Adding: align exponents, add mantissas, normalise, round.
 === cw1 | Unit 1 — class-work problems | Exercises 2.2–3.18 from the Unit 1 sheet, worked, grouped by topic. Notes mark where the slide key is wrong or differs.
 %%CW:dlcd/cw_u1.txt:1%%
-=== cw2 | Unit 2 — class-work problems | Exercises 3.19–5.34 from the Unit 2 sheet: FSMs, arithmetic circuits, HDL designs and number systems, all worked.
+=== cw2 | Unit 2 — class-work problems | Exercises 3.19–5.34 from the Unit 2 sheet: FSMs, arithmetic circuits, HDL designs (Verilog isn't in the exam) and number systems, all worked.
 %%CW:dlcd/cw_u2.txt:2%%

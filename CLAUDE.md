@@ -143,6 +143,9 @@ Widgets are lazy: `<div class="viz" data-v="name" data-a="args">` → `V.r[name]
 DLCD's two big helpers live in dlcd.js: `sc` (single-cycle processor, slides' Fig. 7.12 without j: clickable Control Unit / ALU,
 wire hover values, step phases) and `mfsm` (multicycle processor: Fig. 7.27 datapath + control above the Fig. 7.39 FSM, optional S9–S11, one stepper drives both); both use `.scp` CSS in theme.css
 and `bigview()` (the "Larger view" full-window overlay that moves the widget node and back).
+DLCD Units 1–2 gate-level diagrams (dlcd.js `Lckt`: a netlist of gates/muxes/boxes with hand-placed wires, evaluated until stable, so latches work;
+click an input box to flip it; 1-wires green, Z dashed, X red; class `lgd` + `.scp` look): mux/dec, enc, tri, latch (all 8 types), reg4, fa, eqc, adder
+(ripple chain), shift (barrel), mult (AND array), alu. `aluSvg()` is the one ALU drawing, shared with the `sc` widget's ALU tab.
 
 ## Gotchas (don't reintroduce)
 - Asset file names must not look like trackers: tracker blocklists (EasyPrivacy, used by Brave Shields and uBlock) block e.g. `/stat.js?`
