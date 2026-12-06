@@ -69,7 +69,24 @@ def load_answers(path):
     flush()
     return out
 
-def card(Q, sol):
+def load_tags(path):
+    """esa_tags.txt (tools/esatag.py): '= <unit> | <topic>' declares a topic (filter order), '<qkey> <unit> | <topic>  # note' tags a question.
+    → ({qkey: (unit, topic)}, [(unit, topic), …])"""
+    tags, order = {}, []
+    if not os.path.exists(path): return tags, order
+    for n, ln in enumerate(open(path, encoding='utf8').read().split('\n'), 1):
+        ln = re.sub(r'\s+#.*', '', ln).strip()
+        if not ln or ln.startswith('#'): continue
+        m = re.fullmatch(r'(=|[0-9a-f]{10}) (\d+) \| (.+)', ln)
+        if not m: raise SystemExit('%s:%d: bad tag line: %s' % (path, n, ln))
+        ut = (int(m.group(2)), m.group(3).strip())
+        if m.group(1) == '=': order.append(ut); continue
+        if ut == (0, '?'): continue   # not tagged yet
+        if ut not in order: raise SystemExit('%s:%d: undeclared topic %r (add "= %d | %s")' % (path, n, ut[1], ut[0], ut[1]))
+        tags[m.group(1)] = ut
+    return tags, order
+
+def card(Q, sol, tag=None):
     first = Q['first']
     image_only = first in ('(see figure)', '')
     q, pre, figs = [], [], []
@@ -86,16 +103,42 @@ def card(Q, sol):
     fp()
     marks = '<span class="esa-m">%s mark%s</span>' % (Q['marks'], '' if Q['marks'] == '1' else 's') if Q['marks'] else ''
     top = '<span class="esa-top"><span class="qid">%s</span>%s</span>' % (html.escape(Q['label']), marks)
+    attrs = ''
+    if tag:   # (unit, topic, topic index): the small unit · topic line above the question, and what the unit filter reads
+        top = '<span class="ctop">%s · %s</span>' % (ulabel(tag[0]), html.escape(tag[1])) + top
+        attrs = ' data-u="%d" data-t="%d"' % (tag[0], tag[2])
     side = '<span class="esa-figs">%s</span>' % ''.join(figs) if figs else ''
     body = ('<p class="sol-h">Solution</p>' + sol) if sol else '<p class="nosol">Not solved yet.</p>'
-    return ('<details class="q tx esa" data-k="%s"><summary><span class="esa-q">%s%s</span>%s<span class="esa-open">%s</span></summary><div class="body">%s</div></details>'
-            % (qkey(Q), top, ''.join(q), side, 'solution ▾' if sol else 'no solution yet', body))
+    return ('<details class="q tx esa" data-k="%s"%s><summary><span class="esa-q">%s%s</span>%s<span class="esa-open">%s</span></summary><div class="body">%s</div></details>'
+            % (qkey(Q), attrs, top, ''.join(q), side, 'solution ▾' if sol else 'no solution yet', body))
 
-def render(papers, answers, imgroot=''):
-    """→ (main html, rail html, number of questions, number solved)"""
+def ulabel(u): return 'Unit %d' % u if u else 'Other'
+
+def unit_filter(qtags, order):
+    """Unit chips with a topic dropdown each (the quiz's setup look; web/book.js does the filtering and adds the show/hide-topics button).
+    qtags: (unit, topic, topic index) of every question on the page."""
+    units = sorted({u for u, t, i in qtags}, key=lambda u: (u == 0, u))
+    h = []
+    for u in units:
+        tops = ''.join('<label><input type="checkbox" data-t="%d" checked> <span>%s</span> <small>%d</small></label>' % (i, html.escape(t), c)
+                       for i, (uu, t) in enumerate(order) if uu == u for c in [sum(1 for x in qtags if x[2] == i)] if c)
+        h.append('<div class="qz-unit"><button type="button" class="qz-chip on" aria-pressed="true" data-u="%d">%s <small>%d</small></button>'
+                 '<button type="button" class="qz-tbtn" data-tu="%d" aria-expanded="false" aria-label="Topics in %s">▾</button>'
+                 '<div class="qz-tops" data-for="%d" hidden><div class="qz-tall"><button type="button" data-all="%d">all</button><button type="button" data-none="%d">none</button></div>%s</div></div>'
+                 % (u, ulabel(u), sum(1 for x in qtags if x[0] == u), u, ulabel(u), u, u, u, tops))
+    return '<div class="ufilt" id="ufilt"><span class="qz-lab">Units</span><div class="qz-units">%s</div></div>' % ''.join(h)
+
+def render(papers, answers, imgroot='', tags=({}, [])):
+    """→ (main html, rail html, number of questions, number solved, unit filter html)
+    tags = load_tags(): ({qkey: (unit, topic)}, [(unit, topic), …])"""
     global IMGROOT; IMGROOT = imgroot
     secs, groups, n, solved = [], {}, 0, 0
-    seen = {}
+    seen, qtags = {}, []
+    tmap, order = tags
+    def qtag(Q):
+        ut = tmap.get(qkey(Q))
+        if not ut: return None
+        qtags.append(ut + (order.index(ut),)); return qtags[-1]
     for P in papers:
         if not P['qs']: continue
         seen[P['title']] = seen.get(P['title'], 0) + 1
@@ -103,10 +146,10 @@ def render(papers, answers, imgroot=''):
         tot = sum(float(q['marks']) for q in P['qs'] if re.fullmatch(r'\d+(\.\d+)?', q['marks'] or ''))
         tag = '%d questions%s' % (len(P['qs']), ' · %g marks' % tot if tot else '')
         secs.append('<section id="%s"><div class="sec-head"><h3>%s</h3><span class="tag">%s</span></div><p class="lead">%s</p>%s</section>' % (
-            P['id'], html.escape(title), tag, html.escape(P['sub']), ''.join(card(q, answers.get(qkey(q), '')) for q in P['qs'])))
+            P['id'], html.escape(title), tag, html.escape(P['sub']), ''.join(card(q, answers.get(qkey(q), ''), qtag(q)) for q in P['qs'])))
         solved += sum(1 for q in P['qs'] if qkey(q) in answers)
         b = re.search(r'(20\d\d) batch', P['sub']); g = '%s batch papers' % b.group(1) if b else 'Papers'
         groups.setdefault(g, []).append('<a href="#%s">%s</a>' % (P['id'], html.escape(title)))
         n += len(P['qs'])
     rail = ''.join('<div class="grp"><h2>%s</h2><nav>%s</nav></div>' % (g, ''.join(v)) for g, v in groups.items())
-    return '\n'.join(secs), rail, n, solved
+    return '\n'.join(secs), rail, n, solved, unit_filter(qtags, order) if qtags else ''

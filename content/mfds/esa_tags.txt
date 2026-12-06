@@ -1,0 +1,308 @@
+# ESA question tags: unit + topic (tools/esatag.py guesses, edit by hand). "= unit | topic" lines set the filter order.
+= 1 | Gaussian elimination & consistency
+= 1 | LU decomposition
+= 1 | Inverses by Gauss–Jordan
+= 1 | Rank & echelon forms
+= 1 | Vector spaces & subspaces
+= 1 | Independence, span, basis & dimension
+= 1 | Four fundamental subspaces
+= 1 | Linear transformations
+= 2 | Projections & orthogonality
+= 2 | Least squares
+= 2 | Gram–Schmidt & QR
+= 2 | Eigenvalues & diagonalization
+= 2 | Symmetric matrices & definiteness
+= 2 | SVD & PCA
+= 3 | Sampling & data types
+= 3 | Probability distributions
+= 3 | Central limit theorem
+= 3 | Point estimation, bias & MSE
+= 3 | Maximum likelihood & MAP
+= 3 | Multivariate normal
+= 3 | Confidence intervals
+= 4 | Tests for a mean and P-values
+= 4 | Small-sample t tests
+= 4 | Two-sample tests
+= 4 | Tests for proportions
+= 4 | Chi-square tests
+= 4 | ANOVA
+= 4 | Type I & II errors and power
+= 4 | Linear regression
+= 0 | Optimisation: LP, KKT, gradient descent (older syllabus)
+= 0 | Descriptive statistics and simulation (older syllabus)
+
+54e91ecd2e 1 | Gaussian elimination & consistency  # [figure] img/esa-2022-1-1a-1.png
+24837a1799 1 | Inverses by Gauss–Jordan  # [figure] img/esa-2022-1-1b-1.png
+79ad9a1c41 1 | LU decomposition  # [figure] img/esa-2022-1-1c-1.png
+8c0ddeb8c3 2 | Symmetric matrices & definiteness  # [figure] img/esa-2022-1-1d-1.png
+323c2630d6 1 | Independence, span, basis & dimension  # [figure] img/esa-2022-1-2a-1.png
+79de72de52 1 | Linear transformations  # [figure] img/esa-2022-1-2b-1.png
+669300f9e0 1 | Independence, span, basis & dimension  # [figure] img/esa-2022-1-2c-1.png
+d0e7adaf8a 1 | Linear transformations  # [figure] img/esa-2022-1-2d-1.png
+0604f098e3 2 | Projections & orthogonality  # [figure] img/esa-2022-1-3a-1.png
+833faa84b3 2 | Gram–Schmidt & QR  # [figure] img/esa-2022-1-3b-1.png
+9a88ff8f85 2 | Eigenvalues & diagonalization  # [figure] img/esa-2022-1-3c-1.png
+695c91ed1a 2 | Eigenvalues & diagonalization  # [figure] img/esa-2022-1-3d-1.png
+f3971b72e7 2 | SVD & PCA  # [figure] img/esa-2022-1-4a-1.png
+c808411476 2 | Symmetric matrices & definiteness  # [figure] img/esa-2022-1-4b-1.png
+3ff87a6ab3 2 | Symmetric matrices & definiteness  # [figure] img/esa-2022-1-4c-1.png
+cd084c3a7a 1 | Gaussian elimination & consistency  # [figure] img/esa-2022-2-1a-1.png
+00a573af03 1 | Inverses by Gauss–Jordan  # [figure] img/esa-2022-2-1b-1.png
+91f9e85366 1 | LU decomposition  # [figure] img/esa-2022-2-1c-1.png
+661d45802f 2 | Symmetric matrices & definiteness  # [figure] img/esa-2022-2-1d-1.png
+daad799cb5 1 | Independence, span, basis & dimension  # [figure] img/esa-2022-2-2a-1.png
+d9174530d0 1 | Four fundamental subspaces  # [figure] img/esa-2022-2-2b-1.png
+5666991687 1 | Linear transformations  # [figure] img/esa-2022-2-2c-1.png
+1bae3b312c 1 | Linear transformations  # [figure] img/esa-2022-2-2d-1.png
+8447380239 2 | Gram–Schmidt & QR  # [figure] img/esa-2022-2-3a-1.png
+d86561130f 2 | Projections & orthogonality  # [figure] img/esa-2022-2-3b-1.png
+b3d7afad5f 2 | Eigenvalues & diagonalization  # [figure] img/esa-2022-2-3c-1.png
+e92e7492f0 2 | Projections & orthogonality  # [figure] img/esa-2022-2-3d-1.png
+f01cb73ecc 2 | SVD & PCA  # [figure] img/esa-2022-2-4a-1.png
+49ccaf56fd 2 | Symmetric matrices & definiteness  # [figure] img/esa-2022-2-4b-1.png
+a08c1e6321 2 | Eigenvalues & diagonalization  # [figure] img/esa-2022-2-4c-1.png
+e66d2c6fed 1 | Gaussian elimination & consistency  # [figure] img/esa-2022-3-1a-1.png
+5319ff917c 1 | Inverses by Gauss–Jordan  # [figure] img/esa-2022-3-1b-1.png
+0bed0163b2 1 | Gaussian elimination & consistency  # [figure] img/esa-2022-3-1c-1.png
+38c1e15ded 2 | Symmetric matrices & definiteness  # [figure] img/esa-2022-3-1d-1.png
+2258924d97 1 | Independence, span, basis & dimension  # [figure] img/esa-2022-3-2a-1.png
+e257bae68c 1 | Linear transformations  # [figure] img/esa-2022-3-2b-1.png
+8251186ac6 1 | Independence, span, basis & dimension  # [figure] img/esa-2022-3-2c-1.png
+69c354a68c 1 | Independence, span, basis & dimension  # [figure] img/esa-2022-3-2d-1.png
+678b865337 2 | Gram–Schmidt & QR  # [figure] img/esa-2022-3-3a-1.png
+3129387ad5 2 | Gram–Schmidt & QR  # [figure] img/esa-2022-3-3b-1.png
+fcba7e663e 2 | Eigenvalues & diagonalization  # [figure] img/esa-2022-3-3c-1.png
+d7a4c95d8c 2 | Eigenvalues & diagonalization  # [figure] img/esa-2022-3-3d-1.png
+1c414c6d4a 2 | SVD & PCA  # [figure] img/esa-2022-3-4a-1.png
+3fd1d354e0 2 | Symmetric matrices & definiteness  # [figure] img/esa-2022-3-4b-1.png
+ddcde89440 2 | Symmetric matrices & definiteness  # [figure] img/esa-2022-3-4c-1.png
+3d764da4c0 1 | Gaussian elimination & consistency  # [figure] img/esa-2022-4-1a-1.png
+0948b7987e 1 | Gaussian elimination & consistency  # [figure] img/esa-2022-4-1b-1.png
+e04df36d60 1 | LU decomposition  # [figure] img/esa-2022-4-1c-1.png
+42a1d7fd48 1 | Gaussian elimination & consistency  # [figure] img/esa-2022-4-1d-1.png
+6c7865a1bb 1 | Independence, span, basis & dimension  # [figure] img/esa-2022-4-2a-1.png
+7c8a09e5f9 1 | Four fundamental subspaces  # [figure] img/esa-2022-4-2b-1.png
+4d1d6d8584 1 | Linear transformations  # [figure] img/esa-2022-4-2c-1.png
+d5ea68531f 2 | Projections & orthogonality  # [figure] img/esa-2022-4-3a-1.png
+d98dd3caa1 2 | Projections & orthogonality  # [figure] img/esa-2022-4-3b-1.png
+9d28103bf4 2 | Eigenvalues & diagonalization  # [figure] img/esa-2022-4-3c-1.png
+3f4a8e6378 2 | Gram–Schmidt & QR  # [figure] img/esa-2022-4-3d-1.png
+fd161c0d77 2 | Eigenvalues & diagonalization  # [figure] img/esa-2022-4-4a-1.png
+8158ab4e3c 2 | Symmetric matrices & definiteness  # [figure] img/esa-2022-4-4b-1.png
+321bf4fbc0 2 | SVD & PCA  # [figure] img/esa-2022-4-4c-1.png
+0da5120966 1 | Gaussian elimination & consistency  # Solve the following system of equations using Gauss Elimination: \(2x + 3y - z = 5,\ 4x + 
+576dc64e21 1 | Inverses by Gauss–Jordan  # Find the inverse of the matrix using Gauss-Jordan method.
+0de7214feb 1 | LU decomposition  # Find the matrices \(L\) and \(U\) such that \(A = LU\) for the given matrix.
+675ca04f82 1 | Independence, span, basis & dimension  # Define the following: i) Linear Independence ii) Basis iii) Dimension iv) Rank v) Span
+d957856b28 1 | Four fundamental subspaces  # Find the fundamental subspaces , Column, Null and Row spaces for the given matrix:
+412581e513 1 | Independence, span, basis & dimension  # Determine whether the following set of vectors is linearly independent or not.
+f0e0e483a6 1 | Linear transformations  # Given the vector apply the following linear transformations in order: i) Rotate the vector
+0586cb1cbb 2 | Gram–Schmidt & QR  # Apply the Gram-Schmidt orthogonalization process to the following set of vectors and obtai
+77e710eda3 2 | Eigenvalues & diagonalization  # Mention any four properties of eigenvalues and eigenvectors.
+0969180f14 2 | Eigenvalues & diagonalization  # State the Cayley-Hamilton Theorem. Mention also the steps to use the Cayley-Hamilton theor
+17b5d7f67f 2 | Symmetric matrices & definiteness  # Check whether the given matrix is positive definite or not. Use one of the method to check
+f217c3a47a 2 | SVD & PCA  # Find the Singular Value Decomposition (SVD) of the matrix
+6fdfdccaf8 3 | Multivariate normal  # Given the data matrix where each row represents an observation and each column represents 
+8e91c0453b 1 | Gaussian elimination & consistency  # Solve the following system by the method of Gaussian elimination \(x + 2y - z = 6,\ 2x + y
+31b3143dad 1 | Gaussian elimination & consistency  # A small shoe company took out a loan of $1,500,000 to expand its inventory. Part of the mo
+894ed57cca 1 | LU decomposition  # [figure] img/esa-2022-6-1c-1.png
+bd12189234 1 | Gaussian elimination & consistency  # [figure] img/esa-2022-6-1d-1.png
+68a1a622dd 1 | Four fundamental subspaces  # [figure] img/esa-2022-6-2a-1.png
+493a39915f 1 | Independence, span, basis & dimension  # [figure] img/esa-2022-6-2b-1.png
+06b5a76351 1 | Independence, span, basis & dimension  # [figure] img/esa-2022-6-2c-1.png
+6395d019de 1 | Linear transformations  # [figure] img/esa-2022-6-3a-1.png img/esa-2022-6-3a-2.png
+329cebe5b5 2 | Projections & orthogonality  # [figure] img/esa-2022-6-3b-1.png
+1fb8e3391e 1 | Linear transformations  # [figure] img/esa-2022-6-3c-1.png
+a9f6eefd8a 2 | Gram–Schmidt & QR  # [figure] img/esa-2022-6-3d-1.png
+7250bb2ac4 2 | Symmetric matrices & definiteness  # [figure] img/esa-2022-6-4a-1.png
+24dba547b4 2 | Symmetric matrices & definiteness  # State the necessary and sufficient condition to test for positive definiteness.
+244f052205 2 | SVD & PCA  # Mention the applications of SVD
+6172fc719d 2 | SVD & PCA  # [figure] img/esa-2022-6-4d-1.png
+9905114a29 1 | Gaussian elimination & consistency  # Solve the system of equations: \(x + 2y + 3z = 6,\ 2x - 3y + 2z = 14,\ 3x + y - z = -2\)
+08876cd8df 1 | Rank & echelon forms  # [figure] img/esa-2022-7-1b-1.png
+4545b7ce05 1 | Inverses by Gauss–Jordan  # [figure] img/esa-2022-7-1c-1.png
+0c172f54cf 1 | Gaussian elimination & consistency  # [figure] img/esa-2022-7-1d-1.png
+527a1a572d 1 | Independence, span, basis & dimension  # [figure] img/esa-2022-7-2a-1.png
+e576c2b0e0 1 | Independence, span, basis & dimension  # [figure] img/esa-2022-7-2b-1.png
+11a002df56 1 | Four fundamental subspaces  # [figure] img/esa-2022-7-2c-1.png
+7b019132e0 1 | Linear transformations  # [figure] img/esa-2022-7-2d-1.png
+db1cb19a53 2 | Gram–Schmidt & QR  # [figure] img/esa-2022-7-3a-1.png
+8a6fb1caa1 2 | Eigenvalues & diagonalization  # [figure] img/esa-2022-7-3b-1.png
+6af27e9faf 2 | Least squares  # [figure] img/esa-2022-7-3c-1.png
+777c70db22 2 | Symmetric matrices & definiteness  # [figure] img/esa-2022-7-4a-1.png
+9e94bf819e 2 | SVD & PCA  # [figure] img/esa-2022-7-4b-1.png
+256e19113f 2 | Symmetric matrices & definiteness  # [figure] img/esa-2022-7-4c-1.png
+b9d49d3ef3 1 | Gaussian elimination & consistency  # [figure] img/esa-2023-8-1a-q1.png
+96ba5db209 1 | LU decomposition  # [figure] img/esa-2023-8-1b-q1.png
+4296f7f593 1 | Inverses by Gauss–Jordan  # [figure] img/esa-2023-8-1c-q1.png
+f694d5e2f9 1 | Gaussian elimination & consistency  # [figure] img/esa-2023-8-1d-q1.png
+68811e3d97 1 | Rank & echelon forms  # [figure] img/esa-2023-8-2a-q1.png
+712ff5ef14 1 | Independence, span, basis & dimension  # Determine if the set of vectors \((v_1, v_2, v_3)\) is linearly independent where \(v_1 = 
+8bb5dca0c0 2 | Projections & orthogonality  # Determine the transformed vector ' x' after applying the following transformations . 1) Pr
+a761238b6e 1 | Independence, span, basis & dimension  # Find the Basis and Dimension of the following subspaces \(W_1\), \(W_2\) and \(W_3\) of \(
+5c03e2ab91 2 | Eigenvalues & diagonalization  # [figure] img/esa-2023-8-3a-q1.png
+c7a407e7d8 2 | Projections & orthogonality  # [figure] img/esa-2023-8-3b-q1.png
+d0562b0fff 2 | Least squares  # [figure] img/esa-2023-8-3c-q1.png
+00777e1f50 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # Apply Gradient descend to obtain the minimum of function \(F(x, y) = (x - 2)^2 + (y + 3)^2
+167740e336 2 | Symmetric matrices & definiteness  # [figure] img/esa-2023-8-4b-q1.png
+e05daf342f 2 | SVD & PCA  # [figure] img/esa-2023-8-4c-q1.png
+a66b3a5385 1 | Gaussian elimination & consistency  # [figure] img/esa-2023-9-1a-1.png
+1b9b3f04e7 1 | LU decomposition  # What are \(L\) and \(D\) for the matrix \(A\)? What is \(U\) in \(A = LU\) and what is the
+4314281179 1 | Inverses by Gauss–Jordan  # Using Gauss-Jordan Method find inverse of A where ( Show all the row operations clearly)
+2b722f054d 1 | Four fundamental subspaces  # [figure] img/esa-2023-9-1d-1.png
+e73666794c 1 | Gaussian elimination & consistency  # Do mention the pivot variables and the free variables while solving the problem. Also expl
+4817f8f855 1 | Independence, span, basis & dimension  # [figure] img/esa-2023-9-2b-1.png img/esa-2023-9-2b-2.png
+2bb4aca144 1 | Inverses by Gauss–Jordan  # Find the left/or right inverse for the following matrix
+a1bba8b602 1 | Linear transformations  # Also, does the transformation v ∣∣ v ∣∣ s a tis f y T ( v + w ) = T ( v ) + T ( w ) a nd T
+74e8a0a9d7 2 | Projections & orthogonality  # [figure] img/esa-2023-9-3a-1.png
+40fc76861a 2 | Least squares  # [figure] img/esa-2023-9-3b-1.png
+5bfdfbda51 2 | Gram–Schmidt & QR  # [figure] img/esa-2023-9-3c-1.png
+b98294168b 2 | Eigenvalues & diagonalization  # [figure] img/esa-2023-9-3d-1.png
+2088a7ea3a 2 | SVD & PCA  # Consider the following 2x2 matrix and compute the Principal components of it via SVD Diffe
+0ecb26595b 2 | Symmetric matrices & definiteness  # [figure] img/esa-2023-9-4b-1.png
+a77a10848d 2 | SVD & PCA  # Describe how the concepts of linear algebra are applicable in image processing.
+24e31ec0a1 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # (1+1+2+1)
+4a08fd0704 1 | Gaussian elimination & consistency  # [figure] img/esa-2023-10-1a-1.png
+7c8ac1ea02 1 | LU decomposition  # [figure] img/esa-2023-10-1b-1.png
+abdb148078 1 | Inverses by Gauss–Jordan  # [figure] img/esa-2023-10-1c-1.png
+f24f0ae740 1 | Gaussian elimination & consistency  # [figure] img/esa-2023-10-1d-1.png
+600cbbf620 1 | Four fundamental subspaces  # [figure] img/esa-2023-10-2a-1.png
+83380b908f 1 | Independence, span, basis & dimension  # [figure] img/esa-2023-10-2b-1.png
+6300a54c38 1 | Inverses by Gauss–Jordan  # (Best right/left inverse)
+70416ced41 1 | Linear transformations  # [figure] img/esa-2023-10-2d-1.png
+21bb68434e 1 | Four fundamental subspaces  # [figure] img/esa-2023-10-2e-1.png
+e62ae998f7 2 | Projections & orthogonality  # [figure] img/esa-2023-10-3a-1.png
+d0d9193609 2 | Least squares  # [figure] img/esa-2023-10-3b-1.png
+3465840b7f 2 | Eigenvalues & diagonalization  # [figure] img/esa-2023-10-3c-1.png
+9ac2db08fd 2 | Gram–Schmidt & QR  # [figure] img/esa-2023-10-3d-1.png
+afcef31c2b 2 | Symmetric matrices & definiteness  # [figure] img/esa-2023-10-4a-1.png
+59d91bde69 2 | SVD & PCA  # [figure] img/esa-2023-10-4b-1.png
+2669b65cb8 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # [figure] img/esa-2023-10-4c-1.png
+1676c16f83 2 | Symmetric matrices & definiteness  # [figure] img/esa-2023-10-4d-1.png
+bca0e29e6c 1 | Gaussian elimination & consistency  # [figure] img/esa-2023-11-1a-1.png
+608c58b4fc 1 | LU decomposition  # [figure] img/esa-2023-11-1b-1.png
+af67296a6e 1 | Inverses by Gauss–Jordan  # [figure] img/esa-2023-11-1d-1.png
+f0083c25ea 1 | Independence, span, basis & dimension  # [figure] img/esa-2023-11-2a-1.png
+afbb01d54f 1 | Independence, span, basis & dimension  # [figure] img/esa-2023-11-2b-1.png
+871a415401 1 | Independence, span, basis & dimension  # [figure] img/esa-2023-11-2c-1.png
+b25c2fc516 2 | Least squares  # [figure] img/esa-2023-11-3a-1.png
+abd0efa1ef 2 | Projections & orthogonality  # [figure] img/esa-2023-11-3b-1.png
+ac2eca5760 2 | Least squares  # [figure] img/esa-2023-11-3c-1.png
+79a43baf6a 2 | Eigenvalues & diagonalization  # [figure] img/esa-2023-11-3d-1.png
+993c4b7b08 2 | Symmetric matrices & definiteness  # [figure] img/esa-2023-11-4a-1.png
+6d1ba02ad6 2 | SVD & PCA  # [figure] img/esa-2023-11-4c-1.png
+ead0979a2e 1 | Gaussian elimination & consistency  # Solve the following system of Linear equations using Gauss Elimination Algorithm. \(x + y 
+bcf02b91e7 1 | LU decomposition  # [figure] img/esa-2023-12-1b-q1.png
+13e6b81868 1 | Inverses by Gauss–Jordan  # [figure] img/esa-2023-12-1c-q1.png
+e9dd644f5b 1 | Gaussian elimination & consistency  # [figure] img/esa-2023-12-1d-q1.png
+995e34cd27 1 | Independence, span, basis & dimension  # Check whether the given set of vectors { } is linearly independent or not in R 3 .
+bc893cd977 1 | Inverses by Gauss–Jordan  # [figure] img/esa-2023-12-2b-q1.png
+ed159774d5 1 | Rank & echelon forms  # [figure] img/esa-2023-12-2c-q1.png
+9e469df192 1 | Four fundamental subspaces  # [figure] img/esa-2023-12-2d-q1.png
+af9ba7f40b 2 | Projections & orthogonality  # Find a matrix ' P ' which projects every point in R 3 onto the line of intersection of the
+6ec4f3ede9 2 | Eigenvalues & diagonalization  # [figure] img/esa-2023-12-3b-1.png
+2a2ee61aa3 2 | Gram–Schmidt & QR  # [figure] img/esa-2023-12-3c-q1.png
+d782e74d27 2 | Eigenvalues & diagonalization  # [figure] img/esa-2023-12-3d-q1.png
+69458f1e56 2 | Symmetric matrices & definiteness  # [figure] img/esa-2023-12-4a-1.png
+f7837e4461 2 | SVD & PCA  # [figure] img/esa-2023-12-4b-1.png
+d790018c24 2 | SVD & PCA  # [figure] img/esa-2023-12-4c-q1.png
+bb13835524 3 | Sampling & data types  # Each of the following processes involves sampling from a population. Define the population
+8dee015c72 0 | Descriptive statistics and simulation (older syllabus)  # For the following data 30 75 79 80 80 105 126 138 149 179 179 191 223 232 232 236 240 242 
+48b4d746f8 3 | Probability distributions  # A dataset of exam scores has a mean of 75 and a standard deviation of 10. Using Chebyshev'
+7d3f8dae08 3 | Central limit theorem  # A random sample of size \(n = 16\) from a normal distribution with \(\mu = 10\) and \(\sig
+a7d2dd8114 3 | Point estimation, bias & MSE  # [figure] img/esa-2023-13-1e-q1.png
+05aabb950b 3 | Confidence intervals  # A random sample of n = 50 adult males showed that their mean average daily intake of dairy
+a60175b3df 3 | Confidence intervals  # Find a 95% confidence interval for the mean difference in tread wear between old and new m
+d5515d8de0 4 | Tests for proportions  # For a sample of 1225 baselines, 926 gave results that were within the class C spirit level
+6f2259c57b 4 | Tests for a mean and P-values  # The process that manufactures the collars is supposed to be calibrated so that the mean th
+bfc5713b4e 4 | Small-sample t tests  # The nickel content for six welds was measured to be: 9.3, 0.9, 9.0, 21.7, 11.5, and 13.9. 
+fa94ed73dd 4 | Type I & II errors and power  # A test is made of the hypotheses H0: μ ≤ 10 versus H1: μ>10. For each of the following sit
+d314100879 4 | Chi-square tests  # For the given table of observed values, Construct the corresponding table of expected valu
+2946442d39 4 | Linear regression  # In a study of ground motion caused by earthquakes, the peak velocity (in m/s) and peak acc
+c60ecca5f9 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # Solve the LP problem using simplex method.
+32d5cd74ac 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # Solve the LP problem using Branch and Bound method. Maximize \(z = 5x_1 + 4x_2\) such that
+c31dd32bcd 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # Solve this constrained optimization problem using the Karush-Kuhn- Tucker (KKT) conditions
+a64ff0cddc 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # Find the minimum using gradient descent \(f(x) = x^2 - 6x + 9\) from the point \(x = 0\), 
+19be78334b 3 | Sampling & data types  # I. List out the probability sampling methods-------------2M II. Given data below, calucula
+7e5f8ab1b8 3 | Probability distributions  # Let X denote the number of flaws in a 1 in. length of copper wire. The probability mass fu
+a132cb72dd 3 | Central limit theorem  # A 500-page book contains 250 sheets of paper. The thickness of the paper used to manufactu
+74a4c9ce91 3 | Probability distributions  # A factory produces light bulbs with a mean lifespan of 1,000 hours and a standard deviatio
+6d722e443c 3 | Confidence intervals  # In a sample of 100 steel wires the average breaking strength is 50 kN, with a standard dev
+ff3a7208c1 3 | Confidence intervals  # A chemist made eight independent measurements of the melting point of tungsten. She obtain
+75262650fe 3 | Confidence intervals  # The article “Simulation of the Hot Carbonate Process for Removal of CO2 and H2S from Mediu
+241c1cd2e9 4 | Tests for a mean and P-values  # A simple random sample consists of 65 lengths of piano wire that were tested for the amoun
+c20d56c4a2 4 | Small-sample t tests  # The thicknesses of eight pads designed for use in air craft engine mounts are measured. Th
+f7aa76f773 4 | Chi-square tests  # At an assembly plant for light trucks, routine monitoring of the quality of welds yields t
+e998bd27aa 4 | Type I & II errors and power  # I. A vendor claims that no more than 10% of the parts she supplies are defective. Let p de
+eae7d6cd29 4 | Linear regression  # Compute the correlation coefficient for the following data set.
+1ece434540 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # Use the linear Programing approach
+6a444af98c 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # Minimize \(f(x, y) = 2x + 3y\), subject to the constraint \(g(x, y) = x^2 + y^2 - 9 = 0\)
+5cb9d3a881 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # Find the solution using the Integer programing
+3fcb1b5bed 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # Consider the function \(f(x) = (x - 3)^2\). You are using Gradient Descent to minimize \(f
+990fc60c2f 0 | Descriptive statistics and simulation (older syllabus)  # There are 10 employees in a particular division of a company. Their salaries have a mean o
+fd7a099025 0 | Descriptive statistics and simulation (older syllabus)  # Answer the following questions------------(1+1+2+1+1) I. How do you find the interquartile
+992e1463da 3 | Central limit theorem  # Answer the following questions I At a large university, the mean age of the students is 22
+3cdb6966e8 3 | Maximum likelihood & MAP  # Derive the MLE estimators for the mean \(\mu\) and variance \(\sigma^2\) for the Normal di
+52d23e334c 3 | Confidence intervals  # The sample mean and standard deviation for the fill weights of 100 boxes are \(\bar X = 12
+794f111f59 3 | Confidence intervals  # In a random sample of 53 concrete specimens, the average porosity (in percent) was 21.6 an
+f85901c185 4 | Chi-square tests  # The article “Hatching Distribution of Eggs Varying in Weight and Breeder Age” (S. Viera, J
+e345ff5369 4 | Tests for a mean and P-values  # In an experiment to measure the lifetimes of parts manufactured from a certain aluminum al
+1fb87d8b75 4 | Small-sample t tests  # The nickel content for six welds was measured to be 9.3, 0.9, 9.0, 21.7, 11.5, and 13.9. U
+2111ab9741 4 | Chi-square tests  # What are the types of chi-square test? Give an exmple for each
+7def1d352a 4 | Chi-square tests  # An educational researcher looks at the relationship between students' success on standardi
+aec692e12c 4 | Linear regression  # In a study of ground motion caused by earthquakes, the peak velocity (in m/s) and peak acc
+2df4f7dcc6 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # Consider a system of equations. Find the solution by using the LLP method
+195a1f338e 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # Optimization Problem Using KKT Conditions Minimise the function: \(f(x) = x^2\) subject to
+95a95c96a3 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # Find the local minimum of a function \(y = (x + 5)^2\) starting from the point \(x = 3\). 
+83ecc4ef86 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # Explain the main steps involved in a genetic algorithm. Illustrate how selection, crossove
+72ae6a77d9 0 | Descriptive statistics and simulation (older syllabus)  # [figure] img/esa-2023-16-1a-1.png
+30bbdad9ac 3 | Probability distributions  # [figure] img/esa-2023-16-1b-1.png
+cfb3fb0095 3 | Probability distributions  # [figure] img/esa-2023-16-1c-1.png
+df8604c138 3 | Point estimation, bias & MSE  # [figure] img/esa-2023-16-1d-1.png
+f3d534cffb 3 | Confidence intervals  # [figure] img/esa-2023-16-2a-1.png
+04ee5376f2 4 | Small-sample t tests  # [figure] img/esa-2023-16-2b-1.png
+00587025a0 4 | Tests for a mean and P-values  # [figure] img/esa-2023-16-2c-1.png
+1ad910af09 4 | Two-sample tests  # [figure] img/esa-2023-16-2d-1.png
+a2fd4e3f23 4 | Two-sample tests  # [figure] img/esa-2023-16-3a-1.png
+7b21ce63a5 4 | Chi-square tests  # [figure] img/esa-2023-16-3b-1.png
+0b42d94c4d 4 | Type I & II errors and power  # [figure] img/esa-2023-16-3c-1.png
+97c78d2468 4 | Linear regression  # [figure] img/esa-2023-16-3d-1.png
+974f2e40f3 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # [figure] img/esa-2023-16-4a-1.png
+40dff91108 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # [figure] img/esa-2023-16-4b-1.png
+77699a25e6 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # [figure] img/esa-2023-16-4c-q1.png
+2e551a97f1 3 | Sampling & data types  # A researcher is conducting a study on the weekly time spent on online learning among colle
+e7ec29beb4 3 | Probability distributions  # [figure] img/esa-2024-17-1b-1.png
+d769219469 0 | Descriptive statistics and simulation (older syllabus)  # The following data represent the IQ test scores of 15 students: 85, 92, 78, 96, 88, 104, 1
+b620c6d3fc 3 | Central limit theorem  # i) At a large university, the mean age of students is 22.3 years with a standard deviation
+c9636e4142 0 | Descriptive statistics and simulation (older syllabus)  # [figure] img/esa-2024-17-1e-1.png
+0d28e5df4d 3 | Point estimation, bias & MSE  # [figure] img/esa-2024-17-2a-1.png
+82e25ef19b 3 | Confidence intervals  # In a simple random sample of 70 automobiles registered in a certain state, 28 of them were
+4a0552d861 3 | Confidence intervals  # To study the effect of curing temperature on shear strength of a certain rubber compound, 
+a016333c75 4 | Two-sample tests  # [figure] img/esa-2024-17-2d-1.png
+1d1f4ed7e5 4 | Tests for a mean and P-values  # The article “Supply Voltage Quality in Low-Voltage Industrial Networks of Estonia” (T. Vin
+bcd30a0a18 4 | Small-sample t tests  # The thicknesses of eight pads designed for use in aircraft engine mounts are measured. The
+60b0e7d048 4 | Type I & II errors and power  # In testing the hypothesis H0 : μ ≤ 80 vs H1 : μ > 80 regarding the mean yield of the new p
+2e21a9667f 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # [figure] img/esa-2024-17-4a-q1.png
+9144e808ac 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # Solve the following objective function with given constraints using the branch and bound m
+be6124cd38 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # [figure] img/esa-2024-17-4c-q1.png
+d1c0bd8b54 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # [figure] img/esa-2024-17-4d-q1.png
+aca06c3578 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # [figure] img/esa-2024-17-4e-q1.png
+d0afb569d0 3 | Sampling & data types  # Mention the appropriate sampling method(name the method) for the following scenario: Scena
+3c5e77d2be 3 | Probability distributions  # [figure] img/esa-2024-18-1b-q1.png
+fae04286ea 0 | Descriptive statistics and simulation (older syllabus)  # The daily electricity consumption (in kWh) recorded in a hostel for 15 days is given below
+ada4aa2f15 3 | Central limit theorem  # The time taken by an automobile mechanic to complete an oil change is random, with mean 29
+4682e90774 0 | Descriptive statistics and simulation (older syllabus)  # Generate 3 Poisson variates , Given : Random Numbers : 0.4357, 0.4146, 0.8353, 0.9952, 0.8
+6baca5c1ed 3 | Point estimation, bias & MSE  # [figure] img/esa-2024-18-2a-q1.png
+1319de95c7 3 | Confidence intervals  # In a sample of 100 steel wires the average breaking strength is 50 kN, with a standard dev
+7cd30ae61d 4 | Two-sample tests  # A nutritionist wants to compare the average daily intake of protein (in grams) between eng
+fa2dd77909 3 | Confidence intervals  # Five randomly selected students were asked how many hours they listen to music per week. T
+b7d7c69abc 4 | Small-sample t tests  # A particular type of gasoline is supposed to have a mean octane rating greater than 90%. F
+602de869e5 4 | Two-sample tests  # The article “n-Nonane Hydroconversion on Ni and Pt Containing HMFI, HMOR and HBEA” (G. Kin
+3214d435ed 4 | Type I & II errors and power  # [figure] img/esa-2024-18-3c-1.png
+924def8e9e 4 | Chi-square tests  # (Total: 1+2+2=5Marks)
+0ab2086ba9 4 | Linear regression  # [figure] img/esa-2024-18-3e-1.png
+179ff58c22 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # [figure] img/esa-2024-18-4a-1.png
+df2e58ecd7 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # [figure] img/esa-2024-18-4b-1.png
+b6a2c75b2c 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # [figure] img/esa-2024-18-4c-1.png
+78c8ae4af5 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # [figure] img/esa-2024-18-4d-1.png
+eb2f84771c 0 | Optimisation: LP, KKT, gradient descent (older syllabus)  # [figure] img/esa-2024-18-4e-1.png

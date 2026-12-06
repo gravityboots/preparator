@@ -1,0 +1,195 @@
+# ESA question tags: unit + topic (tools/esatag.py guesses, edit by hand). "= unit | topic" lines set the filter order.
+= 1 | Boolean equations
+= 1 | Boolean algebra
+= 1 | Karnaugh maps
+= 1 | Combinational building blocks
+= 1 | Timing
+= 1 | Latches and flip-flops
+= 1 | Synchronous sequential logic
+= 2 | Finite state machines
+= 2 | Timing of sequential logic
+= 2 | Adders and subtractors
+= 2 | ALU, shifters, multiplier, divider
+= 2 | Number systems
+= 3 | Counters and shift registers
+= 3 | Memory arrays and logic arrays
+= 3 | Assembly language and operands
+= 3 | Machine language
+= 3 | Programming
+= 3 | Addressing modes
+= 3 | Parallelism
+= 3 | Compiling, assembling and loading
+= 4 | Microarchitecture basics
+= 4 | Single-cycle processor
+= 4 | Multicycle processor
+= 4 | Pipelined processor
+= 0 | Verilog (not in the 2026 exam)
+= 0 | Computer organisation (older syllabus)
+
+0a75f872f3 1 | Karnaugh maps  # For the following Boolean expressions find all the prime implicants, and determine which a
+dce929ca28 1 | Karnaugh maps  # For the below given logic circuit 1. Write the Boolean formula (no minimization required) 
+a479d53bfc 1 | Combinational building blocks  # In detail, show the logic implementation of the below given Boolean function using a multi
+fabd733480 0 | Verilog (not in the 2026 exam)  # Write i–verilog module to design a 4:1 multiplexer circuit. Assume all 2– input gate modul
+94e0190f49 1 | Timing  # Define the following terms: 1. Critical path 2. Propagation delay Find the propagation del
+7ba01e6ae3 1 | Latches and flip-flops  # List the drawbacks of SR–latch. How these problems are handled? Give the schematic, truth 
+c9ea1474da 2 | Finite state machines  # A sequential circuit has three flip–flops A, B, and C; one input x_in and one output y_out
+38b685cdcc 0 | Verilog (not in the 2026 exam)  # Write i–verilog module to design an adder–subtractor circuit. Assume all 2–input basic gat
+1efae041bd 2 | Adders and subtractors  # Compare the delays of a 32–bit ripple–carry adder and a 32–bit carry– lookahead adder with
+7d7dfa4ebb 2 | Adders and subtractors  # With the help of a diagram, explain the working principle of a 16–bit prefix adder.
+5e1e3b680a 2 | Number systems  # Give IEEE formats for single–precision & double–precision floating–point number. What is t
+2a166fd1e0 3 | Machine language  # Given a 32–bit microprocessor instruction 0x02519804, which is shift left logical variable
+b31bdb6a11 4 | Single-cycle processor  # For MIPS architecture, give the ALU decoder truth table.
+f81172701d 4 | Multicycle processor  # With the help of a neat–diagram explain how R–type instructions are executed on a multi–cy
+e6dbc8cbfe 4 | Multicycle processor  # List the following control signals required in fetch phase, while executing an instruction
+8169469163 3 | Addressing modes  # Discuss in brief the various addressing–modes available in MIPS 32–bit architecture.
+35066bfd64 1 | Karnaugh maps  # A circuit has four inputs and two outputs. The inputs A, B, C & D represent a number from 
+5ed361f0f3 1 | Boolean algebra  # Find the complement of F = wx + yz; then show that FF' = 0 and F + F' = 1.
+4ba4bb21dd 1 | Combinational building blocks  # In detail, show the logic implementation of a full adder circuit using a decoder circuit.
+661d45802f 2 | ALU, shifters, multiplier, divider  # [figure] img/esa-2022-2-1d-1.png
+b0891b0d30 1 | Latches and flip-flops  # Explain SR–latch with the help of NOR–gates.
+2df48a32d6 2 | Finite state machines  # Design a synchronous sequential logic circuit for the below given state diagram, using D f
+dec383f8c3 2 | Finite state machines  # A sequential circuit has one flip–flop Q, two inputs x and y, and one output S. It consist
+98cf3286d6 0 | Verilog (not in the 2026 exam)  # Write i–Verilog module to design an adder–subtractor circuit. Assume all 1 & 2–input basic
+7f8a3fdd7b 2 | Adders and subtractors  # Compute and compare the delays of a 32–bit carry–lookahead adder with 4–bit blocks and 32–
+f5ab0033bd 2 | ALU, shifters, multiplier, divider  # Assuming 6–bit 2’s–complement number representation, multiply the multiplicand A = 110101 
+6f4686bcff 2 | Number systems  # Give the single–precision and double–precision floating–point formats. Express the followi
+ca0ddfb998 3 | Machine language  # Given a 16–bit microprocessor instruction 0x420A, identify the type of instruction & vario
+49ccaf56fd 3 | Machine language  # [figure] img/esa-2022-2-4b-1.png
+9bce98f4bd 4 | Multicycle processor  # With the help of a neat–diagram explain how load word instruction is executed on a multi–c
+275824e2ce 4 | Multicycle processor  # List all the control signals required in execute phase, while executing a conditional bran
+ddb48cb8a6 2 | Adders and subtractors  # Draw the Truth table for full adder and reduce it using K-map. Implement it using Logic ga
+d7b4f11fbe 1 | Combinational building blocks  # What is a Multiplexer? Implement the following Boolean function using Multiplexer F (A, B,
+f54885543f 1 | Latches and flip-flops  # What is a flip Flop? Derive the JK Flip-Flop Characteristic Equation
+6bb2f1fd56 1 | Combinational building blocks  # What is a Decoder? Realize Full adder using 3:8 Decoder
+f1d23a6c67 2 | Finite state machines  # Design an FSM for designing a Sequence Detector for detecting the pattern 1010
+3b1775fa4c 3 | Counters and shift registers  # Design a Mod-8 counter using D Flip-Flop
+543570170f 2 | Finite state machines  # Compare the Moore and Mealy state machine models.
+e3303e4efa 2 | Adders and subtractors  # What are fast adders? Design a 4-bit, carry look-ahead adder, showing the logical diagram.
+1d6d52f202 2 | ALU, shifters, multiplier, divider  # Explain shift-and-add Multiplication concept with a neat diagram incorporating the algorit
+cda19e0de8 2 | ALU, shifters, multiplier, divider  # Explain the concept of Wallace multiplier.
+eec13dbb7b 3 | Addressing modes  # What do you mean by addressing modes Explain any 4 addressing modes with examples
+b96af43795 0 | Computer organisation (older syllabus)  # What is a data path? Explain the data path operations carried out in the execution of an i
+026cec3ec3 4 | Multicycle processor  # Explain the Multi-Cycle Processor data path in short with its significance
+ce95792969 0 | Verilog (not in the 2026 exam)  # write the Verilog design code for simulating the below circuit
+b68a58e5ff 1 | Karnaugh maps  # Minimize the following boolean function- F(A, B, C, D) = Σm(1, 3, 4, 6, 8, 9, 11, 13, 15) 
+95dee7a4ff 2 | Adders and subtractors  # What is the delay for 64-bit Ripple carry adders? Given that a full adder delay is 450 ps.
+e82c8fff9d 1 | Combinational building blocks  # Implement Full adder functionality of finding sum and carry using Decoder.
+8e9ef14895 1 | Latches and flip-flops  # Show that the characteristic equation for the complement output of a JK flip-flop is Q’(t 
+5e7ce60534 1 | Latches and flip-flops  # Convert SR Flipflop to D flipflop. Find the equations of Inputs S and R in terms of D usin
+8f0843b68e 2 | Finite state machines  # Alyssa P. Hacker has a snail that crawls down a paper tape with 1?s and 0?s on it. The sna
+b708914ccc 3 | Counters and shift registers  # List 2 differences between Ring and Johnson counter 3marks What is a ring counter? Design 
+31a13f9a5f 3 | Memory arrays and logic arrays  # write one difference between mealey and moore FSM A memory array needs to store 512 words.
+7dae18a62a 2 | ALU, shifters, multiplier, divider  # Show the step wise content of accumulator and register Q for solving 14/3 using restoring 
+c866af2c5e 2 | Number systems  # Convert -58.25 in base 10 to single precision floating point number. (for fractional part 
+cb19a944d8 0 | Verilog (not in the 2026 exam)  # write the snippet of code to implement a 2: 1 MUX in iverilog
+1ec8148fca 2 | Adders and subtractors  # How many CSA levels are needed to reduce 32 summands to 2 using Carry save addition method
+029ef7e3b7 2 | Adders and subtractors  # What is a Prefix Adder? What are the advantages of Prefix Adders?
+b587f4ec24 3 | Machine language  # Convert the following MIPS assembly instructions into machine language. Name the type of i
+ed348a7db8 3 | Programming  # A.Translate the following high-level code into assembly language. Assume variables f–j are
+459141fe81 4 | Microarchitecture basics  # Draw and explain state elements of MIPS Processor
+119b5d8006 3 | Machine language  # Given the instruction 0x015C for a 16–bit microprocessor, identify the source and destinat
+63fc20ee94 1 | Karnaugh maps  # A circuit has four inputs and two outputs. The inputs Α3:0 represent a number from 0 to 15
+52185aac9f 2 | Adders and subtractors  # What is the delay for 64-bit Ripple carry adder? Given that a full adder delay is 450 ps. 
+d2f93abebc 1 | Combinational building blocks  # Explain 2X1 MUX using truth table, derive the equation for output . With a neat diagram ex
+b004c525a3 1 | Timing  # What is Delay in critical path from select lines to output in the below circuit ? Implemen
+b6435b7581 0 | Verilog (not in the 2026 exam)  # write the Verilog design code for simulating the below circuit in iverilog software
+fe9af6efef 2 | Finite state machines  # Describe in words what the state machine in Figure does. Using binary state encodings, com
+5fe2f5de6a 3 | Counters and shift registers  # what is the count sequence of mod 7 counter ? Explain with neat diagram how D flipflop wit
+87dd9eb157 3 | Memory arrays and logic arrays  # write one difference between mealey and moore FSM A memory array has 20 bits to represent 
+7125b28f1a 1 | Latches and flip-flops  # Is the circuit in Figure combinational logic or sequential logic? Explain in a simple fash
+d4fe40cdc9 2 | Adders and subtractors  # A 4 bit CLA block is used to construct the 32 bit adder. How many 4 bit CLA blocks are req
+ca0a076854 2 | ALU, shifters, multiplier, divider  # Find the Product of 12(M) and 15(Q)at end of 4 cycle . Find the value th of accumulator, r
+673e99615f 2 | Number systems  # Convert -58.25 in base 10 to single precision floating point number. (for fractional part 
+0b7b47a9e3 2 | Adders and subtractors  # How many CSA levels are needed to reduce 32 summands to 2 using Carry save addition method
+e8160732f8 3 | Machine language  # Explain I type R type and J type of instruction formats for MIPS architecture what is the 
+d8ffedfcd1 3 | Machine language  # Given the machine code 0X8C0A0020. Find the equivalent Assembly Language statement. Identi
+9989a8508c 4 | Single-cycle processor  # In a single cycle Datapath explain how the memory address is calculated for Mnemonic lw wi
+07ddc0a1da 3 | Counters and shift registers  # write the snippet of code to implement a 2: 1 MUX in iverilog What is a program counter? E
+59e2b1b17e 1 | Karnaugh maps  # Simplify the following Boolean function F , together with the don’t- care conditions d , F
+a1cbc9e98f 2 | Adders and subtractors  # Explain the full adder cuircuit with basic diagram and also state the condition for overfl
+49f9fe2aca 1 | Combinational building blocks  # Explain how 4:1 mux logic circuit can be designed using 2:1 muxes and also mention the out
+29531e8304 1 | Combinational building blocks  # Explain the working of 2:4 decoder with truth table
+ae0d8044c6 1 | Latches and flip-flops  # list any five key differences between latches and flip-flops
+5fdd6aa382 3 | Counters and shift registers  # Explain 3 bit Jonhson Counter with circuit diagram also mention the truth table.
+1b4c6f7f28 3 | Memory arrays and logic arrays  # Explain how a bit is stored in Memory Array Bit Cells with diagram,
+b206d15f8d 2 | Finite state machines  # Differentiate between Mealy and Moore cuircut. For the given circuit draw the transition t
+ec21036454 2 | ALU, shifters, multiplier, divider  # Perform multiplicatin 13* - 6 using booths multiplier.
+d9a48bbcdf 2 | ALU, shifters, multiplier, divider  # Perform division 8 /3 using restoring method.
+90f98e409f 2 | Adders and subtractors  # For a 4 bit carry looka head adder derive the expression for C1,C2,C3,C4.
+63830e9e7c 2 | Adders and subtractors  # Explain Carry save Addition with example
+8918059a4b 3 | Assembly language and operands  # Explain 4 design principles of Architecture Design Principles.
+4f92fa41b1 3 | Assembly language and operands  # If 0x23456789 is stored in the memory, explain how in BIgEndian and Little Endian formate 
+d07a2e778d 3 | Machine language  # For a R type formate Write the machine code for id add opcode is 00000
+303b2981f0 3 | Programming  # Write an assembly code for the
+d5782590df 1 | Boolean equations  # Express the following function as a sum of minterms and as a product of maxterms: (A, B, C
+ea49978c25 1 | Karnaugh maps  # Simplify the following Boolean function, using four-variable maps: F(w,x,y,z) = ∑ (0,1,2,4
+bca7bf6ddf 2 | Number systems  # Design a digital circuit that converts a 4-bit BCD input into its corresponding Excess-3 c
+54e54a3a50 1 | Combinational building blocks  # Explain with circuit and truthtable how 3 x 8 decoder can be constructed with two 2 x 4 de
+a988134c3c 2 | Finite state machines  # A sequential circuit has one flip-flop Q, two inputs x and y, and one output S. It consist
+8b122046f6 1 | Latches and flip-flops  # Convert an SR flip-flop into a JK flip-flop. Provide the conversion table, simplify the re
+a34e42c244 3 | Counters and shift registers  # Draw the circuit diagram of a 4-bit binary ripple counter using D flip- flops and explain 
+cbdcb46100 2 | Finite state machines  # List the differences between Mealy and Moore finite state machine models and illustrate th
+114c810d3b 0 | Computer organisation (older syllabus)  # With a neat diagram briefly explain connections between the processor and the memory.
+aa637ed321 0 | Computer organisation (older syllabus)  # Write an assembly level program to read a line of chars and to display it on the monitor.
+925f60fc7d 3 | Assembly language and operands  # Consider memory storage of a 32-bit word stored at memory word 15 in a byte-addressable me
+815bdb39fb 3 | Addressing modes  # Describe how the effective address is determined in the following addressing modes, and il
+2369ef4f5e 2 | ALU, shifters, multiplier, divider  # Multiply the binary numbers 1101 and 1011 using the shift-and-add multiplication technique
+c0ceacfcfd 2 | ALU, shifters, multiplier, divider  # Perform a Restoring Integer Division where Q= 1000 & M= 00011
+40d91f652c 0 | Computer organisation (older syllabus)  # Write the sequence of control steps required for the single bus organization of the datapa
+f1e60a488d 2 | Number systems  # Convert the following IEEE-754 32-bit hexadecimal values to their corresponding decimal fl
+885b504fba 1 | Karnaugh maps  # Minimize the following boolean function- F(A, B, C, D) = Σm(0, 1, 2, 5, 7, 8, 9, 10, 13, 1
+e210aacd37 1 | Combinational building blocks  # Explain 2-to-4 Decoder with truth table and also draw the circuit diagram
+19aa91eb63 2 | Adders and subtractors  # Derive the expression for the full adder using truth table and also implement it using bas
+d6eefd111a 1 | Combinational building blocks  # Implement 4:1 Multiplexer using 2:1 mux
+40598d0575 1 | Latches and flip-flops  # Write the characteristic equation for D,JK ff and T flip flop. With the block diagram expl
+8ec00c0431 2 | Finite state machines  # For a given Sequence Detector draw the State Table and also draw the K Map using D ff.
+9934fb8964 3 | Counters and shift registers  # For a State diagram of a decimal BCD counter design a counter circuit using JK FF
+1f4a3186de 3 | Counters and shift registers  # Construct a 4 bit Johnson counter.
+6dd66ed3db 3 | Assembly language and operands  # Explain Big-Endian & Little-Endian Assignments
+44f5199660 3 | Addressing modes  # What is Addressing Mode .Explain any 4 four types with example.
+c0196d4457 0 | Computer organisation (older syllabus)  # Explain Interrupts .What are the significant differences with subroutine
+4d76333f3c 0 | Computer organisation (older syllabus)  # Explain different Standard I/O Interfaces with block digram and explain any one neatly.
+0d121abd38 2 | ALU, shifters, multiplier, divider  # Perform multiplication using Booth’s -13 X6
+0bc777b97c 2 | ALU, shifters, multiplier, divider  # Explain the steps in performing Non-Restoring Division
+3926b18fb6 2 | Number systems  # Convert to decimal the hexadecimal 0x43640000 using IEEE 754 formate
+9668840670 0 | Computer organisation (older syllabus)  # Explain the single bus architecture with a digram
+b95e1b4185 1 | Karnaugh maps  # 1.a) Convert the following Boolean function from a sum-of-products form to a simplified pr
+337f5fd0a7 1 | Boolean equations  # A majority circuit is a combinational circuit whose output is equal to 1 if the input vari
+59348cfc2f 1 | Combinational building blocks  # Implement the following Boolean function with a 4 x 1 multiplexer and external gates. F(A,
+45c3e46961 0 | Verilog (not in the 2026 exam)  # With the help of structural modeling in Verilog design a 2-to-4 line decoder with Enable i
+174c3dbca5 1 | Latches and flip-flops  # A JK flip-flop receives a clock and two inputs, J and K. On the rising edge of the clock, 
+496d0af937 3 | Counters and shift registers  # What is a Shift register? With a neat diagram and state table, explain the working of Seri
+9f41cd370b 3 | Counters and shift registers  # Using JK flip‐flops, Design a counter with the following repeated binary sequence: 0, 1, 2
+1009d95ac0 0 | Verilog (not in the 2026 exam)  # While implementing a 16-bit ALU in Verilog, it's essential to understand key Verilog synta
+473e3305c6 2 | Number systems  # Represent the decimal values 5, -2, 14, -10, 26, -19, 51, and -43, as signed,7-bit numbers
+dd5db5ccc0 0 | Computer organisation (older syllabus)  # Discuss the following with a suitable example i) Three-address instruction ii) Two-address
+b18e910de2 3 | Addressing modes  # Registers R1 and R2 of a computer contain the decimal values 1200 and 4600. What is the ef
+cf6bb8ef7f 0 | Computer organisation (older syllabus)  # What steps are involved when the processor sends a command through the SCSI bus to read a 
+1c7d90765c 2 | ALU, shifters, multiplier, divider  # Given the decimal dividend=8 and the divisor=3 , perform the division step by step using t
+bf024170e8 2 | Number systems  # Interpret the steps involved in converting -58.25 to IEEE 754 single 10 precision represen
+9e9155d108 0 | Computer organisation (older syllabus)  # Explain Multiple bus organization of the data path inside a processor with neat diagram.
+9cfb0a2e88 0 | Computer organisation (older syllabus)  # Explain the internal structure of a Hardwired Control Unit. Illustrate advantages and disa
+2eaa107bc1 1 | Karnaugh maps  # i)An elevator control system uses a 4-bit code (A,B,C,D) indicating floor requests. Certai
+8e2f7669aa 2 | Adders and subtractors  # i)A microcontroller requires a 1-bit comparator with inputs A and B. It must generate Thre
+eb53e44b47 1 | Combinational building blocks  # i)Given the Boolean function F(x,y,z)=Σ(1,2,6,7) implement the function using a 4-to-1 mul
+0199f34347 1 | Latches and flip-flops  # i)A timing circuit uses a T flip-flop. 1. - Write the characteristic table of the T flip-f
+af71347875 2 | Finite state machines  # i)A sequential circuit has one flip-flop Q, two inputs x and y, and one output S. It consi
+8a063aa223 2 | Finite state machines  # i)The State diagram shown below has two states, S ₀ and S ₁ . Using binary state encoding 
+f9accb73b3 2 | Number systems  # (i) Convert the following pairs of decimal numbers into 5 bit signed 2’s complement binary
+bcbe1dbd6e 3 | Programming  # (i) Write an assembly language program to find the sum of first N odd numbers. Store the r
+f7e0d5fca0 3 | Memory arrays and logic arrays  # (i) Write any four differences between SRAM and DRAM. A 4K × 8 memory chip requires how ma
+a56a239e1a 2 | ALU, shifters, multiplier, divider  # (i) Using the Booth multiplication algorithm with bit-pair recoding , multiply two signed 
+ed2abc28d5 2 | ALU, shifters, multiplier, divider  # (i) Perform the division of binary numbers 1111 by 0010 using restoring division method. (
+189ae598e3 0 | Computer organisation (older syllabus)  # (i) Write all the control signals in sequence which are used in execution of unconditional
+ca87f38dec 1 | Karnaugh maps  # Minimize the following Boolean function: F(A, B, C, D) = Σm (1, 3, 4, 6, 8, 9, 11, 13, 15)
+56d6849645 2 | Adders and subtractors  # Draw and explain the circuit diagram of four bit adder-subtractor. How does the circuit de
+76ec86e99c 2 | Adders and subtractors  # (i) A digital access system compares two 1-bit signal(code), A and B, to decide user prior
+e7e6dc730c 1 | Latches and flip-flops  # (i) A security access controller uses a D flip-flop to store the access granted status of 
+ca8d3579a1 3 | Counters and shift registers  # Explain the working of a 4 bit Johnson counter with the help of a circuit diagram. Draw th
+2655858845 2 | Finite state machines  # Refer the state diagram given below. Write input and output equations using D flipflop wit
+ea2de2f94f 2 | Number systems  # i) Explain the condition for overflow in signed integer arithmetic using 2’s complement re
+cbd44d1a97 3 | Programming  # i)The following data segment is stored in memory: N DATAWORD 6 LIST DATAWORD 8, -4, 3, -1,
+ee4f3efed9 0 | Computer organisation (older syllabus)  # i)The routine WAITK is used to wait for a key press from the keyboard. write a program tha
+879f541f6a 2 | ALU, shifters, multiplier, divider  # i)Find the Product of 12(M) and 15(Q)at end of 4 cycle . Find the th value of accumulator,
+b948ce13e2 2 | ALU, shifters, multiplier, divider  # i)Show the step wise content of accumulator and register Q for solving 11/5 using restorin
+ea0c3f0099 0 | Computer organisation (older syllabus)  # i)Explain the meaning of the control signals R2out = 1 and R5in = 1 in a bus-based registe

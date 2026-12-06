@@ -1,0 +1,173 @@
+# ESA question tags: unit + topic (tools/esatag.py guesses, edit by hand). "= unit | topic" lines set the filter order.
+= 1 | Internet & protocols
+= 1 | Network edge & media
+= 1 | Network core & switching
+= 1 | Delay, loss, throughput
+= 1 | Layers & encapsulation
+= 1 | Network devices
+= 1 | Application principles
+= 1 | HTTP
+= 1 | Cookies & web caches
+= 1 | HTTP/2, HTTP/3, HTTPS
+= 2 | DNS hierarchy & queries
+= 2 | DNS records & messages
+= 2 | P2P & BitTorrent
+= 2 | Socket programming
+= 2 | Other protocols & ports
+= 2 | Transport & demux
+= 2 | UDP & checksum
+= 2 | rdt 1.0 → 3.0
+= 2 | Go-Back-N & Selective Repeat
+= 2 | TCP segments & RTT
+= 2 | Flow control & handshake
+= 3 | Principles of congestion control
+= 3 | TCP congestion control
+= 3 | QUIC
+= 3 | Network layer and router architecture
+= 3 | IPv4 datagram and fragmentation
+= 3 | IPv4 addressing, subnets and CIDR
+= 3 | NAT
+= 3 | Generalised forwarding, SDN, OpenFlow and P4
+= 3 | Data-centre networking
+= 4 | DHCP and ICMP
+= 4 | IPv6
+= 4 | Routing algorithms
+= 4 | Link layer and error detection
+= 4 | Multiple access protocols
+= 4 | MAC addresses and ARP
+= 4 | Ethernet and switches
+= 4 | VLANs
+= 4 | Physical layer
+= 4 | Wireless LANs
+
+fb71aaa52a 1 | Network core & switching  # Under what conditions would circuit switching be a better network design than packet switc
+ff081e7145 1 | Delay, loss, throughput  # Consider sending real-time voice from Host A to Host B over a packet switched network. Hos
+ef1c41129b 1 | Layers & encapsulation  # Draw the diagram of the ISO-OSI reference model . Explain the functionality of each layer 
+5a10d9cab0 1 | HTTP/2, HTTP/3, HTTPS  # What are the advantages of HTTPS over HTTP ? Explain the steps involved in the SSL handsha
+d759688d21 1 | HTTP  # While watching a recorded lecture on pesuacademy , you open a second browser tab to scroll
+0c9729ee01 2 | DNS hierarchy & queries  # Explain the role of Root DNS servers, Top-level domain servers and Authoritative DNS serve
+429dca76e0 2 | P2P & BitTorrent  # Explain in detail the P2P architecture with an example . Suppose Bob joins a BitTorrent to
+3c1ad662b3 2 | UDP & checksum  # Suppose that the UDP receiver computes the Internet checksum for the received UDP segment 
+2b92a26c58 3 | NAT  # The following statement is False. Using 1–3 concise sentences explain why (and which part 
+8249604d16 3 | IPv4 datagram and fragmentation  # Here is an ICMP packet. The original packet: Fragment the above packet if the MTU is 1500B
+9c722c8496 2 | Go-Back-N & Selective Repeat  # Assume that the sender’s window size is 3 . If we have to send 10 frames in total, and the
+7f67cddcf7 3 | Network layer and router architecture  # Discuss the Generic Router Architecture in detail with a neat diagram of all the component
+ca6918e8bf 4 | MAC addresses and ARP  # The figure below gives a topology of hosts and routers with the corresponding MAC and IP a
+698becd3a5 4 | Routing algorithms  # Consider the network shown below. a. What are A, B, C, D, E, and F’s distance vectors? b. 
+07092ea02f 1 | Network edge & media  # What happens when you type the URL of your favorite tech blog in your Web browser and pres
+214168a260 4 | Ethernet and switches  # Consider the operation of a learning switch in the context of a network in which 6 nodes l
+9fce7c904a 1 | Delay, loss, throughput  # Consider the figure below, with three links, each with the specified transmission rate and
+a126269993 1 | Delay, loss, throughput  # Consider the scenario shown below, with four different servers connected to four different
+84a701a9f5 1 | Layers & encapsulation  # Explain all the layers in the Internet Protocol Stack with a neat diagram.
+fb36f985e2 1 | Delay, loss, throughput  # Consider the figure below, in which a single router is transmitting packets, each of lengt
+c0cbac8ba4 1 | HTTP  # Explain Connection Management in HTTP.
+e2ef7509ba 2 | DNS hierarchy & queries  # You are accessing www.cnn.com from your university network. Describe the process of obtain
+9d5c0dbbc4 2 | Socket programming  # Convert the UDP server program given below to a TCP server and also write the correspondin
+b4fac1469a 2 | P2P & BitTorrent  # Explian P2P arcitecture with Bit Torrent.
+ce9c1656b7 2 | Flow control & handshake  # With a neat diagram, describe the steps involved in opening a TCP connection.
+2c39089652 2 | UDP & checksum  # [figure] img/esa-2022-2-2e-1.png
+fbc4ed8bce 3 | IPv4 datagram and fragmentation  # Explain the different fields in IP header format with a neat diagram.
+f0194a613a 2 | rdt 1.0 → 3.0  # Write rdt2.1 sender and receiver transition diagram.
+c737b9725f 3 | IPv4 addressing, subnets and CIDR  # Consider the router and the three attached subnets below (A, B, and C). The number of host
+8ecab77405 3 | Network layer and router architecture  # Explain the router architecture with a neat diagram.
+414f59f3d8 3 | Network layer and router architecture  # Explain the three major types of switching fabric.
+d34b1d862b 4 | IPv6  # Explain the IPv6 tunneling process with respect to the topology given above. Consider the 
+79961c0cd8 4 | Routing algorithms  # Find the shortest path from the source to all nodes using Dijkstra Algorithm.
+f0461af803 4 | Ethernet and switches  # Consider hosts A, B, C, D, E, F, G and learning switches S1, S2, S3, S4, with their corres
+0418899b22 4 | Link layer and error detection  # A bit stream 10011101 is transmitted using the standard CRC method. The generator polynomi
+70c2245645 1 | Network core & switching  # Narrate with diagram two network core switching techniques
+7f4f0215bf 1 | HTTP/2, HTTP/3, HTTPS  # List Benefits of HTTPS over HTTP using SSL Certificates
+abe909e638 1 | Delay, loss, throughput  # Consider the figure below: Suppose the caravan has 5 cars, and that the tollbooth services
+d2dbfd7b35 4 | DHCP and ICMP  # Analyze the output of the following commands i.sudo tcpdump -i any -c5 icmp ii.sudo tracer
+fe69f109ea 2 | DNS records & messages  # What is type A, type NS, type MX, type CNAME, DNS Resoruce records.Give example
+54b646875c 2 | UDP & checksum  # Does checksum detects errors in UDP ? Illustrate with example
+d493379633 1 | Cookies & web caches  # Suppose the client-to-server HTTP GET message is the following: GET /kurose_ross_sandbox/i
+a582d8c62d 1 | HTTP  # Assume that a user is trying to visit gaia.cs.umass.edu, but his browser doesn't know the 
+788ad0c23e 2 | Go-Back-N & Selective Repeat  # Does pipelining increases sender utilization in transport layer? Justify
+0a9706238a 2 | Go-Back-N & Selective Repeat  # Illustrate the different scenarios with GO-Back–N protocol with acknowledgment loss and pa
+64ddb2441d 3 | IPv4 addressing, subnets and CIDR  # Consider the router and the two attached subnets below (A and B). The number of hosts is a
+173e1aea02 3 | IPv4 datagram and fragmentation  # List the different fragments of IP Packet with MTU =1500 bytes and length of IP datagram i
+08e9d78b35 4 | Routing algorithms  # Consider the 6-node network shown below, with the given link costs. Using Dijkstra's algor
+1cb5694f12 4 | IPv6  # Explain IPV6 datagram format
+3e3fc8d172 4 | Link layer and error detection  # How does CRC helps in error detection? A bit stream 1101011011 is transmitted using the st
+846086b398 4 | MAC addresses and ARP  # Consider the figure below. The IP and MAC addresses are shown for nodes A,B,C and D, as we
+43640aa038 1 | Layers & encapsulation  # Explain OSI vs TCP/IP Protocol Suite with a neat diagram.
+d83c58a0d6 1 | Delay, loss, throughput  # Consider the scenario shown below, with four different servers connected to four different
+b0d6d23929 1 | HTTP  # Explain persistent and non-persistent HTTP connection. Using the non-persistent, explain t
+cfab785307 2 | DNS hierarchy & queries  # Explain a distributed, hierarchical database architecture of DNS with a neat diagram.
+529008c392 2 | Socket programming  # Explain client server socket interaction using TCP with python scripts.
+28585ab8ec 2 | UDP & checksum  # Explain UDP with the UDP segment header. Explain the method used by UDP to detect errors i
+a2dceb260a 2 | rdt 1.0 → 3.0  # Explain how rdt2.1 server handle garbled ACK/NAKs using a neat FSM diagram.
+3d129fe2c0 2 | Go-Back-N & Selective Repeat  # Explain selective repeat with the sender and receiver window size.
+69cbc9c9f9 4 | IPv6  # Explain tunneling and encapsulation methods required to transit from IPV4 to IPV6.
+81d98ac1bb 4 | Link layer and error detection  # A bit stream 10011101 is transmitted using the standard CRC method. The generator polynomi
+2f4a92c9bc 4 | Ethernet and switches  # Does a switch a self learning , plug and play component? Justify
+2559577854 1 | Layers & encapsulation  # With neat diagram explain the ISO-OSI reference model. Explain the roles and responsibilit
+fbd305f4e8 1 | Network core & switching  # Compare circuit switching and packet switching with any four important differences
+261b23224e 1 | Network core & switching  # What is network of networks? Explain the ISP and IXP terminologies in brief. Why the two I
+28797c83aa 1 | Delay, loss, throughput  # Consider the queuing delay in a router buffer, where the packet experiences a delay as it 
+05e8605b5b 2 | Socket programming  # Which are the two sockets with the TCP server process? With suitable diagram highlight the
+c1aa5d8542 2 | P2P & BitTorrent  # Explain the working of P2P file distribution: BitTorrent
+c9c715341d 2 | Other protocols & ports  # Write a short note on Telnet and SNMP protocols
+3a63853f83 2 | DNS hierarchy & queries  # Answer the following questions 1. Between steps 1 and 2, where does the Local DNS server c
+3268f30ae7 3 | TCP congestion control  # Explain TCP congestion control Algorithm with diagram. Also explain the difference between
+94abe1abbc 2 | Transport & demux  # Consider a TCP connection between host A and Host B. Suppose that the TCP segments travell
+ffd26cb18c 3 | IPv4 datagram and fragmentation  # Explain with neat diagram IP datagram format.
+e11fe5f363 2 | Go-Back-N & Selective Repeat  # In GB3, if every 5th packet that is transmitted is lost and if we have to send 10 packets,
+cd6768beac 4 | Routing algorithms  # Explain Dijikstra's Link state routing algorithm with example
+0f64db3bfe 4 | Multiple access protocols  # What is Collision? Explain with diagram how collision is handled in Carrier Sense Multiple
+400349a321 4 | Ethernet and switches  # What is filtering and forwarding function in switch? Link layer switches are self-learning
+7e5c20b362 1 | Network core & switching  # Under what conditions woud circuit swithing be a better network design than packet switchi
+2933fdaeae 1 | HTTP  # While watching a recorded lecture on pesuacademy , you open a second browser tab to scroll
+6bc34cb915 3 | NAT  # The following statement is False . Using one to three concise sentences explain why (and w
+9a30ce96cc 1 | Network edge & media  # What happens when you type the URL of your favorite tech blog in your Web browser and pres
+b2389cfc59 4 | Ethernet and switches  # Consider the operation of a learning switch in the context of a network in which 6 nodes l
+1f19f69020 1 | Delay, loss, throughput  # Suppose a huge file of size 500 Giga Bytes is to be transferred over a distance of 100,000
+a85655ecb9 1 | Delay, loss, throughput  # A file download server delivers fixed-size data chunks (segments) to users. When segment r
+74d40a31a0 1 | Delay, loss, throughput  # Consider the scenario shown below, with four different servers connected to four different
+8a451bf83d 1 | Cookies & web caches  # Consider the following message: HTTP/1.1 200 OK Date: Tue, 07 May 2024 16:00:00 GMT Server
+32555f7456 1 | Cookies & web caches  # A user opens their browser and visits the website www.ecomstore.com for the first time. Th
+3112588a8f 2 | DNS hierarchy & queries  # Assume that the RTT between a client and the local DNS server is TT , l while the RTT betw
+455392225b 2 | P2P & BitTorrent  # Consider distributing a file of F=15 Gbits to N peers. The server has an upload rate of u 
+2eda1f1732 2 | P2P & BitTorrent  # A multimedia company releases a new 500 MB video file using the BitTorrent protocol for ef
+1b3fda22cb 2 | Other protocols & ports  # A user, Alice, composes and sends an email using her email client (User Agent) to her coll
+cf0ffd534b 2 | rdt 1.0 → 3.0  # Design the FSMs for the sender and receiver of NAK-free reliable data transfer protocol fo
+0674f04fc5 2 | Flow control & handshake  # Draw and explain the TCP three-way handshake used during connection establishment and term
+ab0d80e272 3 | TCP congestion control  # Consider the following figure. Answer the following question and provide short justificati
+facd3efd96 3 | IPv4 addressing, subnets and CIDR  # Given the IP address block 10.0.0.0/24, divide it into 4 subnets to accommodate with 20, 5
+e30d9fb464 4 | Link layer and error detection  # Compute the CRC for the message sequence 110010101, If the 4 2 generator polynomial is x +
+b3835237cf 4 | Ethernet and switches  # Explain how a switch performs self-learning to populate its forwarding table in a LAN with
+c578a74a55 4 | Routing algorithms  # Using Dijkstra’s link-state routing algorithm, compute the shortest path from source node 
+5cb74b8845 4 | Wireless LANs  # i. Describe the structure of an IEEE 802.11 wireless frame and explain how it differs from
+467e538095 1 | Layers & encapsulation  # Elucidate the Internet Protocol stack, and give examples of protocols for each layer.
+b7086f050a 1 | Delay, loss, throughput  # Define the following with respect to packet: a. Transmission Delay b. Propagation Delay c.
+6c8f59383d 1 | Network core & switching  # Consider the circuit-switched network shown in the figure below, with circuit switches A, 
+5f8095742a 1 | HTTP  # Distinguish between Persistent and non-persistent HTTP Connections
+3a35085a97 2 | DNS records & messages  # Discuss the types of DNS records. Give examples for each type.
+ae45b20475 2 | DNS hierarchy & queries  # Discuss the 2 queries in DNS Name resolution.
+b318671019 2 | P2P & BitTorrent  # The problem is to distribute a file of size F = 8 Gbits to each of the 6 peers. Suppose th
+a23e62a446 4 | DHCP and ICMP  # Discuss the DHCP protocol in brief.
+cebbecc9ed 3 | Principles of congestion control  # Elucidate its various causes of Congestion.
+5d9182346a 2 | Go-Back-N & Selective Repeat  # Assume that the timeout values for all three protocols are sufficiently long such that 5 c
+a91005efe7 3 | IPv4 addressing, subnets and CIDR  # An organization is granted the block 16.0.0.0/8. The administrator wants to create 500 fix
+92dd66c732 3 | IPv4 addressing, subnets and CIDR  # Discuss Classful addressing, in brief.
+783fe43952 4 | Routing algorithms  # Distinguish between Distance Vector and Link state routing Algorithm.
+9759572ef8 4 | Routing algorithms  # Apply Dijkstra’s routing algorithm with ‘x’ as the source node, and draw the resulting lea
+e89bb19b3a 4 | Ethernet and switches  # Distinguish between switches and Routers.
+543cea48ba 4 | Link layer and error detection  # A bit stream 10011101 is transmitted using the standard CRC method. 3 The generator polyno
+9b772c9a20 1 | Delay, loss, throughput  # Consider the figure below, which draws the analogy between store- and-forward link transmi
+8d8ee6e33f 1 | Delay, loss, throughput  # Consider the figure below, with three links, each with the specified transmission rate and
+ed61a55554 1 | Layers & encapsulation  # i.Explain the Internet Protocol Stack with each layers primary function and Give one examp
+7476d685ca 1 | Network core & switching  # i. A file of 1,200,000 bits is to be sent from Host X to Host Y over a circuit- switched n
+bde907250a 2 | Other protocols & ports  # Write short notes on FTP, SMTP, SNMP, Telnet.
+ecae9f4f2d 2 | DNS hierarchy & queries  # A host at engineering.nyu.edu needs to resolve the domain name gaia.cs.umass.edu to its co
+e972080264 2 | Transport & demux  # Define multiplexing and demultiplexing. Explain Connection-oriented demultiplexing with ea
+cfaf59779f 2 | P2P & BitTorrent  # Explain the working of the BitTorrent file distribution protocol. How does it differ from 
+840b2d542b 2 | Go-Back-N & Selective Repeat  # Explain the working principles of the GBN and SR protocols used for reliable data transfer
+d9e0b4cd0f 2 | TCP segments & RTT  # Draw and explain the TCP segment structure.
+3198a95035 3 | IPv4 addressing, subnets and CIDR  # Given the block 192.168.1.0/24 create 4 subnets with 28, 52, 15 and 5 hosts each. Give the
+d1a14e692f 3 | NAT  # Explain how NAT translates private addresses to the public IP address using port numbers. 
+3a1041f4e7 4 | DHCP and ICMP  # Explain how DHCP protocol enables a host to dynamically obtains IP address from network se
+416b39d9c8 4 | Routing algorithms  # Write the steps for Dijkstra’s link-state routing algorithm. Compute least cost path from 
+69859d9494 4 | Multiple access protocols  # Explain the CSMA/CD protocol operations and its performance efficiency.
+2f039d4e91 4 | Wireless LANs  # i. Draw and exxplain an IEEE 802.11 LAN architecture. ii. Differentiate between active and

@@ -1,0 +1,348 @@
+# ESA question tags: unit + topic (tools/esatag.py guesses, edit by hand). "= unit | topic" lines set the filter order.
+= 1 | Intro & organisation
+= 1 | Architecture & OS operations
+= 1 | Services & system calls
+= 1 | Processes
+= 1 | Process system calls
+= 1 | fork() programs
+= 1 | Linux shell, bash, cron
+= 1 | Scheduling concepts
+= 1 | Scheduling + Gantt charts
+= 2 | IPC models
+= 2 | IPC system calls
+= 2 | Threads & models
+= 2 | Multicore kernel
+= 2 | Critical section & Peterson
+= 2 | Hardware synchronisation
+= 2 | Mutex & semaphores
+= 2 | Classic problems
+= 2 | Deadlocks & Banker's
+= 2 | Signals
+= 3 | Main memory: hardware and binding
+= 3 | Memory-mapped files
+= 3 | Swapping, allocation and fragmentation
+= 3 | Segmentation
+= 3 | Paging
+= 3 | Page-table structure and the TLB
+= 3 | Virtual memory and demand paging
+= 3 | Page replacement, frames and thrashing
+= 3 | NUMA and memory locality
+= 4 | Files and directories
+= 4 | Mounting, sharing and protection
+= 4 | File-system implementation
+= 4 | Allocation methods
+= 4 | Free space, efficiency and performance
+= 4 | Mass-storage structure
+= 4 | Disk scheduling
+= 4 | RAID
+= 4 | Security: program threats
+= 4 | System and network threats
+= 4 | Access matrix
+= 4 | Access control and revocation
+= 4 | awk and sed
+= 0 | QNX and real-time systems (other course)
+= 0 | Hardware, devices and administration (older syllabus)
+
+2f18f6f46b 1 | Services & system calls  # What is a “system call”? What actions are performed by the operating system while executin
+cac58307d6 1 | Processes  # Identify the memory segments allocated and draw the memory map of a process executing the 
+a6ce650555 1 | fork() programs  # Identify a serious issue with the below code. Modify the code to fix the issue. include <
+9c0e4a2971 1 | Scheduling + Gantt charts  # Consider the below table of arrival time and burst time for five processes P1, P2, P3, P4 
+aed2f8f8e1 2 | IPC system calls  # Explain pipes, message queues and shared memory techniques of IPC
+d59bcf6078 2 | Threads & models  # What is a Thread ? Briefly explain the multithreading models
+f3f00a9eff 2 | Critical section & Peterson  # What is a Critical Section problem? What conditions should be satisfied by the solutions f
+81b9725aa4 2 | Deadlocks & Banker's  # The current state of the resources of a system are given below. Determine the state of the
+8be9976769 3 | Paging  # Explain Paging memory management scheme
+a01ee71f75 3 | Virtual memory and demand paging  # Explain the steps taken by the OS to handle a page fault
+d1d01436ec 3 | Paging  # Briefly explain memory management scheme in Intel IA-32 architecture
+30e168ce44 3 | Page replacement, frames and thrashing  # Consider a page reference string of 5,1,3,2,4,1,2,5,1,2 and 3 frames with LRU and Optimal 
+3092a0917e 4 | File-system implementation  # Explain the in-memory file system structures provided by the OS to support a read operatio
+dc7151cc2e 4 | Allocation methods  # Explain the “Combined Scheme” of disk allocation strategy employed by UNIX file systems
+4f74bb242b 4 | RAID  # Explain the characteristics of a RAID-5 disk volume
+befefa300d 4 | Access matrix  # What is an “Access Matrix”. How is this implemented using a “lock-key” mechanism?
+38bbe7e69c 1 | Services & system calls  # List and explain any four services provided by the operating system.
+e1e8064d15 1 | Intro & organisation  # What is operating system virtualization? Give an example.
+6bca987bec 1 | Processes  # What are the various states of a Process? Explain with a diagram.
+3f36a0a36d 1 | Scheduling + Gantt charts  # Compute the average waiting time for the processes listed in table considering 1. Shortest
+108713ebc5 2 | Threads & models  # What is a Thread? Explain the different Multithreading models.
+b51ca09511 2 | Classic problems  # Discuss the trade-off between fairness and throughput of operations in the readers-writers
+6fb30d50d8 2 | Deadlocks & Banker's  # Consider a system consisting of four resources of the same type that are shared by three p
+17acd919a3 2 | Critical section & Peterson  # The following piece of code attempts to solve the critical section problem. Discuss if it 
+3e53073f6c 3 | Main memory: hardware and binding  # How are processes protected from each other during their execution? (4M) Explain segmentat
+6511c31e36 3 | Paging  # What are the drawbacks of the non-contiguous memory allocation method?
+1007744aa9 3 | Page replacement, frames and thrashing  # Given the page reference string: 1,2,3,4,2,1,5,6,2,1,2,3,7,6,3,2,1,2,3,6. For 4 frames, co
+2743662376 3 | Page replacement, frames and thrashing  # What is thrashing? Explain the methods used to handle the thrashing.
+05c3867ce4 4 | Disk scheduling  # Consider a disk with 200 tracks and the queue has random requests from different processes
+e4d1444dfe 4 | Files and directories  # Mention the attributes of a file with a brief explanation of the operations that can be pe
+32bbd9e3cd 4 | Access matrix  # Explain Principles and Domain of Protection.
+f3777c3913 1 | Linux shell, bash, cron  # What are some key purposes of shell scripting? Give an example shell script that serves on
+60df517eb1 1 | fork() programs  # (i) Why is it important for the scheduler to distinguish I/O-bound programs from CPU-bound
+3a4c2e727c 1 | fork() programs  # Consider the following code segment: include <stdio.h> include <sys/types.h> include <s
+ee446f3e2b 1 | fork() programs  # Identify the issue(s) with the below code. Modify the code to fix the issue(s). include <
+24f2497c04 1 | Scheduling + Gantt charts  # Consider the set of 5 processes whose arrival time and burst time are given below: If the 
+fe3b7e9435 2 | Threads & models  # What resources are used when a thread is created? How do they differ from those used when 
+bef0c68473 2 | Critical section & Peterson  # Define the following: 1) Cooperating process (2) Independent process (3) Race condition (4
+5d12ab170f 2 | Critical section & Peterson  # What are the three requirements to be satisfied by a solution to the critical-section prob
+10e67855b8 2 | Deadlocks & Banker's  # Consider the following snapshot of a system using the banker’s algorithm: What is the cont
+564d627c47 3 | Page replacement, frames and thrashing  # Consider a page reference string of 1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 
+19561a829e 3 | Paging  # What are the differences between? a) Logical and physical address b) Page table and segmen
+7e7cff7650 3 | Segmentation  # Consider the following segment table: What are the physical addresses for the following lo
+f6c67aafc1 4 | RAID  # Discuss briefly RAID levels 0 to 6. . What are the benefits achieved by combining levels 0
+0e080095d5 4 | Disk scheduling  # Consider a disk with 512 cylinders, and the disk is currently at cylinder 110 (and has pre
+d5685f1a85 4 | Security: program threats  # Discuss various security threats and attacks seen on the computer system.
+822a2a0bd9 4 | Access matrix  # What is an Access Matrix? How is it implemented using a lock-key mechanism?
+6dbe674737 1 | Services & system calls  # Briefly explain how a system call is executed by the operating system
+3459d585a2 1 | Processes  # What is a Process Control Block?
+0d92e770f7 2 | IPC models  # Explain the two models of Interprocess Communication
+08a6007bcd 1 | Scheduling + Gantt charts  # Consider the set of 5 processes whose arrival time and burst time are given below Process 
+e59adeaa93 2 | Critical section & Peterson  # What is a Critical Section problem?
+579b9f90bd 2 | Mutex & semaphores  # Explain solution for Critical Section problem using mutex locks
+4491689594 2 | Deadlocks & Banker's  # Briefly explain Resource Allocation Graph algorithm
+ef41b4a22a 3 | Segmentation  # Explain Segmentation memory management scheme
+e8cbe05084 3 | Virtual memory and demand paging  # Briefly explain Virtual Memory Management in Windows
+117afa6f28 3 | Page replacement, frames and thrashing  # Consider a reference string of 1,2,3,4,1,2,5,1,2 and 3 frames. How many page faults would 
+1ebc3786f2 4 | Mass-storage structure  # Explain the disk structure with respect to the file system
+8d7e13025f 4 | File-system implementation  # List out the layers of a file system. What is the purpose of each layer of the file system
+83d8dbbd81 4 | Allocation methods  # What is a File Allocation Table (FAT)? Explain how FAT is used for allocating disk space t
+60f48fcc80 4 | Disk scheduling  # Consider a disk with 200 cylinders and a disk queue with requests for I/O to blocks on cyl
+ef0b2c5a71 1 | Services & system calls  # Explain the various operating system services concerning the user’s view and system view.
+c867cb52f0 1 | Processes  # Outline the structure of a process in memory with a diagram. Also, illustrate different pr
+5d7064ea86 1 | Scheduling + Gantt charts  # Consider a set of 5 processes whose arrival time and burst time are given below: Process A
+f295a07309 1 | Scheduling concepts  # Explain the process scheduling criteria.
+98d8d73dd6 2 | Threads & models  # Explain threads and their benefits. Illustrate single and multi- threaded processes.
+9c2854a12d 2 | Critical section & Peterson  # Outline the requirements to be satisfied for the solution to a critical section problem.
+64f9b4d83d 2 | Classic problems  # With proper pseudo code for reader process and writer process, explain the Readers Writers
+d9d54388ff 2 | IPC models  # Define cooperating processes. Compare the shared memory model with the message passing mod
+f7388aa798 3 | Page-table structure and the TLB  # Illustrate paging hardware implementation using TLB.
+5b8c6ec775 3 | Swapping, allocation and fragmentation  # Given five memory partitions of 100Kb, 500Kb, 200Kb, 300Kb, 600Kb (in order), how would th
+8bf1540e1c 3 | Page replacement, frames and thrashing  # Consider the following page reference string: 1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3,
+801ae40933 3 | Segmentation  # Consider the following segment table: Segment Base Length 0 219 600 1 2300 14 2 90 100 3 1
+9834063cc8 4 | Disk scheduling  # Suppose that a disk drive has 5,000 cylinders, numbered 0 to 4,999. The drive is currently
+65397c76e2 4 | Access matrix  # Explain any three methods of implementing the access matrix.
+a909735b7a 4 | Free space, efficiency and performance  # Illustrate any three free space management approaches in disk space.
+9bb808a210 4 | Security: program threats  # List and explain the various security threats.
+80c218a228 1 | Scheduling concepts  # Explain with a diagram why a Multi-level feedback queue scheduler is the most general CPU-
+826b64b5e3 1 | Intro & organisation  # Explain in detail about Kernel Data Structures.
+de4f19368d 2 | Threads & models  # What do you mean by thread? Discuss the benefits of the thread.
+c36c593fcc 2 | Classic problems  # How are the processes synchronized? Write the algorithm for Producer - Consumer problem.
+c68da82948 2 | Critical section & Peterson  # What are the criterias that need to be satisfied to the solution to critical section probl
+884cdcc42e 2 | Deadlocks & Banker's  # What are the necessary conditions for deadlock ?
+062d7c0a46 3 | Main memory: hardware and binding  # How are processes protected from each other during their execution?
+9b7d4cf670 3 | Page replacement, frames and thrashing  # Consider the following page reference string: 1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3,
+94aea807c3 3 | Page replacement, frames and thrashing  # What is thrashing? What are the causes of thrashing?
+4983ada475 4 | Files and directories  # What are the operations that can be performed on files?
+d18ca7211a 4 | Mass-storage structure  # Explain how the swap space management is done in Linux operating system.
+250941e56e 4 | Free space, efficiency and performance  # Explain in detail the free space management methods.
+7b174429c3 1 | Intro & organisation  # What is an operating system? Explain its major functions.
+b6db9b451f 1 | Process system calls  # Define System call ? and Explain about fork(), vfork() and exec() system calls.
+71f4791d43 1 | Intro & organisation  # Define Kernel and explain role of kernel data structures in process management.
+42a4139326 1 | Scheduling + Gantt charts  # Explain FCFS and SJF scheduling algorithms. For the given processes, calculate average wai
+fbfd84cf08 2 | IPC models  # What are the methods of inter-process communication (IPC)? Explain?
+40b3a0f54f 2 | Threads & models  # Write a C program to create a thread using pthreads ? and display thread id?
+b6e015e35e 2 | Critical section & Peterson  # Explain the Critical Section Problem. How does Peterson’s algorithm solve it?
+57fad43f2f 2 | Deadlocks & Banker's  # Explain deadlock prevention techniques with examples?
+c46827f8ee 3 | Paging  # What is paging? List all page replacement algorithms and explain How does paging eliminate
+fabe5b897b 3 | Page replacement, frames and thrashing  # Apply FIFO and Optimal page replacement algorithms to the reference string: 1, 2, 3, 2, 4,
+86f33a1463 3 | Virtual memory and demand paging  # Explain demand paging and copy-on-write with diagrams?
+044f330806 3 | Page replacement, frames and thrashing  # Explain the concept of thrashing and suggest techniques to reduce it.
+4485308eb7 4 | Files and directories  # What are the basic file operations in Unix/Linux?
+3831e4cac0 4 | Disk scheduling  # Given the disk request sequence: 98, 183, 37, 122, 14, 124, 65, 67 with the disk head star
+fa42c1c78f 4 | RAID  # What is RAID? Differentiate between RAID 0 and RAID 1.
+a548a2ca71 4 | Access matrix  # Explain how protection mechanisms are implemented using domains and access rights.
+fbd5cc9232 1 | Services & system calls  # What are the services provided by the operating systems?
+f09a47145e 1 | Scheduling + Gantt charts  # In operating system uses the shortest Remaining Time First (SRTF) process scheduling algor
+3e2895ad0a 1 | Processes  # Describe the differences among short-term, medium-term, and long- term schedulers.
+83deb12f30 1 | Process system calls  # Write a program to create an orphan process.
+956add1b9a 1 | Processes  # Given the C code identify the different segments(sections) of the program
+d95e186c49 2 | Threads & models  # What are the different threading models supported by the operating systems?
+57f0ecea8a 2 | Mutex & semaphores  # What is a semaphore? Write the code snippet for the process synchronization methods wait()
+58d6ad6b17 2 | Hardware synchronisation  # The process synchronization is provided using the hardware instructions in the operating s
+dd0024e5eb 2 | Deadlocks & Banker's  # Consider the system with five processes P0 through P4; three resource types A (7 instances
+dc223581cd 3 | Paging  # Consider a program of size 26 bytes and a page size of 4 bytes. The physical address consi
+4f7aa24584 3 | Page replacement, frames and thrashing  # Consider the reference stream 1,4,3,4,2,1,5,6,2,1,2,3,7,6 for a particular process executi
+1d407795b9 3 | Paging  # Distinguish between page, frame, segment, and page table.
+ff1690ce7c 3 | Swapping, allocation and fragmentation  # Given five memory partitions of 100 KB, 500 KB, 200 KB, 300 KB, and 600 KB (in order), how
+5327c0d512 3 | Page replacement, frames and thrashing  # What is thrashing and explain the methods to avoid thrashing.
+31c59dff46 4 | Files and directories  # Explain the attributes of the files and operations that can be performed on the files
+477129aeb3 4 | Free space, efficiency and performance  # Explain the methods used to keep track of the free space on the hard disk.
+c68b192540 4 | Disk scheduling  # Find seek time using FCFS, and SSTF disk scheduling algorithms, for the following string 8
+d0aadd2cd1 4 | Access matrix  # Explain domain structure with a example
+ab9a191f20 4 | RAID  # What is the significance of RAID level 1.
+0936d50589 1 | Processes  # Explain Process Control Block with a neat diagram.
+963e5f9c66 1 | Scheduling + Gantt charts  # Consider the set of 4 processes whose arrival time and burst time are givenbelow If the CP
+0c56566ee7 1 | Processes  # Explain the various execution states of a process with diagram.
+eb2e614814 1 | Processes  # How does the Operating System manage to switch between two concurrently executing processe
+e2f8752c9e 2 | Critical section & Peterson  # What is the peterson’s solution for process synchronization?
+47c2ac1494 2 | Mutex & semaphores  # Explain solution for Critical Section problem using Mutex locks (Use code snippits).
+a5fa2ca738 2 | IPC models  # Explain producer-consumer problem
+b947600b1d 3 | Segmentation  # What is the need for segmentation? Explain with neat diagram hardware support for the segm
+3f480acf60 3 | Virtual memory and demand paging  # Explain the steps in Handling Page Fault with diagram.
+d9b97a6b52 3 | Page replacement, frames and thrashing  # Given page reference string: 6,0,5,2,0,3,0,4,2,3,0,3,2,5,2,0,5,6,0,5 (assuming 3 frame siz
+09453dd0bd 4 | RAID  # Explain RAID Structure.
+1076136ea9 4 | File-system implementation  # Why does an operating system need a File Control Block?
+15c09d8ef4 4 | Allocation methods  # Explain Indexed Allocation scheme of disk space management
+b1f5f052cc 4 | Disk scheduling  # Consider a disk with 200 cylinders and a disk queue with requests for I/O to blocks on cyl
+a733d0dc19 1 | Processes  # With neat diagram explain the states of process as it executes
+9d3ed4a95e 1 | Scheduling + Gantt charts  # Consider the set of 5 processes whose arrival time and burst time are given below- Process
+4aaab97849 1 | Linux shell, bash, cron  # Define Shell? Discuss the importance of Cron Job.
+928e359f4c 1 | Process system calls  # Discuss the process management system calls fork() and exec().
+1b15d1e120 2 | IPC models  # Discuss two models of IPC with neat diagram
+be087793eb 2 | Critical section & Peterson  # What are critical section problems and Discuss solutions to critical section problems .
+adbf8708a4 2 | Deadlocks & Banker's  # Discuss necessary conditions for deadlock to occur.
+97a18dd394 2 | Classic problems  # Discuss Reader Writer Problem with structure of a Writer process and structure of a reader
+506ecd5e1d 3 | Swapping, allocation and fragmentation  # Draw the Schematic View of Swapping.
+b1a2a7ae04 3 | Segmentation  # What is the need for segmentation? Explain with neat diagram hardware support for the segm
+ff49cb44c3 3 | Page replacement, frames and thrashing  # Discuss the concept of Thrashing and Why there is a decrease in the CPU Utilization when t
+0a85516f92 4 | File-system implementation  # List out the layers of the file system. What is the purpose of each layer of the file syst
+e304116fbb 4 | Files and directories  # What are file attributes, explain them?
+c7112efd58 4 | Disk scheduling  # Consider a disk with 200 cylinders and disk queue with requests for I/O to blocks on cylin
+f3067eff0e 1 | Services & system calls  # What is a “system call”? What actions are performed by the operating system while executin
+083212473f 1 | Processes  # Identify the memory segments allocated and draw the memory map of a process executing the 
+02ea36c4cd 1 | fork() programs  # Identify a serious issue with the below code. Modify the code to fix the issue. include <
+54fbaf82be 1 | Processes  # Which is the most appropriate data structure for managing processes which are ready to be 
+0007785f19 2 | Signals  # What is a signal? What are the different types of signals?
+9759fda95c 2 | Threads & models  # What will be the output printed when you execute the below program? include <stdio.h> in
+86b6f6856f 3 | Virtual memory and demand paging  # How does the OS execute a program which requires more than the available physical memory t
+ce637f0bca 4 | File-system implementation  # Explain the in-memory file system structures provided by the OS to support execution of th
+5e3c085c1a 4 | File-system implementation  # Briefly describe the role of a Virtual File System
+abcd6a02ad 1 | Processes  # Explain different states of the processs with a diagram
+75ed469330 1 | Scheduling + Gantt charts  # Consider the set of 5 processes whose arrival time and burst time are given below- If the 
+b3d446cf82 1 | Services & system calls  # Explain in detail any 6 services provided by operating system
+94807315fb 1 | Process system calls  # List and explain any 6 system calls for process management
+d14b60593a 2 | Threads & models  # Briefly describe the various multithreading models and illustrate them with a diagram.
+eb4cbee409 2 | Deadlocks & Banker's  # For the following snapshot find the safe sequence using Banker's algorithm
+78dac0e0d0 2 | Classic problems  # What is the significance of the Bounded Buffer Problem in process synchronization, and how
+a79ffc76be 2 | Deadlocks & Banker's  # Explain the necessary conditions for deadlock
+5b83853602 3 | Main memory: hardware and binding  # Explain various steps in address binding of user program with a neat diagram.
+6a8968303d 3 | Page replacement, frames and thrashing  # Consider the following page reference string 1,2,3,4,2,1,5,6,2,1,2,3,7,6,3,2,1,2,3,6 Compa
+8e7de8e406 3 | Virtual memory and demand paging  # What is demand paging, discuss with a neat diagram the steps to handle a page fault.
+6208830041 3 | Page replacement, frames and thrashing  # Explain the concept of thrashing in operating systems. What are its causes, and how does t
+bf8dd554ee 4 | Allocation methods  # Explain in detail any two disk space allocation methods along with suitable diagrams
+6b6244c84a 4 | Disk scheduling  # Suppose we have an order of disk access requests: 20 150 90 70 30 60. The disk head is cur
+983ab60866 4 | RAID  # Explain the working principles of RAID 2 and RAID 6. How do these RAID levels manage data 
+b2a74cb710 4 | Files and directories  # Explain the two-level, tree and general graph directory structures used in file systems. D
+6e9d192f44 1 | Processes  # What is a process? What are the different states of a process?
+ff2155b6dc 1 | Scheduling + Gantt charts  # Consider a set of processes whose arrival time and burst time are given below If the CPU s
+a43d184e26 2 | IPC system calls  # How does a pipe work in interprocess communication?
+fae9a4e3f4 2 | Threads & models  # What is a Thread ? Explain the multithreading models.
+91c86ce162 2 | Critical section & Peterson  # Explain solution for producer-consumer problem using a counter
+3bec6a0aae 3 | Virtual memory and demand paging  # Briefly explain Virtual Memory Management
+122f8181e7 3 | Swapping, allocation and fragmentation  # Consider the below partitions and processes. If “Best Fit” allocation strategy is used for
+5cf252856a 4 | RAID  # Describe the characteristics of a RAID-5 disk volume
+398bb5ed27 4 | Free space, efficiency and performance  # Consider a 512-GB disk with 512-byte block size. Estimate the space required for the bit m
+83a0633754 1 | Services & system calls  # Define an Operating System. Explain with suitable examples how system calls provide the in
+7c6dd96587 1 | Scheduling + Gantt charts  # Compare SJRF and RR Scheduling Algorithms. Given, P1, P2, P3, P4 Processes in the below ta
+7a753ddcf6 1 | Linux shell, bash, cron  # Design a bash shell script that reads a list of student names from a file and sends remind
+76b4ecf677 2 | IPC system calls  # Differentiate Explain the concept of Inter-Process Communication (IPC) using Pipes with a 
+45a6be0324 2 | Multicore kernel  # Thread scheduling in a multicore system is more complex than in a single-core system.” Jus
+1ac569d106 2 | Deadlocks & Banker's  # Consider a system with 5 processes and 3 resource types. Using the data below, apply the B
+2b7079a796 3 | Main memory: hardware and binding  # What is Address Binding? Explain compile-time, load-time, and execution-time binding.
+522fb30e3d 3 | Paging  # A system uses paging with 16-bit logical addresses and a page size of 1KB. If the physical
+b3010aaaa6 3 | Page replacement, frames and thrashing  # Consider the page reference string: 2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2 Using FIFO and LRU 
+86e6d9d34d 1 | Services & system calls  # Write syntax and purpose of the following file-related system calls: open(), read(), write
+dacb33dc5a 4 | Disk scheduling  # A disk has 100 tracks numbered from 0 to 99. The disk head is currently at track 50, and t
+248a96a0fa 4 | Access matrix  # Explain the Access Matrix model of protection. Given a matrix with subjects {User1, Admin}
+a582125246 1 | Processes  # Explain the different states of a process in an operating system. Draw and describe the pr
+9147fb4305 1 | Services & system calls  # What are the major services provided by an operating system? Explain any five with example
+6ba8ac0c99 1 | Scheduling + Gantt charts  # Consider the following set of processes with their arrival times and burst times. ProcessB
+b90a5d4a14 2 | Classic problems  # Explain the Reader-Writer problem in operating systems. Write a semaphore-based solution f
+7659cc4d08 2 | Threads & models  # What are multithreading models in operating systems? Explain the different types of multit
+424991e213 2 | Deadlocks & Banker's  # What is deadlock in operating systems? Explain the methods of deadlock detection and avoid
+72ec5e500b 3 | Page-table structure and the TLB  # Explain the role of Translation Lookaside Buffer (TLB) in a paging system. How does it imp
+4d4fcc6260 3 | Page replacement, frames and thrashing  # Consider the following reference string: 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1
+28e33e5a7d 3 | Page replacement, frames and thrashing  # Explain the following memory management concepts in operating systems: (a) Swapping (b) Th
+ab36b2111d 4 | Allocation methods  # Explain the different types of file allocation methods and free space management technique
+5da774f647 4 | RAID  # Explain RAID level with their structure, advantages, and disadvantages.
+512e166fa4 4 | Access matrix  # What is protection in an operating system? Explain its goals and mechanisms.
+9a25cb58ec 1 | Intro & organisation  # Define an operating system and explain its significance in managing hardware resources.
+83d908c16f 1 | Intro & organisation  # What are the fundamental elements of an operating system, and how do they interact with ea
+aa079881f4 1 | Intro & organisation  # Differentiate between single-tasking and multitasking operating systems.
+dd7c41c7fd 1 | Linux shell, bash, cron  # Write the Linux commands to achieve the tasks given below: 1. Create a user named testuser
+4adc010eb1 0 | Hardware, devices and administration (older syllabus)  # Discuss an overview of popular Windows file systems FAT64 and NTFS. How do they differ in 
+4779eb9fb2 4 | Mounting, sharing and protection  # What protocols and technologies are commonly used to facilitate file and printer sharing a
+1898d58358 1 | Linux shell, bash, cron  # Write any six File Access Commands for Linux Operating System.
+0977e0deb5 4 | Files and directories  # What is File? Explain File attributes and its Types .
+3f611bbfaa 0 | Hardware, devices and administration (older syllabus)  # Explain the Basic CPU Architecture with Neat Diagram.
+56ad38242d 1 | Processes  # What is the difference between Program and Process? Explain the process life cycle with ne
+91b31a5882 1 | Scheduling + Gantt charts  # Why CPU Scheduling is an essential aspect of operating system design? Consider the set of 
+2fe9c49c29 0 | Hardware, devices and administration (older syllabus)  # Define System Bus? Explain the different types of buses.
+01e34d2521 4 | Disk scheduling  # Write the importance of disk scheduling.
+cfcbace2f4 4 | Disk scheduling  # Discuss an Elevator disk scheduling algorithm. Explain with Example.
+b4730d03e5 0 | Hardware, devices and administration (older syllabus)  # Why is making backups of data important, and what strategies can be employed for effective
+a38f13cdb2 0 | Hardware, devices and administration (older syllabus)  # How can disks be effectively maintained to ensure data integrity and performance? Discuss 
+c387ddaa24 1 | Intro & organisation  # Write the Difference between single-tasking and multitasking operating systems
+7288bc9f1e 1 | Linux shell, bash, cron  # Write the Linux commands to achieve the tasks given below: i) Create a user named testuser
+c6c846f352 0 | Hardware, devices and administration (older syllabus)  # Write an overview of popular Windows file systems FAT64 and NTFS. how do they differ in te
+fc8e4d496e 4 | Files and directories  # What is File? Explain File attributes. Mention any 2 file types.
+83084d92b5 1 | Linux shell, bash, cron  # Write File Access Commands for Linux Operating System.
+a1f6052316 1 | Processes  # What is the difference between Program and Process? Explain Process States with a neat dia
+63cd72e7d1 1 | Scheduling + Gantt charts  # What is CPU scheduling, and why is it an essential aspect of operating system design? Cons
+af4a89b075 0 | Hardware, devices and administration (older syllabus)  # What is System Bus? Explain the different types of buses.
+f6e8893b8b 4 | Disk scheduling  # What is disk scheduling? Write the importance of disk scheduling.
+928f128599 4 | Disk scheduling  # Write Elevator disk scheduling algorithm. Explain with Example
+6708396cb1 1 | Intro & organisation  # Describe the elements of an operating system.
+7e017e9a39 1 | Intro & organisation  # Differentiate between Batch Operating System, Multiprogramming Operating System, and Real-
+7b98aa2d96 1 | Intro & organisation  # Analyze how a Time Sharing Operating System manages multiple user requests simultaneously 
+25ffcef50c 1 | Intro & organisation  # With a diagram, explain the roles and interactions of CPUs, registers, caches, and main me
+207f27c176 4 | Mounting, sharing and protection  # Explain, with examples, how file access rights are managed in both Linux and Windows opera
+b7acd511b6 4 | Files and directories  # Explain the concept of block-based file organization. Analyze how block allocation and par
+6bfe51cb4a 4 | Access control and revocation  # Given a scenario where multiple users need different levels of access to a set of files, w
+dafd7fef1c 1 | Scheduling + Gantt charts  # Given the following set of processes, with their arrival times and burst times, and a time
+4597e6d5a7 1 | Processes  # List and briefly explain the main states in a process lifecycle with a neat labelled diagr
+6ed3f03dbf 0 | Hardware, devices and administration (older syllabus)  # Explain CISC and RISC. Compare CISC and RISC processor architectures.
+5e0e0c984f 0 | Hardware, devices and administration (older syllabus)  # What is Plug and Play (PnP) in Windows, and how does it simplify device driver installatio
+c620da211f 0 | Hardware, devices and administration (older syllabus)  # Compare and contrast inkjet and laser printers in terms of technology, output quality, and
+3e4618d123 0 | Hardware, devices and administration (older syllabus)  # Discuss the advantages of using device drivers instead of embedding all hardware support d
+5375973fbe 0 | Hardware, devices and administration (older syllabus)  # Describe the steps and best practices involved in file system maintenance and disk defragm
+722ced0093 1 | Intro & organisation  # What is an operating system? Describe the main Functions of an operating system.
+0f9a1c3eba 1 | Intro & organisation  # Write the characteristics of a Batch operating system.
+e4f7e61514 1 | Intro & organisation  # What are the advantages and disadvantages of multitasking compared to single-tasking?
+02d100e241 4 | Access control and revocation  # How do access control and authentication mechanisms work in managing users and groups?
+1875b7b959 4 | Files and directories  # What is File? List and Explain the different File attributes.
+0053224adf 4 | Files and directories  # Explain the different types of File access methods.
+000de70185 0 | Hardware, devices and administration (older syllabus)  # With the help of neat diagram explain the Basic CPU Architecture.
+2dd85a1f9f 1 | Scheduling + Gantt charts  # Why is CPU scheduling is important in the architecture of operating systems, and what make
+73de403dbc 2 | Threads & models  # Write the difference between Process and Thread.
+1fa6175db9 0 | Hardware, devices and administration (older syllabus)  # What role does the address bus play in computer architecture?
+289828e186 1 | Intro & organisation  # What are devices and device drivers, how do they interact with an operating system?
+86eb44f188 4 | Disk scheduling  # Define Disc Scheduling. Explain the working of SCAN disc Scheduling Algorithm with an Exam
+5f7ab7da9a 0 | Hardware, devices and administration (older syllabus)  # Explain the different types of backups used in operating systems, and how do they differ f
+b87d0f234c 1 | Intro & organisation  # Define an operating system, and why is it important for managing computer hardware resourc
+099c49bfae 1 | Intro & organisation  # What are the core components of an operating system, and how do they work together to ensu
+309b764def 1 | Intro & organisation  # What are the key differences between single-user and multiuser operating systems?
+5f11fd2120 0 | Hardware, devices and administration (older syllabus)  # Write an overview of popular operating systems like Windows, Linux, and macOS, highlightin
+e8ad0b68cb 0 | Hardware, devices and administration (older syllabus)  # Explain FAT64 and NTFS. What are their key features, and how do they differ in terms of pe
+009dfac6df 4 | Files and directories  # How do operating systems manage file storage, including allocation, naming, and retrieval 
+26089e208d 1 | Scheduling concepts  # What is CPU scheduling, and why is it an essential aspect of operating system design? Expl
+0aae40f543 0 | Hardware, devices and administration (older syllabus)  # Describe the basic architecture of a CPU, including its design type and components such as
+5271666a0f 0 | Hardware, devices and administration (older syllabus)  # Describe standard input devices commonly used with computers. How do they facilitate user 
+1c6a3e0dfe 3 | Virtual memory and demand paging  # What is virtual memory, and how does it address the limitations of physical memory? Discus
+8dab8c0873 0 | Hardware, devices and administration (older syllabus)  # Provide an overview of printers, including various types and their connections to computer
+a7c5e63c03 0 | QNX and real-time systems (other course)  # Create a process with spawn() to execute a file example,in tmp folder.Print child and pare
+a45b29dba5 0 | QNX and real-time systems (other course)  # Terminate the child process and get notified using Death Pulse technique. Write sample out
+d1e22b8b40 0 | QNX and real-time systems (other course)  # Write the architecture of QNX RTOS . Explain how these components are accessed, what are t
+46544cf3e1 2 | Deadlocks & Banker's  # Consider the following scenario in a multithreaded program: Thread 1 locks mutex A; thread
+9546735777 2 | Classic problems  # Write a program for producer- consumer problem using mutex, condvar.(Assume a scenario of 
+2148f0b790 2 | Mutex & semaphores  # a). When a thread calls pthread_mutex_lock() on a mutex, what happens? b). Explain signali
+5bcbe76bf4 2 | Threads & models  # a).Differentiate between normal thread termination and abnormal thread termination. b). Gi
+f20ed5a7bf 0 | QNX and real-time systems (other course)  # Write a QNX client program to create a thread to read a sensor data and write onto a share
+12272613c2 0 | QNX and real-time systems (other course)  # Service/task Time CPU Period(T) Time S1 2 1 S2 5 1 S3 7 2 For above services perform follo
+d0f5651ffb 0 | QNX and real-time systems (other course)  # Give a brief code on a timer to specify an expiry of 1.5 seconds and Repeating every 1.2 s
+bf6276c6eb 0 | QNX and real-time systems (other course)  # What is a build file?. Explain about contents of a buildfile.
+ee0996a289 1 | Intro & organisation  # Explain direct memory access controller with a neat diagram.
+0c231bfaf3 0 | QNX and real-time systems (other course)  # a).Explain Interrupt handling in QNX. Give a note on Interrupt service thread with the hel
+9b6c929cfd 1 | Services & system calls  # Compare and contrast Monolithic, Microkernel, and Layered operating system structures. Dis
+c1abe1307e 1 | Services & system calls  # What are System Calls? Explain any four types of system calls provided by an operating sys
+f7934e8816 1 | Linux shell, bash, cron  # Write the Linux commands to perform the following tasks: 1. Create a directory named Exam 
+e4deeb1865 1 | Services & system calls  # Explain the concept of Loadable Kernel Modules. Why are they preferred over static kernels
+48f239309b 1 | Processes  # Explain the State Transition Diagram of a process. Describe the five primary states a proc
+c07c92e1aa 1 | Scheduling + Gantt charts  # Consider the following set of processes with arrival time and burst time: Apply the Non-Pr
+a0f78c3c4e 2 | Classic problems  # Define the Critical Section problem. With a buffer of size 5, explain how Semaphores can b
+08d347c885 2 | Deadlocks & Banker's  # What is Deadlock? Describe the four necessary conditions that must hold simultaneously for
+86284e6eec 3 | Paging  # Explain the address translation of Paging.
+79d97785cc 3 | Page replacement, frames and thrashing  # Consider a page reference string: 7, 0, 1, 2, 0, 3, 0, 4, 2, 3. Assuming 3 page frames, ca
+ccac3f874c 4 | Allocation methods  # Describe the following file allocation methods with the help of diagrams: 1. Contiguous Al
+477ae1303c 3 | Swapping, allocation and fragmentation  # Explain the concepts of Internal Fragmentation and External Fragmentation. Which one occur
+f0e67974b3 4 | Disk scheduling  # A disk drive has 200 cylinders (0-199). The drive is currently at cylinder 50. The queue o
+0d70545775 0 | Hardware, devices and administration (older syllabus)  # Compare the Character Device Interface and Block Device Interface. Provide two examples of
+3e0401c5c8 0 | Hardware, devices and administration (older syllabus)  # Explain the Kernel IO subsystem on the following: 1. Schedling 2. Buffering 3. Spooling
+a9831f3053 4 | Access matrix  # Explain the Access Matrix model for Global table and Capability Lists.

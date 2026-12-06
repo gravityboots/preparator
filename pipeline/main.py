@@ -140,13 +140,15 @@ def esa_page(S):
     course = site.split_book(os.path.join(WORK, 'books', S['books'][0] + '.html'), 1)['course']
     src = os.path.join(CONTENT, S['id'], 'esa.txt')
     papers = esa.parse(src) if os.path.exists(src) else []
-    body, rail, n, solved = esa.render(papers, esa.load_answers(os.path.join(CONTENT, S['id'], 'esa_ans.txt')), os.path.join(CONTENT, S['id']))
-    h = site.hero(course, 'End-semester papers', '%d questions from %d past ESA papers, newest batch last. Every question is shown in full; open it for a worked solution. Click a figure to enlarge it.' % (
+    tags = esa.load_tags(os.path.join(CONTENT, S['id'], 'esa_tags.txt'))
+    body, rail, n, solved, uf = esa.render(papers, esa.load_answers(os.path.join(CONTENT, S['id'], 'esa_ans.txt')), os.path.join(CONTENT, S['id']), tags)
+    h = site.hero(course, 'End-semester papers', '%d questions from %d past ESA papers, newest batch last. Every question is shown in full with its unit and topic; open it for a worked solution. Click a figure to enlarge it.' % (
         n, sum(1 for p in papers if p['qs'])), S['label'])
-    main = h + site.tools('Filter the papers — try a topic, an algorithm, a year…') + body
+    main = h + site.tools('Filter the papers — try a topic, an algorithm, a year…') + uf + body
     write('%s/esa.html' % S['id'], site.page(SUBJECTS, title='%s ESA PYQs · Preparator 9000' % S['label'], cur_s=S['id'], cur_p='esa',
           side=rail, main=main, scripts=['book.js'], bid='%s-esa' % S['id']))
-    print('%s/esa: %d questions, %d solved, %d missing' % (S['id'], n, solved, n - solved))
+    untagged = sum(1 for p in papers for q in p['qs'] if esa.qkey(q) not in tags[0])
+    print('%s/esa: %d questions, %d solved, %d missing%s' % (S['id'], n, solved, n - solved, ', %d without a unit tag (tools/esatag.py)' % untagged if untagged else ''))
 
 OLD = {'os12': 'os/u1', 'os34': 'os/u3', 'dsa12': 'dsa/u1', 'dsa34': 'dsa/u3', 'cn12': 'cn/u1', 'cn34': 'cn/u3',
        'dlcd12': 'dlcd/u1', 'dlcd34': 'dlcd/u3', 'mfds12': 'mfds/u1', 'mfds34': 'mfds/u3'}

@@ -1,0 +1,278 @@
+# ESA question tags: unit + topic (tools/esatag.py guesses, edit by hand). "= unit | topic" lines set the filter order.
+= 1 | C revision: pointers, arrays, structures, memory
+= 1 | Recursion
+= 1 | Singly linked lists
+= 1 | Stacks and their applications
+= 1 | Expression conversion and evaluation
+= 1 | Multilists and skiplists
+= 2 | Doubly linked lists
+= 2 | Circular linked lists
+= 2 | Queues and deques
+= 2 | Priority queues
+= 3 | Binary trees and traversals
+= 3 | Binary search trees
+= 3 | Array representation of trees
+= 3 | Expression trees
+= 3 | Threaded binary trees
+= 3 | Heaps and heapsort
+= 3 | AVL trees
+= 3 | Splay trees
+= 4 | Graphs and their representations
+= 4 | Graph traversals and applications
+= 4 | Hashing
+= 4 | Tries and suffix trees
+= 0 | B-trees (older syllabus)
+
+57af648f70 2 | Doubly linked lists  # Write a program to find the length of a doubly linked list. Ex : 1<->3 <->2<->8<- >7<->6 s
+9b301325db 1 | Expression conversion and evaluation  # Write a C function to convert an infix expression to prefix using stack
+e2943ae531 2 | Circular linked lists  # Write a function to insert a node from the front of a circular list struct node { int data
+b8a13a3375 1 | Expression conversion and evaluation  # With steps, convert infix to postfix and prefix form: A-B/(C*D^E)
+17e4ac79f9 2 | Queues and deques  # . A circular Queue is implemented using an array and is defined as follows typedef struct 
+00396dd591 3 | Binary search trees  # Construct a Binary Search Tree for the following 16,17,12,19,13,15,21,14,8,11,22. Traverse
+85fac2ba90 3 | Expression trees  # Write a Program to create an expression tree.
+b8d6a543fe 3 | AVL trees  # Mention the AVL tree traversal mechanism
+fa4e6db5e7 0 | B-trees (older syllabus)  # With step construct a B-Tree of order 4 for the following : 23,45,78,67,45,22,18.
+9705e3dc30 3 | Heaps and heapsort  # With steps, construct a maximum heap for the following list using top down approach: 1 , 5
+5a40883dc0 4 | Graph traversals and applications  # Write a C program to implement DFS for a digraph using Adjacency List
+5465fab5c9 4 | Graphs and their representations  # i)Explain the different ways of representing a graph with a suitable example.---- --------
+644c10cc14 4 | Tries and suffix trees  # 1. Construct a trie for the following patterns: --------6M implicity, sample, horror, simp
+ce69263e57 4 | Hashing  # Write a function to insert element into hash.
+4bb41c68f4 4 | Hashing  # Consider the following : input = 19,26, 13, 68,18 hash functiom h(k)= k mode 6 By applying
+a42de1bd60 1 | Expression conversion and evaluation  # Convert the given infix expression ((A+B)-C*(D/E))+F to postfix and prefix expressions, an
+c78130e5b1 1 | Singly linked lists  # Design a singly linked list that can store elements in either ascending or descending orde
+1247897c70 2 | Doubly linked lists  # What does the following code snippet do? Explain the functionality implemented in the give
+fa18ccebe0 1 | Stacks and their applications  # Complete the following code to PUSH the elements onto the STACK and POP the elementsfrom t
+675d3b8dd0 1 | C revision: pointers, arrays, structures, memory  # Explain the following each with an example. 1. Dynamic Memory Allocation 2. Applications o
+8f8025fc03 2 | Queues and deques  # Explain the concept of a circular queue. What problem does it solve, and how does it overc
+0f0efcbc17 3 | Binary search trees  # Consider the following sequence of elements. Given sequence: [8, 3, 10, 1, 6, 14, 4, 7, 13
+493093e25a 3 | Binary trees and traversals  # Convert the following Forest to a Binary Tree.
+4d59f34248 3 | Binary search trees  # Write recursive functions to perform the following operations on a binary search tree. i. 
+d24ca281eb 3 | Expression trees  # You are tasked with implementing a function to create an expression tree from a given post
+c296ca18d4 4 | Graphs and their representations  # Explain the following with an example: 1. Representation of Graphs 2. Priority Queues usin
+308427789d 3 | AVL trees  # Create an AVL (Adelson-Velsky and Landis) Tree from a given sequence of elements. [10, 5, 
+01722a8480 4 | Graph traversals and applications  # Consider an undirected graph as shown below. Traverse the graph using Depth-First Search (
+da90bf4aa8 0 | B-trees (older syllabus)  # Assume initially empty B-tree. Perform the following operations in the given order. i. Con
+6cf5fbc180 3 | Heaps and heapsort  # Build a max heap for the following list of elements: 12, 35, 87, 26, 9, 28, 7. Perform the
+cc13afdc62 4 | Tries and suffix trees  # Construct a trie tree for the following strings: That, There, This, Does, Did.
+ce7144b004 4 | Hashing  # Draw the 11-entry hash that results from using the hash function h(i) = 2i mod 11 to hash 
+a0efb76f51 1 | Multilists and skiplists  # Specify the Structure of a node for a sparse matrix represented using Multilists (linked l
+552050b03d 1 | Recursion  # Write a method to print individual digits of a number separated by a hyphen. Eg. 17852 sho
+dd4f471a55 1 | Expression conversion and evaluation  # With relevant steps, evaluate the following postfix expressions, 1. 2 3 * 2 1- + 5 3 * + 2
+6bd249d7e0 1 | Singly linked lists  # You are given two singly linked lists, you are required to insert nodes of the second list
+7d7d27c4fa 2 | Queues and deques  # A Queue of integers is defined as follows typedef struct Queue { int *Q; int front; int re
+74ad41fa5c 2 | Queues and deques  # Implement enqueue and dequeue operations of a circular queue using an array Q of size N. A
+2269c2a902 3 | Binary search trees  # Construct a Binary Search Tree for the following: ---------------------2M 67,90,34,89,23,6
+393eded109 2 | Priority queues  # i) Consider the following node and queue structure: typedef struct node { int info; int pr
+0c92d41924 3 | Binary search trees  # What does the following code do for the binary search tree? struct node { int data; struct
+9225fc1f1d 3 | AVL trees  # With relavent steps, construct an AVL Tree : 78,90,88,65,23,17,15. ---- ------------------
+3479e1da13 4 | Graph traversals and applications  # Write a program that can find the number of connected components in a graph using depth-fi
+c6f804e4cb 0 | B-trees (older syllabus)  # Construct a B-Tree of order 3 for the following elements: 10 9 8 7 6 5 4 3 2 1
+0e65059884 4 | Tries and suffix trees  # Write a function to search a word in a trie. Return 1 if the word is found, 0 otherwise.Co
+5f7e5aa78a 4 | Tries and suffix trees  # Construct a suffix trie tree for the word “ REVERSIBLE”. Also, write a compressed tree for
+2da2893076 4 | Hashing  # Draw the 11-entry hash that results from using the hash function h(i) = (2i+5) mod 11 to h
+244ad40675 4 | Hashing  # Write a C Program to create a hashtable and insert the values into a hash table and avoid 
+267cfd2c9b 2 | Circular linked lists  # Provide structure definition for node of a circular singly linked list and write a C funct
+402f8e6b8d 1 | Expression conversion and evaluation  # Write a C function to convert an infix expression to prefix expression using stack (Do not
+686305f222 1 | Singly linked lists  # A polynomial consists of a set of terms, where each term consists of coefficient and expon
+b6a256adb4 2 | Queues and deques  # A circular Queue is implemented using an array and is defined as follows typedef struct Qu
+a459f699d0 3 | Binary trees and traversals  # Provide structure definition for node of a binary tree represented using linked representa
+ac7b692d87 3 | Binary search trees  # Assume a binary search tree is created using linked representation and populated with the 
+ab526194a5 3 | Threaded binary trees  # Given a threaded binary tree where the NULL left and NULL right pointers of a node are mad
+fccea8bc35 3 | AVL trees  # Construct an AVL Tree from the key values 12, 8, 9, 20, 10, 15, 3, 11, 5. List any one key
+beaac828cb 3 | Heaps and heapsort  # Write a C function to create a min heap (array representation) form the given set of integ
+1cb31b549e 4 | Hashing  # Draw the hash table that results after inserting the keys 33, 10, 9, 13, 12, 45, 26 under 
+2b4e194b6f 4 | Tries and suffix trees  # Give structure definition for a node of a Trie Tree. (2M) Write C function to print all th
+2a5548c9b8 4 | Graphs and their representations  # For the given graph, provide adjacency matrix and adjacency list representation. (3M) Writ
+f977a086d1 1 | Singly linked lists  # Assume the node of a singly linked list is defined as struct Node { int data; struct Node*
+c4f778c62e 2 | Circular linked lists  # Write structure definition for a node of a doubly linked list. 2M Write a C functions to 1
+06cd99fe95 1 | Expression conversion and evaluation  # Write C function to convert an expression from infix to postfix form using stack data stru
+72a3f0d637 2 | Queues and deques  # What is a circular queue? Implement enqueue and dequeue operations of a circular queue usi
+6f2d22b48d 3 | Binary trees and traversals  # What is a binary tree? Define the following for a binary tree. (i) Depth of a node (ii) He
+1d8a65324a 3 | Binary search trees  # Create a binary search tree for the following numbers. 20,30,10,18, 25,40,15,12,14,13,5 Sh
+6417541a94 3 | Expression trees  # Write a C function to create an expression tree from a postfix expression given as input--
+242dcf5b29 4 | Graph traversals and applications  # Given an undirected graph represented as adjacency matrix, write a function using DFS (Dep
+31a6b3f040 3 | AVL trees  # What is an AVL Tree. Construct an AVL tree for the given keys 73,11,56,97,88,45,55,61 Redr
+38b74ce972 4 | Hashing  # Mention different collision handling techniques used in the construction of hash tables---
+11ebd247f4 4 | Tries and suffix trees  # What is a prefix trie? Write a C function to print all the words stored in a prefix trie. 
+54d86615a4 4 | Hashing  # Let us consider a simple hash function as “key mod 7” and a sequence of keys as 50, 700, 7
+620e8094c2 1 | C revision: pointers, arrays, structures, memory  # Explain how malloc() and calloc() functions work in C with syntax . Highlight the differen
+c936907730 2 | Circular linked lists  # Write a program to count the number of nodes in a circular doubly linked list. Input: 3<->
+0ec7ee8c9d 1 | Multilists and skiplists  # Define a sparse matrix. Why is a multilist representation preferred over a 2D array in suc
+3bad14affb 1 | Stacks and their applications  # Define a stack. What are the key stack operations? Explain how stack follows LIFO (Last In
+715675a241 2 | Queues and deques  # A deque (double-ended queue) is implemented using the following structure: typedef struct 
+921006cec6 2 | Priority queues  # What is a Priority Queue? List the key operations of a priority queue. How does it ensure 
+4a07d4918f 3 | Binary trees and traversals  # List and explain the three standard traversal methods for binary trees (in-order, pre-orde
+68d75b5ec4 3 | Binary trees and traversals  # What does the following codes do? 1. int mystery(struct NNode* root) { if(root == NULL) re
+f7ab34392d 3 | AVL trees  # Write an algorithm to insert a node into an AVL tree . Show how rotations are used to rest
+e87cd9c03e 3 | Expression trees  # Construct a binary expression tree for the postfix expression: a b + c d e + * *
+3843a6bbf3 3 | Heaps and heapsort  # Differentiate between min-heap and max-heap with respect to: · Structure · Insertion · Del
+a3242bdfff 4 | Graph traversals and applications  # Write a C function to find out whether there is a path between any two vertices in a graph
+2eed8489ce 0 | B-trees (older syllabus)  # Define a B-Tree. Explain the rules for insertion with an example.
+4b127eb8e4 4 | Tries and suffix trees  # Construct a Trie for the following list of words: ["the", "there", "their", "a", "any", "a
+74b4d45a01 4 | Hashing  # Given hash function: h(i) = i mod 10, insert the following keys using linear probing : 89,
+baa16f768e 4 | Hashing  # Explain linear probing, quadratic probing, and double hashing.
+5f69132427 1 | C revision: pointers, arrays, structures, memory  # Write a C program that: Creates a structure Book with fields id, title, and price. Uses ca
+004026e40c 1 | Multilists and skiplists  # Write a C code to create a multi-linked list representation of a sparse matrix. Each non-z
+11c9b57071 1 | Expression conversion and evaluation  # Write a C function to convert an infix expression to a postfix expression using a stack im
+0da08c7f01 1 | Recursion  # Explain the Tower of Hanoi problem. Write a recursive C function to solve it for n disks a
+c48124447c 2 | Priority queues  # Implement a priority queue using an array of structures in C. Each element should have: A 
+8a54fc37d5 2 | Circular linked lists  # In a group of 11 people standing in a circle, every 5th person is eliminated until only on
+9e860a6ed5 3 | Binary trees and traversals  # You are given the following N-ary tree, i) Convert this N-ary tree to its binary tree equi
+af9483ae81 3 | Binary search trees  # Given this BST constructed by inserting in order: 25, 15, 50, 10, 22, 35, 70 (i) Write the
+a9643bb1e5 3 | Expression trees  # 1.Given the postfix expression: A B + C D E + * * ,Construct the binary expression tree co
+41c003b948 3 | Heaps and heapsort  # Given the following elements: 45, 20, 15, 30, 10 (i) Build a Min Heap using array represen
+2f3b85adad 3 | AVL trees  # Insert the elements 6, 7, 9, 3, 2, 5, 8 into an initially empty AVL tree. (i) Show the tre
+9c589936ad 4 | Graph traversals and applications  # Given a graph with 5 vertices and the following edges: 1–2, 1–4, 2–3, 3–4, 4–5 (i) Represe
+57a3d5a02e 0 | B-trees (older syllabus)  # i) Explain how B-Trees are used in database indexing . (ii) Show how a B-Tree of order 4 c
+8915d70197 4 | Tries and suffix trees  # You are given the following words: "car", "cat", "dog", "dart" (i) Construct a Trie for th
+8fed96976f 4 | Hashing  # Given a hash table of size 11, and keys: 21, 33, 12, 44, 23, 9 Use the hash function : h1(
+fe234b7808 4 | Tries and suffix trees  # You are given a TRIE Tree storing the following words: "go", "gone", "good", "god", "goal"
+0bf5c44d88 1 | Singly linked lists  # Give 3 reasons for preferring an array over a list. Similarly, give 3 reasons why a list i
+aa87c1be55 1 | Singly linked lists  # Write a function to sort the linked list. Ex : 4 → 2 → 1 → 5. After sorting: 1 → 2 → 4 → 5
+9a13cf6e6e 2 | Doubly linked lists  # Given an integer doubly linked list, with Head and Tail pointers, print the list so that a
+377955846f 3 | Expression trees  # With Steps, convert the following infix expression to its equivalent postfix and prefix ex
+69bfe40769 1 | Expression conversion and evaluation  # Write a program to convert infix to postfix expression Note : Do not write Code for main, 
+806403342a 2 | Queues and deques  # List two applications of stacks and two applications of queues.
+f0ce10038c 3 | Binary search trees  # Draw a Binary Search Tree with these numbers showing the intermediate trees. 44, 17, 88, 3
+a5dcd72e73 3 | Heaps and heapsort  # Write a code to insert an element into heap tree
+3addce4219 3 | AVL trees  # What are the different types of rotations performed on an AVL tree- Explain with simple ex
+634a914910 4 | Graph traversals and applications  # Write the BFS and DFS traversal for the following graph. Consider starting vertex is 1 for
+5ff23c942e 3 | Threaded binary trees  # aGiven a threaded binary tree where the NULL left and right pointers of a node are made to
+9a47e9965c 4 | Graphs and their representations  # Define the terminologies with simple example: a. Cycle in a graph b. Path
+6c9d32b4b4 4 | Hashing  # Write a C function for close address hashing using separate chaining for collision resolut
+beacbf1165 4 | Hashing  # Consider a hash table size is 11 and the following keys are mapped into the table. 10, 35,
+3e982d3bee 4 | Tries and suffix trees  # Write a note on trie data structure? What are the applications of a trie? Construct a trie
+51bed70909 4 | Tries and suffix trees  # Construct a suffix tree and compressed tree for the word "banana"
+6515223232 1 | Singly linked lists  # a) Define a Singly linked List b) Write down any two advantages of Singly linked list over
+a625f69d15 1 | Singly linked lists  # Write a function to implement the following for a singly linked list a) Insert a node at t
+995f38c2ef 1 | Stacks and their applications  # Define Stack as a data structure. Write the push, pop and display operations of a stack im
+ba9149a135 1 | Expression conversion and evaluation  # Convert the following infix expression to postfix and prefix (A+B) ∗ (C−D)/E
+b4906eb01f 2 | Queues and deques  # Define Queue as a Data Structure.
+abbf739f90 2 | Queues and deques  # Implement the following operations on a circular queue a) Insert b) Delete c) Display
+9c4d12f8a5 3 | Binary search trees  # What is a binary Tree ? Draw a binary search tree by inserting the following numbers 10,8,
+cf85bed0ee 3 | Binary trees and traversals  # Write functions to implement the following operations of binary Tree a) Preorder Traversal
+f53ae9403a 3 | AVL trees  # What is an AVL Tree ? Explain the different rotations done to transorm a unbalanced Binary
+df090ec7d3 3 | AVL trees  # Construct an AVL tree for the list 5, 6, 8, 3, 2, 4, 7 by successive insertions
+3e9f1e173b 4 | Graphs and their representations  # Explain any two representations of Graphs
+190c4b748e 4 | Graph traversals and applications  # Write a function to implement the DFS traversal of a graph represented as adjacency matrix
+231a6ee7ec 0 | B-trees (older syllabus)  # Create a B Tree of order 3 by inserting the following elements in the sequence: 1, 5, 4, 2
+e39188e47f 4 | Graph traversals and applications  # What does it mean for a directed graph to be strongly connected or weakly connected? Write
+a24664c824 4 | Tries and suffix trees  # Write a function to insert a key in a Trie. Assume the following structure of a Trie node.
+2120437e77 4 | Hashing  # Explain the following a)Quadratic Probing b) Double Hashing
+8432769e23 1 | Singly linked lists  # struct node { int key; struct node *link; }; typedef struct node node_t; struct list { nod
+ec857c1934 2 | Doubly linked lists  # Given the following structure declarations struct node { int key; struct node *next; struc
+0d24d53ef6 1 | Stacks and their applications  # Implement stack of integers in C by using an array int S{STACKSIZE]. Where S[0] is used to
+def3835976 1 | Expression conversion and evaluation  # Convert the following infix expression to post fix and prefix A + ((( B - C) * ( D - E ) +
+55ed7c0367 2 | Queues and deques  # Given a Circular Queue of size MAX _ SIZE , having n integers, Write a functions to insert
+c09a96cafe 3 | Binary search trees  # Write a recursive function rsearch(tnode_t *root, int key) to search for a key element in 
+3bc9be6b8c 3 | Binary trees and traversals  # Write the inorder and post order traversal for the following binary tree
+e355aca26d 3 | Binary search trees  # Create a binary search tree for the following numbers. 20, 30, 10, 18, 25, 40, 15, 12, 14,
+aa442caf04 3 | Heaps and heapsort  # Write a function to create a maximum heap using bottom up approach. Create a maximum heap 
+639a45f2f4 3 | AVL trees  # What is an AVL Tree? Insert the following keys in the order shown, to build them into an A
+1e289ddc11 4 | Graph traversals and applications  # Given an undirected graph represented as adjacency matrix, write a function using DFS to f
+57fe16cca3 4 | Graph traversals and applications  # Starting from vertex 0 , list the vertices by the applying the Depth first search and Brea
+559c85a165 4 | Hashing  # Construct a 11-entry hash table using the hash function h(i) = (2i+5) mod 11 to hash keys 
+949a8cb60c 4 | Tries and suffix trees  # Write a function to insert words consisting of characters of lower case into a trie. Consi
+03dcf08f4e 0 | B-trees (older syllabus)  # Create a B tree of order 5 by inserting the following keys in sequence : a, g, f, b, k, d,
+602ef19d42 4 | Graph traversals and applications  # What does it mean for a directed graph to be strongly connected or weakly connected?
+cd4f5297cb 1 | C revision: pointers, arrays, structures, memory  # Differentiate between static and dynamic memory allocation in C. Illustrate your answer wi
+6753018591 2 | Circular linked lists  # Design a structure in C for a doubly circular linked list node. Explain the significance o
+e9f90224e0 1 | Multilists and skiplists  # What is a skip list? Discuss its advantages over traditional linked lists and balanced tre
+9712b55cdd 1 | Stacks and their applications  # Implement a stack using a singly linked list in C. Your implementation should include func
+391c600d0e 1 | Expression conversion and evaluation  # Convert the following infix expression to postfix : (A + B) * (C - D) / E Additionally, de
+8f4643db95 2 | Queues and deques  # Design and implement a circular queue using an array. Your implementation should support t
+568c317e31 2 | Circular linked lists  # Solve the Josephus Problem using a circular linked list or circular queue. Given n = 7 per
+23fb7a109f 3 | Binary search trees  # Given the following traversal orders of a Binary Search Tree (BST): Inorder Traversal: 20,
+936e8dea07 3 | Binary trees and traversals  # Given a forest of trees, write an algorithm (or explain with a diagram) to convert the for
+993f5691f2 3 | Threaded binary trees  # Explain what a Threaded binary search tree is and its key advantage . Given a threaded BST
+dfefa856b4 3 | Heaps and heapsort  # Define a binary heap and explain the properties . Show step-by-step how to insert the foll
+83aac3c003 3 | AVL trees  # Insert the sequence of keys: 30, 20, 40, 10, 25, 35, 50, 5, 15,27 into an initially empty 
+169b4edf23 4 | Graph traversals and applications  # Let V = {1, 2, 3, 4, 5} and edges = {(1,2), (1,3), (2,4), (2,5), (3,5)}, Represent this un
+8169b5ca19 4 | Tries and suffix trees  # Given the following set of words: ["apple", "app", "banana", "band", "bat"] Construct a Tr
+7ff71ae101 4 | Hashing  # Consider a hash table of size 11. You are given the following keys to insert: 23, 45, 12, 
+2e718ea4c2 4 | Tries and suffix trees  # Given the string "banana$", construct a Suffix Tree for this string. 1. Draw the Suffix Tr
+59578b8fa5 4 | Hashing  # Consider a hash table of size 5. You are given the following URL paths to decode: "/home" 
+4e3533f09a 1 | Singly linked lists  # A list has n-1 node whose data elements have values from 1 to n in an increasing order wit
+5666fab4cb 1 | Expression conversion and evaluation  # Convert the following infix expression into postfix notation. Show all stack operations an
+5b88029371 2 | Circular linked lists  # Write a recursive C function to count the number of nodes in a circular linked list where 
+4dc15e17ea 2 | Doubly linked lists  # Write a function to insert a node after a given key value in a doubly linked list. If key 
+4120dbc26a 1 | Multilists and skiplists  # What is a Skip List? Explain how it improves search time compared to a normal linked list.
+aa93bf8d82 2 | Priority queues  # What is a Min-Priority queue? Write a function in C to enqueue an element into a Max Prior
+3333fbc10a 3 | Binary trees and traversals  # Explain the following concepts with respect to a binary tree, using suitable examples 1. I
+4bcd507123 2 | Queues and deques  # Implement Enqueue and Dequeue operations of a DEQUEUE using an array of size N. Assume fro
+24820910e4 3 | Binary trees and traversals  # Construct a binary tree using the following traversals: Inorder: D B E A F C Postorder: D 
+95b440d05d 2 | Queues and deques  # List any two applications of stack and Queue
+a0be9663a9 3 | AVL trees  # Construct an AVL tree by inserting the following sequence of keys in the given order: 70,5
+e7143eee03 3 | Expression trees  # Construct an expression tree for the infix expression: (A+B) ∗ (C−D/E) Draw the resulting 
+e6dacc8231 3 | Heaps and heapsort  # Consider the following max heap i)Draw the resultant heap after inserting 110 ii) Draw the
+d047e41a00 3 | Threaded binary trees  # Given a threaded binary tree where NULL left and right pointers of a node are made to poin
+1d7b198bc6 3 | Splay trees  # Insert the keys 5, 3, 7, 2, 4, 6, 8 into an initially empty splay tree and show the step-b
+c2be08f02d 4 | Tries and suffix trees  # What are the applications of Trie tree? Write a C function to delete a word from Trie Tree
+e18eeb7568 4 | Tries and suffix trees  # Construct a suffix trie for the word APPLE and show its suffix tree.
+43c071ce57 4 | Hashing  # Draw the 11 -entry Hash table that results from using the hash function h(i)=(2i+5)mod 11 
+5d973dcb5b 4 | Hashing  # Define Hashing? Explain how collision resolution is handled by Rehashing.
+aeacdb8d1e 1 | Stacks and their applications  # Define a stack and a singly linked list . Illustrate their structures with neat diagrams, 
+c6f859533e 1 | C revision: pointers, arrays, structures, memory  # Explain the memory allocation and deallocation functions used in C. Also, state the advant
+fc8e9dad14 2 | Circular linked lists  # Write the functions required to insert a node at the beginning and delete a node from the 
+08ce751a4c 1 | Expression conversion and evaluation  # Evaluate the postfix expression 6 2 3 * + 5 - using a stack method in tabular form.
+ab128e07f0 3 | Binary trees and traversals  # Explain any five basic terminologies used in Trees with examples. Also, write the function
+6a037bdcf7 2 | Queues and deques  # Explain the types of CPU Scheduling Algorithms that use Queues . Describe the steps involv
+5074ae7712 3 | Binary trees and traversals  # Explain the different types of binary tree traversals (Pre-order, In- order, and Post-orde
+79811a9358 2 | Priority queues  # You are given a set of tasks with their priorities and arrival times. Implement a priority
+c4d85298a2 3 | Binary search trees  # Define a Binary Search Tree (BST). Explain its properties and provide an example. Also, me
+8b76f73666 3 | Heaps and heapsort  # Define a Heap Tree. List and explain any two types of Heap Trees along with their properti
+1e5ba78dcf 3 | Expression trees  # What is an Expression Tree? Explain its structure with a suitable example and show how the
+d42122f1ea 4 | Graphs and their representations  # Explain the representation of graphs using arrays and linked lists. Also, mention the adva
+4466631c64 4 | Hashing  # Define hashing. Explain any two collision resolution techniques with suitable examples for
+584c09d472 4 | Tries and suffix trees  # What is a Trie Tree? Explain the insert operation using the example string set: ["cat", "c
+8e5c6db8c0 4 | Graph traversals and applications  # Explain how Depth First Search (DFS) can be used to find all paths from a source node to a
+c176980dd9 4 | Hashing  # Given the keys: 42, 23, 34, 52, 33, 13 and a hash table of size 7 , insert them using Quad
+efdcf4b69f 2 | Circular linked lists  # Consider the following definition for the node of a circular singly linked list struct csl
+3684ead453 2 | Doubly linked lists  # Consider the following structure definition for a node of a doubly linked list : struct dn
+acdaad8787 1 | Expression conversion and evaluation  # Stack of floating point numbers is defined as follows define MAX 50 typedef struct stack 
+b1d75c5e9d 1 | Multilists and skiplists  # 1. What is multilist (1M) 2. Provide structure definition for header node and entry node o
+43e3c85f71 2 | Queues and deques  # Assume a queue of integers is implemented using an array and defined as follows: struct Qu
+a9c92454a0 3 | Binary trees and traversals  # Convert the given general tree into a binary tree (4M) and write inorder traversal for the
+c83ef31fb3 3 | Binary trees and traversals  # Assume the following binary tree node structure: typedef struct node { int data; struct no
+0185a7b5aa 2 | Priority queues  # Consider a priority queue implemented using a singly linked list, where each node contains
+899de9ec9d 3 | AVL trees  # Mention the different rotation performed on AVL Tree. --------------------- --------------
+bb948213ca 3 | Threaded binary trees  # Explain the differences between a normal binary tree and a threaded binary tree.----------
+47251ed140 4 | Graph traversals and applications  # Write the DFS and the BFS for the following di-graph: Assume 0 as source vertex. Consider 
+bfeedff936 4 | Graph traversals and applications  # Write a function to find the number of connected components in a graph using DFS. Use adja
+897cdcf7f7 4 | Tries and suffix trees  # (i) Mention any 2 applications of Trie. ---------------------------------------------> 2 M
+557a826819 4 | Hashing  # Write a C function to create a hash table and handle collisions using open hashing (separa
+ba8dc0a068 4 | Hashing  # Draw the hash table that results when the keys M,I,S,S,I,S,S,I,P,P,I are inserted in order
+2792d4b885 4 | Tries and suffix trees  # Differentiate between prefix trie & Suffix trie. -------------------------------> 2 Marks 
+8b6613c43d 1 | Singly linked lists  # Bring out any four differences between static linked lists and dynamic linked lists.
+d193757fe0 1 | Singly linked lists  # Write a function to find out and print the number of times a given integer appears in a si
+ee0bcbac20 2 | Circular linked lists  # A music player can use a circular linked list to store songs in a playlist. When the last 
+ac802eb3a6 1 | Multilists and skiplists  # Explain the different steps involved in searching for an element in a skip list.
+c7320bf0e3 2 | Doubly linked lists  # List any two advantages and two disadvantages of Doubly Linked List over Singly Linked Lis
+4c75659c2f 3 | Binary trees and traversals  # Define the following terms with respect to a binary tree. Full Binary Tree Complete Binary
+5e206f2c58 2 | Queues and deques  # Write a function in C to insert a new element at the front side of a double ended queue, i
+e7a1631584 2 | Circular linked lists  # Briefly explain what the Josephus problem is and the pseudo code for solving the problem u
+b60ee8864f 3 | Binary trees and traversals  # What are the three rules to convert a Generic (N-ary) Tree to a Binary Tree? Explain by ap
+dc73b3b574 3 | Binary search trees  # Assume the following node structure of a Binary Search Tree (BST): typedef struct node { i
+ee18d6e323 3 | Heaps and heapsort  # Given the following set of keys stored in an array: 45, 20, 15, 30, 10, 12, 25 a) Construc
+62e6df8cba 3 | Threaded binary trees  # Consider the following structure definition of a node in an in-threaded Binary Search Tree
+7ab38cbfce 4 | Graph traversals and applications  # Explain the difference between Depth-First Search (DFS) and Breadth- First Search (BFS) tr
+d89edb9ce8 4 | Hashing  # [figure] img/esa-2024-15-4a-q1.png
+124220c15f 4 | Tries and suffix trees  # Consider a Trie that stores words consisting of only lowercase English letters (a–z). The 
+dc201a9423 4 | Hashing  # A hashtable entry is defined as follows typedef struct node { int data; int flag; // 0: em
+4fb4c7b8db 4 | Graph traversals and applications  # A graph is defined as follows define MAX 100 typedef struct { int vertex; int adjMatrix[M
+cdf09169ba 2 | Doubly linked lists  # Write a function in C to insert a node given the successor node info an element to be inse
+217f99e285 1 | Singly linked lists  # Write only the functions in C to do the following operations on singly linked list. 1. Ins
+b6c5c5abe5 1 | Expression conversion and evaluation  # Convert the following infix expression to Postfix and Prefix expressions. i. P ∗ (Q+R)−(S/
+6534b818ef 1 | Stacks and their applications  # Mention at least 3 applications of stack.
+042ba954b3 2 | Queues and deques  # Write only the following functions in C that are used to implement a linear queue using ar
+ab507aec05 3 | Binary trees and traversals  # Define the following and determine the same with respect to the given Trees. a. Complete B
+40a8113d2c 3 | Binary search trees  # Construct a binary search tree for the following data. 47, 12, 75, 88, 90, 73, 57, 1, 85, 
+85b5e27ab1 2 | Queues and deques  # Write the following functions to implement a DEQUE (Doubly Ended Queue) using singly linke
+e06a977a48 3 | Heaps and heapsort  # Write a function to create a min Heap. Recreate heap after deletion of the smallest elemen
+becaa73bcd 3 | AVL trees  # Create an AVL Tree for the following keys: EAT, APPLE, DOG, BAT, COT and CAT. Determine th
+481600fd9f 3 | Binary search trees  # Write only the functions to implement the following traversals on a binary search tree imp
+dabcacc8d0 4 | Graph traversals and applications  # What are the data structures used in DFS and BFS algorithm? Consider the following directe
+ba396713dc 4 | Hashing  # Show the contents of the hash table that results when you insert items with keys P R O B I
+dbeaeb631a 4 | Tries and suffix trees  # Define a suitable structure for a Trie node. Given a dictionary of words stored in a Trie 
+37d6795f40 4 | Hashing  # Consider the following key elements. Keys : { 18, 41, 22, 44 }. Apply double hashing and c
+53158b7d70 4 | Hashing  # Explain the following collision resolution techniques used in hashing : a) Separate Chaini

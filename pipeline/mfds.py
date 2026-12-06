@@ -8,7 +8,8 @@
   Maths: \( … \) inline anywhere; t: lines (consecutive ones join) are one display formula; KaTeX renders both in the browser.
   %%FAQ:<file>:<unit>%%  the unit's official FAQs, solved here, in the same typed format.
 DLCD: one section per topic (## cwN-<slug> | topic | Qa–Qb). MFDS (Official Questions page): one section per unit and kind,
-cwN-cwp (class work) and cwN-faq (FAQs); each card carries its topic as a tag (.ctop) and data-topic (used by the quiz import).
+cwN-cwp (class work) and cwN-faq (FAQs). Every card (MFDS and DLCD) carries "Unit N · topic" as a tag (.ctop) and its topic as
+data-topic (used by the quiz import).
 """
 import re, os, html, runpy
 from bs4 import BeautifulSoup
@@ -17,7 +18,7 @@ from common import CONTENT, WORK
 M = os.path.join(CONTENT, 'mfds')
 NEW = runpy.run_path(os.path.join(M, 'cw12_extra.py'))['NEW']
 def old(prefix):
-    sp=BeautifulSoup(open(os.path.join(M,'la.legacy.html'),encoding='utf8').read(),'html.parser'); out=[]; labs=[]
+    sp=BeautifulSoup(open(os.path.join(M,'la.legacy.html'),encoding='utf8').read(),'html.parser'); out=[]; labs=[]; u=int(prefix[2])
     for sec in sp.select('section'):
         if not sec.get('id','').startswith(prefix): continue
         h=sec.select_one('.sec-head h3').get_text(' ',strip=True)
@@ -27,10 +28,9 @@ def old(prefix):
                 b=d.select_one('.body'); b.clear(); b.append(BeautifulSoup(NEW[qid]+'<p class="note">Worked here: the official key has no solution for this question.</p>','html.parser'))
             if qid=='7b': d.select_one('.qid').string='7 (ii)'
             d['class']=['q','tx']; d['data-topic']=h
-            tg=sp.new_tag('span',attrs={'class':'ctop'}); tg.string=h; d.summary.select_one('.qid').insert_before(tg)
+            tg=sp.new_tag('span',attrs={'class':'ctop'}); tg.string='Unit %d · %s'%(u,h); d.summary.select_one('.qid').insert_before(tg)
             labs.append(d.select_one('.qid').get_text(strip=True))
             out.append('% '+str(d).replace('\n','&#10;'))
-    u=int(prefix[2])
     return '\n'.join([head(u,'cwp',labs)]+out)
 CWP=dict(cwp=('Class-work problems','CWPs'),faq=('FAQs','FAQs'))
 def head(unit,kind,labs):
@@ -39,9 +39,10 @@ def head(unit,kind,labs):
     n=[re.match(r'\d+',x).group() for x in labs if re.match(r'\d+',x)]
     return '## cw%d-%s | %s | %s | %s'%(unit,kind,t,'%s%s–%s'%(p,n[0],n[-1]) if n else '',rail)
 
-def qhtml(lab,q,body,badge='',cls='',topic=''):
+def qhtml(lab,q,body,badge='',cls='',topic='',unit=0):
+    """one question card; the .ctop line (Unit N · topic) sits above the label, data-topic is what the quiz import reads"""
     dt=' data-topic="%s"'%html.escape(topic,quote=True) if topic else ''
-    tg='<span class="ctop">%s</span>'%html.escape(topic,quote=False) if topic else ''
+    tg='<span class="ctop">%s%s</span>'%('Unit %d · '%unit if unit else '',html.escape(topic,quote=False)) if topic else ''
     return '%% <details class="q tx%s"%s><summary>%s<span class="qid">%s</span>%s%s</summary><div class="body">%s</div></details>'%(' '+cls if cls else '',dt,tg,lab,q.replace('\n','&#10;'),badge,body.replace('\n','&#10;'))
 def fig(t,cls='thumb'):
     src,_,alt=t.partition(' | ')
@@ -96,7 +97,7 @@ def typed(path, unit, prefix='Q', cls='', flat=None):
         figs=[fig(t) for k,t in qx if k=='i']
         if parts or figs:
             q='<span class="cw-q"><p>%s</p>%s</span>%s'%(q,''.join(parts),'<span class="cw-figs">%s</span>'%''.join(figs) if figs else '')
-        topics[-1][1].append((lab,qhtml(lab,q,blocks(sol),badge,cls=cls,topic=topics[-1][0] if flat else '')))
+        topics[-1][1].append((lab,qhtml(lab,q,blocks(sol),badge,cls=cls,topic=topics[-1][0],unit=unit)))
     for ln in open(path,encoding='utf8').read().split('\n'):
         if ln.startswith('#T '): done(); cur=None; topics.append((ln[3:].strip(),[]))
         elif ln.startswith('#Q '):
