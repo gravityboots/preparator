@@ -1,8 +1,8 @@
 === u1-code | Codes & algorithms | every Unit 1 file | Codes & algorithms
-> Every operation in the Unit 1 course code, in your naming. Open a card for how it works, then read the code below it. Each group was compiled and run.
+> Every operation in the Unit 1 course code, in your naming, as numbered steps tied to the lines that do them. Each group was compiled and run; each ends with a walkthrough on an example you can edit.
 
 ### Program layout · stack.h, stack.c, client.c, makefile
-@ Interface, implementation and makefile | stack.h · makefile | The .h declares, the .c defines, the client only includes the .h; make rebuilds only what changed.
+@ Interface, implementation and makefile | stack.h · makefile | The .h declares, the .c defines, the client only includes the .h; make rebuilds only what changed. | layout
 - **Include guard** (`#ifndef STACK_H … #endif`) stops a header being pasted twice into one file.
 - The header holds the structure and the prototypes. The client never sees how push works, only that it exists.
 - Each `.c` is compiled to a `.o` with `-c`; the link step joins the `.o` files into one program.
@@ -38,7 +38,7 @@ stack.o : stack.c stack.h
 ```
 
 ### Self-referential structures · 1_ex.c, 2_ex.c
-@ A struct that points to its own type | 1_ex.c | A struct may contain a pointer to its own type, never a copy of itself.
+@ A struct that points to its own type | 1_ex.c | A struct may contain a pointer to its own type, never a copy of itself. | selfref
 - `struct Z { struct Z z; }` is illegal: its size would be infinite. `struct A { struct A *p; }` is fine, because a pointer has a fixed size.
 - A struct containing another struct (`struct Y { int b; struct X x; }`) is just nesting; its size is at least the sum of the members, plus padding.
 - `one.p = &one` makes the node point to itself, so `one.p->p->c` is still `one.c`.
@@ -54,11 +54,12 @@ void self_loop(void) {
     printf("%d %d %d\n", one.c, one.p->c, one.p->p->c);  /* 10 10 10 */
 }
 ```
-@ Building, walking and freeing a list by hand | 2_ex.c | Chain three mallocs through next, end with NULL, walk until NULL, and save the link before each free.
-- Each `malloc` gives one node; `p->next->next` reaches the third.
-- The last node's `next` must be `NULL`, or the walk never stops.
-- **Display**: move a copy of the pointer, not the head itself.
-- **Free**: save `cur->next` in a temporary before `free(cur)`, because a freed node can't be read.
+@ Building, walking and freeing a list by hand | 2_ex.c | Chain three mallocs through next, end with NULL, walk until NULL, and save the link before each free. | byhand
+1. **Build**: `p = malloc(...)`, set `p->key`; `p->next = malloc(...)` reaches the second node, `p->next->next` the third.
+2. End the chain: the last node's `next = NULL`, or the walk never stops.
+3. **Display**: move a copy `cur`, not the head itself: print `cur->key`, `cur = cur->next` until NULL.
+4. **Free**: save `temp = cur->next` first, then `free(cur)`, then `cur = temp`.
+! A freed node can't be read: the link must be saved before the free.
 ```c
 typedef struct node {
     int key;
@@ -66,27 +67,27 @@ typedef struct node {
 } node_t;
 
 void disp(node_t *cur) {
-    while (cur != NULL) {
-        printf("%d ", cur->key);
-        cur = cur->next;
+    while (cur != NULL) {             //@3
+        printf("%d ", cur->key);      //@3
+        cur = cur->next;              //@3
     }
 }
 void free_list(node_t *cur) {
     node_t *temp;
-    while (cur != NULL) {
-        temp = cur->next;          // save the link first
-        free(cur);
-        cur = temp;
+    while (cur != NULL) {             //@4
+        temp = cur->next;          // save the link first   //@4
+        free(cur);                    //@4
+        cur = temp;                   //@4
     }
 }
 node_t *build_by_hand(void) {      // 20 -> 40 -> 60
-    node_t *p = malloc(sizeof(node_t));
-    p->key = 20;
-    p->next = malloc(sizeof(node_t));
-    p->next->key = 40;
-    p->next->next = malloc(sizeof(node_t));
-    p->next->next->key = 60;
-    p->next->next->next = NULL;
+    node_t *p = malloc(sizeof(node_t));          //@1
+    p->key = 20;                                 //@1
+    p->next = malloc(sizeof(node_t));            //@1
+    p->next->key = 40;                           //@1
+    p->next->next = malloc(sizeof(node_t));      //@1
+    p->next->next->key = 60;                     //@1
+    p->next->next->next = NULL;                  //@2
     return p;
 }
 ```
@@ -95,9 +96,9 @@ int main(void) { node_t *p = build_by_hand(); disp(p); free_list(p); self_loop()
 ```
 
 ### Ordered singly linked list · mylist.h, mylist.c
-@ Structure and init | mylist.h | The list wraps one pointer, head; NULL means empty.
-- `node_t` is the recursive piece (key + next); `list_t` is what the client holds.
-- Every operation takes `list_t *` so it can change `head`.
+@ Structure and init | mylist.h | The list wraps one pointer, head; NULL means empty. | sll-init
+- `node_t` is the recursive piece (key + next); `mylist_t` is what the client holds.
+- Every operation takes `mylist_t *p` so it can change `p->head`.
 ```c
 typedef struct node {
     int key;
@@ -112,147 +113,166 @@ void init_list(mylist_t *p) {
     p->head = NULL;
 }
 ```
-@ Insert in order | mylist.c | Walk prev and cur until cur's key is not smaller, then link the new node between them.
-- Four cases in the notes: **empty**, **beginning**, **middle**, **end**.
-- `prev` trails `cur` one node behind, because a singly linked list can't step back.
-- Loop stops when `cur == NULL` (end) or `cur->key >= key`.
-- If `prev == NULL` the node goes first, so `head` changes. Otherwise `prev->next = temp`. Middle and end are the same code, since `cur` may be NULL.
-- Always set `temp->next = cur` **before** linking `prev` to `temp`.
-- Cost: ∝ n to find the place, a few steps to link.
+@ Insert in order | mylist.c | Walk prev and cur until cur's key is not smaller, then link the new node between them. | sll-ins
+1. Make `temp`: malloc a node, store `key`, set `temp->next = NULL`.
+2. **Empty list** (`p->head == NULL`): `p->head = temp`, done.
+3. Start the walk: `prev = NULL`, `cur = p->head`.
+4. While `cur != NULL` and `cur->key < temp->key`: `prev = cur`, `cur = cur->next`.
+5. `temp->next = cur` (the node that should follow, or NULL at the end).
+6. `prev == NULL` → goes first: `p->head = temp`. Otherwise `prev->next = temp`.
+! Four cases in the notes: empty, beginning, middle, end. Middle and end are the same code because `cur` may be NULL.
+! `prev` trails `cur` because a singly linked list can't step back.
+! Set `temp->next` **before** `prev->next`, or the rest of the list is lost.
+! Cost ∝ n to find the place, a few steps to link.
 ```c
 void insert_list(mylist_t *p, int key) {
-    node_t *temp = malloc(sizeof(node_t));
-    temp->key = key;
-    temp->next = NULL;
+    node_t *temp = malloc(sizeof(node_t));   //@1
+    temp->key = key;                         //@1
+    temp->next = NULL;                       //@1
 
-    if (p->head == NULL) {                 // 1. empty list
-        p->head = temp;
-        return;
+    if (p->head == NULL) {                   //@2
+        p->head = temp;                      //@2
+        return;                              //@2
     }
-    node_t *prev = NULL;
-    node_t *cur = p->head;
-    while (cur != NULL && cur->key < temp->key) {
-        prev = cur;
-        cur = cur->next;
+    node_t *prev = NULL;                     //@3
+    node_t *cur = p->head;                   //@3
+    while (cur != NULL && cur->key < temp->key) {   //@4
+        prev = cur;                          //@4
+        cur = cur->next;                     //@4
     }
-    temp->next = cur;
-    if (prev == NULL)                      // 2. beginning
-        p->head = temp;
-    else                                   // 3, 4. middle or end
-        prev->next = temp;
+    temp->next = cur;                        //@5
+    if (prev == NULL)                        //@6
+        p->head = temp;                      //@6
+    else                                     //@6
+        prev->next = temp;                   //@6
 }
 ```
-@ Delete a key | mylist.h | Same walk as insert; unlink with prev->next = cur->next, or move head if it was the first node.
-- Declared in the course header; this is the standard body from the notes.
-- Stop when `cur->key >= key`; if `cur` is NULL or its key differs, the key isn't there.
-- First node: `head = cur->next`. Otherwise: `prev->next = cur->next`. Then `free(cur)`.
+@ Delete a key | mylist.h | Same walk as insert; unlink with prev->next = cur->next, or move head if it was the first node. | sll-del
+1. Start `prev = NULL`, `cur = p->head`.
+2. While `cur != NULL` and `cur->key < key`: `prev = cur`, `cur = cur->next`.
+3. If `cur` is NULL or `cur->key != key`: not found, return.
+4. First node (`prev == NULL`): `p->head = cur->next`. Otherwise bypass it: `prev->next = cur->next`.
+5. `free(cur)`.
+! The list is sorted, so the walk can stop as soon as `cur->key >= key`.
+! Declared in the course header; the body is the standard one from the notes.
 ```c
 void delete_list(mylist_t *p, int key) {
-    node_t *prev = NULL;
-    node_t *cur = p->head;
-    while (cur != NULL && cur->key < key) {
-        prev = cur;
-        cur = cur->next;
+    node_t *prev = NULL;                     //@1
+    node_t *cur = p->head;                   //@1
+    while (cur != NULL && cur->key < key) {  //@2
+        prev = cur;                          //@2
+        cur = cur->next;                     //@2
     }
-    if (cur == NULL || cur->key != key) {
-        printf("key not found\n");
-        return;
+    if (cur == NULL || cur->key != key) {    //@3
+        printf("key not found\n");           //@3
+        return;                              //@3
     }
-    if (prev == NULL)
-        p->head = cur->next;               // deleting the first node
-    else
-        prev->next = cur->next;
-    free(cur);
+    if (prev == NULL)                        //@4
+        p->head = cur->next;   // deleting the first node   //@4
+    else                                     //@4
+        prev->next = cur->next;              //@4
+    free(cur);                               //@5
 }
 ```
-@ Display and free | mylist.c | Both are a walk from head to NULL; free saves next before each free.
-- The course splits each into a list function and a node helper (`disp_`, `free_list_`) that takes a `node_t *`.
-- After freeing, set `head = NULL` so the list is usable and empty again.
+@ Display and free | mylist.c | Both are a walk from head to NULL; free saves next before each free. | sll-disp
+1. **Display**: `cur` starts at `p->head`; while `cur != NULL`, print `cur->key` and move `cur = cur->next`.
+2. **Free**: while `cur != NULL`, save `temp = cur->next` first,
+3. then `free(cur)` and continue from `cur = temp`.
+4. Set `p->head = NULL` so the list is empty and usable again.
+! A freed node can't be read, so the link must be saved **before** the free.
+! The course splits each into a list function and a node helper (`disp_`, `free_list_`) taking a `node_t *`.
 ```c
 static void disp_(node_t *cur) {
-    while (cur != NULL) {
-        printf("%d ", cur->key);
-        cur = cur->next;
+    while (cur != NULL) {                    //@1
+        printf("%d ", cur->key);             //@1
+        cur = cur->next;                     //@1
     }
 }
-void disp_list(mylist_t *p) { disp_(p->head); }
+void disp_list(mylist_t *p) { disp_(p->head); }   //@1
 
 static void free_list_(node_t *cur) {
     node_t *temp;
-    while (cur != NULL) {
-        temp = cur->next;
-        free(cur);
-        cur = temp;
+    while (cur != NULL) {                    //@2,3
+        temp = cur->next;                    //@2
+        free(cur);                           //@3
+        cur = temp;                          //@3
     }
 }
 void free_list(mylist_t *p) {
-    free_list_(p->head);
-    p->head = NULL;
+    free_list_(p->head);                     //@2,3
+    p->head = NULL;                          //@4
 }
 ```
 ```test
 int main(void) { mylist_t l; init_list(&l); int a[]={30,10,50,20,40}; for(int i=0;i<5;i++) insert_list(&l,a[i]);
  disp_list(&l); delete_list(&l,10); delete_list(&l,50); delete_list(&l,30); delete_list(&l,99); disp_list(&l); free_list(&l); return 0; }
 ```
+~ sll | Ordered list walkthrough | Insert, delete, display and free on a list you choose: prev, cur and temp move node by node.
 
 ### List with a header node · mylist.c (header version)
-@ Init creates the dummy | mylist.c | init mallocs one header node; the list is empty when head->next is NULL.
-- The header's key is never used. It is never deleted while the list lives.
-- `head` itself now never changes, so no function needs the "first node" case.
+@ Init creates the dummy | mylist.c | init mallocs one header node; the list is empty when head->next is NULL. | hdr-init
+1. `p->head = malloc(...)`: the dummy header node. Its key is never used.
+2. `p->head->next = NULL`: an empty list.
+! `head` itself never changes again, so no function needs the "first node" case.
 ```c
 typedef struct node { int key; struct node *next; } node_t;
 typedef struct mylist { node_t *head; } mylist_t;
 
 void init_list(mylist_t *p) {
-    p->head = malloc(sizeof(node_t));      // dummy header
-    p->head->next = NULL;                  // empty list
+    p->head = malloc(sizeof(node_t));      // dummy header   //@1
+    p->head->next = NULL;                  // empty list     //@2
 }
 ```
-@ Insert in order, no special cases | mylist.c | prev starts at the header and cur at head->next, so there is always a prev to link from.
-- Compare with the plain version: the empty and beginning cases vanish.
-- Same loop condition; the link is always `temp->next = cur; prev->next = temp;`.
+@ Insert in order, no special cases | mylist.c | prev starts at the header and cur at head->next, so there is always a prev to link from. | hdr-ins
+1. Make `temp` with `key` and `temp->next = NULL`.
+2. Start `prev = p->head` (the header, never NULL), `cur = p->head->next`.
+3. While `cur != NULL` and `cur->key < temp->key`: `prev = cur`, `cur = cur->next`.
+4. Link: `temp->next = cur`, then `prev->next = temp`. Same two lines for every position.
+! Compared with the plain list, the empty and beginning cases vanish.
 ```c
 void insert_list(mylist_t *p, int key) {
-    node_t *temp = malloc(sizeof(node_t));
-    temp->key = key;
-    temp->next = NULL;
+    node_t *temp = malloc(sizeof(node_t));   //@1
+    temp->key = key;                         //@1
+    temp->next = NULL;                       //@1
 
-    node_t *prev = p->head;                // never NULL now
-    node_t *cur = p->head->next;
-    while (cur != NULL && cur->key < temp->key) {
-        prev = cur;
-        cur = cur->next;
+    node_t *prev = p->head;                // never NULL now   //@2
+    node_t *cur = p->head->next;             //@2
+    while (cur != NULL && cur->key < temp->key) {   //@3
+        prev = cur;                          //@3
+        cur = cur->next;                     //@3
     }
-    temp->next = cur;
-    prev->next = temp;
+    temp->next = cur;                        //@4
+    prev->next = temp;                       //@4
 }
 ```
-@ Display and free skip the header | mylist.c | Start from head->next; free leaves the header in place and resets head->next.
-- Display from `head->next`, or the garbage key of the dummy is printed.
-- `free_list` frees the real nodes only; the header survives for reuse.
+@ Display and free skip the header | mylist.c | Start from head->next; free leaves the header in place and resets head->next. | hdr-disp
+1. **Display** from `p->head->next`, or the dummy's garbage key is printed.
+2. **Free** the real nodes from `p->head->next`: save `temp = cur->next`, `free(cur)`, `cur = temp`.
+3. `p->head->next = NULL`: the header survives for reuse.
 ```c
 static void disp_(node_t *cur) {
-    while (cur != NULL) { printf("%d ", cur->key); cur = cur->next; }
+    while (cur != NULL) { printf("%d ", cur->key); cur = cur->next; }   //@1
 }
-void disp_list(mylist_t *p) { disp_(p->head->next); }
+void disp_list(mylist_t *p) { disp_(p->head->next); }   //@1
 
 static void free_list_(node_t *cur) {
     node_t *temp;
-    while (cur != NULL) { temp = cur->next; free(cur); cur = temp; }
+    while (cur != NULL) { temp = cur->next; free(cur); cur = temp; }   //@2
 }
 void free_list(mylist_t *p) {
-    free_list_(p->head->next);
-    p->head->next = NULL;
+    free_list_(p->head->next);               //@2
+    p->head->next = NULL;                    //@3
 }
 ```
 ```test
 int main(void){ mylist_t l; init_list(&l); insert_list(&l,30); insert_list(&l,10); insert_list(&l,20); disp_list(&l); free_list(&l); free(l.head); return 0; }
 ```
+~ hdr | Header-node list walkthrough | The same inserts with a dummy first node: prev always exists, so head never changes.
 
 ### Stack on an array · stack_using_array/stack.c
-@ Structure, init, empty and full | stack.h | top is the index of the top element, so −1 means empty and MAXSIZE − 1 means full.
+@ Structure, init, empty and full | stack.h | top is the index of the top element, so −1 means empty and MAXSIZE − 1 means full. | sta-init
 - `init_stack` and `deinit_stack` both just set `top = -1`; nothing was malloced.
-- `is_full`: `top + 1 == MAXSIZE`.
+- `is_empty`: `top == -1`. `is_full`: `top + 1 == MAXSIZE`.
 ```c
 #define MAXSIZE 5
 typedef struct stack {
@@ -265,41 +285,45 @@ void deinit_stack(stack_t *p) { p->top = -1; }
 int is_empty(stack_t *p)      { return p->top == -1; }
 int is_full(stack_t *p)       { return p->top + 1 == MAXSIZE; }
 ```
-@ Push | stack.c | Check full, then move top up and store: key[++top].
-- Pre-increment: the slot above the old top is filled.
-- Pushing onto a full stack prints a message and changes nothing (overflow).
+@ Push | stack.c | Check full, then move top up and store: key[++top]. | sta-push
+1. If `is_full(p)` (`top + 1 == MAXSIZE`): print "stack full" and change nothing (overflow).
+2. Otherwise `p->key[++p->top] = key`: top moves up first, then the key is stored there.
+! Pre-increment: the slot **above** the old top is filled.
 ```c
 void push(stack_t *p, char key) {
-    if (!is_full(p))
-        p->key[++p->top] = key;            // move up, then store
-    else
-        printf("stack full; cannot push\n");
+    if (!is_full(p))                         //@1
+        p->key[++p->top] = key;            // move up, then store   //@2
+    else                                     //@1
+        printf("stack full; cannot push\n"); //@1
 }
 ```
-@ Pop and peek | stack.c | Pop reads then moves down: key[top--]. Peek reads key[top] without moving.
-- Post-decrement: return the current top, then lower it. The value stays in the array but is no longer part of the stack.
-- Popping an empty stack (underflow) prints and returns `'\0'`.
-- `peek` is used by infix-to-postfix to look at the top operator.
+@ Pop and peek | stack.c | Pop reads then moves down: key[top--]. Peek reads key[top] without moving. | sta-pop
+1. If `is_empty(p)` (`top == -1`): print and return `'\0'` (underflow).
+2. **Pop**: return `p->key[p->top--]`: read the top, then move top down.
+3. **Peek**: return `p->key[p->top]`; top doesn't move.
+! The popped value stays in the array but is no longer part of the stack.
+! `peek` is what infix-to-postfix uses to look at the top operator.
 ```c
 char pop(stack_t *p) {
-    if (!is_empty(p))
-        return p->key[p->top--];           // read, then move down
-    printf("stack empty; cannot pop\n");
-    return '\0';
+    if (!is_empty(p))                        //@1
+        return p->key[p->top--];           // read, then move down   //@2
+    printf("stack empty; cannot pop\n");     //@1
+    return '\0';                             //@1
 }
 char peek(stack_t *p) {
-    if (!is_empty(p))
-        return p->key[p->top];
-    printf("stack empty; cannot peek\n");
-    return '\0';
+    if (!is_empty(p))                        //@1
+        return p->key[p->top];               //@3
+    printf("stack empty; cannot peek\n");    //@1
+    return '\0';                             //@1
 }
 ```
 ```test
 int main(void){ stack_t s; init_stack(&s); for(char c='a';c<'g';c++) push(&s,c); printf("%c ",peek(&s)); while(!is_empty(&s)) printf("%c",pop(&s)); pop(&s); return 0; }
 ```
+~ sta | Array stack walkthrough | Push and pop on key[0..MAXSIZE−1] and watch top move; try a full and an empty stack.
 
 ### Stack on a linked list · stack_using_list/stack.c
-@ Structure, init, empty | stack.h | top points to the first node; NULL means empty. The same function names as the array version.
+@ Structure, init, empty | stack.h | top points to the first node; NULL means empty. The same function names as the array version. | stl-init
 - Push and pop both work at the front of the list: a few steps each.
 ```c
 typedef struct node {
@@ -313,189 +337,211 @@ typedef struct stack {
 void init_stack(stack_t *p) { p->top = NULL; }
 int is_empty(stack_t *p)    { return p->top == NULL; }
 ```
-@ Push | stack.c | New node links to the old top, then top moves to it.
-- Order matters: `temp->next = p->top` first, then `p->top = temp`. Reversed, the old stack is lost.
+@ Push | stack.c | New node links to the old top, then top moves to it. | stl-push
+1. If `is_full(p)` (malloc fails): print and stop.
+2. Make `temp` and store `key`.
+3. `temp->next = p->top`: link to the old top.
+4. `p->top = temp`: then move top.
+! Order matters: reversed, the old stack is lost.
 ```c
 int is_full(stack_t *p);
 void push(stack_t *p, char key) {
-    if (!is_full(p)) {
-        node_t *temp = malloc(sizeof(node_t));
-        temp->key = key;
-        temp->next = p->top;               // 1. link to the old top
-        p->top = temp;                     // 2. then move top
-    } else
-        printf("stack full; cannot push\n");
+    if (!is_full(p)) {                       //@1
+        node_t *temp = malloc(sizeof(node_t));   //@2
+        temp->key = key;                     //@2
+        temp->next = p->top;               // 1. link to the old top   //@3
+        p->top = temp;                     // 2. then move top   //@4
+    } else                                   //@1
+        printf("stack full; cannot push\n"); //@1
 }
 ```
-@ Pop | stack.c | Copy the key out, move top to the next node, then free the old top.
-- Never read `temp->key` after `free(temp)`; copy it first.
+@ Pop | stack.c | Copy the key out, move top to the next node, then free the old top. | stl-pop
+1. If empty: print and return `'\0'`.
+2. `temp = p->top`, copy `key = temp->key`.
+3. `p->top = temp->next`: move top down.
+4. `free(temp)`, return `key`.
+! Never read `temp->key` after `free(temp)`; copy it first.
 ```c
 char pop(stack_t *p) {
-    if (!is_empty(p)) {
-        node_t *temp = p->top;
-        char key = temp->key;              // copy the key out
-        p->top = temp->next;               // move top down
-        free(temp);                        // only now free
-        return key;
+    if (!is_empty(p)) {                      //@1
+        node_t *temp = p->top;               //@2
+        char key = temp->key;              // copy the key out   //@2
+        p->top = temp->next;               // move top down   //@3
+        free(temp);                        // only now free   //@4
+        return key;                          //@4
     }
-    printf("stack empty; cannot pop\n");
-    return '\0';
+    printf("stack empty; cannot pop\n");     //@1
+    return '\0';                             //@1
 }
 ```
-@ is_full and deinit | stack.c | A list is full only when malloc fails, so is_full tries one malloc and frees it. Deinit pops until empty.
-- The probe must be freed, or each test leaks a node.
-- `deinit_stack` reuses `pop`, so every node is freed.
+@ is_full and deinit | stack.c | A list is full only when malloc fails, so is_full tries one malloc and frees it. Deinit pops until empty. | stl-full
+1. `is_full`: try `temp = malloc(...)`; NULL means full (return 1).
+2. Otherwise `free(temp)` (don't leak the probe) and return 0.
+3. `deinit_stack`: `pop` until `is_empty`, so every node is freed.
 ```c
 int is_full(stack_t *p) {
-    node_t *temp = malloc(sizeof(node_t));
-    if (temp == NULL)
-        return 1;
-    free(temp);                            // don't leak the probe
-    return 0;
+    node_t *temp = malloc(sizeof(node_t));   //@1
+    if (temp == NULL)                        //@1
+        return 1;                            //@1
+    free(temp);                            // don't leak the probe   //@2
+    return 0;                                //@2
 }
 void deinit_stack(stack_t *p) {
-    while (!is_empty(p))
-        pop(p);
-    p->top = NULL;
+    while (!is_empty(p))                     //@3
+        pop(p);                              //@3
+    p->top = NULL;                           //@3
 }
 ```
 ```test
 int main(void){ stack_t s; init_stack(&s); push(&s,'x'); push(&s,'y'); printf("%c",pop(&s)); push(&s,'z'); deinit_stack(&s); printf(" %d\n",is_empty(&s)); return 0; }
 ```
+~ stl | List stack walkthrough | Push and pop at the front of a linked list: link first, then move top.
 
 ### Stack applications · stack_check_simple_parentheses, stack_all_brackets, expr_eval, infix_to_postfix
-@ Matching simple parentheses | stack_check_simple_parentheses/client.c | Push on every (, pop on every ); fail if a pop finds the stack empty or anything is left at the end.
-- The pushed value doesn't matter (`'x'`): only the count of open brackets does.
-- `)` with an empty stack: a closer with no opener, so invalid immediately.
-- End of string with a non-empty stack: an opener was never closed.
-- Example: `(())()` is valid; `())(` fails at the third character.
+@ Matching simple parentheses | stack_check_simple_parentheses/client.c | Push on every (, pop on every ); fail if a pop finds the stack empty or anything is left at the end. | par-simple
+1. `init_stack(&st)`, `is_valid = 1`.
+2. Read `ch = *s++` one character at a time, while `is_valid` and not at `'\0'`.
+3. `(` → `push(&st, 'x')`: the pushed value doesn't matter, only the count of open brackets.
+4. `)` → if the stack isn't empty, `pop`; if it is empty, `is_valid = 0` (a closer with no opener).
+5. After the string: valid only if also `is_empty(&st)` (leftovers = unclosed openers). `deinit_stack`, return.
+! `(())()` is valid; `())(` fails at the third character; `((` fails at the end.
 ```c
 int is_well_formed_simple(const char *s) {
     stack_t st;
-    init_stack(&st);
-    int is_valid = 1;
+    init_stack(&st);                         //@1
+    int is_valid = 1;                        //@1
     char ch;
-    while (is_valid && (ch = *s++) != '\0') {
-        if (ch == '(')
-            push(&st, 'x');
-        else if (ch == ')') {
-            if (!is_empty(&st)) pop(&st);
-            else is_valid = 0;             // closer with nothing open
+    while (is_valid && (ch = *s++) != '\0') {   //@2
+        if (ch == '(')                       //@3
+            push(&st, 'x');                  //@3
+        else if (ch == ')') {                //@4
+            if (!is_empty(&st)) pop(&st);    //@4
+            else is_valid = 0;             // closer with nothing open   //@4
         }
     }
-    is_valid = is_valid && is_empty(&st);  // leftovers = unclosed
-    deinit_stack(&st);
-    return is_valid;
+    is_valid = is_valid && is_empty(&st);  // leftovers = unclosed   //@5
+    deinit_stack(&st);                       //@5
+    return is_valid;                         //@5
 }
 ```
-@ Matching all three bracket types | stack_all_brackets/client.c | On an opener push the closer you now expect; a closer must equal what pop returns.
-- Pushing `)` for `(`, `]` for `[` and `}` for `{` turns the check into one comparison: `ch != pop()`.
-- Fails on: wrong type (`(]`), closer with empty stack (`)`), or openers left over (`((`).
-- `{[()]}` is valid; `{[(])}` fails when `]` meets the expected `)`.
+@ Matching all three bracket types | stack_all_brackets/client.c | On an opener push the closer you now expect; a closer must equal what pop returns. | par-all
+1. `init_stack(&st)`, `is_valid = 1`; read `ch` one at a time while `is_valid`.
+2. An opener pushes the **closer it expects**: `(` → `)`, `[` → `]`, `{` → `}`.
+3. A closer: invalid if the stack is empty or `ch != pop(&st)` (wrong type).
+4. At the end: valid only if `is_empty(&st)`. `deinit_stack`, return.
+! Pushing the expected closer turns the type check into one comparison.
+! `{[()]}` is valid; `{[(])}` fails when `]` meets the expected `)`.
 ```c
 int is_well_formed(const char *s) {
     stack_t st;
-    init_stack(&st);
-    int is_valid = 1;
+    init_stack(&st);                         //@1
+    int is_valid = 1;                        //@1
     char ch;
-    while (is_valid && (ch = *s++) != '\0') {
-        if (ch == '(')      push(&st, ')');   // push the closer we expect
-        else if (ch == '[') push(&st, ']');
-        else if (ch == '{') push(&st, '}');
-        else if (ch == ')' || ch == ']' || ch == '}') {
-            if (is_empty(&st) || ch != pop(&st))
-                is_valid = 0;
+    while (is_valid && (ch = *s++) != '\0') {   //@1
+        if (ch == '(')      push(&st, ')');   // push the closer we expect   //@2
+        else if (ch == '[') push(&st, ']');  //@2
+        else if (ch == '{') push(&st, '}');  //@2
+        else if (ch == ')' || ch == ']' || ch == '}') {   //@3
+            if (is_empty(&st) || ch != pop(&st))   //@3
+                is_valid = 0;                //@3
         }
     }
-    is_valid = is_valid && is_empty(&st);
-    deinit_stack(&st);
-    return is_valid;
+    is_valid = is_valid && is_empty(&st);    //@4
+    deinit_stack(&st);                       //@4
+    return is_valid;                         //@4
 }
 ```
-@ Evaluating postfix | expr_eval/client.c | Operands are pushed; an operator pops the right operand first, then the left, and pushes the result.
-- Uses an **int** stack (`push(int)`, `int pop`). Tokens are separated by spaces.
-- Digits build a multi-digit number: `val = val * 10 + ch - '0'`. A space after a number pushes it.
-- `val1 = pop()` is the **right** operand, `val2 = pop()` the left, so it computes `val2 - val1`, `val2 / val1`.
-- At the end exactly one value is left: the answer.
-- `2 3 4 * +` → push 2, 3, 4; `*` gives 12; `+` gives 14.
+@ Evaluating postfix | expr_eval/client.c | Operands are pushed; an operator pops the right operand first, then the left, and pushes the result. | post-eval
+1. Make an **int** stack; `val = 0`, `is_num = 0`. Read `ch = *s++` until `'\0'`.
+2. Operator: `val1 = pop()` is the **right** operand, then `val2 = pop()` the **left**.
+3. Push `val2 op val1` (so `-` and `/` come out in the right order).
+4. Digit: `is_num = 1`, `val = val * 10 + ch - '0'` (builds multi-digit numbers).
+5. Space after a number: push `val`, then reset `val = 0`, `is_num = 0`.
+6. End of the string: the one value left, `pop()`, is the answer.
+! Tokens are separated by spaces (the course's assumption); a number is pushed when its space arrives.
+! `2 3 4 * +` → push 2, 3, 4; `*` gives 12; `+` gives 14.
 ```c
 int evaluate_postfix(const char *s) {     // int stack: push(int), int pop()
     istack_t st;
-    init_istack(&st);
+    init_istack(&st);                        //@1
     char ch;
-    int val = 0, is_num = 0, val1, val2;
-    while ((ch = *s++) != '\0') {
-        if (ch == '+' || ch == '-' || ch == '*' || ch == '/') {
-            val1 = ipop(&st);              // right operand
-            val2 = ipop(&st);              // left operand
-            switch (ch) {
-            case '+': ipush(&st, val2 + val1); break;
-            case '-': ipush(&st, val2 - val1); break;
-            case '*': ipush(&st, val2 * val1); break;
-            case '/': ipush(&st, val2 / val1); break;
+    int val = 0, is_num = 0, val1, val2;     //@1
+    while ((ch = *s++) != '\0') {            //@1
+        if (ch == '+' || ch == '-' || ch == '*' || ch == '/') {   //@2
+            val1 = ipop(&st);              // right operand   //@2
+            val2 = ipop(&st);              // left operand    //@2
+            switch (ch) {                    //@3
+            case '+': ipush(&st, val2 + val1); break;   //@3
+            case '-': ipush(&st, val2 - val1); break;   //@3
+            case '*': ipush(&st, val2 * val1); break;   //@3
+            case '/': ipush(&st, val2 / val1); break;   //@3
             }
-        } else if (ch >= '0' && ch <= '9') {
-            is_num = 1;
-            val = val * 10 + ch - '0';     // build the number
-        } else if (ch == ' ' && is_num) {
-            ipush(&st, val);               // the number ended
-            val = 0;
-            is_num = 0;
+        } else if (ch >= '0' && ch <= '9') { //@4
+            is_num = 1;                      //@4
+            val = val * 10 + ch - '0';     // build the number   //@4
+        } else if (ch == ' ' && is_num) {    //@5
+            ipush(&st, val);               // the number ended   //@5
+            val = 0;                         //@5
+            is_num = 0;                      //@5
         }
     }
-    return ipop(&st);
+    return ipop(&st);                        //@6
 }
 ```
-@ Infix to postfix | infix_to_postfix/client.c | Operands go straight out. An operator first pops every stacked operator with precedence ≥ its own; ) pops back to (.
-- Course table: in the string `(` = 3, `* /` = 2, `+ -` = 1. On the stack `(` = 0, `* /` = 2, `+ -` = 1.
-- `(` has the highest string precedence, so it is always pushed, and the lowest stack precedence, so nothing pops past it.
-- `<=` pops equals too, which makes `+ - * /` **left associative**: `a - b + c` → `a b - c +`.
-- On `)`: pop to the output until `(` comes off; the brackets are never output.
-- At the end: pop everything left.
-- `a + b * c` → `a b c * +`; `(a + b) * c` → `a b + c *`.
+@ Infix to postfix | infix_to_postfix/client.c | Operands go straight out. An operator first pops every stacked operator with precedence ≥ its own; ) pops back to (. | in2post
+1. Make a stack of operators; read `ch = *s++` until `'\0'`.
+2. `)`: pop operators to the output until `(` comes off; the `(` is discarded, brackets never reach the output.
+3. `(` or an operator: while the stack isn't empty and `prec_in_str(ch) <= prec_in_stack(peek(&st))`, pop to the output.
+4. Then `push(&st, ch)`.
+5. Anything else is an operand: straight to the output, `*out++ = ch`.
+6. End of input: pop everything left to the output, then `*out = '\0'`.
+! Course table: in the string `(` = 3, `* /` = 2, `+ -` = 1. On the stack `(` = 0, `* /` = 2, `+ -` = 1.
+! `(` has the highest string precedence, so it is always pushed, and the lowest stack precedence, so nothing pops past it.
+! `<=` pops equals too: `+ - * /` are left associative, so `a - b + c` → `a b - c +`.
+! `a + b * c` → `a b c * +`; `(a + b) * c` → `a b + c *`. Operators are written with a space before them.
 ```c
 int prec_in_str(char ch) {
-    switch (ch) {
-    case '(': return 3;
-    case '*': case '/': return 2;
-    case '+': case '-': return 1;
+    switch (ch) {                            //@3
+    case '(': return 3;                      //@3
+    case '*': case '/': return 2;            //@3
+    case '+': case '-': return 1;            //@3
     }
     return 0;
 }
 int prec_in_stack(char ch) {
-    switch (ch) {
-    case '(': return 0;                    // nothing pops past (
-    case '*': case '/': return 2;
-    case '+': case '-': return 1;
+    switch (ch) {                            //@3
+    case '(': return 0;                    // nothing pops past (   //@3
+    case '*': case '/': return 2;            //@3
+    case '+': case '-': return 1;            //@3
     }
     return 0;
 }
 void infix_to_postfix(const char *s, char *out) {
     stack_t st;
-    init_stack(&st);
+    init_stack(&st);                         //@1
     char ch, ch1;
-    while ((ch = *s++) != '\0') {
-        if (ch == ')') {
-            while ((ch1 = pop(&st)) != '(') {   // pop back to (
-                *out++ = ' ';
-                *out++ = ch1;
+    while ((ch = *s++) != '\0') {            //@1
+        if (ch == ')') {                     //@2
+            while ((ch1 = pop(&st)) != '(') {   // pop back to (   //@2
+                *out++ = ' ';                //@2
+                *out++ = ch1;                //@2
             }
-        } else if (ch == '(' || ch == '+' || ch == '-' || ch == '*' || ch == '/') {
-            while (!is_empty(&st) && prec_in_str(ch) <= prec_in_stack(peek(&st))) {
-                *out++ = ' ';
-                *out++ = pop(&st);
+        } else if (ch == '(' || ch == '+' || ch == '-' || ch == '*' || ch == '/') {   //@3
+            while (!is_empty(&st) && prec_in_str(ch) <= prec_in_stack(peek(&st))) {   //@3
+                *out++ = ' ';                //@3
+                *out++ = pop(&st);           //@3
             }
-            push(&st, ch);
-        } else {
-            *out++ = ch;                   // operand: straight out
+            push(&st, ch);                   //@4
+        } else {                             //@5
+            *out++ = ch;                   // operand: straight out   //@5
         }
     }
-    while (!is_empty(&st)) {               // flush what is left
-        *out++ = ' ';
-        *out++ = pop(&st);
+    while (!is_empty(&st)) {               // flush what is left   //@6
+        *out++ = ' ';                        //@6
+        *out++ = pop(&st);                   //@6
     }
-    *out = '\0';
-    deinit_stack(&st);
+    *out = '\0';                             //@6
+    deinit_stack(&st);                       //@6
 }
 ```
 ```hide
@@ -513,9 +559,10 @@ int main(void){ char o[200]; printf("%d%d%d%d ",is_well_formed_simple("(())()"),
  printf("%d %d ",evaluate_postfix("2 3 4 * + "),evaluate_postfix("10 2 - 3 / "));
  infix_to_postfix("a-b+c",o); printf("[%s] ",o); infix_to_postfix("(a+b)*c",o); printf("[%s] ",o); infix_to_postfix("a+b*c",o); printf("[%s]\n",o); return 0; }
 ```
+~ stackapp | Stack applications walkthrough | Bracket matching, postfix evaluation and infix-to-postfix on your own expression: the input pointer, the stack and the output, step by step.
 
-### Polynomial as a linked list · term.h, term.c, poly.h, poly.c
-@ The term component | term.h, term.c | A term is (coeff, expo); the list code only talks to it through set_term, compare_exponents and val.
+### Polynomial as a linked list · term.h, term.c, poly.h, poly.c (experiential learning)
+@ The term component | term.h, term.c | A term is (coeff, expo); the list code only talks to it through set_term, compare_exponents and val. | poly-term
 - Same idea as the job in a priority queue: the list holds a component, the component has its own functions.
 - `compare_exponents(l, r)` returns `l.expo − r.expo`: positive means l has the higher power.
 - `val(term, x)` computes coeff · x^(expo) with a loop of multiplications.
@@ -542,10 +589,14 @@ int val(term_t *p, int x) {
     return p->coeff * res;
 }
 ```
-@ Construct: insert in descending exponent | poly.c | The ordered-list insert, but the loop moves on while the existing term's exponent is larger.
-- Only the loop condition changes from the int list: `compare_exponents(&cur->term, &temp->term) > 0`.
-- Inserting 5x², 4x⁶, 3, 2x⁴, 1x⁸ gives 1x⁸ → 4x⁶ → 2x⁴ → 5x² → 3x⁰.
-- Equal exponents are not combined; the new term goes before the old one.
+@ Construct: insert in descending exponent | poly.c | The ordered-list insert, but the loop moves on while the existing term's exponent is larger. | poly-ins
+1. Make `temp` holding the term (`set_term(&temp->term, coeff, expo)`), `temp->next = NULL`.
+2. Empty polynomial: `p->head = temp`, done.
+3. `prev = NULL`, `cur = p->head`; while `cur` exists and `compare_exponents(&cur->term, &temp->term) > 0` (cur has the higher power): `prev = cur`, `cur = cur->next`.
+4. `prev == NULL` → new highest power: `p->head = temp`; else `prev->next = temp`.
+5. `temp->next = cur`.
+! Only the loop condition differs from the int list.
+! Inserting 5x², 4x⁶, 3, 2x⁴, 1x⁸ gives 1x⁸ → 4x⁶ → 2x⁴ → 5x² → 3x⁰. Equal exponents are not combined.
 ```c
 typedef struct node {
     term_t term;
@@ -558,44 +609,49 @@ typedef struct poly {
 void init_poly(poly_t *p) { p->head = NULL; }
 
 void insert(poly_t *p, int coeff, int expo) {
-    node_t *temp = malloc(sizeof(node_t));
-    set_term(&temp->term, coeff, expo);
-    temp->next = NULL;
-    if (p->head == NULL) {                 // empty polynomial
-        p->head = temp;
-        return;
+    node_t *temp = malloc(sizeof(node_t));   //@1
+    set_term(&temp->term, coeff, expo);      //@1
+    temp->next = NULL;                       //@1
+    if (p->head == NULL) {                 // empty polynomial   //@2
+        p->head = temp;                      //@2
+        return;                              //@2
     }
-    node_t *prev = NULL;
-    node_t *cur = p->head;
-    while (cur != NULL && compare_exponents(&cur->term, &temp->term) > 0) {
-        prev = cur;
-        cur = cur->next;
+    node_t *prev = NULL;                     //@3
+    node_t *cur = p->head;                   //@3
+    while (cur != NULL && compare_exponents(&cur->term, &temp->term) > 0) {   //@3
+        prev = cur;                          //@3
+        cur = cur->next;                     //@3
     }
-    if (prev == NULL)
-        p->head = temp;                    // highest power so far
-    else
-        prev->next = temp;
-    temp->next = cur;
+    if (prev == NULL)                        //@4
+        p->head = temp;                    // highest power so far   //@4
+    else                                     //@4
+        prev->next = temp;                   //@4
+    temp->next = cur;                        //@5
 }
 void disp(poly_t *p) {
     for (node_t *cur = p->head; cur != NULL; cur = cur->next)
         disp_term(&cur->term);
 }
 ```
-@ Evaluate at x | poly.c | Walk the list and add up val(term, x).
-- With the sample polynomial and x = 1 the answer is the sum of the coefficients, 15.
+@ Evaluate at x | poly.c | Walk the list and add up val(term, x). | poly-eval
+1. `res = 0`, `cur = p->head`.
+2. For each term: `res += val(&cur->term, x)` (coeff · x^expo), then `cur = cur->next`.
+3. Return `res`.
+! With x = 1 the answer is the sum of the coefficients.
 ```c
 int eval(poly_t *p, int x) {
-    int res = 0;
-    for (node_t *cur = p->head; cur != NULL; cur = cur->next)
-        res += val(&cur->term, x);
-    return res;
+    int res = 0;                             //@1
+    for (node_t *cur = p->head; cur != NULL; cur = cur->next)   //@2
+        res += val(&cur->term, x);           //@2
+    return res;                              //@3
 }
 ```
-@ Copy | poly.c | Walk the source; append each new node after cur_new, which tracks the tail of the copy.
-- The first node is a special case because it sets `head` of the new polynomial.
-- After that, `cur_new->next = temp; cur_new = temp;` appends in a few steps, so the order is kept.
-- `create_node` is a helper that mallocs and sets one term.
+@ Copy | poly.c | Walk the source; append each new node after cur_new, which tracks the tail of the copy. | poly-copy
+1. `cur = p->head` walks the source; `cur_new = NULL` will track the tail of the copy.
+2. First node is special: `cur_new = p_new->head = create_node(...)`, then `cur = cur->next`.
+3. For every other source term: `temp = create_node(...)`,
+4. append it: `cur_new->next = temp`, `cur_new = temp`, then `cur = cur->next`.
+! Appending at a tracked tail keeps the order in a few steps per node.
 ```c
 node_t *create_node(int coeff, int expo) {
     node_t *temp = malloc(sizeof(node_t));
@@ -604,38 +660,40 @@ node_t *create_node(int coeff, int expo) {
     return temp;
 }
 void copy_poly(poly_t *p_new, poly_t *p) {     // destination, source
-    node_t *cur = p->head;
-    node_t *cur_new = NULL;
-    if (cur != NULL) {                         // first node sets head
-        cur_new = p_new->head = create_node(cur->term.coeff, cur->term.expo);
-        cur = cur->next;
+    node_t *cur = p->head;                       //@1
+    node_t *cur_new = NULL;                      //@1
+    if (cur != NULL) {                         // first node sets head   //@2
+        cur_new = p_new->head = create_node(cur->term.coeff, cur->term.expo);   //@2
+        cur = cur->next;                         //@2
     }
-    while (cur != NULL) {
-        node_t *temp = create_node(cur->term.coeff, cur->term.expo);
-        cur_new->next = temp;                  // append at the tail
-        cur_new = temp;
-        cur = cur->next;
+    while (cur != NULL) {                        //@3
+        node_t *temp = create_node(cur->term.coeff, cur->term.expo);   //@3
+        cur_new->next = temp;                  // append at the tail   //@4
+        cur_new = temp;                          //@4
+        cur = cur->next;                         //@4
     }
 }
 ```
-@ Differentiate | poly.c | Copy, but each new term is (coeff · expo) x^(expo − 1).
-- Same shape as `copy_poly`; only the two arguments to `create_node` change.
-- The course code also copies the constant term, giving 0x^(−1). Skip terms with `expo == 0` if asked to tidy it.
+@ Differentiate | poly.c | Copy, but each new term is (coeff · expo) x^(expo − 1). | poly-diff
+1. Same walk as `copy_poly`: `cur` on the source, `cur_new` the tail of the result.
+2. First term sets the head: `create_node(coeff * expo, expo - 1)`.
+3. Every other term: make the differentiated node and append it at `cur_new`.
+! The course code also copies the constant term, giving 0x^(−1). Skip terms with `expo == 0` if asked to tidy it.
 ```c
 void diff_poly(poly_t *p_new, poly_t *p) {
-    node_t *cur = p->head;
-    node_t *cur_new = NULL;
-    if (cur != NULL) {
-        cur_new = p_new->head = create_node(cur->term.coeff * cur->term.expo,
-                                            cur->term.expo - 1);
-        cur = cur->next;
+    node_t *cur = p->head;                       //@1
+    node_t *cur_new = NULL;                      //@1
+    if (cur != NULL) {                           //@2
+        cur_new = p_new->head = create_node(cur->term.coeff * cur->term.expo,   //@2
+                                            cur->term.expo - 1);   //@2
+        cur = cur->next;                         //@2
     }
-    while (cur != NULL) {
-        node_t *temp = create_node(cur->term.coeff * cur->term.expo,
-                                   cur->term.expo - 1);
-        cur_new->next = temp;
-        cur_new = temp;
-        cur = cur->next;
+    while (cur != NULL) {                        //@3
+        node_t *temp = create_node(cur->term.coeff * cur->term.expo,   //@3
+                                   cur->term.expo - 1);   //@3
+        cur_new->next = temp;                    //@3
+        cur_new = temp;                          //@3
+        cur = cur->next;                         //@3
     }
 }
 ```
@@ -643,12 +701,24 @@ void diff_poly(poly_t *p_new, poly_t *p) {
 int main(void){ int c[]={5,4,3,2,1},e[]={2,6,0,4,8}; poly_t a,b,d; init_poly(&a); init_poly(&b); init_poly(&d);
  for(int i=0;i<5;i++) insert(&a,c[i],e[i]); disp(&a); printf("eval1=%d eval2=%d\n",eval(&a,1),eval(&a,2)); copy_poly(&b,&a); disp(&b); diff_poly(&d,&a); disp(&d); return 0; }
 ```
+~ poly | Polynomial walkthrough | Build a polynomial term by term, evaluate it at x, copy it and differentiate it.
+
+### Skiplist · notes (searching only; implementing a skiplist is not in the syllabus)
+@ Search a skiplist | notes, algorithm only | Start at the top level; move right while the next key is not past the target, otherwise drop a level; level 0 has every key. | skip
+1. Start at the first node of the **highest** level.
+2. Look at the next node on this level: if its key ≤ target, move right to it.
+3. If the next key is greater than the target (or there is none), **drop down** one level at the same node.
+4. Repeat until level 0; there, the node reached either holds the target (found) or doesn't (absent).
+! A skiplist is a sorted linked list with extra levels of forward pointers ("express lanes"); higher levels skip many nodes.
+! Search for 90 in the notes' example: 10 → 40 → 70 on level 2, drop at 70 (next is 100), then 70 → 80 → 90 on level 0.
+! Expected search cost ∝ log n, like a balanced search tree, which it can replace.
+~ skip | Skiplist search walkthrough | Express lanes: move right while you can, drop a level when the next key is too big.
 
 === u2-code | Codes & algorithms | every Unit 2 file | Codes & algorithms
-> Every operation in the Unit 2 course code, in your naming. Open a card for how it works, then read the code below it. Each group was compiled and run.
+> Every operation in the Unit 2 course code, in your naming, as numbered steps tied to the lines that do them. Each group was compiled and run; each ends with a walkthrough on an example you can edit.
 
 ### Circular linked list · clist.h, clist.c
-@ Structure and node creation | clist.h, clist.c | Same node as a singly list; the last node's next points back to the first instead of NULL.
+@ Structure and node creation | clist.h, clist.c | Same node as a singly list; the last node's next points back to the first instead of NULL. | cll-init
 - The course keeps one pointer, `head`. An empty list is `head == NULL`; a single node points to itself.
 - `create_node` exits if malloc fails: the course's way of handling the error.
 ```c
@@ -673,61 +743,78 @@ static node_t *create_node(int key) {
     return temp;
 }
 ```
-@ Insert after head | clist.c | First node points to itself. Later nodes go between head and head->next.
-- `temp->next = head->next` first, then `head->next = temp`; the same two-step order as any list insert.
-- `head` never moves, so inserting 10, 20, 30 displays 10 30 20.
-- Your Josephus version keeps `tail` instead: insert after tail, then `tail = temp`, which appends at the end and keeps the order.
+@ Insert after head | clist.c | First node points to itself. Later nodes go between head and head->next. | cll-ins
+1. `temp = create_node(key)`.
+2. Empty list: `temp->next = temp` (one node points to itself) and `p->head = temp`.
+3. Otherwise link it in after head: `temp->next = p->head->next` first,
+4. then `p->head->next = temp`.
+! `head` never moves, so inserting 10, 20, 30 displays 10 30 20.
+! To append at the end instead, keep a `tail`: insert after tail, then `tail = temp`.
 ```c
 void insert(clist_t *p, int key) {
-    node_t *temp = create_node(key);
-    if (p->head == NULL) {
-        temp->next = temp;                 // one node: points to itself
-        p->head = temp;
+    node_t *temp = create_node(key);         //@1
+    if (p->head == NULL) {                   //@2
+        temp->next = temp;                 // one node: points to itself   //@2
+        p->head = temp;                      //@2
     } else {
-        temp->next = p->head->next;
-        p->head->next = temp;
+        temp->next = p->head->next;          //@3
+        p->head->next = temp;                //@4
     }
 }
 ```
-@ Display with do-while | clist.c | Start at head and stop when you come back to it; check empty first.
-- `while (temp != head)` would never run, because `temp` starts at `head`. The bottom-tested `do … while` runs once before testing.
-- The empty check must come before the loop, or `temp->key` dereferences NULL.
+@ Display with do-while | clist.c | Start at head and stop when you come back to it; check empty first. | cll-disp
+1. If `p->head == NULL`: print "List is empty" and return.
+2. `temp = start = p->head`.
+3. `do` print `temp->key`, `temp = temp->next` `while (temp != start)`.
+! `while (temp != head)` would never run, because `temp` starts at `head`: the bottom-tested `do … while` runs once before testing.
 ```c
 void disp_list(clist_t *p) {
-    node_t *start = p->head;
-    if (start == NULL) {
-        printf("List is empty\n");
-        return;
+    node_t *start = p->head;                 //@1
+    if (start == NULL) {                     //@1
+        printf("List is empty\n");           //@1
+        return;                              //@1
     }
-    node_t *temp = start;
-    do {
-        printf("%d ", temp->key);
-        temp = temp->next;
-    } while (temp != start);
+    node_t *temp = start;                    //@2
+    do {                                     //@3
+        printf("%d ", temp->key);            //@3
+        temp = temp->next;                   //@3
+    } while (temp != start);                 //@3
     printf("\n");
 }
 ```
-@ Free the circle | clist.h | Declared in the header but not written in the course file: break the circle, then free like a normal list.
-- Set `head->next = NULL` after saving the first node; now the list ends, and the usual free loop works.
+@ Free the circle | clist.h | Declared in the header but not written in the course file: break the circle, then free like a normal list. | cll-free
+1. Empty: nothing to do.
+2. `cur = p->head->next`, then **break the circle**: `p->head->next = NULL`.
+3. Now it is an ordinary list: save `temp = cur->next`, `free(cur)`, `cur = temp` until NULL.
+4. `p->head = NULL`.
 ```c
 void free_clist(clist_t *p) {
-    if (p->head == NULL) return;
-    node_t *cur = p->head->next;
-    p->head->next = NULL;                  // break the circle
-    while (cur != NULL) {
-        node_t *temp = cur->next;
-        free(cur);
-        cur = temp;
+    if (p->head == NULL) return;             //@1
+    node_t *cur = p->head->next;             //@2
+    p->head->next = NULL;                  // break the circle   //@2
+    while (cur != NULL) {                    //@3
+        node_t *temp = cur->next;            //@3
+        free(cur);                           //@3
+        cur = temp;                          //@3
     }
-    p->head = NULL;
+    p->head = NULL;                          //@4
 }
 ```
+@ Josephus problem | notes, algorithm only | n people in a circle; count k from the start, remove the k-th, keep counting from the next; the last one left survives. | josephus
+1. Number the n people 1 … n and place them in a circle (a circular list: each node's next is the next person).
+2. From the designated start, count k people: skip k − 1 of them.
+3. The k-th person is eliminated (unlink that node, the count restarts from the next person).
+4. Repeat counting and eliminating until a single person is left.
+5. That person's original number is the answer.
+! Notes example: n = 7, k = 3 → eliminated 3, 6, 2, 7, 5, 1; **4** survives.
+! On a circular list, keep a pointer to the node **before** the one counted, so the k-th can be unlinked in a few steps.
 ```test
 int main(void){ clist_t c; init_clist(&c); disp_list(&c); insert(&c,10); insert(&c,20); insert(&c,30); disp_list(&c); free_clist(&c); return 0; }
 ```
+~ cll | Circular list walkthrough | Insert after head, the do-while display, freeing the circle, and Josephus on a circle you choose.
 
 ### Doubly linked list · dll.h, dll.c
-@ Structure, init and create_node | dll.h | Each node has prev and next; the list keeps both head and tail.
+@ Structure, init and create_node | dll.h | Each node has prev and next; the list keeps both head and tail. | dll-init
 - Empty: `head == tail == NULL`. One node: `head == tail`, and both its links are NULL.
 - Every insert or delete must keep **four** things right: the neighbours' links and possibly head or tail.
 ```c
@@ -751,138 +838,155 @@ static node_t *create_node(int key) {
     return temp;
 }
 ```
-@ Insert at the beginning | dll.c | New node's next is the old head; the old head's prev points back, or tail is set if the list was empty.
-- `temp->next = head; temp->prev = NULL;`
-- Empty list: `tail = temp`. Otherwise `head->prev = temp`.
-- Finally `head = temp`.
+@ Insert at the beginning | dll.c | New node's next is the old head; the old head's prev points back, or tail is set if the list was empty. | dll-ib
+1. `temp = create_node(key)`; `temp->next = p->head`, `temp->prev = NULL`.
+2. Empty list: `p->tail = temp`. Otherwise `p->head->prev = temp`.
+3. `p->head = temp`.
 ```c
 void insert_begin(dll_t *p, int key) {
-    node_t *temp = create_node(key);
-    temp->next = p->head;
-    temp->prev = NULL;
-    if (p->head == NULL)
-        p->tail = temp;                    // empty: also the last node
-    else
-        p->head->prev = temp;
-    p->head = temp;
+    node_t *temp = create_node(key);         //@1
+    temp->next = p->head;                    //@1
+    temp->prev = NULL;                       //@1
+    if (p->head == NULL)                     //@2
+        p->tail = temp;                    // empty: also the last node   //@2
+    else                                     //@2
+        p->head->prev = temp;                //@2
+    p->head = temp;                          //@3
 }
 ```
-@ Insert at the end | dll.c | Mirror image of insert_begin, using tail and prev.
-- `temp->prev = tail; temp->next = NULL;`
-- Empty list: `head = temp`. Otherwise `tail->next = temp`. Then `tail = temp`.
+@ Insert at the end | dll.c | Mirror image of insert_begin, using tail and prev. | dll-ie
+1. `temp = create_node(key)`; `temp->next = NULL`, `temp->prev = p->tail`.
+2. Empty list: `p->head = temp`. Otherwise `p->tail->next = temp`.
+3. `p->tail = temp`.
 ```c
 void insert_end(dll_t *p, int key) {
-    node_t *temp = create_node(key);
-    temp->next = NULL;
-    temp->prev = p->tail;
-    if (p->tail == NULL)
-        p->head = temp;
-    else
-        p->tail->next = temp;
-    p->tail = temp;
+    node_t *temp = create_node(key);         //@1
+    temp->next = NULL;                       //@1
+    temp->prev = p->tail;                    //@1
+    if (p->tail == NULL)                     //@2
+        p->head = temp;                      //@2
+    else                                     //@2
+        p->tail->next = temp;                //@2
+    p->tail = temp;                          //@3
 }
 ```
-@ Insert key2 after key1 | dll.c | Find key1, then splice the new node between it and its next; if it was the last node, tail moves.
-- Search with `while (cur != NULL && cur->key != key1)`; not found means print and return.
-- Set the new node's two links first: `temp->next = cur->next; temp->prev = cur;`.
-- If `cur->next` is NULL, `tail = temp`; otherwise `cur->next->prev = temp`.
-- Last, `cur->next = temp`. Doing this earlier would lose `cur->next`.
+@ Insert key2 after key1 | dll.c | Find key1, then splice the new node between it and its next; if it was the last node, tail moves. | dll-ia
+1. `cur = p->head`; while `cur != NULL` and `cur->key != key1`: `cur = cur->next`.
+2. Not found (`cur == NULL`): print and return.
+3. `temp = create_node(key2)`; set its own links first: `temp->next = cur->next`, `temp->prev = cur`.
+4. If `cur->next == NULL` (cur was last): `p->tail = temp`. Otherwise `cur->next->prev = temp`.
+5. Last: `cur->next = temp`. Doing it earlier would lose `cur->next`.
 ```c
 void insert_after(dll_t *p, int key1, int key2) {
-    node_t *cur = p->head;
-    while (cur != NULL && cur->key != key1)
-        cur = cur->next;
-    if (cur == NULL) {
-        printf("Key not found\n");
-        return;
+    node_t *cur = p->head;                   //@1
+    while (cur != NULL && cur->key != key1)  //@1
+        cur = cur->next;                     //@1
+    if (cur == NULL) {                       //@2
+        printf("Key not found\n");           //@2
+        return;                              //@2
     }
-    node_t *temp = create_node(key2);
-    temp->next = cur->next;
-    temp->prev = cur;
-    if (cur->next == NULL)
-        p->tail = temp;                    // inserted after the last node
-    else
-        cur->next->prev = temp;
-    cur->next = temp;                      // must be last
+    node_t *temp = create_node(key2);        //@3
+    temp->next = cur->next;                  //@3
+    temp->prev = cur;                        //@3
+    if (cur->next == NULL)                   //@4
+        p->tail = temp;                    // inserted after the last node   //@4
+    else                                     //@4
+        cur->next->prev = temp;              //@4
+    cur->next = temp;                      // must be last   //@5
 }
 ```
-@ Delete from the beginning or the end | dll.c | Move head (or tail) one step, then clear the new end's link, or empty both pointers if that was the only node.
-- Begin: `head = temp->next`. If that's NULL the list is now empty, so `tail = NULL`; else `head->prev = NULL`.
-- End: `tail = temp->prev`. If NULL, `head = NULL`; else `tail->next = NULL`.
-- Check for an empty list first.
+@ Delete from the beginning | dll.c | Move head one step, then clear the new first node's prev, or empty tail too if that was the only node. | dll-db
+1. `temp = p->head`; empty list: print and return.
+2. `p->head = temp->next`.
+3. If the new head is NULL the list is now empty: `p->tail = NULL`. Otherwise `p->head->prev = NULL`.
+4. `free(temp)`.
 ```c
 void delete_begin(dll_t *p) {
-    node_t *temp = p->head;
-    if (temp == NULL) { printf("List is empty\n"); return; }
-    p->head = temp->next;
-    if (p->head == NULL)
-        p->tail = NULL;                    // removed the only node
-    else
-        p->head->prev = NULL;
-    free(temp);
-}
-void delete_end(dll_t *p) {
-    node_t *temp = p->tail;
-    if (temp == NULL) { printf("List is empty\n"); return; }
-    p->tail = temp->prev;
-    if (p->tail == NULL)
-        p->head = NULL;
-    else
-        p->tail->next = NULL;
-    free(temp);
+    node_t *temp = p->head;                  //@1
+    if (temp == NULL) { printf("List is empty\n"); return; }   //@1
+    p->head = temp->next;                    //@2
+    if (p->head == NULL)                     //@3
+        p->tail = NULL;                    // removed the only node   //@3
+    else                                     //@3
+        p->head->prev = NULL;                //@3
+    free(temp);                              //@4
 }
 ```
-@ Delete a given value | dll.c | Find the node, then bypass it from both sides; a missing neighbour means head or tail moves instead.
-- Left side: if `prev` exists, `prev->next = temp->next`; else `head = temp->next`.
-- Right side: if `next` exists, `next->prev = temp->prev`; else `tail = temp->prev`.
-- These two independent tests cover first, last, middle and only node.
+@ Delete from the end | dll.c | Move tail one step back, then clear the new last node's next, or empty head too if that was the only node. | dll-de
+1. `temp = p->tail`; empty list: print and return.
+2. `p->tail = temp->prev`.
+3. If the new tail is NULL: `p->head = NULL`. Otherwise `p->tail->next = NULL`.
+4. `free(temp)`.
+! With `prev` this is a few steps; a singly list must walk to the second-last node.
+```c
+void delete_end(dll_t *p) {
+    node_t *temp = p->tail;                  //@1
+    if (temp == NULL) { printf("List is empty\n"); return; }   //@1
+    p->tail = temp->prev;                    //@2
+    if (p->tail == NULL)                     //@3
+        p->head = NULL;                      //@3
+    else                                     //@3
+        p->tail->next = NULL;                //@3
+    free(temp);                              //@4
+}
+```
+@ Delete a given value | dll.c | Find the node, then bypass it from both sides; a missing neighbour means head or tail moves instead. | dll-dv
+1. `temp = p->head`; walk while `temp != NULL` and `temp->key != key`. Not found: print and return.
+2. Left side: if `temp->prev` exists, `temp->prev->next = temp->next`; else `p->head = temp->next`.
+3. Right side: if `temp->next` exists, `temp->next->prev = temp->prev`; else `p->tail = temp->prev`.
+4. `free(temp)`.
+! The two independent tests cover first, last, middle and only node.
 ```c
 void delete_value(dll_t *p, int key) {
-    node_t *temp = p->head;
-    while (temp != NULL && temp->key != key)
-        temp = temp->next;
-    if (temp == NULL) { printf("Value not found\n"); return; }
-    if (temp->prev != NULL)
-        temp->prev->next = temp->next;
-    else
-        p->head = temp->next;              // was the first node
-    if (temp->next != NULL)
-        temp->next->prev = temp->prev;
-    else
-        p->tail = temp->prev;              // was the last node
-    free(temp);
+    node_t *temp = p->head;                  //@1
+    while (temp != NULL && temp->key != key) //@1
+        temp = temp->next;                   //@1
+    if (temp == NULL) { printf("Value not found\n"); return; }   //@1
+    if (temp->prev != NULL)                  //@2
+        temp->prev->next = temp->next;       //@2
+    else                                     //@2
+        p->head = temp->next;              // was the first node   //@2
+    if (temp->next != NULL)                  //@3
+        temp->next->prev = temp->prev;       //@3
+    else                                     //@3
+        p->tail = temp->prev;              // was the last node   //@3
+    free(temp);                              //@4
 }
 ```
-@ Display both ways and deinit | dll.c | Forward walks next from head; backward walks prev from tail. Deinit frees forward and nulls both ends.
-- Backward display is the payoff of `prev`: ∝ n with no stack or recursion.
+@ Display both ways and deinit | dll.c | Forward walks next from head; backward walks prev from tail. Deinit frees forward and nulls both ends. | dll-disp
+1. **Forward**: `temp` from `p->head`, print, `temp = temp->next` until NULL.
+2. **Backward**: `temp` from `p->tail`, print, `temp = temp->prev` until NULL.
+3. **Deinit**: walk forward, saving `cur->next` before each free; then `head = tail = NULL`.
+! Backward display is the payoff of `prev`: ∝ n with no stack or recursion.
 ```c
 void disp_forward(dll_t *p) {
-    for (node_t *temp = p->head; temp != NULL; temp = temp->next)
-        printf("%d ", temp->key);
+    for (node_t *temp = p->head; temp != NULL; temp = temp->next)   //@1
+        printf("%d ", temp->key);            //@1
     printf("\n");
 }
 void disp_backward(dll_t *p) {
-    for (node_t *temp = p->tail; temp != NULL; temp = temp->prev)
-        printf("%d ", temp->key);
+    for (node_t *temp = p->tail; temp != NULL; temp = temp->prev)   //@2
+        printf("%d ", temp->key);            //@2
     printf("\n");
 }
 void deinit_dll(dll_t *p) {
-    node_t *cur = p->head;
-    while (cur != NULL) {
-        node_t *temp = cur;
-        cur = cur->next;
-        free(temp);
+    node_t *cur = p->head;                   //@3
+    while (cur != NULL) {                    //@3
+        node_t *temp = cur;                  //@3
+        cur = cur->next;                     //@3
+        free(temp);                          //@3
     }
-    p->head = p->tail = NULL;
+    p->head = p->tail = NULL;                //@3
 }
 ```
 ```test
 int main(void){ dll_t d; init_dll(&d); insert_end(&d,20); insert_begin(&d,10); insert_end(&d,40); insert_after(&d,20,30); insert_after(&d,40,50);
  disp_forward(&d); disp_backward(&d); delete_value(&d,30); delete_begin(&d); delete_end(&d); disp_forward(&d); delete_value(&d,20); delete_value(&d,40); disp_forward(&d); delete_end(&d); deinit_dll(&d); return 0; }
 ```
+~ dll | Doubly linked list walkthrough | Every insert and delete on a list you choose, with both arrows of every node drawn.
 
 ### Queue on a linked list · Queue Using List/queue.c
-@ Structure and init | queue.h | front is where nodes leave, rear where they join; links run front → rear.
+@ Structure and init | queue.h | front is where nodes leave, rear where they join; links run front → rear. | ql-init
 - Empty: both NULL. The test used is `front == NULL`.
 - Removing at the front of a singly list is cheap; removing at the rear is not, which is why the links point this way.
 ```c
@@ -904,51 +1008,56 @@ int is_full(queue_t *p) {                  // full only if malloc fails
     return 0;
 }
 ```
-@ Enqueue | queue.c | Append after rear; if the queue was empty, the new node is the front as well.
-- `temp->next = NULL` because it will be the last node.
-- Empty (`rear == NULL`): `front = temp`. Otherwise `rear->next = temp`.
-- Always `rear = temp` last.
+@ Enqueue | queue.c | Append after rear; if the queue was empty, the new node is the front as well. | ql-enq
+1. If `is_full`: print and stop.
+2. Make `temp` with `key`; `temp->next = NULL` because it will be the last node.
+3. Empty (`p->rear == NULL`): `p->front = temp`. Otherwise `p->rear->next = temp`.
+4. Always `p->rear = temp` last.
 ```c
 void enqueue(queue_t *p, int key) {
-    if (is_full(p)) { printf("queue full; cannot push\n"); return; }
-    node_t *temp = malloc(sizeof(node_t));
-    temp->key = key;
-    temp->next = NULL;
-    if (p->rear == NULL)
-        p->front = temp;                   // empty: new node is front too
-    else
-        p->rear->next = temp;
-    p->rear = temp;
+    if (is_full(p)) { printf("queue full; cannot push\n"); return; }   //@1
+    node_t *temp = malloc(sizeof(node_t));   //@2
+    temp->key = key;                         //@2
+    temp->next = NULL;                       //@2
+    if (p->rear == NULL)                     //@3
+        p->front = temp;                   // empty: new node is front too   //@3
+    else                                     //@3
+        p->rear->next = temp;                //@3
+    p->rear = temp;                          //@4
 }
 ```
-@ Dequeue and deinit | queue.c | Take the front node, move front on; if the queue became empty, rear must become NULL too.
-- Forgetting `rear = NULL` leaves rear pointing at freed memory, and the next enqueue writes into it.
-- `deinit_queue` dequeues until empty.
+@ Dequeue and deinit | queue.c | Take the front node, move front on; if the queue became empty, rear must become NULL too. | ql-deq
+1. If `is_empty`: print and return 0.
+2. `temp = p->front`, copy `key = temp->key`.
+3. `p->front = temp->next`.
+4. If `p->front` is now NULL: `p->rear = NULL` too.
+5. `free(temp)`, return `key`. (`deinit_queue` dequeues until empty.)
+! Forgetting `rear = NULL` leaves rear pointing at freed memory, and the next enqueue writes into it.
 ```c
 int dequeue(queue_t *p) {
-    if (is_empty(p)) { printf("queue empty; cannot pop\n"); return 0; }
-    node_t *temp = p->front;
-    int key = temp->key;
-    p->front = temp->next;
-    if (p->front == NULL)
-        p->rear = NULL;                    // removed the only node
-    free(temp);
-    return key;
+    if (is_empty(p)) { printf("queue empty; cannot pop\n"); return 0; }   //@1
+    node_t *temp = p->front;                 //@2
+    int key = temp->key;                     //@2
+    p->front = temp->next;                   //@3
+    if (p->front == NULL)                    //@4
+        p->rear = NULL;                    // removed the only node   //@4
+    free(temp);                              //@5
+    return key;                              //@5
 }
 void deinit_queue(queue_t *p) {
-    while (!is_empty(p))
-        dequeue(p);
+    while (!is_empty(p))                     //@5
+        dequeue(p);                          //@5
     p->front = p->rear = NULL;
 }
 ```
 ```test
 int main(void){ queue_t q; init_queue(&q); for(int i=1;i<=4;i++) enqueue(&q,i*10); printf("%d ",dequeue(&q)); printf("%d ",dequeue(&q)); enqueue(&q,50); while(!is_empty(&q)) printf("%d ",dequeue(&q)); dequeue(&q); deinit_queue(&q); return 0; }
 ```
+~ ql | Linked queue walkthrough | Enqueue at rear, dequeue at front; watch rear reset when the last node leaves.
 
 ### Queue on a circular array · Queue Circular List Using Array/queue.c
-@ Structure and the one-slot rule | queue.h | front sits one slot behind the first element and rear on the last; front == rear means empty, so one slot is always wasted.
-- Indices wrap with `% MAXSIZE`, so the array is used as a circle.
-- Both start at 0 (any index works).
+@ Structure and the one-slot rule | queue.h | front sits one slot behind the first element and rear on the last; front == rear means empty, so one slot is always wasted. | cq-init
+- Indices wrap with `% MAXSIZE`, so the array is used as a circle. Both start at 0 (any index works).
 - The course uses one test, `front == rear`, for both: **empty** when checked before moving front, **full** when checked after moving rear.
 - Capacity is `MAXSIZE − 1`: with MAXSIZE 5, the fifth enqueue fails.
 ```c
@@ -964,38 +1073,44 @@ void deinit_queue(queue_t *p) { p->front = p->rear = 0; }
 int is_empty(queue_t *p)      { return p->front == p->rear; }   // call before moving front
 int is_full(queue_t *p)       { return p->front == p->rear; }   // call after moving rear
 ```
-@ Enqueue (enque) | queue.c | Advance rear with wrap-around; if it lands on front the queue was full, so step rear back and refuse.
-- `rear = (rear + 1) % MAXSIZE`, then test full.
-- Undo: `rear = (rear − 1 + MAXSIZE) % MAXSIZE`. The `+ MAXSIZE` keeps the result non-negative.
+@ Enqueue (enque) | queue.c | Advance rear with wrap-around; if it lands on front the queue was full, so step rear back and refuse. | cq-enq
+1. Move first: `p->rear = (p->rear + 1) % MAXSIZE`.
+2. Not full (rear didn't land on front): store `p->key[p->rear] = key`.
+3. Full (`front == rear`): undo with `p->rear = (p->rear - 1 + MAXSIZE) % MAXSIZE` and refuse.
+! The `+ MAXSIZE` keeps the undo non-negative when rear was 0.
 ```c
 void enque(queue_t *p, int key) {
-    p->rear = (p->rear + 1) % MAXSIZE;
-    if (!is_full(p)) {
-        p->key[p->rear] = key;
-    } else {
-        p->rear = (p->rear - 1 + MAXSIZE) % MAXSIZE;   // undo the move
-        printf("queue full; cannot push\n");
+    p->rear = (p->rear + 1) % MAXSIZE;       //@1
+    if (!is_full(p)) {                       //@2
+        p->key[p->rear] = key;               //@2
+    } else {                                 //@3
+        p->rear = (p->rear - 1 + MAXSIZE) % MAXSIZE;   // undo the move   //@3
+        printf("queue full; cannot push\n"); //@3
     }
 }
 ```
-@ Dequeue (deque) | queue.c | If not empty, advance front with wrap-around and return the element now under it.
-- Because front is one behind the first element, moving it first lands exactly on that element.
+@ Dequeue (deque) | queue.c | If not empty, advance front with wrap-around and return the element now under it. | cq-deq
+1. If `is_empty` (`front == rear`): print and return 0.
+2. `p->front = (p->front + 1) % MAXSIZE`.
+3. Return `p->key[p->front]`.
+! front is one behind the first element, so moving it first lands exactly on that element.
 ```c
 int deque(queue_t *p) {
-    if (is_empty(p)) {
-        printf("queue empty; cannot pop\n");
-        return 0;
+    if (is_empty(p)) {                       //@1
+        printf("queue empty; cannot pop\n"); //@1
+        return 0;                            //@1
     }
-    p->front = (p->front + 1) % MAXSIZE;
-    return p->key[p->front];
+    p->front = (p->front + 1) % MAXSIZE;     //@2
+    return p->key[p->front];                 //@3
 }
 ```
 ```test
 int main(void){ queue_t q; init_queue(&q); for(int i=1;i<=5;i++) enque(&q,i); printf("%d %d ",deque(&q),deque(&q)); enque(&q,6); enque(&q,7); while(!is_empty(&q)) printf("%d ",deque(&q)); printf("\n"); return 0; }
 ```
+~ cq | Circular array queue walkthrough | A sequence of enque and deque calls on key[0..MAXSIZE−1]: front and rear chase each other round the circle.
 
 ### Priority queue · job.h, job.c and four containers
-@ The job component | job.h, job.c | A job is (job_no, priority); the queue only reads it through get_priority.
+@ The job component | job.h, job.c | A job is (job_no, priority); the queue only reads it through get_priority. | pq-job
 - Higher number = higher priority. Equal priorities must leave in arrival order (FIFO).
 - The same `job.c` is shared by all four implementations; only `queue.c` changes.
 ```c
@@ -1013,11 +1128,15 @@ void disp_job(job_t *p) {
 }
 int get_priority(job_t *p) { return p->priority; }
 ```
-@ Unordered linked list | Unordered Link List/queue.c | Enqueue appends at rear like a normal queue. Dequeue scans the whole list for the highest priority and unlinks it.
-- Enqueue: a few steps. Dequeue: ∝ n.
-- The scan keeps `max_prev` (the node before the best) so it can unlink.
-- Strict `>` keeps the **first** of equal priorities, which preserves FIFO.
-- Unlink cases: best is the front (`max_prev == NULL`), so front moves and rear may become NULL; best is the last node, so rear becomes `max_prev`.
+@ Unordered linked list | Unordered Link List/queue.c | Enqueue appends at rear like a normal queue. Dequeue scans the whole list for the highest priority and unlinks it. | pq-ul
+1. **Enqueue**: append at rear exactly like the linked queue (front too if it was empty).
+2. **Dequeue**: start `prev = NULL`, `cur = p->front`; best so far `max_cur = cur`, `max_prev = NULL`, `max_priority` = its priority.
+3. Walk every node: if its priority is **strictly** greater, remember it in `max_cur`, `max_prev`, `max_priority`; then `prev = cur`, `cur = cur->next`.
+4. Copy out `max_cur->job`.
+5. Unlink: best was the front (`max_prev == NULL`) → `front` moves on (and `rear = NULL` if now empty); else `max_prev->next = max_cur->next`, and if it was the last node `rear = max_prev`.
+6. `free(max_cur)`, return the job.
+! Enqueue: a few steps. Dequeue: ∝ n.
+! Strict `>` keeps the **first** of equal priorities, which preserves FIFO.
 ```c
 typedef struct pnode {
     job_t job;
@@ -1028,78 +1147,85 @@ typedef struct pqueue {
 } pqueue_t;
 
 void enque_unordered_list(pqueue_t *p, job_t *job) {
-    pnode_t *temp = malloc(sizeof(pnode_t));
-    temp->job = *job;
-    temp->next = NULL;
-    if (p->rear == NULL) p->front = temp;
-    else p->rear->next = temp;
-    p->rear = temp;
+    pnode_t *temp = malloc(sizeof(pnode_t)); //@1
+    temp->job = *job;                        //@1
+    temp->next = NULL;                       //@1
+    if (p->rear == NULL) p->front = temp;    //@1
+    else p->rear->next = temp;               //@1
+    p->rear = temp;                          //@1
 }
 job_t deque_unordered_list(pqueue_t *p) {   // assumes not empty
-    pnode_t *prev = NULL, *cur = p->front;
-    pnode_t *max_prev = NULL, *max_cur = cur;
-    int max_priority = get_priority(&cur->job);
-    while (cur != NULL) {
-        if (get_priority(&cur->job) > max_priority) {   // strict: keeps FIFO
-            max_priority = get_priority(&cur->job);
-            max_prev = prev;
-            max_cur = cur;
+    pnode_t *prev = NULL, *cur = p->front;   //@2
+    pnode_t *max_prev = NULL, *max_cur = cur;   //@2
+    int max_priority = get_priority(&cur->job);   //@2
+    while (cur != NULL) {                    //@3
+        if (get_priority(&cur->job) > max_priority) {   // strict: keeps FIFO   //@3
+            max_priority = get_priority(&cur->job);   //@3
+            max_prev = prev;                 //@3
+            max_cur = cur;                   //@3
         }
-        prev = cur;
-        cur = cur->next;
+        prev = cur;                          //@3
+        cur = cur->next;                     //@3
     }
-    job_t job = max_cur->job;
-    if (max_prev == NULL) {                 // best was the front
-        p->front = max_cur->next;
-        if (p->front == NULL) p->rear = NULL;
-    } else {
-        max_prev->next = max_cur->next;
-        if (max_cur->next == NULL)          // best was the last node
-            p->rear = max_prev;
+    job_t job = max_cur->job;                //@4
+    if (max_prev == NULL) {                 // best was the front   //@5
+        p->front = max_cur->next;            //@5
+        if (p->front == NULL) p->rear = NULL;   //@5
+    } else {                                 //@5
+        max_prev->next = max_cur->next;      //@5
+        if (max_cur->next == NULL)          // best was the last node   //@5
+            p->rear = max_prev;              //@5
     }
-    free(max_cur);
-    return job;
+    free(max_cur);                           //@6
+    return job;                              //@6
 }
 ```
-@ Ordered linked list | Ordered Link List/queue.c | Enqueue walks past every job with priority ≥ the new one and inserts there, so the front is always the highest. Dequeue takes the front.
-- `>=` in the walk puts a new job **after** existing equals, so equal priorities stay FIFO.
-- Enqueue ∝ n; dequeue is the plain linked-queue dequeue.
-- If the walk ran off the end (`cur == NULL`), the new node is the last, so `rear = temp`.
+@ Ordered linked list | Ordered Link List/queue.c | Enqueue walks past every job with priority ≥ the new one and inserts there, so the front is always the highest. Dequeue takes the front. | pq-ol
+1. **Enqueue**: make `temp`; empty queue → `front = rear = temp`, done.
+2. `prev = NULL`, `cur = p->front`; walk while `cur` exists and its priority is **≥** the new one.
+3. `prev == NULL` → new highest: `p->front = temp`. Else `prev->next = temp`, and if the walk ran off the end, `p->rear = temp`.
+4. `temp->next = cur`.
+5. **Dequeue**: the plain linked-queue dequeue: take `front`, move it on, `rear = NULL` if empty.
+! `>=` puts a new job **after** existing equals, so equal priorities stay FIFO.
+! Enqueue ∝ n; dequeue a few steps.
 ```c
 void enque_ordered_list(pqueue_t *p, job_t *job) {
-    pnode_t *temp = malloc(sizeof(pnode_t));
-    temp->job = *job;
-    if (p->rear == NULL) {                  // empty queue
-        p->front = p->rear = temp;
-        temp->next = NULL;
-        return;
+    pnode_t *temp = malloc(sizeof(pnode_t)); //@1
+    temp->job = *job;                        //@1
+    if (p->rear == NULL) {                  // empty queue   //@1
+        p->front = p->rear = temp;           //@1
+        temp->next = NULL;                   //@1
+        return;                              //@1
     }
-    pnode_t *prev = NULL, *cur = p->front;
-    while (cur != NULL && get_priority(&cur->job) >= get_priority(&temp->job)) {
-        prev = cur;
-        cur = cur->next;
+    pnode_t *prev = NULL, *cur = p->front;   //@2
+    while (cur != NULL && get_priority(&cur->job) >= get_priority(&temp->job)) {   //@2
+        prev = cur;                          //@2
+        cur = cur->next;                     //@2
     }
-    if (prev == NULL)
-        p->front = temp;                    // new highest priority
-    else {
-        prev->next = temp;
-        if (cur == NULL) p->rear = temp;    // new last node
+    if (prev == NULL)                        //@3
+        p->front = temp;                    // new highest priority   //@3
+    else {                                   //@3
+        prev->next = temp;                   //@3
+        if (cur == NULL) p->rear = temp;    // new last node   //@3
     }
-    temp->next = cur;
+    temp->next = cur;                        //@4
 }
 job_t deque_ordered_list(pqueue_t *p) {     // always the front
-    pnode_t *temp = p->front;
-    job_t job = temp->job;
-    p->front = temp->next;
-    if (p->front == NULL) p->rear = NULL;
-    free(temp);
-    return job;
+    pnode_t *temp = p->front;                //@5
+    job_t job = temp->job;                   //@5
+    p->front = temp->next;                   //@5
+    if (p->front == NULL) p->rear = NULL;    //@5
+    free(temp);                              //@5
+    return job;                              //@5
 }
 ```
-@ Unordered array | Unordered Array/queue.c | Enqueue stores at key[n++]. Dequeue finds the position of the maximum, then shifts everything after it one place left.
-- The array version uses a count `n` instead of front and rear.
-- Enqueue: a few steps. Dequeue: ∝ n for the scan plus ∝ n for the shift.
-- Strict `>` again keeps the earliest of equal priorities.
+@ Unordered array | Unordered Array/queue.c | Enqueue stores at key[n++]. Dequeue finds the position of the maximum, then shifts everything after it one place left. | pq-ua
+1. **Enqueue**: if not full, `p->key[p->n++] = *job`.
+2. **Dequeue**: `max_pos = 0`; for `i` from 1 to `n − 1`, if `key[i]`'s priority is strictly greater, `max_pos = i`.
+3. Copy out `job = key[max_pos]`.
+4. Close the gap: for `i` from `max_pos` to `n − 2`, `key[i] = key[i + 1]`; then `--n`.
+! The array version keeps a count `n` instead of front and rear.
+! Dequeue: ∝ n for the scan plus ∝ n for the shift. Strict `>` keeps the earliest of equals.
 ```c
 #define PQSIZE 10
 typedef struct apqueue {
@@ -1108,39 +1234,42 @@ typedef struct apqueue {
 } apqueue_t;
 
 void enque_unordered_array(apqueue_t *p, job_t *job) {
-    if (p->n == PQSIZE) { printf("queue full\n"); return; }
-    p->key[p->n++] = *job;
+    if (p->n == PQSIZE) { printf("queue full\n"); return; }   //@1
+    p->key[p->n++] = *job;                   //@1
 }
 job_t deque_unordered_array(apqueue_t *p) { // assumes n > 0
-    int max_pos = 0;
-    for (int i = 1; i < p->n; ++i)
-        if (get_priority(&p->key[i]) > get_priority(&p->key[max_pos]))
-            max_pos = i;
-    job_t job = p->key[max_pos];
-    for (int i = max_pos; i < p->n - 1; ++i)
-        p->key[i] = p->key[i + 1];          // close the gap
-    --p->n;
-    return job;
+    int max_pos = 0;                         //@2
+    for (int i = 1; i < p->n; ++i)           //@2
+        if (get_priority(&p->key[i]) > get_priority(&p->key[max_pos]))   //@2
+            max_pos = i;                     //@2
+    job_t job = p->key[max_pos];             //@3
+    for (int i = max_pos; i < p->n - 1; ++i) //@4
+        p->key[i] = p->key[i + 1];          // close the gap   //@4
+    --p->n;                                  //@4
+    return job;                              //@4
 }
 ```
-@ Ordered array | Orderred Array/queue.c | Highest priority lives at the end. Enqueue shifts larger-or-equal jobs right like insertion sort; dequeue returns key[--n].
-- Walk from the right with `i = n − 1` while `key[i].priority >= new`, copying `key[i]` to `key[i + 1]`.
-- `>=` lands the new job **left of** its equals, so the older equal job sits further right and leaves first: FIFO.
-- Enqueue ∝ n; dequeue a few steps, with nothing to shift.
+@ Ordered array | Orderred Array/queue.c | Highest priority lives at the end. Enqueue shifts larger-or-equal jobs right like insertion sort; dequeue returns key[--n]. | pq-oa
+1. **Enqueue**: if not full, start `i = n − 1` with the new job's `priority`.
+2. While `i >= 0` and `key[i]`'s priority is **≥** the new one: shift `key[i + 1] = key[i]`, `--i`.
+3. Drop the job in the gap: `key[i + 1] = *job`, `++n`.
+4. **Dequeue**: `return key[--n]`: the last element has the highest priority.
+! `>=` lands the new job **left of** its equals, so the older equal job sits further right and leaves first: FIFO.
+! Enqueue ∝ n; dequeue a few steps, nothing to shift.
 ```c
 void enque_ordered_array(apqueue_t *p, job_t *job) {
-    if (p->n == PQSIZE) { printf("queue full\n"); return; }
-    int i = p->n - 1;
-    int priority = get_priority(job);
-    while (i >= 0 && get_priority(&p->key[i]) >= priority) {
-        p->key[i + 1] = p->key[i];          // shift right to make room
-        --i;
+    if (p->n == PQSIZE) { printf("queue full\n"); return; }   //@1
+    int i = p->n - 1;                        //@1
+    int priority = get_priority(job);        //@1
+    while (i >= 0 && get_priority(&p->key[i]) >= priority) {   //@2
+        p->key[i + 1] = p->key[i];          // shift right to make room   //@2
+        --i;                                 //@2
     }
-    p->key[i + 1] = *job;
-    ++p->n;
+    p->key[i + 1] = *job;                    //@3
+    ++p->n;                                  //@3
 }
 job_t deque_ordered_array(apqueue_t *p) {   // always the last one
-    return p->key[--p->n];
+    return p->key[--p->n];                   //@4
 }
 ```
 ```test
@@ -1148,12 +1277,17 @@ int main(void){ int pr[]={2,5,1,5,3}; job_t j; pqueue_t a={0},b={0}; apqueue_t c
  for(int i=0;i<5;i++){ set_job(&j,i+1,pr[i]); enque_unordered_list(&a,&j); enque_ordered_list(&b,&j); enque_unordered_array(&c,&j); enque_ordered_array(&d,&j);}
  for(int i=0;i<5;i++){ job_t x=deque_unordered_list(&a),y=deque_ordered_list(&b),z=deque_unordered_array(&c),w=deque_ordered_array(&d); printf("%d%d%d%d ",x.job_no,y.job_no,z.job_no,w.job_no);} printf("\n"); return 0; }
 ```
+~ pq | Priority queue walkthrough | The same jobs through all four containers: where enqueue does its work, where dequeue does, and how ties stay FIFO.
 
 ### Deque and a stack by composition · dll.h, dll.c, stack.h, stack.c (9.1, 9.2)
-@ The deque on a DLL | dll.c (9.1) | add_in_begin / add_at_end and remove_in_begin / remove_at_end: a list you can grow and shrink at both ends.
-- The removes handle three cases: **empty**, **single node** (head == tail, so both become NULL), **many nodes**.
-- `remove_at_end` in the course reads `tail->key` before checking for empty, so it crashes on an empty deque; check first, as here.
-- `is_full` tries one malloc and frees it.
+@ The deque on a DLL | dll.c (9.1) | add_in_begin / add_at_end and remove_in_begin / remove_at_end: a list you can grow and shrink at both ends. | dq-dll
+1. **add_in_begin**: `temp->prev = NULL`, `temp->next = p->head`; empty → `tail = temp`, else `head->prev = temp`; `head = temp`.
+2. **add_at_end**: `temp->next = NULL`, `temp->prev = p->tail`; empty → `head = temp`, else `tail->next = temp`; `tail = temp`.
+3. **remove_in_begin**: empty → print, return 0. Save `temp = head`, `res = temp->key`.
+4. Single node (`head == tail`): both become NULL. Else `head = head->next`, `head->prev = NULL`. Free, return `res`.
+5. **remove_at_end**: the mirror: `temp = tail`; single node → both NULL; else `tail = tail->prev`, `tail->next = NULL`. Free, return.
+! The removes handle three cases: **empty**, **single node**, **many nodes**.
+! The course's `remove_at_end` reads `tail->key` before checking for empty, so it crashes on an empty deque; check first, as here.
 ```c
 typedef struct node { int key; struct node *prev, *next; } node_t;
 typedef struct dll  { node_t *head, *tail; } dll_t;
@@ -1162,48 +1296,48 @@ void init(dll_t *p) { p->head = p->tail = NULL; }
 int is_empty(dll_t *p) { return p->head == NULL; }
 
 void add_in_begin(dll_t *p, int key) {
-    node_t *temp = malloc(sizeof(node_t));
-    temp->key = key;
-    temp->prev = NULL;
-    temp->next = p->head;
-    if (p->head == NULL) p->tail = temp;
-    else p->head->prev = temp;
-    p->head = temp;
+    node_t *temp = malloc(sizeof(node_t));   //@1
+    temp->key = key;                         //@1
+    temp->prev = NULL;                       //@1
+    temp->next = p->head;                    //@1
+    if (p->head == NULL) p->tail = temp;     //@1
+    else p->head->prev = temp;               //@1
+    p->head = temp;                          //@1
 }
 void add_at_end(dll_t *p, int key) {
-    node_t *temp = malloc(sizeof(node_t));
-    temp->key = key;
-    temp->next = NULL;
-    temp->prev = p->tail;
-    if (p->head == NULL) p->head = temp;
-    else p->tail->next = temp;
-    p->tail = temp;
+    node_t *temp = malloc(sizeof(node_t));   //@2
+    temp->key = key;                         //@2
+    temp->next = NULL;                       //@2
+    temp->prev = p->tail;                    //@2
+    if (p->head == NULL) p->head = temp;     //@2
+    else p->tail->next = temp;               //@2
+    p->tail = temp;                          //@2
 }
 int remove_in_begin(dll_t *p) {
-    if (p->head == NULL) { printf("cannot delete; list empty\n"); return 0; }
-    node_t *temp = p->head;
-    int res = temp->key;
-    if (p->head == p->tail)                 // single node
-        p->head = p->tail = NULL;
-    else {
-        p->head = p->head->next;
-        p->head->prev = NULL;
+    if (p->head == NULL) { printf("cannot delete; list empty\n"); return 0; }   //@3
+    node_t *temp = p->head;                  //@3
+    int res = temp->key;                     //@3
+    if (p->head == p->tail)                 // single node   //@4
+        p->head = p->tail = NULL;            //@4
+    else {                                   //@4
+        p->head = p->head->next;             //@4
+        p->head->prev = NULL;                //@4
     }
-    free(temp);
-    return res;
+    free(temp);                              //@4
+    return res;                              //@4
 }
 int remove_at_end(dll_t *p) {
-    if (p->head == NULL) { printf("cannot delete; list empty\n"); return 0; }
-    node_t *temp = p->tail;
-    int res = temp->key;
-    if (p->head == p->tail)
-        p->head = p->tail = NULL;
-    else {
-        p->tail = p->tail->prev;
-        p->tail->next = NULL;
+    if (p->head == NULL) { printf("cannot delete; list empty\n"); return 0; }   //@5
+    node_t *temp = p->tail;                  //@5
+    int res = temp->key;                     //@5
+    if (p->head == p->tail)                  //@5
+        p->head = p->tail = NULL;            //@5
+    else {                                   //@5
+        p->tail = p->tail->prev;             //@5
+        p->tail->next = NULL;                //@5
     }
-    free(temp);
-    return res;
+    free(temp);                              //@5
+    return res;                              //@5
 }
 void deinit(dll_t *p) {
     node_t *cur = p->head, *temp;
@@ -1211,104 +1345,143 @@ void deinit(dll_t *p) {
     p->head = p->tail = NULL;
 }
 ```
-@ Stack by composition | stack.h, stack.c (9.2) | The stack contains a deque and forwards every call to it: push → add_in_begin, pop → remove_in_begin.
-- **Composition** (embedding, layering, containment): `stack_t` has a `dll_t` member. Each stack function **delegates** to one deque function.
-- Using the same end for both operations gives LIFO. Using opposite ends (add_at_end + remove_in_begin) would give a queue.
-- The client can't call deque functions on the stack, so it can only behave as a stack.
-- Pushing 10 20 30 40 and popping all prints 40 30 20 10.
+@ Stack by composition | stack.h, stack.c (9.2) | The stack contains a deque and forwards every call to it: push → add_in_begin, pop → remove_in_begin. | dq-stack
+1. `stack_t` has a `dll_t` member: **composition** (embedding, layering, containment).
+2. `push` → `add_in_begin`; `pop` → `remove_in_begin`: the same end for both gives LIFO.
+3. Every other call (`init`, `deinit`, `is_empty`) is **delegated** to the deque function of the same job.
+! Opposite ends (add_at_end + remove_in_begin) would give a queue instead.
+! The client can't call deque functions on the stack, so it can only behave as a stack. Pushing 10 20 30 40 and popping all prints 40 30 20 10.
 ```c
 typedef struct stack {
-    dll_t list;                             // composition
+    dll_t list;                             // composition   //@1
 } stack_t;
 
-void init_stack(stack_t *p)     { init(&p->list); }          // delegation
-void deinit_stack(stack_t *p)   { deinit(&p->list); }
-void push(stack_t *p, int key)  { add_in_begin(&p->list, key); }
-int pop(stack_t *p)             { return remove_in_begin(&p->list); }
-int is_empty_stack(stack_t *p)  { return is_empty(&p->list); }
+void init_stack(stack_t *p)     { init(&p->list); }          // delegation   //@3
+void deinit_stack(stack_t *p)   { deinit(&p->list); }   //@3
+void push(stack_t *p, int key)  { add_in_begin(&p->list, key); }   //@2
+int pop(stack_t *p)             { return remove_in_begin(&p->list); }   //@2
+int is_empty_stack(stack_t *p)  { return is_empty(&p->list); }   //@3
 ```
 ```test
 int main(void){ stack_t s; init_stack(&s); for(int i=1;i<=4;i++) push(&s,i*10); while(!is_empty_stack(&s)) printf("%d ",pop(&s));
  dll_t d; init(&d); add_at_end(&d,1); add_at_end(&d,2); add_in_begin(&d,0); printf("| %d %d %d\n",remove_at_end(&d),remove_in_begin(&d),remove_at_end(&d)); remove_at_end(&d); deinit_stack(&s); return 0; }
 ```
+~ dq | Deque walkthrough | Add and remove at both ends of the DLL, then the stack that forwards push and pop to it.
 
-### Binary search tree basics · tree.h, tree.c (9.3 one, 9.4 two)
-@ Structure and init | tree.h | The tree wraps a pointer to the root node; each node has key, left and right.
-- Two levels of functions: **tree functions** (`insert`, `disp`) take `tree_t *`; **node functions** (`insert_recursive`) take `node_t *` and recurse.
-- Empty tree: `root == NULL`.
+### Round-robin scheduling · experiential learning: dllc.h, dllc.c, job.h, job.c, client.c
+@ Circular DLL with a current pointer | dllc.c (task 1) | The DLL becomes a circle held by one pointer, current: add just before current, delete current and move on. | rr-dllc
+1. **add_current**: `temp = create_node(job)`.
+2. Empty (`current == NULL`): `temp->next = temp->prev = temp`, `current = temp`.
+3. Otherwise put it just **before** current (the end of the round): `temp->next = current`, `temp->prev = current->prev`.
+4. Then the neighbours point back: `temp->next->prev = temp`, `temp->prev->next = temp`.
+5. **delete_current**: `temp = current` (empty → exit); save its job.
+6. Only node (`temp == temp->next`): `current = NULL`. Else `current = temp->next` and bypass it: `temp->next->prev = temp->prev`, `temp->prev->next = temp->next`.
+7. `free(temp)`, return the job.
+! No head or tail: in a circle "before current" is the last place in the round.
+! Displays use `do … while (temp != current)`, forwards with `next`, backwards with `prev`.
 ```c
-typedef struct node {
-    int key;
-    struct node *left;
-    struct node *right;
-} node_t;
-typedef struct tree {
-    node_t *root;
-} tree_t;
+typedef struct rjob {
+    int job_no;
+    int time_to_run;                        // total time needed
+    int time_so_far;                        // time given so far
+} rjob_t;
+typedef struct rnode {
+    rjob_t job;
+    struct rnode *prev, *next;
+} rnode_t;
+typedef struct dllc {
+    rnode_t *current;
+} dllc_t;
 
-void init(tree_t *p) { p->root = NULL; }
-```
-@ Insert | tree.c | Go left if the new key is smaller, otherwise right, until an empty spot; the node always lands as a leaf.
-- `insert_recursive(root, temp)` returns the (possibly new) root of that subtree, and the caller stores it back: `root->left = insert_recursive(root->left, temp)`.
-- At NULL it returns `temp`, which links the new leaf in.
-- Equal keys go **right** (the `else`).
-- Cost ∝ height: about log₂ n if bushy, n if the input was sorted.
-```c
-static node_t *insert_recursive(node_t *root, node_t *temp) {
-    if (root == NULL)
-        root = temp;                        // empty spot found
-    else if (root->key > temp->key)
-        root->left = insert_recursive(root->left, temp);
-    else
-        root->right = insert_recursive(root->right, temp);
-    return root;
+void init_dllc(dllc_t *p) { p->current = NULL; }
+
+static rnode_t *create_rnode(rjob_t job) {
+    rnode_t *temp = malloc(sizeof(rnode_t));
+    if (temp == NULL) { printf("Memory allocation failed\n"); exit(1); }
+    temp->job = job;
+    return temp;
 }
-void insert(tree_t *p, int key) {
-    node_t *temp = malloc(sizeof(node_t));
-    temp->key = key;
-    temp->left = temp->right = NULL;
-    p->root = insert_recursive(p->root, temp);
-}
-```
-@ Inorder display and deinit | tree.c | Inorder (left, root, right) prints a BST in sorted order. Deinit frees postorder: both subtrees, then the node.
-- Freeing a node before its children would lose the only pointers to them.
-```c
-static void disp_recursive(node_t *temp) {
-    if (temp) {
-        disp_recursive(temp->left);
-        printf("%d ", temp->key);
-        disp_recursive(temp->right);
+void add_current(dllc_t *p, rjob_t job) {
+    rnode_t *temp = create_rnode(job);       //@1
+    if (p->current == NULL) {                //@2
+        temp->next = temp;                   //@2
+        temp->prev = temp;                   //@2
+        p->current = temp;                   //@2
+    } else {
+        temp->next = p->current;             //@3
+        temp->prev = p->current->prev;       //@3
+        temp->next->prev = temp;             //@4
+        temp->prev->next = temp;             //@4
     }
 }
-void disp(tree_t *p) { disp_recursive(p->root); printf("\n"); }
-
-static void deinit_recursive(node_t *root) {
-    if (root) {
-        deinit_recursive(root->left);
-        deinit_recursive(root->right);
-        free(root);
+rjob_t delete_current(dllc_t *p) {
+    rnode_t *temp = p->current;              //@5
+    if (temp == NULL) { printf("List is empty\n"); exit(1); }   //@5
+    rjob_t job = temp->job;                  //@5
+    if (temp == temp->next)                 // the only node   //@6
+        p->current = NULL;                   //@6
+    else {                                   //@6
+        p->current = temp->next;             //@6
+        temp->next->prev = temp->prev;       //@6
+        temp->prev->next = temp->next;       //@6
     }
+    free(temp);                              //@7
+    return job;                              //@7
 }
-void deinit(tree_t *p) { deinit_recursive(p->root); p->root = NULL; }
+void disp_forward(dllc_t *p) {
+    rnode_t *temp = p->current;
+    if (temp != NULL) {
+        do {
+            printf("J%d(%d/%d) ", temp->job.job_no, temp->job.time_so_far, temp->job.time_to_run);
+            temp = temp->next;
+        } while (temp != p->current);
+    }
+    printf("\n");
+}
 ```
-@ Count nodes and leaves | tree.c (two) | Nodes: 0 for NULL, else 1 + left + right. Leaves: 0 for NULL, 1 if both children are NULL, else left + right.
-- Both visit every node once: ∝ n.
-- The leaf test must come after the NULL test.
+@ A job reports its status | job.c (task 3) | Give the job one time slice; once the time so far reaches the time it needs, it is complete. | rr-job
+1. `time_so_far += time_slice`.
+2. If `time_so_far >= time_to_run`: clamp `time_so_far = time_to_run` and set `is_completed = 1`.
+3. Return `is_completed`.
 ```c
-int number_of_nodes_recursive(node_t *temp) {
-    if (temp == NULL) return 0;
-    return 1 + number_of_nodes_recursive(temp->left)
-             + number_of_nodes_recursive(temp->right);
+void set_rjob(rjob_t *p, int job_no, int time_to_run, int time_so_far) {
+    p->job_no = job_no;
+    p->time_to_run = time_to_run;
+    p->time_so_far = time_so_far;
 }
-int number_of_leaves_recursive(node_t *temp) {
-    if (temp == NULL) return 0;
-    if (temp->left == NULL && temp->right == NULL) return 1;
-    return number_of_leaves_recursive(temp->left)
-         + number_of_leaves_recursive(temp->right);
+int report_status_of_job(rjob_t *p, int time_slice) {
+    int is_completed = 0;
+    p->time_so_far += time_slice;            //@1
+    if (p->time_so_far >= p->time_to_run) {  //@2
+        p->time_so_far = p->time_to_run;     //@2
+        is_completed = 1;                    //@2
+    }
+    return is_completed;                     //@3
 }
-int number_of_nodes(tree_t *p)  { return number_of_nodes_recursive(p->root); }
-int number_of_leaves(tree_t *p) { return number_of_leaves_recursive(p->root); }
+```
+@ Process one job | dllc.c (task 3) | Run the current job for one slice; if it finished, delete it (current moves on), else move current to the next job. | rr-proc
+1. Empty circle: print "empty" and exit.
+2. `is_completed = report_status_of_job(&current->job, time_slice)`.
+3. Completed: `delete_current` removes it, and current is already the next job.
+4. Not completed: `current = current->next`, the next job's turn.
+5. Return `is_completed` (the client prints "job removed").
+! The client: option 1 adds a job (`set_job(&job, job_no++, time_to_run, 0)` then `add_current`), 2 processes one slice, 3 and 4 display.
+```c
+int process_job(dllc_t *p, int time_slice) {
+    if (p->current == NULL) { printf("empty\n"); exit(1); }   //@1
+    int is_completed = report_status_of_job(&p->current->job, time_slice);   //@2
+    if (is_completed)                        //@3
+        delete_current(p);                   //@3
+    else                                     //@4
+        p->current = p->current->next;       //@4
+    return is_completed;                     //@5
+}
 ```
 ```test
-int main(void){ tree_t t; init(&t); int a[]={50,30,70,20,40,60,80,30}; for(int i=0;i<8;i++) insert(&t,a[i]); disp(&t); printf("%d %d\n",number_of_nodes(&t),number_of_leaves(&t)); deinit(&t); return 0; }
+int main(void){ dllc_t q; init_dllc(&q); rjob_t j; int t[]={25,10,40}; for(int i=0;i<3;i++){ set_rjob(&j,i+1,t[i],0); add_current(&q,j);} disp_forward(&q);
+ while(q.current){ int d=process_job(&q,10); if(d) printf("done "); } printf("\n"); return 0; }
 ```
+~ rr | Round-robin walkthrough | Jobs on a circular DLL with a 10-unit time slice: each turn runs current, then moves on or removes it.
+
+### Binary trees and binary search trees · tree.h, tree.c (9.3, 9.4)
+> Unit 2 ends with the first tree code (BST insert, inorder display, counting nodes and leaves, deinit). Every binary tree algorithm is written once, in [Unit 3's Codes & algorithms](#u3-code), with its walkthrough.

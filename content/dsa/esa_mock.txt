@@ -1,0 +1,154 @@
+# DSA mock ESA (materials/DSA/Extras/mock.txt), typed by hand; pipeline/main.py shows it before esa.txt. Same format as esa.txt.
+# The paper: 20 marks of MCQs (5 per unit: three 1-mark, one 2-mark) + four 20-mark descriptive questions, one per unit, no part above 4 marks.
+
+=== esa-mock-2026 | Mock ESA 2026 | UE25CS252A · mock paper from N S Kumar · descriptive part: 4 × 20 marks, one question per unit
+> The mock shows how the 80 descriptive marks are split; the real paper need not match it. "Explain" and "describe" never appear: every part is short, about 4 marks, and asks you to reason.
+> The paper also has a <b>20-mark MCQ section</b> (5 marks per unit: three 1-mark and one 2-mark question). It is not part of the mock: practise it on the <a href="mcq.html">Official MCQs</a> page (the 100-per-unit sets the paper's MCQs come from).
+@ 1.a | 4 | How do you pass an array as argument to a function?
++ Can you just pass the array name? Give reasons.
+@ 1.b | 4 | We have a singly linked list with the structure cited below. Write a function to interchange the first two elements.
+    struct node
+    {
+        int key_;
+        struct node* next_;
+    };
+    typedef struct node node_t;
+    struct list
+    {
+        node_t *head_;
+    };
+    typedef struct list list_t;
++ Change the links and do not swap the keys. Assume that the list has at least two nodes.
+    void interchange(list_t* ptr_list);
+@ 1.c | 4 | The function is invoked with the head of the list (same node_t and list_t as 1.b) as argument.
+    int what(node_t* pres)
+    {
+        if(pres == NULL)
+            return 0;
+        else
+            return (pres->key_ % 2) + what(pres->next_);
+    }
++ What does the function do? Make the function non-recursive.
+@ 1.d | 4 | Write a function which reads an expression with nested parentheses and uses a stack to find the depth of nesting.
+@ 1.e | 4 | Write a function to check whether a given string of odd length is a palindrome.
++ Input: length of the string is given, then the characters are given sequentially. Use a stack.
+@ 2.a | 4 | Doubly linked list: consider the previous, present and next nodes. Find the highest.
+    struct node
+    {
+        int key_;
+        struct node *prev_;
+        struct node *next_;
+    };
+    typedef struct node node_t;
+    struct DLL {
+        node_t *head_;
+        node_t *tail_;
+    };
+    typedef struct DLL dll_t;
++ If the nodes do not exist, take the key as 0.
+    int find_highest(node_t *pres)
+    {
+    // TODO
+    }
+@ 2.b | 4 | In a given circular list, check whether it has 0 or 1 or 2 nodes. Do not use a loop.
+    struct node
+    {
+        int key_;
+        struct node *next_;
+    };
+    typedef struct node node_t;
+    struct clist
+    {
+        node_t *head_;
+    };
+    typedef struct clist clist_t;
+    int count(clist_t *ptr_list)
+    {
+    // TODO
+    }
+@ 2.c | 4 | You are required to examine the first n elements of the queue and then restore the queue. You can only use the interface of the queue.
+    struct queue
+    {
+        node_t* front_;
+        node_t* rear_;
+    };
+    typedef struct queue queue_t;
++ The node shall have the component and a pointer to a node – it is a classical self-referential structure.
+    struct node
+    {
+        int key_;
+        struct node* next_;
+    };
+    typedef struct node node_t;
++ Which data structure will you use? What shall be the algorithm?
+@ 2.d | 4 | In a priority queue with ordered array or list, what is the worst case operations for enqueue and dequeue?
++ What precaution should we take if the priorities are equal?
+@ 2.e | 4 | We are implementing a deque using a doubly linked list. How do we write the functions to add and delete nodes at either end?
+    struct node
+    {
+        int key_;
+        struct node* prev_;
+        struct node* next_;
+    };
+    typedef struct node node_t;
+    struct dll
+    {
+        node_t* head_;
+        node_t* tail_;
+    };
+    typedef struct dll dll_t;
+@ 3.a | 4 | Given the inorder traversal of a tree as A B C, construct all trees which give the same traversal.
+@ 3.b | 4 | Answer and give reasons.
++ What is the min and max # of leaves in a tree of n nodes (n > 0)?
++ What happens if we remove a branch from a tree?
+@ 3.c | 4 | What are the two properties of a heap? How many operations are required to search for an element in a heap of n nodes? Why?
++ What all will change if we index from 0?
+    // indexed from 1 in both the arrays
+    void build_heap(heap_t *ptr_heap, int a[], int n)
+    {
+        ptr_heap->n_ = n;
+        for(int i = 1; i <= n; ++i)
+        {
+            ptr_heap->key_[i] = a[i];
+        }
+        for(int i = n / 2; i >= 1; --i)
+        {
+            heapify(ptr_heap->key_, ptr_heap->n_, i);
+            disp(ptr_heap);
+        }
+    }
+@ 3.d | 4 | In an AVL tree, can more than one node have imbalance? If yes, how to decide about which node to rebalance?
++ Which are the different cases of splaying in a splay tree?
+@ 3.e | 4 | While constructing an expression tree, which of the following should be taken care? How?
++ commutativity, association, precedence, arity
++ Can a threaded binary tree support all traversals efficiently? Comment.
+@ 4.a | 4 | In a graph traversal, in depth first search, the same nodes may appear more than once on the stack whereas in breadth first search, the same node will not appear more than once in the queue. Comment.
++ Can we do a breadth first search on a tree? What do we get?
+@ 4.b | 4 | Write functions to check whether a graph is Eulerian for a) undirected graph b) directed graph
+@ 4.c | 4 | How do hash tables take care of collision?
++ When does an overflow occur in open addressing and closed addressing models?
+@ 4.d | 4 | On insertion of the words bat, battle, batter, ball, how many nodes will be there in the trie (if root node is not counted)?
++ When is a new node not created on insertion of a word?
+@ 4.e | 4 | In a suffix tree, if the given string has the same character repeated, what will happen?
++ When do we use a suffix trie and when do we use a normal trie? What are the differences between the two?
+@ 4.f |  | Fill the blank; give reasons why it is required.
+    int find_path_recursive(graph_t *ptr_graph, int path[], int* ptr_len,
+        int from, int to, int visited[])
+    {
+        visited[from] = 1;
+        if(from == to)
+            return 1;
+        int n = ptr_graph->n_vertices_;
+        for(int i = 0; i < n; ++i)
+        {
+            if(ptr_graph->adj_mat_[from][i] && ! visited[i])
+            {
+                path[(*ptr_len)++] = i;
+                if(find_path_recursive(ptr_graph, path, ptr_len,
+                        i, to, visited))
+                    return 1;
+                __________ ; //backtrack
+            }
+        }
+        return 0;
+    }

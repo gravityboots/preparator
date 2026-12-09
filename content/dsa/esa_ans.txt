@@ -3686,3 +3686,312 @@
 - **c) Quadratic probing**: try h(k)+1², h(k)+2², h(k)+3², … (mod m). Reduces primary clustering, but keys with the same home slot follow the same sequence (secondary clustering) and not all slots may be reached unless m is prime and λ ≤ 0.5.
     example m = 7, keys 10, 17, 24 (all hash to 3):
     chaining: 3: 10 → 17 → 24     linear: 3, 4, 5     quadratic: 3, 4, 0 (3 + 4 = 7 mod 7)
+
+# ---------------- Mock ESA 2026 (content/dsa/esa_mock.txt) ----------------
+## b04040a9ac  # mock 1.a passing an array
+> Pass the array name **and its size**: `void disp_array(int *x, int n)` called as `disp_array(a, n)`.
+- The name alone is enough to reach the elements: in an argument, `a` decays to `&a[0]`, so the function receives the address of element 0 (the parameter `int x[]` is really `int *x`).
+- The name alone is **not** enough to know the length: inside the function `sizeof(x)` is the size of a pointer, so the count must be passed separately (or marked with a sentinel, like the `'\0'` of a string).
+- Only the address is copied (pass by value of a pointer), not the elements: changes to `x[i]` change the caller's array, and passing is a few steps whatever the size.
+- A 2-D array must give every dimension but the first: `int x[][4]` or `int (*x)[4]`, because `x[i][j]` is computed as `*(x + i*4 + j)` and needs the row length.
+= Yes, the name suffices to locate the array (it decays to a pointer to element 0), but the size must be passed too.
+
+## 1a59c44ce6  # mock 1.b interchange the first two nodes
+    void interchange(list_t* ptr_list)
+    {
+        node_t *cur = ptr_list->head_;        /* first node  */
+        node_t *temp = cur->next_;            /* second node */
+        cur->next_ = temp->next_;             /* 1. first now skips the second */
+        temp->next_ = cur;                    /* 2. second points back to first */
+        ptr_list->head_ = temp;               /* 3. second is the new head */
+    }
+- Order matters: step 1 must come before step 2, or the link to the third node is lost.
+- Only pointers change; the keys stay in their nodes. Works for exactly two nodes too (`cur->next_` becomes NULL).
+= 10 → 20 → 30 becomes 20 → 10 → 30 by changing three links.
+
+## 5ff853af48  # mock 1.c what() counts odd keys
+> `pres->key_ % 2` is 1 for an odd key and 0 for an even one, and the function adds it up over every node: it **returns the number of odd keys in the list** (for non-negative keys; in C a negative odd key gives −1).
+    int what(node_t* pres)
+    {
+        int count = 0;
+        while (pres != NULL) {
+            count += pres->key_ % 2;
+            pres = pres->next_;
+        }
+        return count;
+    }
+- The base case `pres == NULL → 0` becomes the initial `count = 0`; "add, then recurse on next" becomes the loop body.
+= Counts the odd keys; the loop above does the same without recursion (and without one stack frame per node).
+
+## b0d29311dd  # mock 1.d depth of nesting
+> Push on `(`, pop on `)`; the depth is the largest number of items the stack ever holds. The course stack has no size function, so keep the count in `cur`.
+    int nesting_depth(const char *s)
+    {
+        stack_t st;
+        init_stack(&st);
+        int cur = 0, max = 0;                 /* cur = items on the stack now */
+        char ch;
+        while ((ch = *s++) != '\0') {
+            if (ch == '(') {
+                push(&st, ch);
+                if (++cur > max)
+                    max = cur;
+            } else if (ch == ')') {
+                if (is_empty(&st)) {          /* ) with nothing open */
+                    deinit_stack(&st);
+                    return -1;
+                }
+                pop(&st);
+                --cur;
+            }
+        }
+        int ok = is_empty(&st);               /* leftover ( : not well formed */
+        deinit_stack(&st);
+        return ok ? max : -1;
+    }
+- Other characters are skipped. −1 signals unbalanced brackets.
+= `a*(b+(c-d))` → 2; `((a))()` → 2; `(()` → −1.
+
+## 8cf406081f  # mock 1.e odd-length palindrome with a stack
+> Push the first half, skip the middle character, then each character of the second half must equal what pop returns.
+    int is_palindrome(int n)                  /* n is odd; characters follow one by one */
+    {
+        stack_t st;
+        init_stack(&st);
+        char ch;
+        int ok = 1;
+        for (int i = 0; i < n / 2; ++i) {     /* first half */
+            scanf(" %c", &ch);
+            push(&st, ch);
+        }
+        scanf(" %c", &ch);                    /* the middle: compared with nothing */
+        for (int i = 0; i < n / 2; ++i) {     /* second half, mirrored by the stack */
+            scanf(" %c", &ch);
+            if (ch != pop(&st))
+                ok = 0;                       /* keep reading so the input is consumed */
+        }
+        deinit_stack(&st);
+        return ok;
+    }
+- The stack reverses the first half, so popping gives it back last-first: exactly the order the second half must have.
+= `racecar` (n = 7): push r a c, skip e, then c a r match the pops c a r → palindrome.
+
+## 7435451f74  # mock 2.a highest of prev, present, next
+    int find_highest(node_t *pres)
+    {
+        if (pres == NULL)
+            return 0;                         /* no node at all */
+        int left = pres->prev_ ? pres->prev_->key_ : 0;   /* missing → 0 */
+        int right = pres->next_ ? pres->next_->key_ : 0;
+        int max = pres->key_;
+        if (left > max) max = left;
+        if (right > max) max = right;
+        return max;
+    }
+- The first node has no `prev_`, the last no `next_`: both count as 0, as the question says (so with negative keys a missing neighbour's 0 can win).
+= For 4 ⇄ 9 ⇄ 7, `find_highest` at the node 9 gives 9; at the head 4 it compares 0, 4, 9 and gives 9.
+
+## 4919064f34  # mock 2.b 0, 1 or 2 nodes in a circular list, no loop
+    int count(clist_t *ptr_list)
+    {
+        node_t *head = ptr_list->head_;
+        if (head == NULL)
+            return 0;                         /* empty */
+        if (head->next_ == head)
+            return 1;                         /* points to itself */
+        if (head->next_->next_ == head)
+            return 2;                         /* two hops come back */
+        return -1;                            /* more than two */
+    }
+- In a circle, the number of `next_` hops needed to return to `head_` is the number of nodes, so two checks cover 1 and 2.
+= 0 if `head_` is NULL, 1 if `head_->next_ == head_`, 2 if `head_->next_->next_ == head_`.
+
+## 925f4a77ca  # mock 2.c examine the first n elements and restore the queue
+> Use **a second queue**: it keeps the order (FIFO in, FIFO out). A stack would reverse it.
+- Step 1: `init_queue(&q2)`; `i = 0`.
+- Step 2: while `!is_empty(&q)`: `x = dequeue(&q)`; if `i < n`, examine `x`; `++i`; `enqueue(&q2, x)`.
+- Step 3: while `!is_empty(&q2)`: `enqueue(&q, dequeue(&q2))`. The queue is back as it was; `deinit_queue(&q2)`.
+    queue_t q2;
+    init_queue(&q2);
+    int i = 0, x;
+    while (!is_empty(&q)) {
+        x = dequeue(&q);
+        if (i++ < n)
+            printf("%d ", x);                 /* examine */
+        enqueue(&q2, x);
+    }
+    while (!is_empty(&q2))
+        enqueue(&q, dequeue(&q2));
+    deinit_queue(&q2);
+- Only `init_queue`, `enqueue`, `dequeue`, `is_empty`, `deinit_queue` are used; front_ and rear_ are never touched.
+- Cost ∝ size of the queue. (If the size m were known, rotating q itself m times, dequeue then enqueue, would need no second queue.)
+= A second queue: dequeue everything into it, examining the first n on the way, then move all of it back.
+
+## 12d1dacb2f  # mock 2.d ordered priority queue: worst cases, equal priorities
+- **Enqueue** is the expensive one: ∝ n in the worst case, because the right place must be searched (list) or the larger elements shifted (array), like one step of insertion sort.
+- **Dequeue** takes from the end that holds the highest priority: the front of the ordered list, or `key[--n]` at the end of the ordered array: a few steps, independent of n.
+- Equal priorities must leave in arrival order (FIFO), so the insertion must be **stable**: place the new job **after** all existing jobs of the same priority in leaving order.
+- In the course code: the ordered list walks while `priority >= new` (`>=`, not `>`), and the ordered array shifts while `key[i].priority >= new`, so the new job lands on the side that leaves later.
+= Enqueue ∝ n, dequeue a few steps (∝ 1); with equal priorities insert behind the equals so they stay FIFO.
+
+## d0712f1240  # mock 2.e deque on a DLL: add and delete at both ends
+    void add_in_begin(dll_t *p, int key) {
+        node_t *temp = malloc(sizeof(node_t));
+        temp->key_ = key;
+        temp->prev_ = NULL;
+        temp->next_ = p->head_;
+        if (p->head_ == NULL) p->tail_ = temp;    /* was empty */
+        else p->head_->prev_ = temp;
+        p->head_ = temp;
+    }
+    void add_at_end(dll_t *p, int key) {
+        node_t *temp = malloc(sizeof(node_t));
+        temp->key_ = key;
+        temp->next_ = NULL;
+        temp->prev_ = p->tail_;
+        if (p->head_ == NULL) p->head_ = temp;
+        else p->tail_->next_ = temp;
+        p->tail_ = temp;
+    }
+    int remove_in_begin(dll_t *p) {
+        if (p->head_ == NULL) { printf("empty\n"); return 0; }
+        node_t *temp = p->head_;
+        int key = temp->key_;
+        if (p->head_ == p->tail_) p->head_ = p->tail_ = NULL;   /* single node */
+        else { p->head_ = temp->next_; p->head_->prev_ = NULL; }
+        free(temp);
+        return key;
+    }
+    int remove_at_end(dll_t *p) {
+        if (p->head_ == NULL) { printf("empty\n"); return 0; }
+        node_t *temp = p->tail_;
+        int key = temp->key_;
+        if (p->head_ == p->tail_) p->head_ = p->tail_ = NULL;
+        else { p->tail_ = temp->prev_; p->tail_->next_ = NULL; }
+        free(temp);
+        return key;
+    }
+- Each add handles **empty** (both ends point at the new node) and **non-empty**; each remove handles **empty**, **single node** (both become NULL) and **many**.
+- `prev_` is what makes `remove_at_end` a few steps: a singly linked list would have to walk to the second-last node.
+= Four functions, each a few steps: keep head_ and tail_, fix the neighbour's prev_/next_, and treat the empty and one-node cases separately.
+
+## 5e39c12e0a  # mock 3.a all trees with inorder A B C
+> Any of the three can be the root; the letters before it go left, the ones after it go right (that is what inorder means). Root A or C leaves two nodes on one side, which can be arranged 2 ways: 2 + 1 + 2 = **5 trees**.
+    1.  A            2.  A            3.    B
+         \                \               /   \
+          B                C             A     C
+           \              /
+            C            B
+    4.      C        5.      C
+           /                /
+          A                B
+           \              /
+            B            A
+- These are all the binary trees of 3 nodes (the Catalan number C₃ = 5), each labelled so its inorder is A B C. Tree 3 is the only balanced one.
+= 5 trees: A(–, B(–, C)), A(–, C(B, –)), B(A, C), C(A(–, B), –), C(B(A, –), –).
+
+## 25e57d0b36  # mock 3.b min and max leaves, removing a branch
+- **Minimum 1 leaf**: the n nodes form a single chain (each node has one child); only the last one has no child. (n = 1: the root itself is the leaf.)
+- **Maximum n − 1 leaves** in a general tree: the root with all other n − 1 nodes as its children (n ≥ 2). In a **binary** tree the maximum is ⌈n / 2⌉: a node can have only 2 children, and leaves = internal nodes with two children + 1.
+- **Removing a branch** (an edge): a tree of n nodes has exactly n − 1 edges, the fewest that keep it connected, so every edge is needed. Removing one splits it into **two trees** (a forest); the subtree below the edge loses its path to the root.
+= Leaves: min 1 (a chain), max n − 1 (a star; ⌈n/2⌉ if binary). Removing a branch disconnects the tree into two trees.
+
+## 9976885c49  # mock 3.c heap properties, search, indexing from 0
+- **Two properties**: (1) **structure**: a complete binary tree, filled level by level, left to right, so it fits an array with no gaps; (2) **heap order**: every key is ≥ its children (max-heap), so the maximum is at the root.
+- **Search** needs up to **n** comparisons (∝ n): heap order relates a node only to its own children, not left subtree to right subtree, so a comparison never rules out a whole half the way a BST does. (A max-heap can only skip the subtree below a key that is already smaller than the target.)
+- **Indexing from 0**: children of i become 2i + 1 and 2i + 2, the parent (i − 1) / 2; the last parent is n / 2 − 1, and `j < n` replaces `j <= n` inside heapify.
+    void build_heap(heap_t *ptr_heap, int a[], int n)   /* a[0..n-1], key_[0..n-1] */
+    {
+        ptr_heap->n_ = n;
+        for (int i = 0; i < n; ++i)
+            ptr_heap->key_[i] = a[i];
+        for (int i = n / 2 - 1; i >= 0; --i)              /* last parent first */
+        {
+            heapify(ptr_heap->key_, ptr_heap->n_, i);     /* heapify: j = 2*i + 1, loop while j < n */
+            disp(ptr_heap);
+        }
+    }
+= Complete tree + heap order; search ∝ n; from 0: copy 0..n−1, loop i from n/2 − 1 down to 0, children 2i+1 and 2i+2.
+
+## 11e38b0b37  # mock 3.d several unbalanced AVL nodes; splay cases
+- **Yes.** An insert can raise the height of every ancestor on its path, so several of them can reach ±2 at once.
+- Example: 50(30(20), 60) then insert 10. Node 30 becomes +2 (left height 2, right 0) and 50 becomes +2 (left 3, right 1).
+- Rebalance the **lowest** unbalanced ancestor of the new node (the first ±2 met walking back up from it). Its rotation brings that subtree back to the height it had before the insert, so every ancestor above is balanced again: only one (single or double) rotation is needed per insert.
+- In the example: LL at 30, a right rotation gives 20(10, 30), and 50 becomes +1.
+- **Splay cases** (x = the accessed node, p its parent, g its grandparent): **zig**: p is the root, one rotation; **zig-zig**: x and p are both left (or both right) children, rotate g then p; **zig-zag**: x is a right child of a left child (or the reverse), rotate p then g. Each has a mirror image (zag, zag-zag, zag-zig).
+= Yes; fix the lowest unbalanced ancestor. Splaying uses zig, zig-zig and zig-zag (and mirrors).
+
+## 97f59963a8  # mock 3.e expression tree concerns; threaded tree traversals
+- **Precedence and associativity** need no extra care when building from **postfix**: the conversion to postfix already fixed the order of operations, and an operator that must be done first simply ends up lower in the tree. (Building straight from infix would have to apply them, as the infix-to-postfix stack does.)
+- **Commutativity**: the order of the children matters for `-` and `/`, so the first pop must become the **right** child and the second the left. `+` and `*` would not care, but the same rule is used for all.
+- **Arity**: the builder must know how many operands each operator takes: a binary operator pops two subtrees, a unary one (unary minus) only one. Operands are leaves (no children).
+- **Threaded tree**: the threads are made for **inorder**, so inorder runs with no stack and no recursion (thread → successor). Preorder can also follow right threads. **Postorder is not efficient**: a node is printed after both subtrees, which needs the way back to the parent, and threads don't give it (a stack or parent pointers are still needed). Threads made for one order don't help the others in general.
+= Take care of arity and of the left/right order for non-commutative operators; postfix already encodes precedence and associativity. A threaded tree supports inorder (and preorder) efficiently, not all traversals.
+
+## 015ae99534  # mock 4.a DFS stack duplicates vs BFS queue; BFS on a tree
+- In DFS with an explicit stack, a vertex is marked visited when it is **popped** (that is when it is actually explored, deepest first). Before then, several neighbours can each push it, so it can sit on the stack more than once; the extra copies are skipped when popped later.
+- In BFS a vertex is marked visited **when it is enqueued** (the course's `visited[i] = 1; enqueue(&q, i);`), so no other vertex can enqueue it again: it appears in the queue at most once.
+- Marking on push in DFS would avoid duplicates but would no longer give a true depth-first order; the recursive DFS has no such issue because the recursion marks a vertex on entry.
+- **BFS on a tree**: yes. Starting at the root it gives the **level-order traversal**: level 0, then all of level 1 left to right, and so on. No visited array is needed, since a tree has no cycles (each node is reached once, from its parent).
+= DFS marks on pop, BFS marks on enqueue; BFS of a tree is its level-order traversal.
+
+## 5bbedcc187  # mock 4.b Eulerian check, undirected and directed
+> Euler (notes): a circuit using every edge once exists only if every vertex has **even degree** (each visit enters and leaves by two edges); for a directed graph every vertex needs **in-degree = out-degree**. The edges must also be in one connected piece.
+    int is_eulerian_undirected(graph_t *ptr_graph)
+    {
+        int n = ptr_graph->n_vertices_;
+        for (int u = 0; u < n; ++u) {
+            int degree = 0;
+            for (int v = 0; v < n; ++v)
+                degree += ptr_graph->adj_mat_[u][v];      /* row sum */
+            if (degree % 2 != 0)
+                return 0;                                 /* odd degree */
+        }
+        return 1;
+    }
+    int is_eulerian_directed(graph_t *ptr_graph)
+    {
+        int n = ptr_graph->n_vertices_;
+        for (int u = 0; u < n; ++u) {
+            int out = 0, in = 0;
+            for (int v = 0; v < n; ++v) {
+                out += ptr_graph->adj_mat_[u][v];         /* row: edges leaving u */
+                in += ptr_graph->adj_mat_[v][u];          /* column: edges entering u */
+            }
+            if (in != out)
+                return 0;
+        }
+        return 1;
+    }
+- Connectivity check (if asked): run `dfs_recursive` from any vertex that has an edge and confirm every vertex with degree > 0 got visited.
+= Undirected: every row sum even. Directed: every row sum equals the matching column sum (plus the edges connected).
+
+## d08d7ab292  # mock 4.c collision handling and overflow
+- A **collision** is two keys hashing to the same index. Two ways to handle it:
+- **Separate chaining** (closed addressing, open hashing): each slot heads a linked list; colliding keys go on the same chain (the course pushes on the front). A key always stays at its own index.
+- **Open addressing** (closed hashing): all keys live in the table; on a collision probe other slots: **linear** `(i + 1) % TABLESIZE`, **quadratic** `home + i²`, **double hashing** `home + i · h2(key)`, until a free slot.
+- **Overflow, open addressing**: when the table is full (`count == TABLESIZE`). With quadratic or double hashing an insert can also fail **before** that, when the probe sequence revisits slots without reaching a free one in TABLESIZE tries.
+- **Overflow, closed addressing**: the table itself never fills, as chains grow without limit; it fails only when memory for a new node runs out (malloc returns NULL). Long chains just make search slower (∝ load factor).
+= Chaining or probing; open addressing overflows when the table (or the probe sequence) is full, chaining only when memory runs out.
+
+## cccbbe5605  # mock 4.d trie node count for bat, battle, batter, ball
+- bat: b, a, t are new: **3**.
+- battle: shares b-a-t; adds t, l, e: **3** (total 6).
+- batter: shares b-a-t-t; adds e, r: **2** (total 8).
+- ball: shares b-a; adds l, l: **2** (total 10).
+- No new node is created when the word is already a **prefix of a stored word** (its whole path exists, e.g. inserting bat after battle: only `is_word_end` is set) or when the word is **already present**.
+= 10 nodes (root not counted).
+
+## a00904a488  # mock 4.e suffix trie with a repeated character; suffix trie vs trie
+- With one repeated character, e.g. T = aaaa, every suffix (aaaa, aaa, aa, a) is a **prefix of the longer one**, so the suffix trie is a single chain of 4 nodes and the shorter suffixes end at internal nodes, not at leaves of their own. Compressed into a suffix tree it would be one edge "aaaa".
+- That is why a terminator **`$`** (not in the alphabet) is appended: with aaaa$ every suffix gets its own `$` leaf, labelled with its start index (a chain of a's with a `$` branch at each level).
+- **Normal trie**: built from a set of separate words (a dictionary); answers "is this a word?", prefix search, autocomplete, words in sorted order. Size ∝ total length of the words.
+- **Suffix trie**: built from all suffixes of one text T; answers "is P a **substring** of T?" (P must be a prefix of some suffix), how often P occurs, longest repeated substring. Size ∝ n² for a text of length n, hence the compressed suffix tree (∝ n).
+= Repeated characters make the suffixes nest into one path, so `$` is needed to give each suffix its own leaf. Use a trie for word/prefix queries on many words, a suffix trie for substring queries on one text.
+
+## 1e27dde8dd  # mock 4.f fill the blank in find_path_recursive
+    --(*ptr_len);       //backtrack
+- `i` was appended to the path before trying it. If the recursive call fails, no path to `to` goes through `i`, so `i` must be **taken back off** the path before the next neighbour is tried.
+- Without it the dead-end vertices stay in `path[]` and `*ptr_len` keeps growing, so the reported path would contain vertices that are not on the route (it would not even be a valid walk).
+- `visited[i]` is deliberately **not** reset: a vertex that led nowhere once cannot lead anywhere later, so it is never tried again.
+= `--(*ptr_len);` removes the failed vertex from the path (backtracking).

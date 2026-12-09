@@ -15,6 +15,9 @@ ones={
 "Bracket matching":"Push every opener; each closer must match the top; the stack must be empty at the end.",
 "Postfix evaluation":"Push operands; an operator pops the right operand, then the left, and pushes the result.",
 "Infix to postfix":"Operands go straight out; an operator first pops everything of higher or equal precedence.",
+"Polynomial as a list":"A polynomial is an ordered list of (coeff, expo) terms, highest exponent first.",
+"Josephus problem":"n people in a circle, every k-th removed until one is left: a circular list problem.",
+"Round-robin scheduling":"Jobs on a circular DLL each get one time slice in turn; a finished job is deleted.",
 "Skiplist":"A sorted list with express lanes: move right while you can, otherwise drop a level.",
 "Multilist":"Each node sits on several lists at once, such as a sparse matrix's row list and column list.",
 "Circular linked list":"The last node links back to the first, so holding the tail reaches both ends in one step.",
@@ -37,7 +40,7 @@ viz={
 "Dynamic memory":"flow malloc(sizeof(node_t))::Ask for heap memory; the result may be NULL.|use p->key::The memory stays valid across function calls, unlike a local variable.|free(p)::Hand it back. p still holds the old address: a dangling pointer.|p = NULL::Ground the pointer so a later use fails loudly, not silently.",
 }
 BOOK=dict(ones=ones,viz=viz,js=('dsa.js',),
- remove=('#projbar','#proj','Josephus problem'),
+ remove=('#projbar','#proj'),
  repl=[('''  <div class="grp">
     <h2>Your project</h2>
     <nav>

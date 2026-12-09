@@ -245,6 +245,17 @@
       </ul>
     </div>
     <div class="card">
+      <h5>Polynomial as a list</h5>
+      <p class="when">Experiential learning</p>
+      <ul>
+        <li>Each node holds a <b>term</b> (coeff, expo); <code>term.h</code>/<code>term.c</code> give <code>set_term</code>, <code>disp_term</code>, <code>compare_exponents</code>.</li>
+        <li>Terms are kept in <b>decreasing exponent</b>: the ordered-list insert with <code>compare_exponents(cur, temp) &gt; 0</code> as the loop test.</li>
+        <li><b>Evaluate</b>: walk and add coeff · x<sup>expo</sup> per term. <b>Copy</b>: walk the source, append after a tracked tail <code>cur_new</code>.</li>
+        <li><b>Differentiate</b>: copy, but each new term is (coeff · expo) x<sup>expo − 1</sup>.</li>
+        <li>The list code only talks to the term through its functions: change the component, keep the container.</li>
+      </ul>
+    </div>
+    <div class="card">
       <h5>Skiplist</h5>
       <p class="when">Multilist and skiplist</p>
       <ul>
@@ -555,7 +566,7 @@ push(&amp;stack, ch);
         <li>Same interface as a singly list.</li>
         <li>Insert goes <b>after</b> the held node; delete removes the node <b>following</b> the one you hold.</li>
         <li>Traverse with <b>do-while</b>, stopping when you're back at the start, and check for empty first. <code>while (p != head)</code> runs 0 times; <code>while (p != NULL)</code> never stops.</li>
-        <li>Holding the <b>tail</b> (as your cll does) gives both ends at once: <code>tail-&gt;next</code> is the first node.</li>
+        <li>Holding the <b>tail</b> gives both ends at once: <code>tail-&gt;next</code> is the first node.</li>
         <li>Uses: round robin, turn-taking, playlists, slideshows, token rings.</li>
       </ul>
     </div>
@@ -564,7 +575,7 @@ push(&amp;stack, ch);
       <p class="when">Circular list</p>
       <ul>
         <li>n people in a circle; skip k − 1 and remove the k-th; repeat until one is left.</li>
-        <li>n = 7, k = 3 removes 3, 6, 2, 7, 5, 1, and <b>4 survives</b>. Your program prints exactly this.</li>
+        <li>n = 7, k = 3 removes 3, 6, 2, 7, 5, 1, and <b>4 survives</b>.</li>
         <li>The circle wraps for free, and deletion needs only the predecessor, so a circular list fits it naturally.</li>
       </ul>
     </div>
@@ -688,6 +699,16 @@ push(&amp;stack, ch);
         <li>C has no inheritance, so use <b>composition</b>: a stack <i>contains</i> a <code>dll_t</code> and delegates each call.</li>
         <li>In C++, stack and queue are adaptors built this way on top of deque, list or vector.</li>
         <li>High cohesion, low coupling: the container never looks inside its component.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h5>Round-robin scheduling</h5>
+      <p class="when">Experiential learning</p>
+      <ul>
+        <li>The DLL becomes a <b>circular doubly linked list</b> held by one pointer, <code>current</code>; new jobs go just before current (the end of the round).</li>
+        <li>A job has job #, time to run and time so far; <code>report_status_of_job</code> adds one <b>time slice</b> and reports completion once time so far ≥ time to run.</li>
+        <li><code>process_job</code>: run current for one slice; finished → <code>delete_current</code> (current moves to the next job), else <code>current = current-&gt;next</code>.</li>
+        <li>Each job gets the CPU in turn until it is done: no job waits for a long one to finish.</li>
       </ul>
     </div>
   </div>

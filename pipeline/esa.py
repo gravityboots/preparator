@@ -18,7 +18,9 @@ def parse(path):
         if not ln.strip() or ln.startswith('# '): continue
         if ln.startswith('=== '):
             pid, title, sub = (x.strip() for x in (ln[4:].split(' | ') + ['', ''])[:3])
-            P = dict(id=pid, title=title, sub=sub, qs=[]); papers.append(P); Q = None; continue
+            P = dict(id=pid, title=title, sub=sub, qs=[], notes=[]); papers.append(P); Q = None; continue
+        if ln.startswith('> ') and P is not None and Q is None:   # paper note under the lead (raw HTML: hand-written files only)
+            P['notes'].append(ln[2:]); continue
         if ln.startswith('@ '):
             lab, mk, first = (x.strip() for x in (ln[2:].split(' | ', 2) + ['', ''])[:3])
             Q = dict(label=lab, marks=mk, first=first, body=[]); P['qs'].append(Q); continue
@@ -145,10 +147,10 @@ def render(papers, answers, imgroot='', tags=({}, [])):
         title = P['title'] + (' (%d)' % seen[P['title']] if seen[P['title']] > 1 else '')
         tot = sum(float(q['marks']) for q in P['qs'] if re.fullmatch(r'\d+(\.\d+)?', q['marks'] or ''))
         tag = '%d questions%s' % (len(P['qs']), ' · %g marks' % tot if tot else '')
-        secs.append('<section id="%s"><div class="sec-head"><h3>%s</h3><span class="tag">%s</span></div><p class="lead">%s</p>%s</section>' % (
-            P['id'], html.escape(title), tag, html.escape(P['sub']), ''.join(card(q, answers.get(qkey(q), ''), qtag(q)) for q in P['qs'])))
+        secs.append('<section id="%s"><div class="sec-head"><h3>%s</h3><span class="tag">%s</span></div><p class="lead">%s</p>%s%s</section>' % (
+            P['id'], html.escape(title), tag, html.escape(P['sub']), ''.join('<p class="note">%s</p>' % x for x in P.get('notes', [])), ''.join(card(q, answers.get(qkey(q), ''), qtag(q)) for q in P['qs'])))
         solved += sum(1 for q in P['qs'] if qkey(q) in answers)
-        b = re.search(r'(20\d\d) batch', P['sub']); g = '%s batch papers' % b.group(1) if b else 'Papers'
+        b = re.search(r'(20\d\d) batch', P['sub']); g = '%s batch papers' % b.group(1) if b else 'Mock paper' if 'mock' in P['id'] else 'Papers'
         groups.setdefault(g, []).append('<a href="#%s">%s</a>' % (P['id'], html.escape(title)))
         n += len(P['qs'])
     rail = ''.join('<div class="grp"><h2>%s</h2><nav>%s</nav></div>' % (g, ''.join(v)) for g, v in groups.items())

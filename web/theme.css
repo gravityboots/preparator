@@ -399,3 +399,68 @@ body.noctop .ctop{display:none!important}
 .fx .katex{display:inline-block;margin:.3em 0}
 .fx:has(.katex) .lbl{line-height:1.4}
 td .katex,li .katex,p .katex{line-height:1.2}
+
+/* DSA Codes & algorithms cards (dsacode.py, widgets/algo.js): steps left, code right; the current step's lines light up */
+.tkb.alg{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start;padding-left:22px}
+.tkb.alg.plain{grid-template-columns:minmax(0,1fr)}.tkb.alg.nocode{grid-template-columns:minmax(0,1fr)}
+@media (max-width:1180px){.tkb.alg{grid-template-columns:minmax(0,1fr);padding-left:16px}}
+.al-steps{list-style:none;margin:0;padding:0;counter-reset:al;font-size:13.5px;line-height:1.5}
+.al-steps>li{counter-increment:al;position:relative;padding:6px 8px 6px 34px;border-radius:8px;cursor:pointer;color:var(--ink-dim)}
+.al-steps>li::before{content:counter(al);position:absolute;left:7px;top:6px;width:19px;height:19px;border-radius:50%;background:var(--field);color:var(--ink-dim);font:500 11px/19px var(--mono);text-align:center}
+.al-steps>li:hover{background:var(--field)}
+.al-steps>li.on{background:var(--green-wash);color:var(--ink)}.al-steps>li.on::before{background:var(--green);color:var(--bg)}
+.al-steps>li.done::before{color:var(--green)}
+.al-steps code,.al-rem code,.al-now code,.dv-gt code{font-size:12px}
+.al-rem{margin-top:12px;padding:9px 12px 4px;border-radius:9px;background:var(--panel-2);font-size:13px;color:var(--ink-dim)}
+.al-rem>b{display:block;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-bottom:4px}
+.al-rem ul,.tkb ul.al-n{margin:0 0 6px;padding-left:17px}.al-rem li{margin-bottom:4px}
+.tkb ul.al-n{margin-top:10px;font-size:13.5px}
+.al-c{min-width:0}
+.al-bar{position:sticky;top:calc(var(--top) + 4px);z-index:2;display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-radius:9px;background:var(--panel-2);box-shadow:0 0 0 1px var(--hair);margin-bottom:8px;font-size:13px;color:var(--ink)}
+.al-bar button{flex:none;background:var(--field);border:0;color:var(--ink);border-radius:6px;width:30px;height:26px;cursor:pointer;font-size:11px}
+.al-bar button:hover{background:var(--green-wash);color:var(--green)}.al-bar button:disabled{opacity:.35;cursor:default}
+.al-now{flex:1;min-width:0;line-height:1.45;padding-top:3px}.al-now>b{font:500 11.5px var(--mono);color:var(--green);margin-right:5px}
+.al-nocode{font-size:13px;color:var(--ink-faint);margin:4px 0}
+pre.al-code{font-size:12.5px;line-height:1.5;margin:0 0 10px;padding:10px 0}
+pre.al-code .cl{display:block;padding:0 14px;min-height:1.5em;transition:background .2s}
+pre.al-code .cl[data-s]{cursor:pointer}
+pre.al-code .cl.on{background:var(--green-wash);box-shadow:inset 3px 0 0 var(--green);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){pre.al-code .cl{transition:none}}
+
+/* DSA walkthroughs (widgets/dsv.js): process buttons, example inputs, stepper, Diagram / Algorithm / Code tabs */
+.viz.dsv{padding:12px 14px}
+.dv-procs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.dv-ins{margin:0 0 8px}.dv-ins input{min-width:0}
+.dv-link{font-size:12px;color:var(--green);margin-left:4px}.dv-pn{font-size:12px;color:var(--ink-faint)}
+.dv-ctl{margin:0 0 8px}.dv-cnt{font:12px var(--mono);color:var(--ink-faint);margin-left:4px}
+.dv-now{padding:9px 12px;border-radius:9px;background:var(--panel-2);font-size:13.5px;line-height:1.5;color:var(--ink);min-height:2.6em}
+.dv-now.bad{color:var(--red)}
+.dv-st{display:inline-block;min-width:19px;height:19px;border-radius:50%;background:var(--green);color:var(--bg);font:500 11px/19px var(--mono);text-align:center;margin-right:7px;vertical-align:1px}
+.dv{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap}
+.dv>b{font:500 12.5px var(--mono);color:var(--ink);background:var(--field);border-radius:4px;padding:0 5px}
+.dv>i{font:400 11px var(--mono);font-style:normal;color:var(--ink-faint)}
+.dv-tabs{display:flex;gap:4px;margin:12px 0 10px;border-bottom:1px solid var(--hair)}
+.dv-tabs button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--ink-dim);font:500 13px var(--head-font);padding:6px 10px;cursor:pointer;margin-bottom:-1px}
+.dv-tabs button:hover{color:var(--ink);background:none}.dv-tabs button.on{color:var(--green);border-bottom-color:var(--green);background:none;box-shadow:none}
+.dv-pans{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-start}
+.dv-p{min-width:0;max-width:100%}.dv-p.dv-note{flex-basis:100%}.dv-pt{font:500 11px var(--mono);letter-spacing:.04em;color:var(--ink-faint);margin-bottom:3px}
+.dv-p svg.vsvg{height:auto}
+.dv-kv{display:flex;flex-wrap:wrap;gap:6px 12px}.dv-vars{margin-top:12px;padding-top:10px;border-top:1px solid var(--hair)}
+.dv-kv .dv.hi>b{background:var(--green-wash);color:var(--green)}.dv-kv .dv.bad>b{background:var(--red-wash);color:var(--red)}
+.dv-out{margin-top:8px;font-size:13px}.dv-ol{font:500 11px var(--mono);color:var(--ink-faint);margin-right:4px}
+.dv-note{font-size:13.5px;color:var(--ink-dim);line-height:1.5}
+.dv-mat{margin:0}.dv-mat td.hi{background:var(--green-wash);color:var(--green)}.dv-mat td.h2{background:var(--blue-wash)}.dv-mat td.dim{color:var(--ink-faint)}
+.dv-gen{font-size:13px;color:var(--ink-dim);margin:0 0 8px;line-height:1.5}.dv-gen:empty{display:none}
+.dv-log{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto;font-size:13px;line-height:1.5;scrollbar-width:thin}
+.dv-log li{padding:5px 8px;border-radius:7px;cursor:pointer;color:var(--ink-dim)}.dv-log li:hover{background:var(--field)}
+.dv-log li.on{background:var(--green-wash);color:var(--ink)}.dv-log li.fut{opacity:.42}
+.dv-log .dv-st{background:var(--field);color:var(--ink-dim)}.dv-log li.on .dv-st{background:var(--green);color:var(--bg)}
+.dv-code pre.al-code{margin:0}
+.vsvg .t.pl{fill:var(--green);font-weight:500}.vsvg .ln.pt{stroke:var(--green-deep)}
+.vsvg .ln.sep{stroke:var(--line)}.vsvg .b.dash,.vsvg .ph .b{stroke-dasharray:3 3;fill:none}.vsvg .b.slot{fill:var(--field)}
+.vsvg .dvn.off .b{stroke-dasharray:3 3;opacity:.6}.vsvg .dvn.off .t{fill:var(--ink-faint)}
+.vsvg .dvn.pa .b{stroke:var(--green-deep)}.vsvg .dimc .t{fill:var(--ink-faint)}
+.vsvg .ln.thr{stroke:var(--blue);stroke-dasharray:4 3}
+.vsvg .b.we2{fill:none;stroke:var(--green-deep)}
+.vsvg .dvn.am .b{stroke:var(--amber);stroke-width:1.4}
+.dv-kv .dv{white-space:normal;flex-wrap:wrap}.dv-kv .dv>b{overflow-wrap:anywhere}.vsvg .dimc .b{opacity:.45}

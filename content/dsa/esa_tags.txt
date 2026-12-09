@@ -276,3 +276,24 @@ ba396713dc 4 | Hashing  # Show the contents of the hash table that results when 
 dbeaeb631a 4 | Tries and suffix trees  # Define a suitable structure for a Trie node. Given a dictionary of words stored in a Trie 
 37d6795f40 4 | Hashing  # Consider the following key elements. Keys : { 18, 41, 22, 44 }. Apply double hashing and c
 53158b7d70 4 | Hashing  # Explain the following collision resolution techniques used in hashing : a) Separate Chaini
+b04040a9ac 1 | C revision: pointers, arrays, structures, memory  # mock 1.a passing an array
+1a59c44ce6 1 | Singly linked lists  # mock 1.b interchange the first two nodes
+5ff853af48 1 | Recursion  # mock 1.c what() on a list, made non-recursive
+b0d29311dd 1 | Stacks and their applications  # mock 1.d depth of nesting
+8cf406081f 1 | Stacks and their applications  # mock 1.e palindrome with a stack
+7435451f74 2 | Doubly linked lists  # mock 2.a highest of prev, present, next
+4919064f34 2 | Circular linked lists  # mock 2.b 0, 1 or 2 nodes without a loop
+925f4a77ca 2 | Queues and deques  # mock 2.c examine the first n and restore
+12d1dacb2f 2 | Priority queues  # mock 2.d ordered priority queue
+d0712f1240 2 | Queues and deques  # mock 2.e deque on a DLL
+5e39c12e0a 3 | Binary trees and traversals  # mock 3.a inorder A B C
+25e57d0b36 3 | Binary trees and traversals  # mock 3.b leaves, removing a branch
+9976885c49 3 | Heaps and heapsort  # mock 3.c heap properties, index from 0
+11e38b0b37 3 | AVL trees  # mock 3.d AVL imbalance, splay cases
+97f59963a8 3 | Expression trees  # mock 3.e expression tree, threaded traversals
+015ae99534 4 | Graph traversals and applications  # mock 4.a DFS stack vs BFS queue
+5bbedcc187 4 | Graph traversals and applications  # mock 4.b Eulerian check
+d08d7ab292 4 | Hashing  # mock 4.c collisions, overflow
+cccbbe5605 4 | Tries and suffix trees  # mock 4.d trie nodes
+a00904a488 4 | Tries and suffix trees  # mock 4.e suffix trie vs trie
+1e27dde8dd 4 | Graph traversals and applications  # mock 4.f backtrack blank

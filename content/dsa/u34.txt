@@ -86,6 +86,22 @@ FOOT: Built from the Unit 3 and Unit 4 combined notes. The MCQs are new, written
 - No heights or balance factors stored.
 - One operation can cost n, but any m operations cost about m·log n in total.
 - Uses: caches, routers, compression.
+@ Callbacks and the running median | Experiential learning | A function pointer makes the operation a parameter; the same heap code becomes a min-heap or a max-heap, and two heaps give the running median.
+- `int (*op)(int)`: mymap applies op to every element; myfilter keeps those op accepts; myreduce folds the array from an initial value.
+- The heap stores `compare`: `max` (x > y) gives a max-heap, `min` (x < y) a min-heap.
+- Running median: a **max-heap** holds the smaller half, a **min-heap** the larger half; insert into the left if x ≤ its root, then move a root across so the sizes differ by at most one.
+- Odd count: median = root of the larger heap (left); even: average of both roots. Each insert ∝ log n.
+@ Graphs: terms, ADT, representations | Graph | G = (V, E): vertices joined by edges, directed or not, maybe weighted; stored as an adjacency matrix or adjacency lists.
+- Adjacent vertices, incident edge, degree (in-degree and out-degree when directed), path and its length (edges), cycle.
+- Connected graph, connected component (maximal connected part), simple graph (no self-loops or parallel edges), complete graph, subgraph, cyclic / acyclic. A tree is a connected acyclic graph.
+- Undirected: Σ deg(v) = 2|E| (each edge adds one to both ends). The notes' graph: 8 vertices, 11 edges, degree sum 22.
+- ADT: create, add / remove vertex, add / remove edge, has_vertex, has_edge, get_neighbors, degree, display, destroy.
+- Matrix: V × V, symmetric if undirected, edge test immediate, space ∝ V². List: one list of neighbours per vertex, space ∝ V + E.
+- Uses: roads, social networks, computer networks, course prerequisites, dependencies, airline routes, web links, project scheduling.
+@ Euler and Hamiltonian | Graph | An Euler circuit uses every edge exactly once and returns: it exists exactly when every vertex has even degree. A Hamiltonian cycle visits every vertex once: no simple test is known.
+- Königsberg: 7 bridges, 4 land masses all of odd degree, so no walk crosses each bridge once and returns.
+- Why even: every pass through a vertex uses one edge in and one edge out.
+- Directed version: in-degree = out-degree at every vertex (and the edges connected).
 ## u3-sheet | Cheatsheet & code | in your naming
 ### Cost of each operation
 | Structure | Search | Insert | Delete | Note
