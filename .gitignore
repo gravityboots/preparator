@@ -3,9 +3,8 @@
 /.build/
 __pycache__/
 
-# raw course material: kept locally, not published (see materials/README.md)
-/materials/*
-!/materials/README.md
+# raw course material: kept locally, never published
+/materials/
 
 # old layout, in case a stale copy is lying around
 /out/

@@ -67,7 +67,7 @@ tools/esax.py            ESA PDFs → esa.txt + crops (needs pymupdf + pillow, e
 tools/cex.py             CIE self-evaluation bank (materials/CIE/EIE1-SelfEval-QuestionBank.md) → content/cie/quiz/uN.se.txt (NOTES = key-vs-slide notes)
 tools/esatag.py          tags new ESA questions by keyword (appends guesses to esa_tags.txt; --show lists them by topic for review)
 tools/esa_todo.py        lists unsolved ESA questions (deduped): python3 tools/esa_todo.py <subj> [start] [count] / --count
-materials/               raw course files, git-ignored (README only); only tools/ read it, never the build
+materials/               raw course files, git-ignored entirely (its local README lists the folder layout the tools expect); only tools/ read it, never the build
 ```
 dist: `index.html` (landing), `<subj>/u1…u4.html`, `quiz.html`, `esa.html`, `dsa/mcq.html`, `mfds/cwp.html` (Official Questions), `dlcd/cwp.html`, `cie/u5.html` (CIE has no esa.html), `<subj>/img/`, `assets/` (= web/).
 
