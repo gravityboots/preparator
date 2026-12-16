@@ -1,8 +1,8 @@
 # CN Unit 2 quiz.
 
-#! src: Preparator numericals | CN Units 1–2 book, practice numericals | worked here
-## Numericals (worked)
-%import cn12 n-u2 {hp NUM}
+#! src: Practice numericals (not official, optional) | content/cn/num12.txt | written and worked here
+## Practice numericals (not official)
+%import cnnum n-u2 {PRAC}
 
 #! src: Preparator MCQs | CN Unit 2 MCQs written for the Preparator | written here
 ## Preparator MCQs

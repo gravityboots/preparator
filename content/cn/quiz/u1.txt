@@ -1,8 +1,8 @@
 # CN Unit 1 quiz.
 
-#! src: Preparator numericals | CN Units 1–2 book, practice numericals | worked here
+#! src: Worked numericals | Unit 1 problem sheets, slide exercises and the notes' case studies (content/cn/num12.txt) | worked here
 ## Numericals (worked)
-%import cn12 n-[!u]* {hp NUM}
+%import cnnum n-[!u]* {hp NUM}
 
 #! src: Preparator MCQs | CN Unit 1 MCQs written for the Preparator | written here
 ## Preparator MCQs

@@ -107,4 +107,75 @@ V.r.cncalc=function(el,a){var F={
  host:[['Hosts needed=500'],function(v){var n=+v[0],b=Math.ceil(Math.log(n+2)/Math.LN2);return 'Need 2^h − 2 ≥ '+n+' → h = <b>'+b+'</b> host bits → prefix <b>/'+(32-b)+'</b>, mask '+mask(32-b)+', '+(Math.pow(2,b)-2)+' usable addresses.'}],
  eff:[['Frame payload (bytes)=46','L (data from app, bytes)=6'],function(v){return 'Ethernet payload must be 46–1500 bytes. Frame = 6 + 6 + 2 + payload + 4 → minimum <b>64</b>, maximum <b>1518</b> bytes (1522 with an 802.1Q tag), plus the 8-byte preamble. With TCP + IP headers (40 bytes), '+v[1]+' bytes of data make a '+(+v[1]+40)+'-byte datagram'+((+v[1]+40)<46?', padded to 46.':'.')}]
  }[a];V.calc(el,F[0],F[1])};
+
+/* ---- ESA-focus visuals (2026 restructure) ---- */
+/* OSI 7 beside TCP/IP 5: click a layer */
+V.r.osi=function(el){var O=[['Application','Network services the user\'s application speaks.','message','HTTP, SMTP, DNS, FTP','gateway, firewall (L7)',0],
+ ['Presentation','Meaning of the data: translation, encryption, compression.','message','data formats, encryption, compression','—',0],
+ ['Session','Dialogue control: synchronisation, checkpointing, recovery.','message','checkpoints, dialogue control','—',0],
+ ['Transport','Process to process: ports, segmentation and reassembly, reliability, flow and congestion control. Adds Ht.','segment','TCP, UDP','firewall (L4)',1],
+ ['Network','Host to host: IP addresses, forwarding and routing of datagrams. Adds Hn.','datagram','IP, ICMP, routing protocols','router, L3 switch',2],
+ ['Data link','Between neighbours: framing, MAC addresses, error detection, medium access. Adds Hl.','frame','Ethernet, 802.11, PPP, ARP','switch, bridge, NIC, access point',3],
+ ['Physical','Bits as signals on the medium: voltage, light, radio; encoding.','bit','NRZ, Manchester, cables, radio','hub, repeater, modem',4]],
+ T=['Application','Transport','Network','Link','Physical'],s=V.svg(el,520,236),cap=V.cap(el),L=[],R=[],rows=function(t){return t===0?[0,1,2]:[t+2]};
+ V.txt(s,104,14,'OSI (7 layers)','s dim');V.txt(s,416,14,'TCP/IP (5 layers)','s dim');V.txt(s,260,14,'unit of data','s dim');
+ O.forEach(function(o,i){var g=V.box(s,8,22+i*30,192,26,(7-i)+'  '+o[0]);g.style.cursor='pointer';g.addEventListener('click',function(){pick(i)});L.push(g);V.txt(s,260,39+i*30,o[2],'s')});
+ T.forEach(function(t,j){var r=rows(j),y=22+r[0]*30,h=r.length*30-4,g=V.box(s,320,y,192,h,t);g.style.cursor='pointer';g.addEventListener('click',function(){pick(r[0],j)});R.push(g)});
+ function pick(i,j){var o=O[i],t=o[5];L.forEach(function(g,k){g.setAttribute('class','g '+(O[k][5]===t&&(j!=null||k===i)?(k===i?'hi':'h2'):''))});R.forEach(function(g,k){g.setAttribute('class','g '+(k===t?'hi':''))});
+  cap.innerHTML=j===0?'<b>Application (TCP/IP)</b> = OSI application + presentation + session: an app that needs encryption, compression or checkpoints builds them itself. Unit: message. Protocols: HTTP, SMTP, DNS, FTP.':
+   '<b>'+(7-i)+' '+o[0]+'</b> → TCP/IP '+T[t]+'. '+o[1]+' Unit: <b>'+o[2]+'</b>. Protocols: '+o[3]+'. Devices: '+o[4]+'.'}
+ cap.innerHTML='Click a layer on either side. Layers 5–7 are user support, 1–3 network support, transport links them.'};
+/* circuit switching: FDM bands vs TDM slots, and the file-time calculator */
+V.r.tdm=function(el){redo(el,['Link rate R (Mbps)=1.536=6','Circuits (slots or bands)=24=4','File F (bits)=640000=9','Setup (s)=0.5=4'],function(d,v,sv){var R=+v[0]*1e6,n=+v[1]|0,F=+v[2],st=+v[3],tdm=sv[0]==='tdm';if(!(R>0&&n>0&&F>0&&st>=0))throw 0;
+  var s=V.svg(d,520,150),k=4,cls=['hi','h2','am','bad'];V.txt(s,8,146,'time →','s dim','start');V.txt(s,6,12,tdm?'TDM: each call gets one slot per frame, at the full rate':'FDM: each call gets one narrow band all the time','s dim','start');
+  if(tdm){for(var f=0;f<3;f++)for(var q=0;q<k;q++){var x=30+(f*k+q)*40;V.box(s,x,26,38,100,'u'+(q+1),cls[q]);}for(f=0;f<=3;f++)s.appendChild(S('line',{x1:29+f*k*40,y1:20,x2:29+f*k*40,y2:132,class:'ln dash'}));V.txt(s,30+80,140,'frame 1','s dim');V.txt(s,30+240,140,'frame 2','s dim');V.txt(s,30+400,140,'frame 3','s dim')}
+  else{for(q=0;q<k;q++){V.box(s,30,26+q*26,480,22,'user '+(q+1)+': band '+(q+1),cls[q])}V.txt(s,20,80,'freq','s dim','end')}
+  var rc=R/n,t=F/rc;V.cap(d).innerHTML='Per-circuit rate = R ÷ '+n+' = <b>'+V.fx(rc/1e3,3)+' kbps</b>. Transfer = F ÷ rate = '+V.fx(t,3)+' s, + setup '+st+' s = <b>'+V.fx(t+st,3)+' s</b>. No store-and-forward, so the number of links doesn\'t change it. The drawing shows 4 calls.'},[['','tdm=TDM (time slots)','fdm=FDM (frequency bands)']])};
+/* collision and broadcast domains around one device */
+V.r.domains=function(el){redo(el,[],function(d,v,sv){var dev=sv[0],s=V.svg(d,520,170),xs=[70,190,330,450],cd=dev==='hub'?1:4,bd=dev==='router'?4:1;
+  if(dev==='hub')s.appendChild(S('rect',{x:22,y:20,width:476,height:136,rx:10,class:'sh'}));else xs.forEach(function(x){s.appendChild(S('rect',{x:x-50,y:52,width:100,height:104,rx:10,class:'sh'}))});
+  if(bd===1)s.appendChild(S('rect',{x:14,y:12,width:492,height:152,rx:12,class:'b h2',fill:'none','stroke-dasharray':'5 4'}));else xs.forEach(function(x){s.appendChild(S('rect',{x:x-56,y:46,width:112,height:116,rx:12,class:'b h2',fill:'none','stroke-dasharray':'5 4'}))});
+  V.box(s,215,22,90,26,dev==='hub'?'hub (L1)':dev==='switch'?'switch (L2)':'router (L3)','hi');xs.forEach(function(x,i){s.appendChild(S('line',{x1:260,y1:48,x2:x,y2:118,class:'ln'}));V.box(s,x-30,118,60,26,'PC '+(i+1))});
+  V.cap(d).innerHTML='<b>'+cd+'</b> collision domain'+(cd>1?'s':'')+' (shaded) and <b>'+bd+'</b> broadcast domain'+(bd>1?'s':'')+' (dashed). '+(dev==='hub'?'A hub repeats every bit out of every port: everyone can collide.':dev==='switch'?'A switch gives each port its own collision domain, but forwards broadcasts everywhere.':'Each router interface is its own collision and broadcast domain: routers stop broadcasts.')},[['device','hub=hub','switch=switch','router=router']])};
+/* HTTP response time in RTTs */
+V.r.httpt=function(el){redo(el,['Referenced objects n=6=3','RTT (ms)=100=5','Parallel connections p=5=3','Transmission per object (ms)=0=5'],function(d,v,sv){var n=+v[0]|0,r=+v[1],p=Math.max(1,+v[2]|0),T=+v[3],h=+sv[0];if(!(n>=0&&r>0&&T>=0))throw 0;var o=2+h,tx=(n+1)*T,
+  rows=[['Non-persistent, serial','(n + 1) × '+o+' RTT',(n+1)*o],['Non-persistent, '+p+' parallel',o+' RTT + ⌈n/p⌉ × '+o+' RTT',o+Math.ceil(n/p)*o],['Persistent, no pipelining',o+' RTT + n × 1 RTT',o+n],['Persistent, pipelining',o+' RTT + 1 RTT',o+(n?1:0)]];
+  V.out(d).innerHTML='<table><tr><th>mode</th><th>count</th><th>RTTs</th><th>time</th></tr>'+rows.map(function(x){return '<tr><td>'+x[0]+'</td><td>'+x[1]+'</td><td class="hi">'+x[2]+'</td><td>'+V.fx(x[2]*r+tx,1)+' ms</td></tr>'}).join('')+'</table>';
+  V.cap(d).innerHTML='Each TCP connection costs 1 RTT to open'+(h?' and '+h+' RTT of TLS':'')+', each request–response 1 RTT. Times add (n + 1) × '+T+' ms of transmission. '+(h?'':'Base + 6 objects: 14 / 8 / 3 RTT.')},[['','0=HTTP','1=HTTPS, TLS 1.3','2=HTTPS, TLS 1.2']])};
+/* queuing delay: the slide formula and the I/(1−I) curve */
+V.r.qdelay=function(el){redo(el,['Packet L (bits)=7300=7','Link R (bps)=1800000=9','Arrivals a (pkt/s)=30=6','Arrived in 1 s=1762=6','Buffer (pkts)=956=5'],function(d,v){var L=+v[0],R=+v[1],a=+v[2],N=+v[3],B=+v[4];if(!(L>0&&R>0&&a>=0))throw 0;var I=L*a/R,dt=L/R,s=V.svg(d,520,170),X=function(i){return 40+i*460},Y=function(m){return 150-Math.min(m,20)*6.5},pts=[];
+  for(var k=0;k<=96;k++){var i=k/100;pts.push((k?'L':'M')+X(i)+','+Y(i/(1-i)))}s.appendChild(S('line',{x1:40,y1:150,x2:505,y2:150,class:'ln'}));s.appendChild(S('line',{x1:40,y1:14,x2:40,y2:150,class:'ln'}));s.appendChild(S('line',{x1:X(1),y1:14,x2:X(1),y2:150,class:'ln dash'}));
+  s.appendChild(S('path',{d:pts.join(' '),class:'ln hi',fill:'none'}));V.txt(s,44,24,'d_queue ÷ d_trans = I/(1 − I)','s dim','start');V.txt(s,X(1)-8,40,'I = La/R → 1','s dim','end');[0,0.5,0.8].forEach(function(i){V.txt(s,X(i),165,i,'s dim')});V.txt(s,X(1),165,'1','s dim');
+  if(I<1){var m=I/(1-I);s.appendChild(S('circle',{cx:X(I),cy:Y(m),r:5,class:'b bad'}))}
+  var sv=R/L,left=Math.max(0,N-sv),drop=Math.max(0,N-sv-B),fmt=function(x){return x>=1e-3?V.fx(x*1e3,3)+' ms':V.fx(x*1e6,3)+' µs'};
+  V.cap(d).innerHTML='I = La/R = '+L+' × '+a+' ÷ '+R+' = <b>'+V.fx(I,4)+'</b>. '+(I<1?'d_queue = I·L / (R(1 − I)) = d_trans × I/(1 − I) = '+fmt(dt)+' × '+V.fx(I/(1-I),3)+' = <b>'+fmt(dt*I/(1-I))+'</b>.':'<span class="bad">I ≥ 1: the queue grows without bound.</span>')+
+   '<br>Buffer: the link serves R/L = '+V.fx(sv,1)+' pkt/s; '+N+' arrive → <b>'+V.fx(left,1)+'</b> wait; with a '+B+'-packet buffer <b>'+V.fx(drop,1)+'</b> are dropped.'})};
+/* stop-and-wait vs pipelining: the first RTT on the sender's timeline */
+V.r.pipe=function(el){redo(el,['Packet L (bits)=8000=7','Rate R (Mbps)=1000=6','RTT (ms)=30=5','Window N=3=5'],function(d,v){var L=+v[0],R=+v[1]*1e6,rtt=+v[2]/1e3,N=Math.max(1,+v[3]|0);if(!(L>0&&R>0&&rtt>=0))throw 0;var dt=L/R,cyc=rtt+dt,U=Math.min(1,N*dt/cyc),s=V.svg(d,520,104),W=460,real=dt/cyc*W,bw=Math.max(real,26),k=Math.min(N,Math.floor(W/bw)),scaled=bw>real*1.05;
+  V.txt(s,40,22,'sender','s dim','start');s.appendChild(S('line',{x1:40,y1:62,x2:500,y2:62,class:'ln'}));
+  for(var i=0;i<k;i++)V.box(s,40+i*bw,36,bw-2,24,String(i+1),'hi');if(k<N)V.txt(s,40+k*bw+4,52,'… '+N,'s','start');
+  if(k*bw<W-90)V.txt(s,(40+k*bw+500)/2+(k<N?20:0),52,'idle: waiting for ACKs','s dim');
+  s.appendChild(S('line',{x1:500,y1:28,x2:500,y2:70,class:'ln h2'}));V.txt(s,496,22,'first ACK back','s','end');V.txt(s,40,84,'0','s dim');V.txt(s,500,84,'RTT + L/R','s dim','end');if(scaled)V.txt(s,270,98,'packets widened to stay visible: not to scale','s dim');
+  V.cap(d).innerHTML='L/R = '+V.fx(dt*1e6,3)+' µs, RTT + L/R = '+V.fx(cyc*1e3,4)+' ms. U = N·(L/R) ÷ (RTT + L/R) = <b>'+V.fx(U,6)+'</b>, throughput = U·R ≈ <b>'+V.fx(U*R/1e3,2)+' kbps</b>. The sender is busy only while it sends its window, then idles until the first ACK; full use needs N ≥ '+Math.ceil(cyc/dt)+'.'})};
+/* GBN vs SR: count every transmission */
+V.r.arq=function(el){redo(el,['Packets=10=4','Window N=3=4','Lose every k-th transmission (0 for none)=5=4','Also lose transmission numbers==8'],function(d,v){var P=+v[0]|0,N=+v[1]|0,k=+v[2]|0,ex=V.nums(v[3]);if(!(P>0&&P<=60&&N>0))throw 0;var lost=function(t){return (k>0&&t%k===0)||ex.indexOf(t)>=0};
+  function gbn(){var exp=1,next=1,tx=0,r=[];while(exp<=P&&tx<400){if(next<exp+N&&next<=P){tx++;var p=next++,l=lost(tx),o=l?'lost':p===exp?'ok':'discarded';if(o==='ok')exp++;r.push([tx,p,o])}else{next=exp;r.push(['timeout','resend from '+exp,''])}}return[tx,r]}
+  function sr(){var ack={},base=1,next=1,tx=0,r=[];function send(p){tx++;var l=lost(tx);if(!l)ack[p]=1;r.push([tx,p,l?'lost':p===base?'ok':'buffered']);while(ack[base])base++}
+   while(base<=P&&tx<400){if(next<base+N&&next<=P)send(next++);else{r.push(['timeout','resend unACKed','']);for(var q=base;q<next;q++)if(!ack[q])send(q)}}return[tx,r]}
+  var g=gbn(),q=sr(),tb=function(x,t){return '<table><tr><th colspan="3">'+t+': '+x[0]+' sent</th></tr><tr><th>#</th><th>pkt</th><th></th></tr>'+x[1].map(function(r){return r[2]===''?'<tr><td colspan="3" class="dim">'+r[0]+': '+r[1]+'</td></tr>':'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td class="'+(r[2]==='lost'?'bad':r[2]==='ok'?'hi':'dim')+'">'+r[2]+'</td></tr>'}).join('')+'</table>'};
+  V.out(d).innerHTML='<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">'+tb(g,'Go-Back-N')+tb(q,'Selective Repeat')+'</div>';
+  V.cap(d).innerHTML='GBN <b>'+g[0]+'</b>, SR <b>'+q[0]+'</b> transmissions; useful ÷ sent '+V.fx(P/g[0],2)+' vs '+V.fx(P/q[0],2)+'. GBN discards out-of-order packets and on timeout resends from the oldest unACKed one; SR buffers them and resends only what was lost. ACKs are assumed instant and never lost; a timeout fires when the window is full or nothing new is left.'})};
+/* ARP tables filling as A sends to B through router R */
+V.r.arp=function(el){var A=['A','111.111.111.111','74-29-9C-E8-FF-55'],RL=['R left','111.111.111.110','E6-E9-00-17-BB-4B'],RR=['R right','222.222.222.220','1A-23-F9-CD-06-9B'],B=['B','222.222.222.222','49-BD-D2-C7-56-2A'],BC='FF-FF-FF-FF-FF-FF',
+ st=[[[],null,'A compares B\'s IP with its own subnet (111.111.111.0/24): different, so the frame must go to the default gateway R (111.111.111.110, learned from DHCP). A\'s ARP table has no row for it.'],
+  [['R:A'],[A[2],BC,'ARP query: who has 111.111.111.110? tell 111.111.111.111'],'A broadcasts the query; every node on the left LAN receives it. R recognises its IP and stores A\'s row from the query.'],
+  [['R:A','A:RL'],[RL[2],A[2],'ARP reply: 111.111.111.110 is at E6-E9-00-17-BB-4B'],'R answers A by unicast. A adds R-left to its table.'],
+  [['R:A','A:RL'],[A[2],RL[2],'IP datagram  src 111.111.111.111 → dst 222.222.222.222'],'Frame 1: MAC A → MAC R-left, carrying the datagram addressed to B.'],
+  [['R:A','A:RL'],null,'R strips the frame, reads destination IP 222.222.222.222, its forwarding table says: out of the right interface.'],
+  [['R:A','A:RL','B:RR'],[RR[2],BC,'ARP query: who has 222.222.222.222? tell 222.222.222.220'],'R broadcasts on the right LAN. B stores R-right\'s row from the query.'],
+  [['R:A','A:RL','B:RR','R:B'],[B[2],RR[2],'ARP reply: 222.222.222.222 is at 49-BD-D2-C7-56-2A'],'B answers by unicast; R adds B.'],
+  [['R:A','A:RL','B:RR','R:B'],[RR[2],B[2],'same IP datagram  src 111.111.111.111 → dst 222.222.222.222'],'Frame 2: MAC R-right → MAC B. The MAC addresses changed, the IP addresses did not. A never learned B\'s MAC: ARP stops at the router.']],
+ o=V.out(el),who={A:A,RL:RL,RR:RR,B:B};
+ V.step(el,st.length,function(i){var have=st[i][0],tab=function(n,t){var r=have.filter(function(h){return h.split(':')[0]===n}).map(function(h){var x=who[h.split(':')[1]];return '<tr><td>'+x[1]+'</td><td>'+x[2]+'</td><td>500</td></tr>'});return '<table><tr><th colspan="3">'+t+'</th></tr><tr><th>IP</th><th>MAC</th><th>TTL</th></tr>'+(r.join('')||'<tr><td colspan="3" class="dim">empty</td></tr>')+'</table>'},f=st[i][1];
+  o.innerHTML='<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start">'+tab('A','A\'s ARP table')+tab('R','R\'s ARP table')+tab('B','B\'s ARP table')+'</div>'+(f?'<table><tr><th>src MAC</th><th>dst MAC</th><th>carries</th></tr><tr><td>'+f[0]+'</td><td class="'+(f[1]===BC?'h2':'')+'">'+f[1]+'</td><td style="white-space:normal;text-align:left">'+f[2]+'</td></tr></table>':'');return st[i][2]},1800).go(0)};
 })();

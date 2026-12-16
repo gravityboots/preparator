@@ -41,8 +41,8 @@ def build(src,out):
     def flush_card():
         c=state['card']; state['card']=None
         v=c['viz']; b='<div>'+('<ul>'+''.join('<li>%s</li>'%fmt(x) for x in c['b'])+'</ul>' if c['b'] else '')+''.join(c['x'])+'</div>' if (c['b'] or c['x']) else '<div></div>'
-        body.append('<details class="card tk"><summary><h5>%s</h5>%s%s<span class="one">%s</span></summary><div class="tkb%s">%s%s</div></details>'%(
-            fmt(c['t']),'<span class="when">%s</span>'%fmt(c['w']) if c['w'] else '','<span class="vz">interactive</span>' if v else '',fmt(c['o']),' hv' if v and (c['b'] or c['x']) else '',b,vizdiv(v) if v else ''))
+        body.append('<details class="card tk%s"><summary><h5>%s</h5>%s%s<span class="one">%s</span></summary><div class="tkb%s">%s%s</div></details>'%(
+            ' esa' if c.get('esa') else '',fmt(c['t']),'<span class="when">%s</span>'%fmt(c['w']) if c['w'] else '','<span class="vz">interactive</span>' if v else '',fmt(c['o']),' hv' if v and (c['b'] or c['x']) else '',b,vizdiv(v) if v else ''))
     def endsec():
         close()
         if state['sec']:
@@ -65,10 +65,10 @@ def build(src,out):
             rail.append(('a',p[0],p[3] if len(p)>3 else p[1])); continue
         if ln.startswith('### '):
             close(); body.append('<h4 class="sub">%s</h4>'%fmt(ln[4:])); continue
-        if ln.startswith('@ '):
-            close('card'); p=[x.strip() for x in ln[2:].split('|')]
+        if ln.startswith('@ ') or ln.startswith('@* '):   # @* = a card on a topic the ESA guidelines name (green outline)
+            close('card'); esa=ln.startswith('@* '); p=[x.strip() for x in ln[2+esa:].split('|')]
             if not state['cards']: body.append('<div class="cards">'); state['cards']=True
-            state['card']={'t':p[0],'w':p[1] if len(p)>1 else '','o':p[2] if len(p)>2 else '','viz':'|'.join(p[3:]).strip() if len(p)>3 else '','b':[],'x':[]}; continue
+            state['card']={'esa':esa,'t':p[0],'w':p[1] if len(p)>1 else '','o':p[2] if len(p)>2 else '','viz':'|'.join(p[3:]).strip() if len(p)>3 else '','b':[],'x':[]}; continue
         if ln.startswith('- ') and state['card'] is not None:
             state['card']['b'].append(ln[2:]); continue
         if ln.startswith('+| ') and state['card'] is not None:   # table inside a card: first `+|` row is the header
@@ -99,6 +99,10 @@ def build(src,out):
             else: body.append(vizdiv(ln[2:],True))
             continue
         if ln.startswith('% '): close(); body.append(ln[2:]); continue
+        if ln.startswith('```+') and state['card'] is not None:   # fenced block inside the open card
+            code=[]
+            while i<len(L) and not L[i].startswith('```'): code.append(L[i]); i+=1
+            i+=1; state['card']['x'].append('<pre class="m">%s</pre>'%esc('\n'.join(code))); continue
         if ln.startswith('```'):
             close(); t=ln[3:].strip(); code=[]
             while i<len(L) and not L[i].startswith('```'): code.append(L[i]); i+=1

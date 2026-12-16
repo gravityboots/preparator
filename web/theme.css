@@ -364,6 +364,8 @@ details.q.dcw .body img.thumb{margin:0;width:auto;max-width:min(100%,560px);max-
 details.tk.vbig{margin:14px 0;box-shadow:inset 0 0 0 1.5px var(--green-deep)}
 details.tk.vbig:hover,details.tk.vbig[open]{box-shadow:inset 0 0 0 1.5px var(--green)}
 details.tk.vbig>summary h5{color:var(--green)}
+details.tk.esa{box-shadow:inset 0 0 0 1.5px var(--green-deep)}   /* CN: a topic the ESA guidelines name */
+details.tk.esa:hover,details.tk.esa[open]{box-shadow:inset 0 0 0 1.5px var(--green)}
 details.tk.vbig>.tkb{padding:12px 14px 16px}
 details.tk.vbig .viz.wide{margin:0}
 @media (max-width:900px){details.tk.vbig>.tkb{padding:10px 8px 12px}}

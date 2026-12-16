@@ -30,8 +30,14 @@ build.sh                 bash build.sh → dist/ (needs python3 + beautifulsoup4
 content/books.py         BOOKS (the two-unit books and how each is built; CIE: cie12, cie34, cie5) + SUBJECTS (dropdowns, unit names,
                          extras; optional esa=False, quiz_note)
                          + EXTRAS (which unit each item of a book's shared "start" sections belongs to)
-content/<subj>/u34.txt   DSL books (os, dsa, cn, dlcd u12+u34, mfds u12+u34)
-content/<subj>/u12.legacy.html + u12.py   OS/DSA/CN 1–2: the owner's original book + patch spec (ones, viz, BOOK=dict(...))
+content/<subj>/u34.txt   DSL books (os, dsa, cn u12+u34, dlcd u12+u34, mfds u12+u34)
+content/<subj>/u12.legacy.html + u12.py   OS/DSA 1–2: the owner's original book + patch spec (ones, viz, BOOK=dict(...))
+content/cn/u12.txt, u34.txt  CN books in syllabus order; cards on the 2026 ESA mail's topics are `@*` (green outline = likely scenario
+                         questions). Start sections (the only Extras) = Understanding sheet (`methods`: one card per method/procedure),
+                         Memory sheet (`facts` rows), Formula sheet (KaTeX), Calculators; sheets split per unit by "### Unit N…" headings.
+                         Everything on unit pages is in a card (no loose tables/code). u12's calculators live in web/widgets/cn12calc.js
+content/cn/num12.txt     CN worked numericals (raw HTML details.q): book `cnnum`, not paged, only %import-ed by the CN quiz
+                         (Unit 1 sets from problem sheets/slides/notes = NUM hp; Unit 2 set written here = PRAC, "not official")
 content/dsa/code12.txt, code34.txt        DSA "Codes & algorithms" sections (stay on the unit pages)
 content/mfds/            la.legacy.html (U1–2 CW via %%OLD:cwN%%), cw12_extra.py, cw_u3.txt, cw_u4.txt (CWP sources),
                          faq_uN.txt (official FAQ sheets, solved here, %%FAQ:mfds/faq_uN.txt:N%% after each unit's CW)
@@ -75,7 +81,7 @@ dist: `index.html` (landing), `<subj>/u1…u4.html`, `quiz.html`, `esa.html`, `d
 Header lines `TITLE: COURSE: H1: INTRO: SPLIT: a | b ;; c | d  FILTER: FOOT: JS: x.js,y.js (from web/widgets/)  CSS:`
 - `=== id | Unit heading | blurb` unit bar: `start` = both units, `unitN`/`uN` = unit, `cwN` = CWP page
 - `## id | Section title | tag | rail label` section · `### sub` heading
-- `@ Title | when-tag | one-line summary | vizname args` card; then `- bullet` lines, `+ formula/html` lines, `+| a | b` table rows inside the card (first row = header; leave the first header cell empty with `+| | A | B`)
+- `@ Title | when-tag | one-line summary | vizname args` card (`@* ` = ESA-focus card, green outline, class `esa`); then `- bullet` lines, `+ formula/html` lines, `+| a | b` table rows inside the card (first row = header; leave the first header cell empty with `+| | A | B`), a ```` ```+ ```` … ```` ``` ```` fenced block inside the card
 - `:: topic :: remember` facts rows · `| a | b` table · `> lead` · `! note` · `!! warn` · `$ label | formula ;; line`
 - `~ vizname args` wide widget (`~ vizname args | Title | one-liner` = collapsed full-width card with a green border, for the big helpers) · `% raw html` · fenced ```` ```file label ```` code
 - Inline: `` `code` `` `**bold**` `^(sup)` `_(sub)` `[[pill]]`. Don't use a bare `|` inside card text (use `∣`).
@@ -83,7 +89,8 @@ Unit pages: hero = SUBJECTS unit name + the book's SPLIT blurb (the unit's own b
 page have two groups: **Content** (the unit's sections) and **Extras**. A book's "start" sections (last-minute sheet, formula
 sheet, calculators) are written once per book but split per unit at build time (`unit_extras` in pages.py): "h4 Unit N: …"
 subheadings split the sheets, EXTRAS in books.py assigns each widget/formula/calculator (the build fails on an unassigned
-one). CN practice numericals and DSA/MFDS cheatsheets also go to Extras. Cross-page `#id` links are rewritten.
+one; rows/widgets under an "h4 Unit N:" heading need no entry). CN practice numericals and DSA/MFDS cheatsheets also go to Extras.
+Cross-page `#id` links are rewritten.
 Legacy calculator scripts carry guards (an early return when the calculator's element is missing) so a page without a given calculator doesn't break the rest.
 
 ## Quiz DSL (content/<subj>/quiz/*.txt, content/dsa/mcq.txt; pipeline/quiz.py)

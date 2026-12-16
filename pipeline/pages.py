@@ -176,7 +176,7 @@ def split_section(sec, u, rules, where):
                 elif gv == u: mine += 1
             if not c.find_all(recursive=False): c.decompose()
             continue
-        elif v is None and keyed(c): raise SystemExit('extras: no unit for %s in #%s (%s)' % (k, sec.get('id'), where))
+        elif v is None and keyed(c) and cur is None: raise SystemExit('extras: no unit for %s in #%s (%s)' % (k, sec.get('id'), where))
         elif v is not None: cur = v
         else: v = cur                                                  # follows the last unit item (None: intro, kept)
         if v is None: continue
@@ -207,7 +207,7 @@ def unit_extras(B, u, content):
         if tag and tag.string and 'both units' in tag.string: tag.string = tag.string.replace('both units', 'Unit %d' % u)
         out.append(part)
     out += B['parts'].get(('extra', u), [])
-    order = lambda e: 0 if e.get('id') == 'facts' else 1 if e.get('id') in ('formulas',) or (e.get('id') or '').endswith('-sheet') else 2 if (e.get('id') or '').startswith('n-') else 3
+    order = lambda e: -1 if e.get('id') == 'methods' else 0 if e.get('id') == 'facts' else 1 if e.get('id') in ('formulas',) or (e.get('id') or '').endswith('-sheet') else 2 if (e.get('id') or '').startswith('n-') else 3
     return sorted([e for e in out if not (e.name == 'div' and 'unitbar' in e.get('class', []))], key=order)
 
 def rail_html(groups, rename=None):
